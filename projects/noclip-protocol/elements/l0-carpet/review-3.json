@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "review": 3,
+  "round": "B",
+  "critic": "claude-opus-5-5 fresh critic, stage 4 attempt 2 round 1, method microsurface loop patch",
+  "images": [
+    {"id": "C1", "kind": "render", "file": "work/renders/v2/close/close_flat_0p2m.png"},
+    {"id": "C2", "kind": "render", "file": "work/renders/v2/close/close_flat_0p45m.png"},
+    {"id": "P0", "kind": "render", "file": "work/renders/v2/preview/l0_carpet_preview_swatch.png"},
+    {"id": "P1", "kind": "render", "file": "work/renders/v2/preview/l0_carpet_eye_1m.png"},
+    {"id": "P3", "kind": "render", "file": "work/renders/v2/preview/l0_carpet_eye_3m.png"},
+    {"id": "P10", "kind": "render", "file": "work/renders/v2/preview/l0_carpet_eye_10m.png"},
+    {"id": "S_near", "kind": "render", "file": "work/renders/v2/sample/l0_carpet_flat_0p675m.png"},
+    {"id": "S_mid", "kind": "render", "file": "work/renders/v2/sample/l0_carpet_flat_2p25m.png"},
+    {"id": "S_far", "kind": "render", "file": "work/renders/v2/sample/l0_carpet_flat_6p75m.png"},
+    {"id": "K_near", "kind": "render", "file": "work/renders/v2/sample/l0_carpet_corner_0p675m.png"},
+    {"id": "K_far", "kind": "render", "file": "work/renders/v2/sample/l0_carpet_corner_6p75m.png"},
+    {"id": "M2x2", "kind": "render", "file": "work/renders/v2/maps/color_tile2x2.png"},
+    {"id": "REF_olive", "kind": "reference", "file": "~/roblox/reference-images-and-videos/owner/carpet-ref-loop-olive.webp", "provenance": "owner_loop_olive"},
+    {"id": "REF_sphere", "kind": "reference", "file": "~/roblox/reference-images-and-videos/owner/carpet-ref-sphere-yellow-white.png", "provenance": "owner_sphere_yellow"},
+    {"id": "REF_mz164", "kind": "reference", "file": "work/refs/mz164_speckled_carpet_stains.jpg", "provenance": "mz164"},
+    {"id": "REF_mz159", "kind": "reference", "file": "work/refs/mz159_arches_room_fluorescent.jpg", "provenance": "mz159"}
+  ],
+  "answers": {
+    "whatIsIt": "A tufted level-loop (Berber-style) carpet, heathered two-tone synthetic yarn on a dark backing, machine-tufted broadloom.",
+    "materials": ["Heathered olive/chartreuse plus grey-white plied nylon or olefin loop yarn, matt, loops about 3-4 mm, rows about 3 mm", "Near-black primary backing visible between rows"],
+    "estimatedSizeM": "Loops about 0.003-0.004 m long, rows about 0.003 m apart; cue: yarn twist against the frame in C1 (0.2 m).",
+    "missing": ["Pile height reading at grazing (C2 horizon)", "Fibre fuzz halo on the loops (C1)", "Any tonal drift or mottle beyond the loop scale (P1, P3, P10)"],
+    "wrongAsReal": ["C1/C2: loops are thin flat rope dashes along the rows; reads as tweed, knit or boucle rather than raised loops", "C1/M2x2: gaps between loops are pure black and take too much area", "C1/M2x2: the grey-white yarn share is too high and too grey", "P1/S_near: the colour is olive/khaki when lit, lime/chartreuse in M2x2, not yellow"],
+    "renderFaults": ["C1: surface looks like a normal-mapped flat plane, little parallax", "P3/P10/S_far: detail dissolves into a flat uniform khaki plane", "No visible repeat in M2x2 or eye renders (good)"],
+    "threeWords": ["drab", "scratchy", "musty"]
+  },
+  "scores": [
+    {"axis": "construction", "score": 2, "evidence": "S_near, S_mid and M2x2 show one continuous piece with tufted rows through a dark backing and no seam, joint or grid; the wall line in K_near/K_far belongs to the junction element."},
+    {"axis": "scale", "score": 1, "evidence": "Row pitch in C1 is plausible for 1/10 in gauge, but loops read as long rope segments (about 2-3x longer than wide) and no frame has an object of known size."},
+    {"axis": "material_truth", "score": 1, "evidence": "C1 reads as twisted loop pile, but against REF_olive (chunky, round, fuzzy pill loops packed tight with small cavities and bright crests) the loops are thin flat ropes with wide black gaps between rows."},
+    {"axis": "palette", "score": 1, "evidence": "M2x2 area-mean sRGB (136,129,74) is close in hue to REF_sphere (143,135,81), but P1 (126,116,78) and S_near (88,81,49) read khaki/olive-drab, yarn A looks chartreuse in M2x2 and yarn B grey rather than cream."},
+    {"axis": "intent", "score": 1, "evidence": "P1 reads as carpet and no repeat is visible in M2x2 or P1-P10, but P3/P10 dissolve to flat uniform khaki and the speckle in S_near is row-directional, unlike REF_sphere's fine even heather."}
+  ],
+  "items": [
+    {"id": "R3-01", "axis": "material_truth", "severity": "major", "evidence": "C1 crop vs REF_olive: loops are thin, flat, elongated rope dashes about 2-3x longer than wide, with near-black backing showing between every row; REF_olive loops are chunky rounded pills, fuzzy, densely packed, with small dark cavities and bright crests.", "fixHint": "Shorter, fatter, round-topped loops that nearly touch across rows, fuzzy surfaces and lit crests: loopLengthFactor toward 0.85-1.0, loopApexShape toward 0.6, yarnDiameter above 2.2 mm (spec edit, assumed), fuzzPerLoop about 2-3, crestLift about 0.35, cavityDarkening down / backing slightly lighter; more loopRotationDeg and rowWander to soften the row stripes.", "images": ["C1", "C2", "M2x2", "REF_olive"], "disposition": "fix"},
+    {"id": "R3-02", "axis": "palette", "severity": "major", "evidence": "M2x2 and C1: colour B forms whole loop-long grey-white dashes and covers a large share; REF_sphere shows a fine, even speckle of warm cream fibre tips among saturated yellow.", "fixHint": "Fewer, finer, warmer cream flecks at fibre/ply-segment scale: mix down to the 0.25 spec low end, heatherColourB warmer cream, B assigned per ply segment rather than per whole ply-loop.", "images": ["M2x2", "C1", "REF_sphere"], "disposition": "fix"},
+    {"id": "R3-03", "axis": "palette", "severity": "major", "evidence": "P1, P3, S_near read khaki/olive-drab and much darker than M2x2; M2x2 yarn A leans chartreuse-green, not the lemon yellow of REF_sphere.", "fixHint": "Yarn A warmer, red above green (heatherColourA toward the upper end, about (0.38,0.31,0.03)), targetY toward 0.31, and confirm preview exposure / view transform so lit renders match the map.", "images": ["P1", "P3", "S_near", "M2x2", "REF_sphere"], "disposition": "fix"},
+    {"id": "R3-04", "axis": "intent", "severity": "minor", "evidence": "P3, P10 and S_far are a flat uniform plane with no soft mottle; REF_mz159 shows soft tonal patches across the floor.", "fixHint": "Soft 0.2-3 m mottle and shading patches from the engine layers (E1-E8); judge again in an engine capture.", "images": ["P3", "P10", "S_far", "REF_mz159"], "disposition": "deferred"},
+    {"id": "R3-05", "axis": "scale", "severity": "minor", "evidence": "No frame (C1, S_near, K_near) contains an object of known size, so loop scale rests on file-name distances only.", "fixHint": "Add a shoe, coin or wall socket to one near shot.", "images": ["C1", "S_near", "K_near"], "disposition": "deferred"}
+  ],
+  "rubricResult": {
+    "passed": 6,
+    "total": 14,
+    "failed": [
+      "RB-01 FAIL (S_near/C1: elongated flat dashes, not small rounded loops)",
+      "RB-04 FAIL as written, STALE (asks brownish beige; owner decision 2026-12-14 is yellow; against yellow the hue is right but lit renders read olive-khaki)",
+      "RB-08 out of scope (stains are an engine layer)",
+      "RB-09 out of scope (damp is an engine layer)",
+      "RB-10 CANNOT SEE / out of scope (wear is an engine layer)",
+      "RB-11 CANNOT SEE (no object of known size)",
+      "RB-12 FAIL (near detail gone by S_mid/P3; far is a flat plane with no soft patches)",
+      "RB-13 out of scope (wall junction is a separate element; K_near/K_far bare line)"
+    ]
+  },
+  "weakestImage": "P3",
+  "total": 6
+}
