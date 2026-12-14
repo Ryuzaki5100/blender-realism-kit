@@ -1,1 +1,31 @@
-{"version":"v3","bake":"work/bake/v3/1024","uploaded":"2026-12-14","approvedBy":"owner in chat (\"Upload the 4 maps\")","assetType":"Image","ids":{"color":"rbxassetid://99968361565143","normal":"rbxassetid://98527324690530","rough":"rbxassetid://89935600021675","metal":"rbxassetid://111367706837201"},"studsPerTile":1.445,"note":"Studio test only; not bound in the game config."}
+{
+ "v3": {
+  "version": "v3",
+  "bake": "work/bake/v3/1024",
+  "uploaded": "2026-12-14",
+  "approvedBy": "owner in chat (\"Upload the 4 maps\")",
+  "assetType": "Image",
+  "ids": {
+   "color": "rbxassetid://99968361565143",
+   "normal": "rbxassetid://98527324690530",
+   "rough": "rbxassetid://89935600021675",
+   "metal": "rbxassetid://111367706837201"
+  },
+  "studsPerTile": 1.445,
+  "note": "Studio test only; not bound in the game config."
+ },
+ "v6": {
+  "bake": "work/bake/v6/1024",
+  "uploaded": "2026-12-14",
+  "approvedBy": "owner in chat (\"Yes, upload them\")",
+  "assetType": "Image",
+  "ids": {
+   "color": "rbxassetid://107530128999589",
+   "normal": "rbxassetid://99077240403341",
+   "rough": "rbxassetid://134134094547886",
+   "metal": "rbxassetid://75961086070567"
+  },
+  "studsPerTile": 1.445,
+  "note": "Published-place Play-session test only; not bound in the game config."
+ }
+}
