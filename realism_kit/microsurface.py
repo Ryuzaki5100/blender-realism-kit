@@ -66,6 +66,7 @@ DEFAULT_RECIPE = {
         "plies": 3,
         "twistTurnsPerM": 330.0,
         "fibreRadiusM": 0.00003,
+        "plySeparation": 1.0,  # helix radius factor: < 1 nests the plies (weaker twist ridges)
         "segmentsPerLoop": 0,  # colour segments per ply along a loop (0 = one colour per ply)
     },
     "loop": {
@@ -80,7 +81,7 @@ DEFAULT_RECIPE = {
         "rowJitter": 0.06,  # per-loop jitter across the row, fraction of row pitch
         "embedM": 0.0004,  # legs start this far below the backing
     },
-    "fuzz": {"perLoop": 0.6, "lengthM": [0.0003, 0.0009], "radiusM": 0.00002},
+    "fuzz": {"randomColour": False, "perLoop": 0.6, "lengthM": [0.0003, 0.0009], "radiusM": 0.00002},
     "tube": {"samples": 24, "sides": 6},
     "ao": {"distanceM": 0.0025},
     "roughness": {"base": 0.9, "cavityGain": 0.08, "fuzzGain": 0.0},
@@ -257,7 +258,7 @@ def loop_pile(r, rng):
     yarn_r = 0.5 * float(y["diameterM"])
     s_ = math.sin(math.pi / plies)
     ply_r = yarn_r * s_ / (1.0 + s_)
-    helix = yarn_r - ply_r
+    helix = (yarn_r - ply_r) * float(y["plySeparation"])
     n = rows * stitches
 
     ri, ki = np.meshgrid(np.arange(rows), np.arange(stitches), indexing="ij")
@@ -348,7 +349,8 @@ def loop_pile(r, rng):
         fa = np.linspace(0, 2 * np.pi, 3, endpoint=False)
         ring = fc[:, :, None, :] + float(fz["radiusM"]) * (np.cos(fa)[None, None, :, None] * fn[:, :, None, :] + np.sin(fa)[None, None, :, None] * fb[:, :, None, :])
         fuzz_v = ring.reshape(m, 9, 3)
-        fuzz_ply = np.broadcast_to(ply_u[owner, pp][:, None], (m, 9))
+        fu = rng.random(m) if fz["randomColour"] else ply_u[owner, pp]  # hairs take colour B at the palette mix
+        fuzz_ply = np.broadcast_to(fu[:, None], (m, 9))
         fuzz_loop = np.broadcast_to(loop_id[owner][:, None], (m, 9))
     fuzz_q = _tube_faces(3, 3)
 
