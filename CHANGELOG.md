@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `macro` (new): tileable large-scale overlay maps. `rk macro build|preview|describe`; layers blotch
+  (multi-octave, 2-sigma amplitude), crush (anisotropic two-tone pile-lay patches) and seams (off by
+  default); outputs a mean-0.5 grey multiplier, an RGBA decal form for Roblox `Texture` with hue-keeping
+  lightening and seeded alpha dither, per-layer greys and a manifest with statistics, wrap-seam ratio and
+  usage. `macro.preview` renders the tile with and without the overlay at eye height.
+- Tests: 99 (was 93).
+
 ## 0.3.0
 
 - `microsurface` (new): a modelled, tileable micro-geometry patch baked to maps, with COLOUR as a separate

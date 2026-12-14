@@ -10,6 +10,9 @@
     rk microsurface colorize DIR --palette P.json [--set k=v]   (re-colour in seconds)
     rk microsurface preview DIR --out OUT      swatch + sphere + eye-height tiled floor
     rk microsurface describe                   recipe and palette documentation
+    rk macro build RECIPE --out DIR [--res 1024] [--seed N] [--tile DIR] [--set a.b=V]   tileable large-scale overlay
+    rk macro preview DIR --tile TILE_DIR --out OUT [--transparency 0]   eye-height renders with / without
+    rk macro describe
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
     rk compile-recipe DIR        recipe -> registered builder scaffold or verification
@@ -131,6 +134,34 @@ def _parser():
     mp.add_argument("--name", default=None)
     mp.add_argument("--sheen", type=float, default=0.0)
     mp.add_argument("--agx", action="store_true", help="AgX view transform (look render); default Standard (colour check)")
+
+    mc_ = sub.add_parser(
+        "macro",
+        help="large-scale tileable overlay maps (blotches, pile-crush patches, broadloom seams)",
+        description="build: recipe.json -> seamless overlay maps at a stated physical size W (numpy only, seconds). "
+        "preview: eye-height renders of a tile with and without the overlay. describe: recipe documentation.",
+    )
+    mcs = mc_.add_subparsers(dest="mc_cmd", required=True)
+    cb = mcs.add_parser("build")
+    cb.add_argument("recipe")
+    cb.add_argument("--out", required=True)
+    cb.add_argument("--res", type=int, default=None, help="pixels per side (recipe default 1024)")
+    cb.add_argument("--seed", type=int, default=None)
+    cb.add_argument("--stem", default=None)
+    cb.add_argument("--tile", default=None, metavar="DIR", help="microsurface map folder: its mean colour sets the hue of the lightening pixels")
+    cb.add_argument("--set", action="append", default=[], metavar="a.b=V", help="override a recipe value (dotted path, JSON value)")
+    mcs.add_parser("describe")
+    cp = mcs.add_parser("preview")
+    cp.add_argument("dir", help="macro map folder (from build)")
+    cp.add_argument("--tile", required=True, metavar="DIR", help="microsurface map folder of the tile")
+    cp.add_argument("--out", required=True)
+    cp.add_argument("--transparency", type=float, default=0.0)
+    cp.add_argument("--sheen", type=float, default=0.5)
+    cp.add_argument("--res", type=int, default=1024)
+    cp.add_argument("--samples", type=int, default=64)
+    cp.add_argument("--distances-m", default="1,3,10")
+    cp.add_argument("--project", default=None)
+    cp.add_argument("--level", default=None, help=LEVEL_HELP)
 
     k = sub.add_parser(
         "check",
@@ -384,6 +415,23 @@ def cmd_microsurface(args):
     raise SystemExit("unknown microsurface command")
 
 
+def cmd_macro(args):
+    from realism_kit import macro
+
+    if args.mc_cmd == "describe":
+        return macro.describe()
+    if args.mc_cmd == "build":
+        man = macro.build(args.recipe, args.out, res=args.res, seed=args.seed, stem=args.stem, overrides=_dotted(args.set), tile_dir=args.tile)
+        return {"out": os.path.abspath(args.out), "manifest": os.path.join(os.path.abspath(args.out), "manifest.json"), "sizeM": man["sizeM"],
+                "res": man["res"], "texelM": man["texelM"], "files": man["files"], "stats": man["stats"]["total"], "usage": man["usage"]}
+    if args.mc_cmd == "preview":
+        dists = tuple(float(x) for x in args.distances_m.split(","))
+        out = macro.preview(args.tile, args.dir, args.out, transparency=args.transparency, sheen=args.sheen, distances_m=dists,
+                            resolution=(args.res, int(args.res * 2 / 3)), samples=args.samples)
+        return {"files": [os.path.join(os.path.abspath(args.out), f["path"]) for f in out["files"]], "manifest": os.path.join(os.path.abspath(args.out), "preview.json")}
+    raise SystemExit("unknown macro command")
+
+
 def cmd_compile_recipe(args):
     from realism_kit import recipe
 
@@ -523,7 +571,7 @@ def main(argv=None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
     if getattr(args, "level", None):
         os.environ["REALISM_LEVEL"] = args.level
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface}[args.cmd]
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)

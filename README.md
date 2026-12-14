@@ -19,6 +19,7 @@ Version 0.3.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 | `realism_kit.looks` | Optional named looks, e.g. `found_footage`. Nothing in the core applies one. |
 | `realism_kit.sample` | The **element sample**: a neutral review scene (flat square, floor-wall corner) rendered from three distances, plus a JSON manifest. This is what a critic judges. |
 | `realism_kit.microsurface`, `realism_kit.pngio` | Modelled micro-geometry patch (loop pile) baked to height / normal / AO / cavity / roughness / ID-mask / luminance maps, then coloured from a palette in seconds. See Micro-surface below. |
+| `realism_kit.macro` | Large-scale, seamless overlay maps (soft blotches, pile-lay patches, optional broadloom seams) at a stated physical size, as a multiplier field (grey, mean 0.5) and an RGBA decal for Roblox `Texture`. See Macro overlay below. |
 | `realism_kit.measure` | Bounding box in metres and units; compare with a declared real-world size. |
 | `realism_kit.export` | FBX export with scale from units; engine profiles as JSON data (`export/engines/roblox.json`). |
 | `realism_kit.validate`, `checks`, `checks_scene`, `recipe`, `views`, `photometry` | The gate tools behind `rk validate`, `rk check`, `rk compile-recipe`, `rk views`; see Command line. |
@@ -51,6 +52,25 @@ function registered in `microsurface.KINDS`.
 The preview set (`sample.preview`) shows relief and distance, which the flat sample hides: a swatch and a
 sphere under a raking 6500 K key (30 W area, 24 degrees up, from the left) plus soft fill, and a 400 m floor
 tiled 1:1 seen from eye height (`eyeHeightUnits` in the project file, default 5.5 units) at 1, 3 and 10 m.
+
+## Macro overlay: room-scale tone over a small tile
+
+A micro tile repeats every 0.3 m and averages to one colour by about 3 m. `macro` bakes the missing
+room-scale tone once, seamless, at a physical size W (default 4 x 3.66 m broadloom widths = 14.64 m, so
+seams also wrap; 1024 px = 14.3 mm per px, plenty for features of 0.5 m and up).
+
+```sh
+bin/rk macro build recipe.json --out DIR [--res 1024] [--seed N] [--tile MICRO_DIR] [--set layers.blotch.amplitude=0.1]
+bin/rk macro preview DIR --tile MICRO_DIR --out OUT [--transparency 0] [--distances-m 1,3,10]   # with / without, eye height
+bin/rk macro describe
+```
+
+Outputs: `<stem>_overlay.png` (16-bit grey, `0.5 * m`, mean 0.5; multiply as `base * 2 * g`),
+`<stem>_overlay_rgba.png` (alpha-blend form: black with alpha `1 - m` darkens exactly, hue-keeping light
+pixels with alpha lighten), per-layer greys, `manifest.json` (stats, seam test, hashes, Roblox usage).
+Roblox: a `Texture` with `StudsPerTileU/V = W / metresPerStud`, Transparency 0 (raise to weaken), Color3
+white, per-chunk offsets. Blend space and Texture origin are unverified. Traffic lanes, stains and damp
+depend on layout and are not baked. Element example: `projects/noclip-protocol/elements/l0-carpet-macro/`.
 
 ## Install
 
