@@ -64,9 +64,9 @@
         {
           "name": "cavity",
           "min": 0,
-          "default": 0.5,
-          "max": 1,
-          "doc": "darkening in the gaps between loops (cavity occlusion in the colour map; the normal map cannot hold it at mip level)"
+          "default": 0.3,
+          "max": 0.6,
+          "doc": "fraction of luminance lost in the gaps between loops (cavity occlusion in the colour map; the normal map cannot hold it at mip level)"
         }
       ]
     },
@@ -201,9 +201,9 @@
         {
           "name": "loopBump",
           "min": 0,
-          "default": 1.0,
-          "max": 2,
-          "doc": "multiplier on the relief distance (0.25 x the lower pile height bound)"
+          "default": 0.25,
+          "max": 0.6,
+          "doc": "visible loop relief as a fraction of the lower pile height bound (/dimensions/pileHeight)"
         }
       ]
     },
@@ -349,9 +349,8 @@ mid = 0.15; a grazing render settles it), IOR from `/ior`. Models fibre scatter 
 no highlight. Reads at 6.75 m (grazing) and 0.675 m.
 
 ### 5 Normal / bump: `relief_normal`
-Bump node on the loop height; distance = 0.25 x the lower pile height bound (`/dimensions/pileHeight`,
-0.25 x 2.1 mm = 0.53 mm; the 0.25 is the param default of `loopBump`=1, an assumed fraction of the pile that is
-visible relief between crest and gap). Models loop relief. 0.675 m.
+Bump node on the loop height; distance = `loopBump` x the lower pile height bound (`/dimensions/pileHeight`,
+default 0.25 x 2.1 mm = 0.53 mm; the fraction is assumed: how much of the pile is visible relief between crest and gap). Models loop relief. 0.675 m.
 
 ### 6 Wear masks: `damp_variant`
 Only the uniform wetness variant is in the tile: `damp` multiplies luminance by the spec factor

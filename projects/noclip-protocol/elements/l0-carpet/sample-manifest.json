@@ -1,0 +1,159 @@
+{
+  "distances_m": [
+    6.75,
+    2.25,
+    0.675
+  ],
+  "files": [
+    {
+      "camera_position_m": [
+        0.0,
+        -5.1708,
+        4.3388
+      ],
+      "distance_m": 6.75,
+      "distance_units": 30.0,
+      "path": "l0_carpet_flat_6p75m.png",
+      "view": "flat"
+    },
+    {
+      "camera_position_m": [
+        0.0,
+        -1.7236,
+        1.4463
+      ],
+      "distance_m": 2.25,
+      "distance_units": 10.0,
+      "path": "l0_carpet_flat_2p25m.png",
+      "view": "flat"
+    },
+    {
+      "camera_position_m": [
+        0.0,
+        -0.5171,
+        0.4339
+      ],
+      "distance_m": 0.675,
+      "distance_units": 3.0,
+      "path": "l0_carpet_flat_0p675m.png",
+      "view": "flat"
+    },
+    {
+      "camera_position_m": [
+        5.4,
+        -4.4957,
+        3.375
+      ],
+      "distance_m": 6.75,
+      "distance_units": 30.0,
+      "junction_uv": [
+        0.5,
+        0.5
+      ],
+      "path": "l0_carpet_corner_6p75m.png",
+      "view": "corner"
+    },
+    {
+      "camera_position_m": [
+        5.4,
+        -0.5986,
+        1.125
+      ],
+      "distance_m": 2.25,
+      "distance_units": 10.0,
+      "junction_uv": [
+        0.5,
+        0.5
+      ],
+      "path": "l0_carpet_corner_2p25m.png",
+      "view": "corner"
+    },
+    {
+      "camera_position_m": [
+        5.4,
+        0.7654,
+        0.3375
+      ],
+      "distance_m": 0.675,
+      "distance_units": 3.0,
+      "junction_uv": [
+        0.5,
+        0.5
+      ],
+      "path": "l0_carpet_corner_0p675m.png",
+      "view": "corner"
+    }
+  ],
+  "kind": "material",
+  "kit": {
+    "commit": "2e695832a5bdaba8b8f6a651d71fd3963ee67a39",
+    "dirty": true,
+    "version": "0.2.0"
+  },
+  "light": {
+    "fill": {
+      "world_colour": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "world_strength": 0.25
+    },
+    "kelvin": 6500.0,
+    "position_m": [
+      -1.0,
+      -1.4,
+      2.6
+    ],
+    "power_w": 30.0,
+    "rgb": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "size_m": 2.0,
+    "target_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "type": "area"
+  },
+  "name": "l0_carpet",
+  "out_dir": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/l0-carpet/work/renders/sample",
+  "project": {
+    "metresPerUnit": 0.225,
+    "name": "noclip-protocol",
+    "unitName": "stud"
+  },
+  "render": {
+    "denoise": true,
+    "device": "CPU",
+    "engine": "CYCLES",
+    "fov_deg": 40.0,
+    "resolution": [
+      768,
+      768
+    ],
+    "samples": 64,
+    "seed": 0,
+    "view_transform": "AgX"
+  },
+  "size_m": 2.7,
+  "subject": {
+    "builder": "l0_carpet",
+    "palette": [],
+    "params": {},
+    "tile_size_m": 0.65024,
+    "wear": {}
+  },
+  "wall": {
+    "albedo": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "neutral": true,
+    "roughness": 0.9
+  }
+}

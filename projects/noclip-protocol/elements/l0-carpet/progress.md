@@ -1,7 +1,7 @@
 # l0-carpet progress
 
 Element id in the spec: `l0_carpet` (schema pattern forbids a hyphen). Project: noclip-protocol
-(`metresPerStud` 0.225). Stage now: **2 done, awaiting the spec challenger (Prompt B)**. Stages 3 and 4 not started.
+(`metresPerStud` 0.225). Stage now: **4 rendered, awaiting the critic (stage 7)**. Stage 3 (geometry) not started: the element is a surface, so the sample plane stands in.
 
 ## Log (one dated line per decision or gate)
 
@@ -24,3 +24,38 @@ Element id in the spec: `l0_carpet` (schema pattern forbids a hyphen). Project: 
 - `spec.schema.json` has no sheen field: sheen weight 0 to 0.1 is only in the roughness note.
 - `rk check images` found no images under the element or `work/refs`: the check may need a different layout; reported to the kit worker, not fixed here.
 - Contradictions with the game config are listed in the stage report (palette hue, `studsPerTile` 6, `transparency` 0.2 overlay).
+
+## Challenger fixes (2026-12-14, commit 51b767d)
+
+- mz157 identity corrected (long room with sloped ceiling and skylights, not the arches room); file renamed `mz157_long_room_skylights_warm_light.jpg`; colour conclusion kept (different rooms and lights, no chroma from photos).
+- Tarkett is a Tufted PATTERNED loop: pileHeight is now 2.1 to 2.8 mm (Interface level loop 2.1 mm; Tarkett pile thickness 2.8 mm as a labelled upper bound; its 4.4 mm average pile height is not used).
+- Game frames gm01 and gm06 are no longer copied into `work/refs`; provenance `localPath` points to `~/roblox/reference-images-and-videos/frames/`; removed from `spec.references`.
+- Sheen widened to 0 to 0.3 (assumed, `ext_sheenWeight`); stage 4 settles it by a grazing render.
+- Nits applied: patches seen/cause inferred, Interface hue from names only, Ground Y hue unknown, "aged when new" contradiction removed, ruler post 0.15 to 0.2 m, stainDiameter source ids, ior read level summary.
+- Albedo target now: bible luminance (Y 0.213 to 0.31) with lore hue (a* 3, b* 15): [[0.271, 0.204, 0.132], [0.386, 0.298, 0.204]] linear; damp factor 0.5 to 0.7 explicit.
+- Stage 4 values added under `dimensions` as `ext_*` keys and `loopWidth` (the schema has no field for them).
+
+**Schema needs fields (orchestrator to extend `spec.schema.json`):** `appearance` or `extensions` object for dimensionless and non-length values (`ext_fleckContrast`, `ext_dampDarkeningFactor`, `ext_sheenWeight`, `ext_cornrowAmplitude`, `ext_rowDirectionDeg`) and a `sheen` field; they sit in `dimensions` now only because that is the one open map. Also: a `mottleAmplitude` (the mottle amplitude reuses `ext_fleckContrast`), `reliefFraction` (`loopBump` default 0.25 is assumed) and `texelDensity`.
+
+## Stage 4 (2026-12-14)
+
+- `recipe.md` written first (tile maths, nine layers, eight engine layers E1 to E8). Tile = 256 rows x 2.54 mm = 0.65024 m = 2.8899 studs, 1024 px = 354 px/stud, 4.0 px per row pitch, 5.4 px per stitch. The game's 1.35 m tile gives 1.93 px per row (below Nyquist).
+- Builder `projects/noclip-protocol/materials/l0_carpet.py` (registered; `rk describe l0_carpet` lists it with REALISM_PROJECT set). It reads `spec.json` at build time; the only numeric literals are structural (hash offsets, loop shape exponent 0.7, mix factors 2 and 4 that rescale a 0..1 noise to +-amplitude). `rk check literals` skipped (no build script layout), so this was checked by hand.
+- Gate: `rk compile-recipe` verify: ok, every honours pointer resolves, every parameter range matches. `rk validate recipe.md --schema recipe`: ok. `rk check schemas`: 4 pass.
+- Sample: `rk sample l0_carpet --out work/renders/sample --res 768 --samples 64` (45 s). Distances 6.75, 2.25, 0.675 m, flat and corner with a neutral grey wall. Manifest copied to `sample-manifest.json`.
+- Not done: `rk check maps` / tile seam test (needs `rk bake`, stage 9); texel density and periods are computed in the recipe, not measured on a bake. The Roblox `MaterialPattern = Organic` claim is untested: to verify in Studio.
+
+### What I see in the renders (builder look, no scoring)
+
+- `flat_0p675m`: a very regular grid of small rounded dots in straight rows and columns, reading like woven mesh or perforated fabric more than loop pile. Tone is a dark grey-brown, low contrast between loops, nearly no per-loop fleck variation. Rows are straight, no corn-row lines visible. No highlights.
+- `flat_2p25m`: smooth, no structure; the loop pattern has gone, only a faint soft shading from the key light. The material reads as a plain matt brown-grey sheet.
+- `flat_6p75m`: the 2.7 m sample plane is a small trapezoid on grey; no mottle visible.
+- `corner_*`: the carpet meets a neutral grey wall with a perfectly sharp line and no cove base or shadow gap (the junction element is not part of this recipe).
+- Crop (3x) of the near flat: loops are rectangular blocks with a clear row and column grid, looking brick-like; loop height jitter is not visible; the grid regularity is the biggest weakness I can see.
+- Colour under the neutral key light is a dull brown with no yellow, as intended. It looks darker than the references because the sample light is dim, not checked against exposure.
+
+## Open after stage 4
+
+- The loop grid is too regular and rectangular: candidates for the critic round are loop shape (more elongated oval along the row), larger per-loop jitter and a per-row stitch offset.
+- Mottle and sheen cannot be judged from this small sample plane.
+- Engine layers E1 to E8 need assets from a later generator task.

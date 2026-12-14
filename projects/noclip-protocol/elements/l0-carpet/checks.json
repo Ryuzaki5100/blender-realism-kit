@@ -1,7 +1,7 @@
 {
   "element": "l0_carpet",
   "kit": {
-    "commit": "802a0b0dc98ad74d6764b45557155bee1bea4f8d",
+    "commit": "2e695832a5bdaba8b8f6a651d71fd3963ee67a39",
     "version": "0.2.0"
   },
   "ok": true,
@@ -21,6 +21,11 @@
           "value": "provenance"
         },
         {
+          "name": "recipe.md",
+          "status": "pass",
+          "value": "recipe"
+        },
+        {
           "name": "checks.json",
           "status": "pass",
           "value": "checks"
@@ -28,7 +33,7 @@
       ],
       "method": "rk",
       "status": "pass",
-      "summary": "3 pass, 0 fail, 0 warn, 0 skip"
+      "summary": "4 pass, 0 fail, 0 warn, 0 skip"
     },
     {
       "check": "provenance",
@@ -297,6 +302,20 @@
       "method": "rk",
       "status": "warn",
       "summary": "52 pass, 0 fail, 7 warn, 0 skip"
+    },
+    {
+      "check": "literals",
+      "command": "rk check literals --dir projects/noclip-protocol/elements/l0-carpet",
+      "items": [
+        {
+          "message": "no build_*.py in /Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/l0-carpet",
+          "name": "build scripts",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
     }
   ],
   "schemaVersion": 1
