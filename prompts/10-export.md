@@ -26,7 +26,7 @@ Working files in `{work}/export/`; the FBX that ships goes to the project's `pat
 ## Gate
 
 Machine:
-- Re-import round trip (`rk check roundtrip <fbx> spec.json`, to build): dimensions in metres equal
+- Re-import round trip (`rk check roundtrip --dir {dir} [--fbx FILE]`): dimensions in metres equal
   the spec within the tolerance; pivot and axes match the profile.
 - Triangle count at most the profile's limit (`geometry.tri_budget`; if the limit is null, record
   "unconfirmed" and carry it to stage 11).

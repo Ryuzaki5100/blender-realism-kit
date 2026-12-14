@@ -6,6 +6,9 @@
     rk bake <builder> [--size 1024] [--maps color,normal,rough,metal] [--param k=v ...] [--stem S]
                         [--project FILE] --out DIR
     rk describe [builder]        builders, or one builder's params with defaults and ranges
+    rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
+                                 schemas | all; writes DIR/checks.json, exit 1 on a failure
+    rk validate FILE [--schema]  (realism_kit/validate.py, no Blender)
     rk test                      (handled by bin/rk: runs tests/run.py)
 
 Every command prints one ``RESULT <id> {json}`` line. Values of ``--param`` / ``--wear`` are parsed
@@ -13,6 +16,7 @@ as JSON when possible (``pile=1.2``, ``motif=chevron``).
 """
 
 import argparse
+import glob
 import json
 import os
 import sys
@@ -21,7 +25,7 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from realism_kit import contract  # noqa: E402
+from realism_kit import checks, contract  # noqa: E402
 
 
 def _kv(items):
@@ -66,6 +70,36 @@ def _parser():
     b.add_argument("--samples", type=int, default=32)
     d = sub.add_parser("describe")
     d.add_argument("builder", nargs="?")
+
+    k = sub.add_parser(
+        "check",
+        help="machine gates of the stage files",
+        description="Run a machine gate on an element directory and write DIR/checks.json. "
+        "Exit status 1 when a check fails (warnings do not fail unless --strict).",
+    )
+    k.add_argument("which", choices=list(checks.CHECKS) + ["all"])
+    k.add_argument("--dir", required=True, help="element directory (projects/<name>/elements/<id>)")
+    k.add_argument("--project", default=None, help="path to realism.project.json")
+    k.add_argument("--engine", default=None, help="engine profile name or path (default: the project's)")
+    k.add_argument("--no-write", action="store_true", help="do not touch checks.json")
+    k.add_argument("--strict", action="store_true", help="warnings fail too")
+    k.add_argument("--tolerance", type=float, default=checks.DIM_TOLERANCE, help="relative size tolerance (default 0.02)")
+    k.add_argument("--expect", action="append", default=[], metavar="AXIS=M", help="size override, axis x|y|z|smallest|largest")
+    k.add_argument("--blend", default=None, help="mesh/lights: a .blend to check instead of running build_*.py")
+    k.add_argument("--script", default=None, help="mesh/lights/roundtrip: the build script (default: first build_*.py)")
+    k.add_argument("--allow-open", action="append", default=[], metavar="OBJECT", help="mesh: object allowed boundary edges")
+    k.add_argument("--allow-floating", action="store_true", help="mesh: separate parts are intended")
+    k.add_argument("--maps-dir", default=None, help="maps: folder of PNGs (default DIR/work/bake)")
+    k.add_argument("--stem", default=None, help="maps: file stem (default the spec's element id)")
+    k.add_argument("--height", default=None, help="maps: height PNG, to verify the normal convention")
+    k.add_argument("--size", type=int, default=None, help="maps: expected texture size in px")
+    k.add_argument("--tile-m", type=float, default=None, help="maps: tile size in metres, for texel density")
+    k.add_argument("--min-density", type=float, default=None, help="maps: minimum px per metre")
+    k.add_argument("--tiling", choices=["yes", "no"], default=None, help="maps: force or skip the seam test")
+    k.add_argument("--images-dir", default=None, help="images: check every PNG in this folder")
+    k.add_argument("--min-width", type=int, default=checks.MIN_IMAGE_WIDTH, help="images: smallest width (default 200)")
+    k.add_argument("--fbx", default=None, help="roundtrip: FBX to re-import (default work/export/*.fbx, else export the build script)")
+    k.add_argument("--files", nargs="*", default=None, help="literals: scripts to scan (default DIR/build_*.py)")
     return p
 
 
@@ -126,12 +160,127 @@ def cmd_describe(args):
     return {"builders": {n: materials.describe(n)["doc"] for n in materials.builders()}}
 
 
+def _display_path(path):
+    """Path relative to the kit when inside it (so committed checks.json is machine independent)."""
+    rel = os.path.relpath(path, _ROOT)
+    return path if rel.startswith("..") else rel
+
+
+def _blender_check(name, el, args, state):
+    """One scene check of ``rk check`` (needs Blender); ``state`` caches the loaded objects."""
+    from realism_kit import checks_scene as cs
+
+    spec = el.spec
+    profile = checks.engine_profile(args.engine)
+
+    def objects():
+        if "objs" not in state:
+            state["objs"] = cs.load_objects(el, args.blend, args.script)
+        return state["objs"]
+
+    if name == "mesh":
+        objs, source = objects()
+        if not objs:
+            return checks.skipped("mesh", "no build_*.py, --blend or objects in the scene (%s)" % source)
+        res = cs.check_mesh(
+            objs, spec, profile, args.tolerance, checks.parse_expect(args.expect),
+            allow_open=args.allow_open, allow_floating=args.allow_floating,
+        )
+        res.items.insert(0, {"name": "source", "status": checks.PASS, "message": os.path.relpath(source, el.dir) if os.path.isabs(source) else source})
+        return res
+    if name == "maps":
+        mdir = args.maps_dir or os.path.join(el.work, "bake")
+        if not os.path.isdir(mdir):
+            return checks.skipped("maps", "no map folder %s" % mdir)
+        tiling = None if args.tiling is None else args.tiling == "yes"
+        return cs.check_maps(
+            mdir, spec, profile, stem=args.stem, size=args.size, tiling=tiling, height=args.height,
+            min_density=args.min_density, tile_m=args.tile_m,
+        )
+    if name == "lights":
+        sources, notes = [], []
+        lj = el.path("lighting.json")
+        if os.path.isfile(lj):
+            sources, notes = cs.lighting_json_sources(lj)
+        if args.blend or args.script or el.build_scripts() or "objs" in state:
+            objects()
+            sources += cs.scene_light_sources()
+        res = cs.check_lights(spec, sources)
+        for note in notes:
+            res.add("exposure", checks.WARN, note)
+        return res
+    if name == "images":
+        entries, source = cs.discover_images(el, args.images_dir)
+        res = cs.check_images(entries, el.path("approved"), min_width=args.min_width)
+        if res.status != checks.SKIP:
+            res.items.insert(0, {"name": "source", "status": checks.PASS, "message": os.path.relpath(str(source), el.dir)})
+        return res
+    if name == "roundtrip":
+        fbx = args.fbx
+        if not fbx:
+            found = sorted(glob.glob(os.path.join(el.work, "export", "*.fbx")))
+            fbx = found[0] if found else None
+        if not fbx:
+            objs, source = objects()
+            if not objs:
+                return checks.skipped("roundtrip", "no FBX in work/export and nothing to export")
+            fbx = cs.export_for_roundtrip(objs, os.path.join(el.work, "export", "%s.fbx" % el.id), profile)
+        return cs.check_roundtrip(fbx, spec, profile, args.tolerance, checks.parse_expect(args.expect))
+    raise ValueError(name)
+
+
+def cmd_check(args):
+    el = checks.Element(args.dir)
+    names = list(checks.CHECKS) if args.which == "all" else [args.which]
+    needs_spec = {"mesh", "maps", "lights", "roundtrip"}
+    state, results = {}, []
+    for name in names:
+        try:
+            if name == "provenance":
+                res = checks.check_provenance(el)
+            elif name == "literals":
+                res = checks.check_literals(el, args.files)
+            elif name == "schemas":
+                res = checks.check_schemas(el)
+            elif name in needs_spec and el.spec is None:
+                res = checks.skipped(name, "no spec.json in %s" % el.dir)
+            else:
+                res = _blender_check(name, el, args, state)
+        except Exception as exc:  # noqa: BLE001 - recorded as a failed check, not a crash
+            import traceback
+
+            traceback.print_exc()
+            res = checks.Check(name)
+            res.add("error", checks.FAIL, "%s: %s" % (type(exc).__name__, exc))
+        res.name = name
+        res.command = "rk check %s --dir %s" % (name, _display_path(el.dir))
+        results.append(res)
+    for res in results:
+        print("%-10s %s (%s)" % (res.name, res.status.upper(), res.summary()))
+        for item in res.items:
+            if item["status"] in (checks.FAIL, checks.WARN):
+                print("  %-4s %s: %s" % (item["status"], item["name"], item.get("message", "")))
+    doc = None if args.no_write else checks.write_checks(el, results)
+    bad = [r.name for r in results if r.status == checks.FAIL or (args.strict and r.status == checks.WARN)]
+    return {
+        "which": args.which,
+        "ok": not bad,
+        "failed": bad,
+        "results": {r.name: r.status for r in results},
+        "checks_json": None if doc is None else el.path("checks.json"),
+    }
+
+
 def main(argv=None):
-    args = _parser().parse_args(contract.script_args() if argv is None else argv)
+    if argv is None:
+        argv = contract.script_args() if "--" in sys.argv else sys.argv[1:]
+    args = _parser().parse_args(argv)
     if getattr(args, "project", None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe}[args.cmd]
-    contract.run("rk_" + args.cmd, fn, args)
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check}[args.cmd]
+    payload = contract.run("rk_" + args.cmd, fn, args)
+    if payload.get("ok") is False and contract.in_background():
+        sys.exit(1)
 
 
 if __name__ in ("__main__", "<run_path>") or "bpy" in sys.modules:

@@ -101,7 +101,7 @@ severity and fix hint, `pairwise[]`, `rubric_result`.
 ## Gate
 
 Machine:
-- `rk validate review {dir}/review-{n}.json` (to build).
+- `rk validate {dir}/review-{n}.json`.
 - Each item has an axis, an evidence string that names an image id, and a severity; at most 3 items
   are tagged `fix` for the next round, ranked by severity (the rest are `deferred`).
 - Material named in Round A is compared with the spec's `product` field by the builder; the result

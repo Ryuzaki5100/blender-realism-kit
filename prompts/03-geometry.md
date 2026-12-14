@@ -44,11 +44,12 @@ which spec field they should honour, change only those lines, and rerun. Do not 
 Machine (run headless; `rk` wraps Blender):
 - Bounding box vs spec: `measure.compare(objs, expected_m_from_spec, tolerance=0.02)`.
 - `geometry.tri_budget(objs, spec.budget.maxTris)`; `geometry.ngon_count` is 0 for subdivided parts.
-- `rk check mesh <objects>` (to build): manifold where it must be, normals outward, scale applied,
-  no floating parts (contact test), unique names with the project convention.
+- `rk check mesh --dir {dir}` (runs `build_{element}.py`, or `--blend FILE`): size against the spec
+  dimensions that name an axis, manifold where it must be (`--allow-open OBJ`), normals outward, scale
+  applied, no floating parts (contact test), unique names, triangle limits; writes `checks.json`.
 - Every junction named in the spec exists as an object or is declared "baked, under 0.1 unit".
-- The script has no numeric literal for a length (`rk check literals {dir}/build_{element}.py`, to
-  build; until then grep for digits by hand and say so in `checks.json`).
+- The script has no numeric literal for a length (`rk check literals --dir {dir}`; a deliberate
+  exception carries a `# rk: literal-ok <why>` comment).
 
 Vision:
 - Flat-shaded renders from front, side, top and a 3/4 view, plus a 0.5 m close-up of an edge: reads

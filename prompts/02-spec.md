@@ -60,8 +60,7 @@ builder.
 ## Gate
 
 Machine:
-- `rk validate spec {dir}/spec.json` (to build; until then `schemas/` + any JSON Schema 2020-12
-  validator).
+- `rk validate {dir}/spec.json` (schema inferred from the name; `--schema spec` to force).
 - Zero values with a null `source` unless `readLevel` is `assumed` or the value is null with a
   `nullReason`; `measured` and `datasheet` rows have an http(s) URL.
 - Physical bounds: albedo channels in [0.03, 0.9] for non-metals; roughness in [0, 1]; IOR in

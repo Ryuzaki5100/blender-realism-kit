@@ -35,8 +35,8 @@ Machine:
 - Files exist for every requested map, correct size, correct colour space.
 - UVs present; no overlapping islands where the object is unique; island margins at least the bake
   margin.
-- Normal convention equals the profile's; `rk check maps {work}/bake spec.json` (to build): mean
-  albedo and roughness range within spec, flat-normal mean near (0.5, 0.5, 1.0).
+- Normal convention equals the profile's; `rk check maps --dir {dir} --maps-dir {work}/bake [--height H.png]`: mean
+  albedo and roughness range within spec, flat-normal mean near (0.5, 0.5, 1.0), same size for all maps.
 - Tiling surfaces: `bake.seam_error(color) <= {seam_max}` and the same for normal and roughness; 2x2
   preview exists.
 - Rebaking with the same seed gives the same hashes.

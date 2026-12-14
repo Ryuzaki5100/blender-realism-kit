@@ -41,7 +41,7 @@ case "$cmd" in
   compile-recipe) pure=1; module="realism_kit.cli"; set -- "$cmd" "$@" ;;
   check)
     script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@"
-    case "${2:-}" in provenance|literals) pure=1; module="realism_kit.cli" ;; esac ;;
+    case "${2:-}" in provenance|literals|schemas) pure=1; module="realism_kit.cli" ;; esac ;;
   sample|bake|describe|views) script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@" ;;
   -h|--help|help) usage; exit 0 ;;
   *) echo "rk: unknown command '$cmd' (describe | sample | bake | views | validate | compile-recipe | check | test)" >&2; exit 2 ;;

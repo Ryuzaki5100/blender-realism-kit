@@ -35,7 +35,7 @@ Machine:
 - All shots in `index.json` exist as files; same seed and settings hash gives the same image hash
   on a re-render of one shot (determinism).
 - No NaN, black or fully clipped frames (mean luma in a band; `render.auto_exposure` stats).
-- Each image: at most 2576 px long edge, at least 200 px wide, labelled (`rk check images`, to build).
+- Each image: at most 2576 px long edge, at least 200 px wide, labelled (`rk check images --dir {dir}`).
 - Distances in the manifest equal the spec module-based distances.
 
 Vision:

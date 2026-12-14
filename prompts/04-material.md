@@ -71,10 +71,11 @@ Machine:
   `materials.describe(builder)` with the same range; no spec contradiction.
 - `materials.build(builder, ...)` succeeds; the Cycles sample renders: `rk sample {builder}
   --param ... --out {work}/renders/sample` (manifest lists kit version and commit).
-- `rk check maps {work}/renders/sample spec.json` (to build): mean albedo sampled from the colour
-  output is within the spec range (use `bake.bake` colour then read pixels); roughness histogram
-  inside the spec range; no value outside physical bounds.
-- Tile test for tiling surfaces: `bake.seam_error` below {seam_max}; `bake.tile_preview` written.
+- `rk check maps --dir {dir} --maps-dir {work}/bake` (bake first: `rk bake`): mean linear albedo inside the
+  spec range, roughness and metalness inside theirs, no value outside physical bounds, seam test for
+  tiling surfaces.
+- Tile test for tiling surfaces: the offset seam test of `rk check maps` (ratio at most 2.0);
+  `bake.seam_error` below {seam_max}; `bake.tile_preview` written.
 - Scale: texel density and pattern period at 3 / 10 / 30 units computed from the spec module size
   and recorded.
 

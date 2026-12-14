@@ -33,7 +33,8 @@ say so.
 
 Machine:
 - Every source's Kelvin and lumens match `spec.json` within tolerance; colours come from
-  `render.kelvin_to_rgb` (`rk check lights` to build; by hand now).
+  `render.kelvin_to_rgb` (`rk check lights --dir {dir}`: reads `lighting.json` sources and any scene lights; lumens
+  become watts by `photometry.LUMENS_PER_WATT`).
 - Exposure value present once, not per shot; no source without a spec row.
 - A test render has no clipped mean luma outside the target band (the same stats `render.object_stats`
   and `auto_exposure` use).

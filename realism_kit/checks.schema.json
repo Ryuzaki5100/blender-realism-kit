@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blender-realism-kit.local/schemas/checks.schema.json",
+  "title": "Machine checks of one element (checks.json)",
+  "description": "Written by `rk check`. One result per check; a manual row (method manual) is kept when the machine check is built later.",
+  "type": "object",
+  "required": ["schemaVersion", "element", "ok", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "element": {"type": "string"},
+    "kit": {"type": "object"},
+    "ok": {"type": "boolean", "description": "True when no result has status fail."},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status", "method"],
+        "properties": {
+          "check": {"enum": ["schemas", "mesh", "maps", "lights", "images", "provenance", "roundtrip", "literals"]},
+          "status": {"enum": ["pass", "fail", "warn", "skip"]},
+          "method": {"enum": ["rk", "manual"]},
+          "command": {"type": "string"},
+          "summary": {"type": "string"},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "status"],
+              "properties": {
+                "name": {"type": "string"},
+                "status": {"enum": ["pass", "fail", "warn", "skip"]},
+                "message": {"type": "string"},
+                "value": {},
+                "limit": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

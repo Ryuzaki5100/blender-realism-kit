@@ -65,7 +65,7 @@ critic that scores everything top marks has not looked: ask for the weakest imag
    conversion factor.
 3. **Images** shown to any model are labelled `Image k: <shot id>, <render|reference|engine capture>,
    <provenance id>` and have a long edge of at most 2576 px (1568 on a standard-vision tier). No
-   image below 200 px wide. Check with `rk check images` (to build).
+   image below 200 px wide. Check with `rk check images --dir {dir}`.
 4. **At most 3 changes per round, at most 3 rounds per stage.** After round 3 without a pass, stop,
    write `progress.md`, and hand the reviews to the owner.
 5. **Edit, do not regenerate.** Modify the existing script or recipe. Never silence an error by
@@ -83,27 +83,28 @@ critic that scores everything top marks has not looked: ask for the weakest imag
 
 ## Gate function table
 
-Machine checks name a kit function or CLI. Status as of kit 0.1.0.
+Machine checks name a kit function or CLI. Status as of kit 0.2.0.
 
 | Check | Runs with | Status |
 |---|---|---|
-| Schema validity | `rk validate <schema> <file>` | to build |
+| Schema validity | `rk validate <file> [--schema NAME]` (all state files: `rk check schemas --dir {dir}`) | exists |
 | Size vs spec | `realism_kit.measure.compare(objs, expected_m)` | exists |
 | Triangle / n-gon counts, bounds | `geometry.report`, `geometry.tri_budget`, `geometry.ngon_count` | exists |
-| Manifold, normals outward, applied scale, floating parts, naming | `rk check mesh <obj>` | to build |
+| Size, manifold, normals outward, applied scale, floating parts, naming, triangle limits | `rk check mesh --dir {dir}` | exists |
 | Material builds and compiles | `materials.build(...)`, `rk describe <builder>` | exists |
-| Recipe compiles to a registered builder | `rk compile-recipe recipe.md` | to build |
+| Recipe compiles to a registered builder | `rk compile-recipe <dir>` | to build |
 | Element sample (flat + corner, 3 distances, manifest) | `rk sample` / `sample.sample` | exists |
 | Eight-view render set | `rk views <obj>` | to build |
-| Albedo and roughness vs spec | `rk check maps <dir> spec.json` | to build |
+| Albedo, roughness, normal, size, tiling vs spec and profile | `rk check maps --dir {dir}` | exists |
 | Tile seam error | `bake.seam_error(path)`, `bake.tile_preview` | exists |
-| Light colour / lumens vs spec | `render.kelvin_to_rgb`, `rk check lights` | partly exists |
+| Light colour / lumens vs spec | `rk check lights --dir {dir}` (`render.kelvin_to_rgb`, `photometry`) | exists |
 | Bake | `rk bake`, `bake.bake`, `bake.bake_object` | exists |
 | FBX export with unit scale | `export.export_fbx` | exists |
-| Export round trip | `rk check roundtrip <fbx> spec.json` | to build |
-| Image size and labels | `rk check images <dir>` | to build |
-| Provenance complete | `rk check provenance {element}` | to build |
-| Check runner writing `checks.json` | `rk check all {element}` | to build |
+| Export round trip | `rk check roundtrip --dir {dir} [--fbx F]` | exists |
+| Image size, labels, not black / blown | `rk check images --dir {dir}` | exists |
+| Provenance complete, licences allowed, no refs/ committed | `rk check provenance --dir {dir}` | exists |
+| No dimension / albedo / light literal in build scripts | `rk check literals --dir {dir}` | exists |
+| Check runner writing `checks.json` | `rk check all --dir {dir}` | exists |
 
 Until a check is built, the builder does it by hand in a throw-away script under
 `{work}/scratch/`, records the result in `checks.json` with `"method": "manual"`, and files the

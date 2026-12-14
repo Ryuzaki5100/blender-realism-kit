@@ -42,10 +42,10 @@ Write {dir}/observations.md: a table per part, then "Gaps" (one question per row
 ## Gate
 
 Machine (first):
-- `rk check provenance {element}` (to build): every file in `{work}/refs/` has a row; each row has url,
-  licence and allowed uses; no row of class `commercial-game-media` has `committed: true`.
-- `rk validate provenance {dir}/provenance.json` (to build).
-- `rk check images {work}/refs` (to build): every image is at least 200 px wide, none is over 2576 px
+- `rk check provenance --dir {dir}`: every file in `{work}/refs/` has a row; each row has url,
+  licence and allowed uses; no row of class `commercial_game_media` has `committed: true`; nothing under `refs/` is tracked by git.
+- `rk validate {dir}/provenance.json`.
+- `rk check images --dir {dir} --images-dir {work}/refs`: every image is at least 200 px wide, none is over 2576 px
   long edge (shrink copies into `{work}/refs/view/`, keep the originals).
 - Every part named in the brief has at least one observation.
 
