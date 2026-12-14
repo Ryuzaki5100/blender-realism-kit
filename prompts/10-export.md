@@ -7,7 +7,7 @@ Inspiration: Infinigen's export notes (apply modifiers, mind units); the game pr
 fact that an FBX read as centimetres arrives 100 times too large.
 
 ## Inputs
-Final object(s), `bake/bake.json`, engine profile, `spec.json`, `provenance.json`.
+Final object(s), `bake.json`, engine profile, `spec.json`, `provenance.json`.
 
 ## Prompt (builder)
 
@@ -15,13 +15,13 @@ Final object(s), `bake/bake.json`, engine profile, `spec.json`, `provenance.json
 Export "{element}" with export.export_fbx(path, objs, engine="{engine}"): scale comes from the
 project unit and the engine profile, not from a hand-typed factor. Apply transforms and modifiers,
 triangulate if the profile says so, pivot as the profile says (floor centre by default), name
-objects and files by the project convention. One mesh per module. Write {dir}/export/export.json:
+objects and files by the project convention. One mesh per module. Write {dir}/export.json:
 files with hashes, per mesh the triangle count and the map set, scale mode, profile version,
 kit version and commit, and every provenance id used by a texture or mesh.
 ```
 
 ## Outputs
-`export/*.fbx`, `export/export.json`.
+Working files in `{work}/export/`; the FBX that ships goes to the project's `paths.exports`, its hash into `{dir}/export.json`.
 
 ## Gate
 

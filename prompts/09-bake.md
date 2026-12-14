@@ -20,14 +20,14 @@ bake.apply_maps. Maps: {maps}. Size: {size}, from texel density = size / module 
 must be at least {min_density} px per metre for close inspection and at most the engine ceiling.
 Colour is sRGB, everything else Non-Color. Normal is tangent space in the engine profile's
 convention. Each material has one active image node. No transparent materials unless the spec
-says so. Names follow the profile. Write {dir}/bake/bake.json: maps, size, margin, samples, seed,
+says so. Names follow the profile. Write {dir}/bake.json: maps, size, margin, samples, seed,
 texel density, kit version and commit, hashes of the files.
 {do_not}
 ```
 
 ## Outputs
-`bake/{stem}_{color,normal,rough,metal}.png` (and emissive if used), `bake/bake.json`,
-`bake/preview-tile-2x2.png` for tiling surfaces.
+Working bakes in `{work}/bake/` (with `preview-tile-2x2.png` for tiling surfaces). Once the gate passes, copy the maps that ship
+to the project's `paths.textures` (never into the kit) and record their sha256 in `{dir}/bake.json`.
 
 ## Gate
 
@@ -35,7 +35,7 @@ Machine:
 - Files exist for every requested map, correct size, correct colour space.
 - UVs present; no overlapping islands where the object is unique; island margins at least the bake
   margin.
-- Normal convention equals the profile's; `rk check maps {dir}/bake spec.json` (to build): mean
+- Normal convention equals the profile's; `rk check maps {work}/bake spec.json` (to build): mean
   albedo and roughness range within spec, flat-normal mean near (0.5, 0.5, 1.0).
 - Tiling surfaces: `bake.seam_error(color) <= {seam_max}` and the same for normal and roughness; 2x2
   preview exists.

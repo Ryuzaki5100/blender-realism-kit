@@ -37,7 +37,7 @@ which spec field they should honour, change only those lines, and rerun. Do not 
 ```
 
 ## Outputs
-`build_{element}.py`, `renders/geometry-*.png` (flat-shaded quick looks), `checks.json` rows.
+`build_{element}.py`, `{work}/renders/geometry-*.png` (flat-shaded quick looks), `checks.json` rows.
 
 ## Gate
 

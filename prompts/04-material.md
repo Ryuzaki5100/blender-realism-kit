@@ -61,7 +61,7 @@ their ranges, and log "param: old -> new, review item id" in progress.md. Rerun 
 ```
 
 ## Outputs
-`recipe.md`, registry entry in the kit or the project's adapter, `renders/sample/` (manifest and
+`recipe.md`, registry entry in the kit or the project's adapter, `{work}/renders/sample/` (the manifest is copied to `{dir}/sample-manifest.json`; PNGs and
 PNGs from `rk sample`), `checks.json` rows.
 
 ## Gate
@@ -70,8 +70,8 @@ Machine:
 - `rk compile-recipe {dir}/recipe.md` (to build) or by hand: every recipe parameter exists in
   `materials.describe(builder)` with the same range; no spec contradiction.
 - `materials.build(builder, ...)` succeeds; the Cycles sample renders: `rk sample {builder}
-  --param ... --out {dir}/renders/sample` (manifest lists kit version and commit).
-- `rk check maps {dir}/renders/sample spec.json` (to build): mean albedo sampled from the colour
+  --param ... --out {work}/renders/sample` (manifest lists kit version and commit).
+- `rk check maps {work}/renders/sample spec.json` (to build): mean albedo sampled from the colour
   output is within the spec range (use `bake.bake` colour then read pixels); roughness histogram
   inside the spec range; no value outside physical bounds.
 - Tile test for tiling surfaces: `bake.seam_error` below {seam_max}; `bake.tile_preview` written.

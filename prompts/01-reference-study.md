@@ -9,7 +9,7 @@ planner role in multi-agent Blender work (LL3M, non-commercial licence, ideas on
 
 ## Inputs
 - The brief: what the element is, where it will be seen, and the project's `realism.project.json`.
-- `{dir}/refs/*` with `provenance.json` rows (photos, manufacturer sheets, CC0 scans, own captures).
+- `{work}/refs/*` with `provenance.json` rows (photos, manufacturer sheets, CC0 scans, own captures).
 
 ## Prompt A: gather (builder)
 
@@ -37,16 +37,16 @@ Write {dir}/observations.md: a table per part, then "Gaps" (one question per row
 ```
 
 ## Outputs
-`refs/`, `provenance.json`, `observations.md`.
+`{work}/refs/`, `provenance.json`, `observations.md`.
 
 ## Gate
 
 Machine (first):
-- `rk check provenance {element}` (to build): every file in `refs/` has a row; each row has url,
+- `rk check provenance {element}` (to build): every file in `{work}/refs/` has a row; each row has url,
   licence and allowed uses; no row of class `commercial-game-media` has `committed: true`.
 - `rk validate provenance {dir}/provenance.json` (to build).
-- `rk check images {dir}/refs` (to build): every image is at least 200 px wide, none is over 2576 px
-  long edge (shrink copies into `refs/view/`, keep the originals).
+- `rk check images {work}/refs` (to build): every image is at least 200 px wide, none is over 2576 px
+  long edge (shrink copies into `{work}/refs/view/`, keep the originals).
 - Every part named in the brief has at least one observation.
 
 Vision:

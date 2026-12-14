@@ -21,13 +21,13 @@ Render the review set for "{element}":
    cameras with render.add_camera);
  - the setting shots from the brief ({shots}).
 Use the colour view transform {view_transform} for material judgement and AgX only for a separate
-"look" set. Fixed seed, fixed exposure, long edge at most 2576 px. Write {dir}/renders/index.json:
+"look" set. Fixed seed, fixed exposure, long edge at most 2576 px. Write {dir}/render-index.json:
 shot id, kind, camera, distance in metres, lens, seed, settings hash, file, kit version and commit.
 Open every image yourself before handing over.
 ```
 
 ## Outputs
-`renders/*.png`, `renders/index.json`, the `sample` manifest.
+`{work}/renders/*.png`; committed: `{dir}/render-index.json` and the `sample` manifest copied to `{dir}/sample-manifest.json`.
 
 ## Gate
 

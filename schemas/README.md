@@ -1,6 +1,6 @@
 # schemas/
 
-JSON Schemas (draft 2020-12) for the state files in `build/realism/<element>/`.
+JSON Schemas (draft 2020-12) for the state files in `projects/<project-name>/elements/<element-id>/`.
 
 | Schema | File it describes | Stage |
 |---|---|---|

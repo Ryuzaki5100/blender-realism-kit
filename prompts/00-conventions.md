@@ -8,30 +8,42 @@ unlicensed or non-commercial, see `docs/licences.md`).
 
 ## Where state lives
 
-All state is in files, never in a conversation. One folder per element:
+All state is in files, never in a conversation, and it lives **in the kit repository** so a result
+can be reproduced. Core code (`realism_kit/`) stays project-agnostic; everything specific to a game
+sits under `projects/<project-name>/` (see `projects/README.md`). The kit finds the folder by the
+`name` in the project's `realism.project.json`. Two placeholders are used in every prompt:
+
+- `{dir}` = `~/blender-realism-kit/projects/<project-name>/elements/<element-id>/` (committed)
+- `{work}` = `{dir}/work/` (git-ignored: intermediate renders, bakes, scratch, reference images)
 
 ```
-{project}/build/realism/{element}/
-  refs/               reference images (labelled; see provenance.json)
-  provenance.json     every third-party input (schemas/provenance.schema.json)
-  observations.md     stage 1 output
-  spec.json           stage 2: real-world values (schemas/spec.schema.json)
-  rubric.hidden.json  stage 2: binary checks, hidden from the builder
-  build_{element}.py  stage 3: the geometry script (this is the asset; .blend is output)
-  recipe.md           stage 4: layered material recipe (front matter = schemas/recipe.schema.json)
-  lighting.json       stage 5
-  renders/            stage 6 (+ renders/index.json)
-  review-N.json       stage 7 (schemas/review.schema.json)
-  verify-N.json       stage 8 (schemas/verify.schema.json)
-  bake/ bake.json     stage 9
-  export/ export.json stage 10
-  engine/ engine.json stage 11
-  checks.json         every machine check, pass/fail, with the command that made it
-  progress.md         one dated line per decision, round and gate; git is the checkpoint log
+{dir}/                      COMMITTED
+  spec.json                 stage 2 (schemas/spec.schema.json)
+  rubric.hidden.json        stage 2 (committed for reproducibility; never shown to the builder)
+  provenance.json           every third-party input
+  observations.md           stage 1
+  build_{element}.py        stage 3 (the geometry script is the asset; .blend is output)
+  recipe.md                 stage 4 (front matter = schemas/recipe.schema.json)
+  lighting.json             stage 5
+  render-index.json         stage 6
+  sample-manifest.json      the `rk sample` manifest (kit version and commit inside)
+  review-N.json             stage 7 (schemas/review.schema.json)
+  verify-N.json             stage 8 (schemas/verify.schema.json)
+  bake.json export.json engine.json     stages 9-11 records (hashes of what shipped)
+  checks.json               every machine check, pass/fail, with the command that made it
+  progress.md               one dated line per decision, round and gate
+  approved/                 approved final renders, PNG, at most 1024 px on the long edge
+{work}/                     GIT-IGNORED
+  refs/ renders/ bake/ export/ engine/ scratch/
 ```
 
-Commit after every gate that passes. A stage is done when its GATE passes and `progress.md` says so.
-A change that exists only in an open Blender session does not exist.
+Shipping files do not stay in the kit: baked maps go to the game project's own `paths.textures`
+and FBX to its `paths.exports`; the kit records their sha256 in `bake.json` / `export.json`.
+Reference photos with unclear licences stay in `{work}/refs/` and are never committed
+(`docs/licences.md`); only their `provenance.json` rows are.
+
+Commit after every gate that passes. A change that exists only in an open Blender session does not
+exist.
 
 ## Roles, with separate context
 
@@ -60,7 +72,7 @@ critic that scores everything top marks has not looked: ask for the weakest imag
    deleting the failing line: read the traceback, search the Blender API docs, fix the cause.
 6. **Machine checks first, vision second.** A stage cannot pass on a picture while a number fails.
 7. **Look at your own output.** A `RESULT` line is not a look. Open the images.
-8. **Provenance before use.** No third-party file enters `refs/` or a bake without a
+8. **Provenance before use.** No third-party file enters `{work}/refs/` or a bake without a
    `provenance.json` row. Commercial games' media is reference only, never committed, never given
    to image-to-3D (`docs/licences.md`).
 9. **No uploads, publishes or paid generation without the owner's explicit yes** for that batch.
@@ -94,7 +106,7 @@ Machine checks name a kit function or CLI. Status as of kit 0.1.0.
 | Check runner writing `checks.json` | `rk check all {element}` | to build |
 
 Until a check is built, the builder does it by hand in a throw-away script under
-`{dir}/scratch/`, records the result in `checks.json` with `"method": "manual"`, and files the
+`{work}/scratch/`, records the result in `checks.json` with `"method": "manual"`, and files the
 missing check in the kit's `CHANGELOG.md` "to build" list.
 
 ## Reading a stage file

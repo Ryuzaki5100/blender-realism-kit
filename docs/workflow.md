@@ -26,7 +26,7 @@ state files are described by `../schemas/`; the agent skill that drives it is
 
 Gate at each stage: machine checks first (a kit function or CLI; `../prompts/00-conventions.md` lists
 which exist and which are still to build), then vision checks. State lives in files under
-`<project>/build/realism/<element>/`; git is the checkpoint log. Builder, critic and verifier are
+`~/blender-realism-kit/projects/<project-name>/elements/<element-id>/` (committed; bulky intermediates in its git-ignored `work/`); git is the checkpoint log. Builder, critic and verifier are
 separate agents with separate context.
 
 ## Who does what
@@ -44,21 +44,21 @@ builder and the critic. The critic must not be the same conversation as the buil
 ## Worked walk-through: a commercial loop-pile carpet
 
 Project: `realism.project.json` with `metresPerUnit` 0.225 (a game stud). Element `carpet_tile`,
-state in `build/realism/carpet_tile/`. Example files for every JSON are in `../schemas/examples/`.
+state in `projects/<project-name>/elements/carpet_tile/` (`{dir}`; intermediates in `{dir}/work/`). Example files for every JSON are in `../schemas/examples/`.
 
 | Stage | Who | Files created or changed | What happens |
 |---|---|---|---|
-| 1 | builder | `refs/ref_01..`, `provenance.json`, `observations.md` | Collect 5 to 8 photographs of real loop-pile commercial carpet (whole room, close-up of loops, a seam or threshold, a worn path, a leak stain) from CC0 or attributed sources, one row each. Observations say loops are individually visible at 0.7 m, rows run in one direction, wear follows the walking line. Gaps: pile height, gauge. |
+| 1 | builder | `work/refs/ref_01..` (not committed), `provenance.json`, `observations.md` | Collect 5 to 8 photographs of real loop-pile commercial carpet (whole room, close-up of loops, a seam or threshold, a worn path, a leak stain) from CC0 or attributed sources, one row each. Observations say loops are individually visible at 0.7 m, rows run in one direction, wear follows the walking line. Gaps: pile height, gauge. |
 | 2 | builder, then challenger, then rubric author | `spec.json`, `rubric.hidden.json` | Pile height 4.4-4.7 mm and gauge 1/10 in come from carpet specifications (`summary`), lamp 4100 K / 2850 lm from the datasheet, albedo and roughness `assumed` until measured. A challenger agent flags unsourced fields. A separate agent writes 12 binary checks ("loops visible at 0.7 m"), kept away from the builder. |
 | 3 | builder | `build_carpet_tile.py`, geometry quick looks | A 3.66 m wide roll as a thin slab (thickness from spec), a threshold bar where it meets a second floor, a skirting strip at the wall. `measure.compare` agrees with the spec; `geometry.tri_budget` passes. |
 | 4 | builder, recipe critic | `recipe.md` (front matter = `recipe.schema`), builder entry (here the kit's `carpet_loop` is the base) | Layers: base colour, dye mottle, pile loops, fibre matt roughness, wear (traffic band, leak stain). A different agent critiques the recipe once; the builder compiles; `rk sample carpet` renders the three-distance sample. |
 | 5 | builder | `lighting.json` | Troffer lamps at 4100 K, 2850 lm each, positions from the grid pitch; exposure set once. |
-| 6 | builder | `renders/*.png`, `renders/index.json` | Flat sample at 6.75, 2.25, 0.675 m; corner sample; eight views of the threshold detail. |
+| 6 | builder | `work/renders/*.png`, `render-index.json`, `sample-manifest.json` | Flat sample at 6.75, 2.25, 0.675 m; corner sample; eight views of the threshold detail. |
 | 7 | critic (fresh) | `review-1.json` | Round A (blind): "level-loop nylon carpet, olive-beige, tile or broadloom, about 5 mm pile". Round B scores seven axes with evidence: wear has no cause (0), loops too regular (1). Hidden rubric: 9 of 12 pass. Items R1-01..R1-02. |
-| 8 | builder, then verifier | `progress.md`, edited recipe, `renders/r1-*.png`, `verify-1.json` | Builder changes the leak stain and traffic band parameters (two of three allowed changes). Verifier marks R1-01 applied, R1-02 not applied. Round 2 redoes R1-02 only. |
-| 9 | builder | `bake/carpet_tile_{color,normal,rough,metal}.png`, `bake.json`, 2x2 preview | 1024 px tile, seam error under the threshold, roughness inside the spec range, OpenGL normals. |
-| 10 | builder | `export/carpet_threshold.fbx`, `export.json` | Threshold and skirting meshes exported with the engine profile scale; round trip equals spec. The tiling carpet is not a mesh. |
-| 11 | builder, critic | `engine/*.png`, `engine.json`, `review-3.json` (Round C) | With the owner's yes, bind a `MaterialVariant` for the carpet, `SurfaceAppearance` for the threshold; capture the same shots; Round C rescoring; lessons line written back. |
+| 8 | builder, then verifier | `progress.md`, edited recipe, `work/renders/r1-*.png`, `verify-1.json`, `approved/` when a review passes | Builder changes the leak stain and traffic band parameters (two of three allowed changes). Verifier marks R1-01 applied, R1-02 not applied. Round 2 redoes R1-02 only. |
+| 9 | builder | `work/bake/...` then shipped to the project's `paths.textures`; `bake.json` (hashes), 2x2 preview | 1024 px tile, seam error under the threshold, roughness inside the spec range, OpenGL normals. |
+| 10 | builder | FBX to the project's `paths.exports`; `export.json` (hash) | Threshold and skirting meshes exported with the engine profile scale; round trip equals spec. The tiling carpet is not a mesh. |
+| 11 | builder, critic | `work/engine/*.png`, `engine.json`, `review-3.json` (Round C) | With the owner's yes, bind a `MaterialVariant` for the carpet, `SurfaceAppearance` for the threshold; capture the same shots; Round C rescoring; lessons line written back. |
 
 Each passing gate is a commit. A review that fails three rounds stops the loop and goes to the owner.
 
@@ -79,8 +79,10 @@ A project adapter is small and lives in the project repository, not here.
 4. **Project axes and do-nots**: copy `../prompts/do-not.md` entries that are project-specific into
    the project's own file and pass both as `{do_not}`; add extra critique axes (for example an
    "intent" quality table) to the project's critic prompt.
-5. **State folder**: `build/realism/` in the project, git-tracked except large images if the project
-   prefers (keep `spec.json`, `provenance.json`, `recipe.md`, reviews, and hashes).
+5. **State folder**: `projects/<name>/` in this kit repository, where `<name>` equals the `name` in the
+   project's `realism.project.json` (see `../projects/README.md`). Specs, recipes, scripts, reviews,
+   provenance, manifests and small approved renders are committed; shipping maps and FBX go to the
+   project's own `paths.textures` / `paths.exports`, with their hashes recorded here.
 
 ## Adding a material builder (so it is reusable)
 

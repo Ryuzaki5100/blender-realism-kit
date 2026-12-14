@@ -8,7 +8,7 @@ line per shot on what the engine lost). This file is engine-agnostic; engine fac
 engine profile. One profile is given below.
 
 ## Inputs
-`export/`, `bake/`, `renders/` (the look target), the engine profile, an engine bridge or manual
+`{work}/export/`, `{work}/bake/`, `{work}/renders/` (the look target), the engine profile, an engine bridge or manual
 capture, `review-*.json`.
 
 ## Engine profile (section a project fills)
@@ -36,10 +36,10 @@ owner's yes.
 
 ```
 With the owner's yes recorded in progress.md ({yes_line}), bind the maps for "{element}" using the
-profile's method. Put the camera at each shot in renders/index.json (same position, lens and
+profile's method. Put the camera at each shot in render-index.json (same position, lens and
 distance) and capture. Run the engine probe: for each binding, read back the property values
 (texture ids, tile size, normal map set, studs per tile) and compare with export.json and spec.json.
-Save captures as engine/{shot}.png (long edge at most 2576 px) and engine/engine.json (probe
+Save captures as {work}/engine/{shot}.png (long edge at most 2576 px) and engine.json (probe
 values, lighting mode, engine version, capture camera data).
 ```
 
@@ -54,7 +54,7 @@ Name the single most visible fault per axis below 2.
 ```
 
 ## Outputs
-`engine/*.png`, `engine/engine.json`, `review-{n}.json` with `round: "C"`, the lessons line
+`{work}/engine/*.png`, `engine.json`, `review-{n}.json` with `round: "C"`, the lessons line
 appended to the project's lessons file ("what the engine lost against Cycles").
 
 ## Gate

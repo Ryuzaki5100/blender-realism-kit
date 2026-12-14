@@ -27,7 +27,8 @@ that is not in the spec, add it to stage 2 first (with a source or "assumed").
 ```
 Apply exactly the planned changes by editing the existing file. Do not regenerate it. Do not
 change anything not in the plan. Rerun the affected renders under the same seed, camera and
-exposure. Save them as renders/r{n}-{shot}.png next to the pre-change images.
+exposure. Save them as {work}/renders/r{n}-{shot}.png next to the pre-change images. When a review passes, copy the approved shots, shrunk to at most
+1024 px, to `{dir}/approved/` and commit them.
 ```
 
 ## Prompt C: verify (verifier, a fresh agent)
