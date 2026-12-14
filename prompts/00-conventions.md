@@ -100,4 +100,4 @@ missing check in the kit's `CHANGELOG.md` "to build" list.
 ## Reading a stage file
 
 Each file has: Purpose, Inputs, Prompt(s), Outputs, Gate (machine, then vision), On failure.
-Placeholders in `{braces}` are filled by the orchestrator. `{do_not}` is `prompts/do-not.md`.
+Placeholders in `{braces}` are filled by the orchestrator (`{{` and `}}` are literal braces). `{do_not}` is `prompts/do-not.md`.
