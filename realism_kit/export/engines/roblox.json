@@ -1,0 +1,46 @@
+{
+  "engine": "roblox",
+  "description": "Roblox (Studio import of FBX meshes, SurfaceAppearance / MaterialVariant maps). Facts come from the source project's Blender code and docs; anything not in the source is marked unverified in provenance.",
+  "fbx": {
+    "scale": {"mode": "fixed", "globalScale": 0.01},
+    "axisForward": "-Z",
+    "axisUp": "Y",
+    "applyUnitScale": true,
+    "applyScaleOptions": "FBX_SCALE_NONE",
+    "bakeSpaceTransform": true,
+    "useMeshModifiers": true,
+    "addLeafBones": false,
+    "objectTypes": ["MESH", "EMPTY"]
+  },
+  "axes": {
+    "blenderToEngine": "Blender (x, y, z) becomes Roblox (x, z, -y)",
+    "front": "authored front faces Blender +Y (Roblox -Z); an uploaded mesh arrives with its front on Roblox +Z, so a template pivot needs a half turn about Y"
+  },
+  "pivot": "floor centre (origin at the centre of the footprint, z = 0 is the floor); wall-mounted props use the back plane at Y = 0",
+  "textures": {
+    "naming": {
+      "template": "{stem}_{suffix}.png",
+      "suffixes": {"color": "color", "normal": "normal", "rough": "rough", "metal": "metal"}
+    },
+    "normalConvention": "tangent space, OpenGL (+Y up)",
+    "bakeSize": 1024,
+    "maxTextureSize": null,
+    "maps": ["color", "normal", "rough", "metal"],
+    "emissionSuffix": "emissive",
+    "maxTrianglesPerMesh": null
+  },
+  "provenance": {
+    "fbx.scale.globalScale": "verified in source (kit.py export_fbx): Studio reads FBX units as cm and imported 100x too large (1600x1200x100 measured for a 16x12x1 module); global_scale 0.01 fixed it. Assumes the project's unit is the engine's stud",
+    "fbx.axisForward / axisUp / applyUnitScale / applyScaleOptions / bakeSpaceTransform / useMeshModifiers / addLeafBones / objectTypes": "verified in source (kit.py export_fbx call)",
+    "axes.blenderToEngine": "verified in source (kit.py docstring: Blender (x, y, z) becomes Roblox (x, z, -y))",
+    "axes.front": "verified in Studio per the source's BLENDER.md (2026-12-10: the door's knob side faced +Z after upload)",
+    "pivot": "verified in source (kit.py; props.py ground and seat_on_wall)",
+    "textures.naming": "verified in source (bake.py writes <stem>_color|normal|rough|metal.png)",
+    "textures.normalConvention": "stated in source (bake.py: Roblox SurfaceAppearance / MaterialVariant NormalMap expects OpenGL-format normals); not re-checked here",
+    "textures.bakeSize": "verified in source as the size the project bakes at (prop_bake.py SIZE = 1024); a project choice, not a proven platform limit",
+    "textures.maxTextureSize": "unverified: the source's realism notes say the docs give both 4096 and 1024 squared as a ceiling and ask to confirm in Studio",
+    "textures.maps": "partly unverified: the source's realism notes list five PBR maps (colour, normal, roughness, metalness, emissive mask); the bake code writes four",
+    "textures.emissionSuffix": "unverified: no emissive naming exists in the source",
+    "textures.maxTrianglesPerMesh": "unverified: the source's realism notes cite 20000 triangles per mesh from the Roblox docs but the value is not enforced in code"
+  }
+}
