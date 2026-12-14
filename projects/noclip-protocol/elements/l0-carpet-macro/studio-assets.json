@@ -1,1 +1,26 @@
-{"version":"v1","file":"work/macro/1024/l0_carpet_macro_overlay_rgba.png","uploaded":"2026-12-14","approvedBy":"owner in chat (\"Yes, upload it\")","assetType":"Image","id":"rbxassetid://93080866041864","usage":{"class":"Texture","face":"Top","studsPerTileU":65.024,"studsPerTileV":65.024,"transparency":0,"color":"white"}}
+{
+  "version": "v1",
+  "file": "work/macro/1024/l0_carpet_macro_overlay_rgba.png",
+  "uploaded": "2026-12-14",
+  "approvedBy": "owner in chat (\"Yes, upload it\")",
+  "assetType": "Image",
+  "id": "rbxassetid://93080866041864",
+  "usage": {
+    "class": "Texture",
+    "face": "Top",
+    "studsPerTileU": 65.024,
+    "studsPerTileV": 65.024,
+    "transparency": 0.3,
+    "color": "white"
+  },
+  "studioTest": {
+    "date": "2026-12-14",
+    "place": "published 90472056249191, Play only",
+    "transparency": {
+      "0": "too strong, dark distant patches read as stains",
+      "0.3": "chosen: soft patches, no visible repeat",
+      "0.5": "too faint"
+    },
+    "note": "Roblox blends the encoded values (as the build warned), so full strength is ~2x too strong"
+  }
+}
