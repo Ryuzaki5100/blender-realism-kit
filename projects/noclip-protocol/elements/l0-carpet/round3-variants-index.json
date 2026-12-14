@@ -1,0 +1,93 @@
+{
+  "for": "review-2 R2-01 (dip) and R2-02 (run); pairwise judge to pick winners",
+  "common": {
+    "builder": "l0_carpet",
+    "seed": "default (same as every sample)",
+    "res": 768,
+    "samples": 64,
+    "camera": "rk sample flat shot, same setup"
+  },
+  "variants": [
+    {
+      "id": "dipA",
+      "file": "work/renders/round3/variants/dipA.png",
+      "crop3x": "work/renders/round3/variants/dipA_crop3x.png",
+      "shot": "flat 0.675 m",
+      "what": "first-round builder state (33a5363): equal dip both ways, aligned columns, loopJitter 0.35, loopBump 0.25; old spec via L0_CARPET_SPEC; temporary builder l0_carpet_r1tmp, since deleted",
+      "params": "old defaults"
+    },
+    {
+      "id": "dipB",
+      "file": "work/renders/round3/variants/dipB.png",
+      "crop3x": "work/renders/round3/variants/dipB_crop3x.png",
+      "shot": "flat 0.675 m",
+      "what": "current (9a7923c)",
+      "params": {
+        "columnDip": 0.5,
+        "rowStagger": 0.5,
+        "loopJitter": 0.6,
+        "loopBump": 0.4,
+        "fleckCluster": 1.0,
+        "fleck": 1.0
+      }
+    },
+    {
+      "id": "dipC",
+      "file": "work/renders/round3/variants/dipC.png",
+      "crop3x": "work/renders/round3/variants/dipC_crop3x.png",
+      "shot": "flat 0.675 m",
+      "what": "strong dip: rows break into beads",
+      "params": {
+        "columnDip": 1.0,
+        "rowStagger": 1.0,
+        "loopJitter": 1.0,
+        "loopBump": 0.5,
+        "fleckCluster": 1.0,
+        "fleck": 1.0
+      }
+    },
+    {
+      "id": "runA",
+      "file": "work/renders/round3/variants/runA.png",
+      "shot": "flat 2.25 m",
+      "what": "isotropic flecks only: no yarn runs, single-loop fleck at max",
+      "params": {
+        "columnDip": 0.5,
+        "rowStagger": 0.5,
+        "loopJitter": 0.6,
+        "loopBump": 0.4,
+        "fleckCluster": 0,
+        "fleck": 2.0
+      }
+    },
+    {
+      "id": "runB",
+      "file": "work/renders/round3/variants/runB.png",
+      "shot": "flat 2.25 m",
+      "what": "current: runs at the mid of fleckClusterLength (0.0155 m)",
+      "params": {
+        "columnDip": 0.5,
+        "rowStagger": 0.5,
+        "loopJitter": 0.6,
+        "loopBump": 0.4,
+        "fleckCluster": 1.0,
+        "fleck": 1.0
+      }
+    },
+    {
+      "id": "runC",
+      "file": "work/renders/round3/variants/runC.png",
+      "shot": "flat 2.25 m",
+      "what": "shortest runs (fleckClusterLength set to the low end 0.006 m via a spec copy in L0_CARPET_SPEC) with single-loop fleck raised to its max",
+      "params": {
+        "columnDip": 0.5,
+        "rowStagger": 0.5,
+        "loopJitter": 0.6,
+        "loopBump": 0.4,
+        "fleckCluster": 1.0,
+        "fleck": 2.0,
+        "fleckClusterLength_m": 0.006
+      }
+    }
+  ]
+}
