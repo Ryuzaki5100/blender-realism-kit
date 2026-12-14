@@ -148,25 +148,59 @@
       "source": "images mz164, mz159 (work/refs); critic review-1 R1-01 (REF1, REF2)",
       "readLevel": "assumed",
       "note": "Length of a light or dark yarn run along a row: a few loops up to about 2.5 cm. The photos show speckle and grain at several metres that a single-loop fleck (fleckSize 1-3 mm) cannot give once mip-averaged. Estimated, not measured; the single-loop fleckSize cap is kept."
+    },
+    "yarnDiameter": {
+      "value": [
+        0.0016,
+        0.0022
+      ],
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Envelope diameter of the whole twisted yarn (all plies) at a loop. No datasheet gives it. Chosen so the visible loop width matches loopWidth 2.03 mm (rows nearly touch, cavities small, as in owner_loop_olive). Mass check: Interface 518 g/m2 / 200,940 tufts per m2 = 2.58 mg per tuft; about 9 mm of yarn per tuft gives 0.29 g/m (286 tex); solid nylon (1.14 g/cm3) would be 0.57 mm across, so a 1.6 to 2.2 mm envelope means a loosely bulked yarn (fill 8 to 15 percent). A lighter yarn would be thinner: stage 7 risk, not measured."
+    },
+    "fibreHairLength": {
+      "value": [
+        0.0003,
+        0.0009
+      ],
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Length of the short loose fibre tips that stand off the yarn (owner_loop_olive shows them at loop edges; owner_sphere_yellow shows many on a cut pile). Estimated from the two owner images; no datasheet."
+    },
+    "fibreHairRadius": {
+      "value": 2e-05,
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Radius of one loose fibre tip (about 40 micrometres across, a coarse BCF filament). Sub-pixel at 1024 px per 0.325 m, so it only adds faint speckle; assumed."
+    },
+    "legEmbedDepth": {
+      "value": 0.0004,
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "How far loop legs sink below the top of the backing in the model (hides the leg ends). Modelling constant, not a product property."
     }
   },
   "albedo": {
     "value": [
       [
-        0.271,
-        0.204,
-        0.132
+        0.232,
+        0.217,
+        0.109
       ],
       [
-        0.386,
-        0.298,
-        0.204
+        0.338,
+        0.316,
+        0.158
       ]
     ],
     "unit": "linear_rgb",
-    "source": "config/art/level-0/bible.json materials l0.floor palette #8C7F4C..#A6975C (game repo, pipeline-import worktree); cross-check https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
+    "source": "owner decision 2026-12-14 ('go with yellow'); visual references owner_loop_olive and owner_sphere_yellow (reference only, owner-supplied 2026-12-14); luminance Y 0.213 to 0.31 unchanged from config/art/level-0/bible.json materials l0.floor (game repo, pipeline-import worktree)",
     "readLevel": "assumed",
-    "note": "DRY fibre target. Luminance from the game bible: palette Y 0.213 to 0.31 (the bible values are plausible albedo; datasheet new beige-tan colourways Raffia, Caramel, Cotton 0.204 and Sands 0.220 sit at the bottom of it, and Ground 0.287 near the top; Interface publishes luminance Y and L* only, no hue, and its colourway hue is known from names only). Hue from the lore, NOT from the bible palette or photos: 'closer to a brownish beige when viewed in isolation' (60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0)), set as CIE Lab a*=3, b*=15 (assumed). The bible palette hue is more yellow-olive, probably because it was matched to fluorescent-lit photos (inferred: the palette is close to a photo patch of mz159, #8E7950). Damp areas multiply luminance by factor appearance/dampDarkeningFactor (0.5-0.7); darkest damp luminance about 0.107, [0.142,0.101,0.057]. Ageing yellow variant: b*=22. Not from the photos: different rooms and carpets, white balance unknown (mz157 brown-pink, mz159 and mz161 tan-yellow, mz160 mauve-brown, mz164 yellow-green). All inside the 0.03-0.9 bound."
+    "note": "DRY fibre target, linear RGB range. OWNER DECISION 2026-12-14: the colour target moves from the lore's brownish beige (a*=3, b*=15; 60-lore/levels/level-0.md revision 51, Wikidot https://backrooms-wiki.wikidot.com/level-0) to the saturated yellow / olive-yellow of the owner's two reference textures; the lore hue is superseded for the fibre colour on purpose (the owner can tune colour at any time: colour is a parameter of the microsurface palette, not of the structure). Hue measured in place from the reference images (full-frame means; never copied): carpet-ref-sphere-yellow-white.png (sphere disc) mean sRGB (162,153,94) = linear (0.384,0.345,0.167), yellow strands (149,138,45), near-white strands (189,183,154), Y 0.34; carpet-ref-loop-olive.png (webp) mean sRGB (92,90,59) = linear (0.172,0.168,0.086), Y 0.16 (dark cavities pull it down). Chroma ratio b/Y 0.49 (sphere), 0.53 (olive), r/Y 1.13 and 1.05. Range = the unchanged bible luminance Y 0.213 to 0.31 at that chroma: r/Y 1.09, g/Y 1.02, b/Y 0.51. Damp areas still multiply luminance by dampDarkeningFactor (0.5-0.7). The two-tone heather behind the mean is in /appearance/heatherColourA, /heatherColourB, /heatherMix."
   },
   "roughness": {
     "value": [
@@ -272,6 +306,152 @@
       "source": "critic review-1 R1-02",
       "readLevel": "assumed",
       "note": "Random start offset of the stitches of each row, as a fraction of the stitch pitch (real tufting is not perfectly aligned across rows)."
+    },
+    "heatherColourA": {
+      "value": [
+        [
+          0.26,
+          0.22,
+          0.02
+        ],
+        [
+          0.38,
+          0.33,
+          0.04
+        ]
+      ],
+      "unit": "1",
+      "source": "owner decision 2026-12-14; owner_sphere_yellow (visual)",
+      "readLevel": "assumed",
+      "note": "Linear RGB range of the main yarn colour: the saturated yellow strands of owner_sphere_yellow (mean sRGB (149,138,45) = linear (0.30,0.25,0.03)). Final map brightness is scaled to /albedo (palette targetY)."
+    },
+    "heatherColourB": {
+      "value": [
+        [
+          0.5,
+          0.46,
+          0.32
+        ],
+        [
+          0.62,
+          0.58,
+          0.44
+        ]
+      ],
+      "unit": "1",
+      "source": "owner decision 2026-12-14; owner_sphere_yellow (visual)",
+      "readLevel": "assumed",
+      "note": "Linear RGB range of the second heather colour: the near-white strands of owner_sphere_yellow (mean sRGB (189,183,154) = linear (0.51,0.47,0.32)), a touch lighter for the loops of owner_loop_olive's bright crests."
+    },
+    "heatherMix": {
+      "value": [
+        0.25,
+        0.45
+      ],
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Fraction of plies in colour B (owner_sphere_yellow is about 47 percent saturated yellow and 38 percent near-white by pixels; a carpet reads less flecked, so lower)."
+    },
+    "loopHeightJitter": {
+      "value": 0.12,
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Relative per-loop spread (sigma) added to the pile height range; owner_loop_olive shows loops of clearly different height."
+    },
+    "loopLengthFactor": {
+      "value": [
+        0.85,
+        1.2
+      ],
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Loop length along the row as a multiple of the stitch pitch; above 1 the loops overlap and push each other (owner_loop_olive: overlapping, worm-like loops of varying length)."
+    },
+    "loopLean": {
+      "value": [
+        -0.3,
+        0.3
+      ],
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Sideways shift of the loop apex across the row as a fraction of loop height; loops lie over to either side."
+    },
+    "loopBow": {
+      "value": 0.1,
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Sideways bend of the plan shape as a fraction of loop length (sigma): the curved worm shape."
+    },
+    "loopRotationDeg": {
+      "value": 20.0,
+      "unit": "deg",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Plan rotation of the loop axis against the row (sigma, clipped at 2.5 sigma): loops of owner_loop_olive sit at varying angles inside wavy rows."
+    },
+    "loopApexShape": {
+      "value": [
+        0.6,
+        1.1
+      ],
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Exponent of the loop's arch profile (below 1 a boxy arch, above 1 pointed); the loops are squashed and round-topped."
+    },
+    "rowWander": {
+      "value": 0.12,
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Wander of each row's centre line as a fraction of the row pitch (two periodic sinusoids per row): the wavy rows of owner_loop_olive; the same mechanism as the R2-03 plan (breaks the pixel beat)."
+    },
+    "rowJitter": {
+      "value": 0.06,
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Per-loop jitter across the row as a fraction of the row pitch."
+    },
+    "yarnPlies": {
+      "value": 3,
+      "unit": "count",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Plies per yarn (2 or 3 are modelled). owner_loop_olive shows a twisted yarn with diagonal ply ridges; 3-ply is the common commercial constructions for solution-dyed nylon loop yarn (assumed)."
+    },
+    "yarnTwistTurnsPerM": {
+      "value": 220.0,
+      "unit": "1/m",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Ply twist rate in turns per metre of yarn: about one ply turn per 4.5 mm, so one to two turns on a loop; owner_loop_olive shows ridges at that spacing."
+    },
+    "fuzzPerLoop": {
+      "value": 0.8,
+      "unit": "count",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Loose fibre tips per loop (Poisson mean); low density, owner_loop_olive shows them as fine light threads at loop edges."
+    },
+    "roughnessCavityGain": {
+      "value": 0.12,
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Roughness added in occluded pixels, times (1 - AO): cavities are matter and fluffier. Keeps the map mean inside /roughness."
+    },
+    "backingTone": {
+      "value": 0.1,
+      "unit": "1",
+      "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
+      "readLevel": "assumed",
+      "note": "Baked luminance of the primary backing seen in cavities, relative to yarn at 1.0 (owner_loop_olive has near-black cavities, not pure black)."
     }
   },
   "modulePitch": {
@@ -299,18 +479,20 @@
       "nullReason": "The carpet is broadloom, not tiles. For reference only: Interface Employ Loop 0.5 m square, Tarkett Loop Stitch 24 x 24 in = 0.6096 m (datasheets); do not use as a visible module."
     },
     "textureRepeatPeriod": {
-      "value": null,
+      "value": 0.32512,
       "unit": "m",
       "readLevel": "assumed",
-      "nullReason": "A real broadloom has no repeat. The engine texture period is a stage 9 bake choice, not a real-world value: the game currently uses studsPerTile 6 (= 1.35 m at 0.225 m/stud); the bake must hide it with world-space large marks."
+      "source": "recipe-v2.md (kit microsurface bake choice)",
+      "note": "The engine texture period of the modelled patch: 128 rows x 2.54 mm = 0.32512 m = 1.445 studs at 0.225 m per stud (8.0 px per row pitch at 1024 px, 16 at 2048). Not a real-world value (a broadloom has no repeat); the macro layers E1-E8 of recipe.md hide it."
     }
   },
   "budget": {
     "textureSize": {
-      "value": null,
+      "value": 1024,
       "unit": "px",
       "readLevel": "assumed",
-      "nullReason": "Engine ceiling and texel density not yet confirmed; set from the engine profile in stage 9-11."
+      "source": "Roblox texture limit, unverified for MaterialVariant",
+      "note": "1024 px assumed as the engine ceiling for a Roblox material map; 4096 is unverified (to test in Studio, stage 11). A 2048 px bake of the same patch is made for that comparison."
     }
   },
   "wear": [
@@ -379,12 +561,12 @@
   "commonMistakes": [
     "Visible tile or seam lines: the lore carpet is one continuous piece",
     "A glossy or wet-look surface for damp areas: the photos show darker matt pile, no specular film",
-    "Bright yellow albedo: the yellow comes from the light colour, the fibre is a brownish beige (lore)",
+    "Brownish beige fibre: the owner decision of 2026-12-14 moved the colour target to saturated yellow / olive-yellow (lore beige superseded on purpose)",
     "Roughness 0.5 or a plastic look; smooth noise with no sense of loops or fibre",
     "The same stain repeating at a visible period; stains evenly spread instead of irregular blotches",
     "Even grime overlay: wear has a cause (lane, wall-base airflow, leak) and a place",
     "Loops drawn larger than 2.5-3.5 mm pitch, or a shag/cut pile look",
-    "Taking colour from the reference photos, which carry a colour cast, or from another game's carpet"
+    "Taking colour from the 1980s reference photos (colour cast) or from another game's carpet: the target is the owner's yellow decision and its two owner reference textures"
   ],
   "references": [
     "mz157",
@@ -406,6 +588,8 @@
     "src_filtration",
     "src_browning",
     "src_ri",
-    "src_gauge"
+    "src_gauge",
+    "owner_loop_olive",
+    "owner_sphere_yellow"
   ]
 }

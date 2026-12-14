@@ -552,6 +552,52 @@
       ],
       "committed": false,
       "notes": "Opened, text read. Defines gauge as row spacing (1/12 in = 2.12 mm) and stitch rate as insertions along a row. Cross-check of the definitions only."
+    },
+    {
+      "id": "owner_loop_olive",
+      "title": "Owner-supplied carpet texture: olive loop pile, 800x800 webp (irregular worm-like curved loops of varying length and angle, overlapping, in wavy rows, near-black cavities, bright crests, visible twisted yarn)",
+      "url": "file://~/roblox/reference-images-and-videos/owner/carpet-ref-loop-olive.webp",
+      "localPath": "~/roblox/reference-images-and-videos/owner/carpet-ref-loop-olive.webp",
+      "sha256": "389f072d39099e7a171062670bf2f0c9c545250f0847e3dee6f34a2a7e12f04e",
+      "licence": {
+        "class": "unknown",
+        "name": "unknown (owner-supplied texture, licence not stated)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "owner"
+      },
+      "allowedUses": [
+        "reference"
+      ],
+      "committed": false,
+      "notes": "Allowed use: reference only (source: owner-supplied 2026-12-14). Viewed in place and measured in place for colour statistics; never copied into the kit, never an input to a bake or a generator."
+    },
+    {
+      "id": "owner_sphere_yellow",
+      "title": "Owner-supplied carpet material sphere render: two-tone heathered yarn, yellow + near-white strands, fine isotropic speckle, fibre tips, 500x500 png",
+      "url": "file://~/roblox/reference-images-and-videos/owner/carpet-ref-sphere-yellow-white.png",
+      "localPath": "~/roblox/reference-images-and-videos/owner/carpet-ref-sphere-yellow-white.png",
+      "sha256": "88daa012da7d7dba429693138907e48fa225e8b4ef495f971f8efca517239e5e",
+      "licence": {
+        "class": "unknown",
+        "name": "unknown (owner-supplied texture, licence not stated)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "owner"
+      },
+      "allowedUses": [
+        "reference"
+      ],
+      "committed": false,
+      "notes": "Allowed use: reference only (source: owner-supplied 2026-12-14). Viewed in place and measured in place; never copied into the kit, never an input to a bake or a generator."
     }
   ]
 }
