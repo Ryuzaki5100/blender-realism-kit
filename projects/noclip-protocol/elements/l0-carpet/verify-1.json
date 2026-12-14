@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "review": 1,
+  "verifier": "claude-opus-5-5 fresh verifier agent (did not build; rubric.hidden.json not opened)",
+  "items": [
+    {
+      "id": "R1-01",
+      "status": "applied",
+      "before": "work/renders/sample/l0_carpet_flat_2p25m.png, corner_2p25m.png, flat_6p75m.png",
+      "after": "work/renders/round2/l0_carpet_flat_2p25m.png, corner_2p25m.png, flat_6p75m.png",
+      "evidence": "At 2.25 m (crop 256 px from x400 y256, 3x) BEFORE is a plain matte plane with only a faint grid, and AFTER shows visible grain and soft mottle patches. At 6.75 m faint tonal patches now show on the plane. The texture is now horizontal streaks (brushed or wood-grain like), not the point speckle of REF1. It no longer reads as paint, but it does not yet read as speckled carpet."
+    },
+    {
+      "id": "R1-02",
+      "status": "regressed",
+      "before": "work/renders/sample/l0_carpet_flat_0p675m.png",
+      "after": "work/renders/round2/l0_carpet_flat_0p675m.png",
+      "evidence": "Crop 200 px from x284 y560, 3x: the two-way rectangular grid in BEFORE is gone. AFTER shows continuous straight horizontal ridges at an even pitch, with no separate loops, no rounded crest highlight and no row waviness. It reads as corduroy or ribbed cloth, a different wrong material, not rounded loops with faint columns.",
+      "decision": "carry"
+    },
+    {
+      "id": "R1-03",
+      "status": "applied",
+      "before": "work/renders/sample/l0_carpet_flat_0p675m.png, corner_0p675m.png (no pre-fix bake exists)",
+      "after": "work/bake/l0_carpet_color.png via rk check maps --dir; round2 renders",
+      "evidence": "I re-ran rk check maps --dir. Albedo vs spec passes: mean linear (0.331, 0.253, 0.169), inside [[0.271,0.204,0.132],[0.386,0.298,0.204]] and at its midpoint. The bake (08:26:38) is newer than the builder edit (08:26:35). In the renders the AFTER carpet looks slightly warmer, but still darkish under the dim key light."
+    }
+  ],
+  "newFaults": [
+    "Near (0.675 m): over-corrected rows. Continuous straight ridges at a perfectly regular horizontal pitch read as corduroy or ribbed fabric. Columns and individual loops are invisible.",
+    "Mid (2.25 m, flat and corner): the new grain is directional horizontal streaking that reads as brushed metal, wood grain or brushed cloth, not isotropic yarn speckle.",
+    "Process: running rk check maps --dir rewrote checks.json (kit commit, normal-convention warn->skip because --dir finds no profile). It now differs from the builder's committed run (--maps-dir --stem). Not reverted by the verifier."
+  ],
+  "allApplied": false
+}
