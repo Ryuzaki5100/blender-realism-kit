@@ -58,6 +58,12 @@ critic that scores everything top marks has not looked: ask for the weakest imag
 
 ## Rules that hold in every stage
 
+0. **Quality over quantity, always** (owner, 2026-12-14). Never trade realism for throughput: one
+   element made incredibly realistic beats several made adequately. Give renders, bakes, geometry
+   and critique rounds the time they need (enough samples to be noise-free at full shot resolution,
+   enough segments that curves read smooth at 1 m). Draft renders frame shots only; they are never
+   presented or critiqued as the result. When time and quality conflict, take the time and say so.
+
 1. **Every number traces to `spec.json`.** If a value is not there, the builder asks stage 2 to add
    it (with a source or `assumed`); it does not invent one in a script. A dimension check compares
    against the spec value, never against a number the builder derived.
