@@ -1,8 +1,8 @@
 {
   "element": "l0_carpet",
   "kit": {
-    "commit": "164cd0c8c66b13452a4366321b18f0e5616ae433",
-    "version": "0.2.0"
+    "commit": "04934f8e701ca2dc4145ddd4b6f203b6f29f8287",
+    "version": "0.3.0"
   },
   "ok": true,
   "results": [
@@ -86,6 +86,13 @@
           "status": "pass"
         },
         {
+          "limit": 1024,
+          "message": "1024x1024, expected 1024",
+          "name": "expected size",
+          "status": "pass",
+          "value": 1024
+        },
+        {
           "message": "profile maxTextureSize is unconfirmed (null)",
           "name": "engine size ceiling",
           "status": "warn"
@@ -96,25 +103,31 @@
           "status": "pass"
         },
         {
+          "message": "3150 px per metre of a 0.325 m tile",
+          "name": "texel density",
+          "status": "pass",
+          "value": 3149.6
+        },
+        {
           "limit": [
             [
-              0.271,
-              0.204,
-              0.132
+              0.232,
+              0.217,
+              0.109
             ],
             [
-              0.386,
-              0.298,
-              0.204
+              0.338,
+              0.316,
+              0.158
             ]
           ],
-          "message": "mean linear (0.331, 0.253, 0.169) vs spec [[0.271, 0.204, 0.132], [0.386, 0.298, 0.204]]",
+          "message": "mean linear (0.297, 0.265, 0.112) vs spec [[0.232, 0.217, 0.109], [0.338, 0.316, 0.158]]",
           "name": "albedo vs spec",
           "status": "pass",
           "value": [
-            0.3314,
-            0.2532,
-            0.1695
+            0.297,
+            0.2651,
+            0.1122
           ]
         },
         {
@@ -122,7 +135,7 @@
             0.01,
             0.97
           ],
-          "message": "linear luminance p1 0.185, p99 0.362",
+          "message": "linear luminance p1 0.015, p99 0.656",
           "name": "albedo physical bounds",
           "status": "pass"
         },
@@ -138,10 +151,10 @@
             0.85,
             1.0
           ],
-          "message": "mean 0.928 vs spec [0.85, 1.0] (+-0.05)",
+          "message": "mean 0.898 vs spec [0.85, 1.0] (+-0.05)",
           "name": "roughness vs spec",
           "status": "pass",
-          "value": 0.9277
+          "value": 0.8976
         },
         {
           "limit": 0.02,
@@ -161,13 +174,13 @@
           "value": 0.0
         },
         {
-          "message": "(0.503, 0.500, 0.960), flat is (0.5, 0.5, 1.0)",
+          "message": "(0.500, 0.500, 0.904), flat is (0.5, 0.5, 1.0)",
           "name": "normal mean",
           "status": "pass",
           "value": [
-            0.5028,
-            0.5,
-            0.9605
+            0.5004,
+            0.5005,
+            0.9036
           ]
         },
         {
@@ -178,38 +191,38 @@
           "message": "mean vector length 1.000",
           "name": "normal length",
           "status": "pass",
-          "value": 1.0001
+          "value": 1.0
         },
         {
-          "message": "profile says 'tangent space, OpenGL (+Y up)'; the green channel direction cannot be read without a height map (pass --height)",
+          "message": "green channel is opengl, profile wants opengl",
           "name": "normal convention",
-          "status": "warn"
+          "status": "pass"
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0186, neighbour 0.0181, ratio 1.03 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.1065, neighbour 0.0955, ratio 1.11 (limit ratio 2.00 or seam 0.0040)",
           "name": "colour tiles seamlessly",
           "status": "pass",
-          "value": 1.029
+          "value": 1.115
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0943, neighbour 0.0557, ratio 1.69 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.1246, neighbour 0.1229, ratio 1.01 (limit ratio 2.00 or seam 0.0040)",
           "name": "normal tiles seamlessly",
           "status": "pass",
-          "value": 1.691
+          "value": 1.014
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0122, neighbour 0.0254, ratio 0.48 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0189, neighbour 0.0190, ratio 0.99 (limit ratio 2.00 or seam 0.0040)",
           "name": "roughness tiles seamlessly",
           "status": "pass",
-          "value": 0.48
+          "value": 0.995
         }
       ],
       "method": "rk",
       "status": "warn",
-      "summary": "17 pass, 0 fail, 2 warn, 0 skip"
+      "summary": "20 pass, 0 fail, 1 warn, 0 skip"
     },
     {
       "check": "provenance",
