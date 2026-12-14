@@ -88,3 +88,59 @@ def test_discovery_walks_up_and_env_wins():
         if env is not None:
             os.environ[units.ENV_VAR] = env
         units.reset()
+
+
+def _ref_project(root, ref, mpu_file=None):
+    """Write a project file whose metresPerUnit is a reference; returns its path."""
+    path = os.path.join(root, units.PROJECT_FILENAME)
+    data = {"name": "ref", "metresPerUnit": ref, "unitName": "stud", "engine": "e", "paths": {}}
+    with open(path, "w") as fh:
+        json.dump(data, fh)
+    return path
+
+
+def test_reference_resolves_and_follows_the_referenced_value():
+    root = tmpdir()
+    os.makedirs(os.path.join(root, "config"))
+    scale = os.path.join(root, "config", "scale.json")
+    with open(scale, "w") as fh:
+        json.dump({"metresPerStud": 0.225, "nested": {"v": 0.5}}, fh)
+    proj_file = _ref_project(root, {"file": "config/scale.json", "key": "metresPerStud"})
+    try:
+        proj = units.load_project(proj_file, reload=True)
+        close(proj["metresPerUnit"], 0.225)
+        close(units.m(2.7), 12.0)
+        # change the one value: m() follows after a reload
+        with open(scale, "w") as fh:
+            json.dump({"metresPerStud": 0.3, "nested": {"v": 0.5}}, fh)
+        units.load_project(proj_file, reload=True)
+        close(units.m(2.7), 9.0)
+        # dotted key
+        _ref_project(root, {"file": "config/scale.json", "key": "nested.v"})
+        units.load_project(proj_file, reload=True)
+        close(units.m(1.0), 2.0)
+    finally:
+        units.reset()
+
+
+def test_bad_reference_errors():
+    root = tmpdir()
+    with open(os.path.join(root, "s.json"), "w") as fh:
+        json.dump({"zero": 0, "text": "x", "ok": 0.2}, fh)
+    for ref, text in (
+        ({"file": "missing.json", "key": "ok"}, "does not exist"),
+        ({"file": "s.json", "key": "nope"}, "not found"),
+        ({"file": "s.json", "key": "ok.deeper"}, "not found"),
+        ({"file": "s.json", "key": "zero"}, "positive"),
+        ({"file": "s.json", "key": "text"}, "positive"),
+        ({"file": "s.json"}, "key"),
+    ):
+        proj_file = _ref_project(root, ref)
+        try:
+            units.load_project(proj_file, reload=True)
+        except units.ProjectError as exc:
+            check(text in str(exc), "message %r should mention %r" % (str(exc), text))
+        else:
+            raise AssertionError("accepted bad reference %r" % (ref,))
+        finally:
+            units.reset()

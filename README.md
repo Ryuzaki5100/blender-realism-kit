@@ -53,7 +53,16 @@ Every project declares its unit scale once, in `realism.project.json` (see
 }
 ```
 
-All five keys are required; `metresPerUnit` must be a positive number. The file is found from
+All five keys are required; `metresPerUnit` must be a positive number, or a reference to a number
+kept in another JSON file, so a game keeps its unit in its own config and nowhere else:
+
+```json
+"metresPerUnit": {"file": "config/scale.json", "key": "metresPerStud"}
+```
+
+`file` is relative to the project file, `key` may be dotted (`"scale.metresPerStud"`). A missing
+file or key, or a value that is not a positive number, is an error naming the file and key. The
+value is read when the project loads; call `units.reset()` to pick up an edit in a running process. The file is found from
 `$REALISM_PROJECT` (a path), else by walking up from the current working directory. Errors name the
 missing key. Tests and tools can also call `units.use_project({...})`.
 

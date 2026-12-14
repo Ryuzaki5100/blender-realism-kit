@@ -10,6 +10,14 @@ A project file ``realism.project.json`` declares how many metres one modelling u
       "paths": {"textures": "build/textures", "exports": "build/exports"}
     }
 
+``metresPerUnit`` may instead be a reference to a value kept elsewhere (so the game's own config
+stays the only copy)::
+
+    "metresPerUnit": {"file": "config/scale.json", "key": "metresPerStud"}
+
+``file`` is relative to the project file; ``key`` may be dotted (``"scale.metresPerStud"``). The
+value is read each time the project is loaded (:func:`reload`/:func:`reset` pick up an edit).
+
 The file is found, in order, by the environment variable ``REALISM_PROJECT`` (a file path), or by
 walking up from the current working directory. Everything built through the kit converts through
 :func:`m` and :func:`to_metres`; changing ``metresPerUnit`` in this one file rescales it all.
@@ -52,8 +60,46 @@ def find_project_file(start=None):
         here = parent
 
 
-def validate(data, source="<dict>"):
-    """Check a project dict; returns it (a copy) or raises :class:`ProjectError`."""
+def resolve_reference(ref, base_dir, source="<dict>"):
+    """Value of a ``{"file": ..., "key": ...}`` reference (file relative to ``base_dir``)."""
+    if (
+        not isinstance(ref, dict)
+        or not isinstance(ref.get("file"), str)
+        or not ref.get("file")
+        or not isinstance(ref.get("key"), str)
+        or not ref.get("key")
+    ):
+        raise ProjectError(
+            '%s: metresPerUnit must be a positive number or {"file": "<path>", "key": "<key>"}, '
+            "got %r" % (source, ref)
+        )
+    path = os.path.normpath(os.path.join(base_dir, ref["file"]))
+    if not os.path.isfile(path):
+        raise ProjectError(
+            "%s: metresPerUnit references %s, which does not exist" % (source, path)
+        )
+    try:
+        with open(path) as fh:
+            node = json.load(fh)
+    except json.JSONDecodeError as exc:
+        raise ProjectError("%s: referenced file %s is not valid JSON (%s)" % (source, path, exc)) from exc
+    for part in ref["key"].split("."):
+        if not isinstance(node, dict) or part not in node:
+            raise ProjectError(
+                "%s: key %r not found in %s (missing %r)" % (source, ref["key"], path, part)
+            )
+        node = node[part]
+    if isinstance(node, bool) or not isinstance(node, (int, float)) or not node > 0:
+        raise ProjectError(
+            "%s: %s key %r must be a positive number (metres per unit), got %r"
+            % (source, path, ref["key"], node)
+        )
+    return float(node)
+
+
+def validate(data, source="<dict>", base_dir=None):
+    """Check a project dict; returns it (a copy) or raises :class:`ProjectError`. A
+    ``metresPerUnit`` reference is resolved against ``base_dir`` (default: the working directory)."""
     if not isinstance(data, dict):
         raise ProjectError("%s: the project file must contain a JSON object" % source)
     missing = [k for k in REQUIRED_KEYS if k not in data]
@@ -63,6 +109,10 @@ def validate(data, source="<dict>"):
             % (source, ", ".join(missing), ", ".join(REQUIRED_KEYS))
         )
     scale = data["metresPerUnit"]
+    out = dict(data)
+    if isinstance(scale, dict):
+        out["metresPerUnitRef"] = dict(scale)
+        scale = resolve_reference(scale, base_dir or os.getcwd(), source)
     if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not scale > 0:
         raise ProjectError(
             "%s: metresPerUnit must be a positive number (metres per modelling unit), got %r"
@@ -73,7 +123,6 @@ def validate(data, source="<dict>"):
             raise ProjectError("%s: %s must be a non-empty string, got %r" % (source, key, data[key]))
     if not isinstance(data["paths"], dict):
         raise ProjectError("%s: paths must be an object, got %r" % (source, data["paths"]))
-    out = dict(data)
     out["metresPerUnit"] = float(scale)
     return out
 
@@ -95,7 +144,7 @@ def load_project(path=None, reload=False):
             data = json.load(fh)
     except json.JSONDecodeError as exc:
         raise ProjectError("%s: not valid JSON (%s)" % (file, exc)) from exc
-    proj = validate(data, file)
+    proj = validate(data, file, os.path.dirname(os.path.abspath(file)))
     proj["_file"] = os.path.abspath(file)
     proj["_root"] = os.path.dirname(proj["_file"])
     _project = proj

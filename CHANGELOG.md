@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- `units`: `metresPerUnit` may be a reference `{"file", "key"}` (path relative to the project file,
+  dotted keys) to a number in another JSON file; validated with clear errors. Plain numbers work
+  as before.
+
 ## 0.1.0 (unreleased)
 
 First version, extracted from a game project's Blender code and generalised.
