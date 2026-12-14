@@ -1,0 +1,103 @@
+# 00 Conventions (read before any stage)
+
+The prompts in this folder drive one **element** (a material, a surface, a prop, a fixture, a
+junction) from reference photos to a checked engine asset. Eleven stages, one file each. This page
+is the contract all of them share. The templates are written in our own words. Where a published
+method inspired a pattern, the stage file says so; none of their text or code is copied (several are
+unlicensed or non-commercial, see `docs/licences.md`).
+
+## Where state lives
+
+All state is in files, never in a conversation. One folder per element:
+
+```
+{project}/build/realism/{element}/
+  refs/               reference images (labelled; see provenance.json)
+  provenance.json     every third-party input (schemas/provenance.schema.json)
+  observations.md     stage 1 output
+  spec.json           stage 2: real-world values (schemas/spec.schema.json)
+  rubric.hidden.json  stage 2: binary checks, hidden from the builder
+  build_{element}.py  stage 3: the geometry script (this is the asset; .blend is output)
+  recipe.md           stage 4: layered material recipe (front matter = schemas/recipe.schema.json)
+  lighting.json       stage 5
+  renders/            stage 6 (+ renders/index.json)
+  review-N.json       stage 7 (schemas/review.schema.json)
+  verify-N.json       stage 8 (schemas/verify.schema.json)
+  bake/ bake.json     stage 9
+  export/ export.json stage 10
+  engine/ engine.json stage 11
+  checks.json         every machine check, pass/fail, with the command that made it
+  progress.md         one dated line per decision, round and gate; git is the checkpoint log
+```
+
+Commit after every gate that passes. A stage is done when its GATE passes and `progress.md` says so.
+A change that exists only in an open Blender session does not exist.
+
+## Roles, with separate context
+
+| Role | Does | Must not |
+|---|---|---|
+| **builder** | Runs stages 1-6, 8 (applies fixes), 9-11. Owns the scripts and recipe. | Score its own render. |
+| **critic** | Stage 7. A fresh agent, never a fork: it did not build the thing and gets images and words only (no scripts, no recipe, no spec until Round B). | Measure from pixels, count tiles, suggest code. |
+| **verifier** | Stage 8 check. A third fresh agent: compares before/after for each fix item. | See the critic's reasoning, only its numbered items. |
+
+The orchestrator (the session you are in) spawns them and passes file paths, not summaries. A
+critic that scores everything top marks has not looked: ask for the weakest image and why.
+
+## Rules that hold in every stage
+
+1. **Every number traces to `spec.json`.** If a value is not there, the builder asks stage 2 to add
+   it (with a source or `assumed`); it does not invent one in a script. A dimension check compares
+   against the spec value, never against a number the builder derived.
+2. **One unit.** `realism.project.json` says metres per unit; code uses `units.m()`. Never type a
+   conversion factor.
+3. **Images** shown to any model are labelled `Image k: <shot id>, <render|reference|engine capture>,
+   <provenance id>` and have a long edge of at most 2576 px (1568 on a standard-vision tier). No
+   image below 200 px wide. Check with `rk check images` (to build).
+4. **At most 3 changes per round, at most 3 rounds per stage.** After round 3 without a pass, stop,
+   write `progress.md`, and hand the reviews to the owner.
+5. **Edit, do not regenerate.** Modify the existing script or recipe. Never silence an error by
+   deleting the failing line: read the traceback, search the Blender API docs, fix the cause.
+6. **Machine checks first, vision second.** A stage cannot pass on a picture while a number fails.
+7. **Look at your own output.** A `RESULT` line is not a look. Open the images.
+8. **Provenance before use.** No third-party file enters `refs/` or a bake without a
+   `provenance.json` row. Commercial games' media is reference only, never committed, never given
+   to image-to-3D (`docs/licences.md`).
+9. **No uploads, publishes or paid generation without the owner's explicit yes** for that batch.
+10. **Writes go headless.** Under an MCP bridge into a live Blender, do bakes, renders, FBX and
+    saves with `bin/rk` or `blender -b` (the kit refuses them in a GUI session).
+11. **The do-not list** (`prompts/do-not.md`) is pasted into every builder and critic prompt as
+    `{do_not}`. When a critic finds a new kind of fault, append it there in the same commit.
+
+## Gate function table
+
+Machine checks name a kit function or CLI. Status as of kit 0.1.0.
+
+| Check | Runs with | Status |
+|---|---|---|
+| Schema validity | `rk validate <schema> <file>` | to build |
+| Size vs spec | `realism_kit.measure.compare(objs, expected_m)` | exists |
+| Triangle / n-gon counts, bounds | `geometry.report`, `geometry.tri_budget`, `geometry.ngon_count` | exists |
+| Manifold, normals outward, applied scale, floating parts, naming | `rk check mesh <obj>` | to build |
+| Material builds and compiles | `materials.build(...)`, `rk describe <builder>` | exists |
+| Recipe compiles to a registered builder | `rk compile-recipe recipe.md` | to build |
+| Element sample (flat + corner, 3 distances, manifest) | `rk sample` / `sample.sample` | exists |
+| Eight-view render set | `rk views <obj>` | to build |
+| Albedo and roughness vs spec | `rk check maps <dir> spec.json` | to build |
+| Tile seam error | `bake.seam_error(path)`, `bake.tile_preview` | exists |
+| Light colour / lumens vs spec | `render.kelvin_to_rgb`, `rk check lights` | partly exists |
+| Bake | `rk bake`, `bake.bake`, `bake.bake_object` | exists |
+| FBX export with unit scale | `export.export_fbx` | exists |
+| Export round trip | `rk check roundtrip <fbx> spec.json` | to build |
+| Image size and labels | `rk check images <dir>` | to build |
+| Provenance complete | `rk check provenance {element}` | to build |
+| Check runner writing `checks.json` | `rk check all {element}` | to build |
+
+Until a check is built, the builder does it by hand in a throw-away script under
+`{dir}/scratch/`, records the result in `checks.json` with `"method": "manual"`, and files the
+missing check in the kit's `CHANGELOG.md` "to build" list.
+
+## Reading a stage file
+
+Each file has: Purpose, Inputs, Prompt(s), Outputs, Gate (machine, then vision), On failure.
+Placeholders in `{braces}` are filled by the orchestrator. `{do_not}` is `prompts/do-not.md`.
