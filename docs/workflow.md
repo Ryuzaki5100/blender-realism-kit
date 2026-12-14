@@ -25,7 +25,7 @@ state files are described by `../schemas/`; the agent skill that drives it is
 ```
 
 Gate at each stage: machine checks first (a kit function or CLI; `../prompts/00-conventions.md` lists
-which exist and which are still to build), then vision checks. State lives in files under
+the gate table), then vision checks. State lives in files under
 `~/blender-realism-kit/projects/<project-name>/elements/<element-id>/` (committed; bulky intermediates in its git-ignored `work/`); git is the checkpoint log. Builder, critic and verifier are
 separate agents with separate context.
 
@@ -114,8 +114,6 @@ An element type (a ceiling tile, a door, a light fixture) is mostly data:
 
 Nothing in the core changes: the loop, prompts and schemas are the same for every element.
 
-## Open items ("to build")
+## Checks
 
-The checks `rk validate`, `rk check mesh|maps|lights|images|provenance|roundtrip|literals|all`,
-`rk compile-recipe`, `rk views` do not exist yet; stage files say where each is used and how to do it
-by hand meanwhile. See the table in `../prompts/00-conventions.md`.
+Since 0.2.0 the gates run as `rk validate`, `rk check mesh|maps|lights|images|provenance|roundtrip|literals|schemas|all`, `rk compile-recipe` and `rk views` (each has `--help`). Known limits: the normal-convention check needs a height map, and colour vs non-colour maps are judged by content. See the gate table in `../prompts/00-conventions.md`.

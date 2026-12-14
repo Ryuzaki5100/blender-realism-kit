@@ -1,118 +1,314 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://blender-realism-kit.local/schemas/spec.schema.json",
-  "title": "Element real-world spec (stage 2)",
-  "description": "Every value carries its source, read level and unit, or is null with a reason. SI units (metres, kelvin, lumens); albedo is linear RGB.",
-  "type": "object",
-  "required": ["schemaVersion", "element", "kind", "product", "dimensions", "albedo", "roughness"],
-  "additionalProperties": false,
-  "properties": {
-    "schemaVersion": {"const": 1},
-    "element": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-    "kind": {"enum": ["surface", "structure", "junction", "opening", "fixture", "prop"]},
-    "product": {"type": "string", "minLength": 3, "description": "What it is, as a supplier would order it."},
-    "construction": {"type": "string"},
-    "dimensions": {
-      "type": "object",
-      "minProperties": 1,
-      "description": "Every size that shows, in metres (unit field must be m).",
-      "additionalProperties": {"$ref": "#/$defs/sourced"}
-    },
-    "albedo": {"$ref": "#/$defs/sourced", "description": "Linear RGB [r,g,b] or a range [[r,g,b],[r,g,b]]."},
-    "roughness": {"$ref": "#/$defs/sourced", "description": "A [min, max] range or a number, 0..1."},
-    "metalness": {"$ref": "#/$defs/sourced"},
-    "ior": {"$ref": "#/$defs/sourced"},
-    "light": {
-      "type": "object",
-      "description": "For an emitting element or the setting's fixtures.",
-      "additionalProperties": false,
-      "properties": {
-        "kelvin": {"$ref": "#/$defs/sourced"},
-        "lumens": {"$ref": "#/$defs/sourced"},
-        "emitterSizeM": {"$ref": "#/$defs/sourced"},
-        "cri": {"$ref": "#/$defs/sourced"}
-      }
-    },
-    "modulePitch": {
-      "type": "object",
-      "description": "Repeat sizes the eye reads: tile, grid, seam, pattern repeat.",
-      "additionalProperties": {"$ref": "#/$defs/sourced"}
-    },
-    "budget": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "maxTris": {"$ref": "#/$defs/sourced"},
-        "textureSize": {"$ref": "#/$defs/sourced"}
-      }
-    },
-    "wear": {
-      "type": "array",
-      "description": "Wear as cause, effect and place. A mark with no cause is not wear.",
-      "items": {
-        "type": "object",
-        "required": ["cause", "effect", "locations", "readLevel"],
-        "additionalProperties": false,
-        "properties": {
-          "cause": {"type": "string", "minLength": 3},
-          "effect": {"type": "string", "minLength": 3},
-          "locations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-          "source": {"type": ["string", "null"]},
-          "readLevel": {"$ref": "#/$defs/readLevel"}
-        }
-      }
-    },
-    "commonMistakes": {"type": "array", "items": {"type": "string"}},
-    "references": {
-      "type": "array",
-      "description": "Provenance ids (provenance.json) of the images the spec was read from.",
-      "items": {"type": "string"}
-    }
-  },
-  "$defs": {
-    "readLevel": {"enum": ["measured", "datasheet", "summary", "assumed"]},
-    "sourced": {
-      "type": "object",
-      "required": ["value", "readLevel"],
-      "additionalProperties": false,
-      "properties": {
-        "value": {"type": ["number", "string", "array", "null"]},
-        "unit": {"type": "string"},
-        "source": {"type": ["string", "null"], "description": "URL, or a citation when the URL was not captured (summary or assumed only)."},
-        "readLevel": {"$ref": "#/$defs/readLevel"},
-        "nullReason": {"type": "string", "minLength": 3},
-        "note": {"type": "string"}
-      },
-      "allOf": [
-        {
-          "if": {"properties": {"value": {"type": "null"}}},
-          "then": {"required": ["nullReason"]}
-        },
-        {
-          "if": {
-            "properties": {"readLevel": {"enum": ["measured", "datasheet"]}, "value": {"not": {"type": "null"}}},
-            "required": ["readLevel"]
-          },
-          "then": {
-            "required": ["source"],
-            "properties": {"source": {"type": "string", "pattern": "^https?://"}}
-          }
-        },
-        {
-          "if": {
-            "properties": {"readLevel": {"const": "summary"}, "value": {"not": {"type": "null"}}},
-            "required": ["readLevel"]
-          },
-          "then": {"required": ["source"], "properties": {"source": {"type": "string", "minLength": 3}}}
-        },
-        {
-          "if": {
-            "properties": {"readLevel": {"const": "assumed"}, "value": {"not": {"type": "null"}}},
-            "required": ["readLevel"]
-          },
-          "then": {"required": ["note"]}
-        }
-      ]
-    }
-  }
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://blender-realism-kit.local/schemas/spec.schema.json",
+	"title": "Element real-world spec (stage 2)",
+	"description": "Every value carries its source, read level and unit, or is null with a reason. SI units (metres, kelvin, lumens); albedo is linear RGB.",
+	"type": "object",
+	"required": [
+		"schemaVersion",
+		"element",
+		"kind",
+		"product",
+		"dimensions",
+		"albedo",
+		"roughness"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"schemaVersion": {
+			"const": 1
+		},
+		"element": {
+			"type": "string",
+			"pattern": "^[a-z0-9_]+$"
+		},
+		"kind": {
+			"enum": [
+				"surface",
+				"structure",
+				"junction",
+				"opening",
+				"fixture",
+				"prop"
+			]
+		},
+		"product": {
+			"type": "string",
+			"minLength": 3,
+			"description": "What it is, as a supplier would order it."
+		},
+		"construction": {
+			"type": "string"
+		},
+		"dimensions": {
+			"type": "object",
+			"minProperties": 1,
+			"description": "Every size that shows, in metres (unit field must be m).",
+			"additionalProperties": {
+				"$ref": "#/$defs/sourced"
+			}
+		},
+		"albedo": {
+			"$ref": "#/$defs/sourced",
+			"description": "Linear RGB [r,g,b] or a range [[r,g,b],[r,g,b]]."
+		},
+		"roughness": {
+			"$ref": "#/$defs/sourced",
+			"description": "A [min, max] range or a number, 0..1."
+		},
+		"metalness": {
+			"$ref": "#/$defs/sourced"
+		},
+		"ior": {
+			"$ref": "#/$defs/sourced"
+		},
+		"light": {
+			"type": "object",
+			"description": "For an emitting element or the setting's fixtures.",
+			"additionalProperties": false,
+			"properties": {
+				"kelvin": {
+					"$ref": "#/$defs/sourced"
+				},
+				"lumens": {
+					"$ref": "#/$defs/sourced"
+				},
+				"emitterSizeM": {
+					"$ref": "#/$defs/sourced"
+				},
+				"cri": {
+					"$ref": "#/$defs/sourced"
+				}
+			}
+		},
+		"modulePitch": {
+			"type": "object",
+			"description": "Repeat sizes the eye reads: tile, grid, seam, pattern repeat.",
+			"additionalProperties": {
+				"$ref": "#/$defs/sourced"
+			}
+		},
+		"budget": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"maxTris": {
+					"$ref": "#/$defs/sourced"
+				},
+				"textureSize": {
+					"$ref": "#/$defs/sourced"
+				}
+			}
+		},
+		"wear": {
+			"type": "array",
+			"description": "Wear as cause, effect and place. A mark with no cause is not wear.",
+			"items": {
+				"type": "object",
+				"required": [
+					"cause",
+					"effect",
+					"locations",
+					"readLevel"
+				],
+				"additionalProperties": false,
+				"properties": {
+					"cause": {
+						"type": "string",
+						"minLength": 3
+					},
+					"effect": {
+						"type": "string",
+						"minLength": 3
+					},
+					"locations": {
+						"type": "array",
+						"minItems": 1,
+						"items": {
+							"type": "string"
+						}
+					},
+					"source": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"readLevel": {
+						"$ref": "#/$defs/readLevel"
+					}
+				}
+			}
+		},
+		"commonMistakes": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"references": {
+			"type": "array",
+			"description": "Provenance ids (provenance.json) of the images the spec was read from.",
+			"items": {
+				"type": "string"
+			}
+		},
+		"sheen": {
+			"$ref": "#/$defs/sourced",
+			"description": "Principled sheen weight (0-1) of the surface, e.g. grazing-angle fibre sheen."
+		},
+		"appearance": {
+			"type": "object",
+			"minProperties": 1,
+			"description": "Appearance values that are not sizes in metres: variation contrasts, darkening factors, directions in degrees, amplitudes. Sizes belong in `dimensions`.",
+			"additionalProperties": {
+				"$ref": "#/$defs/sourced"
+			}
+		}
+	},
+	"$defs": {
+		"readLevel": {
+			"enum": [
+				"measured",
+				"datasheet",
+				"summary",
+				"assumed"
+			]
+		},
+		"sourced": {
+			"type": "object",
+			"required": [
+				"value",
+				"readLevel"
+			],
+			"additionalProperties": false,
+			"properties": {
+				"value": {
+					"type": [
+						"number",
+						"string",
+						"array",
+						"null"
+					]
+				},
+				"unit": {
+					"type": "string"
+				},
+				"source": {
+					"type": [
+						"string",
+						"null"
+					],
+					"description": "URL, or a citation when the URL was not captured (summary or assumed only)."
+				},
+				"readLevel": {
+					"$ref": "#/$defs/readLevel"
+				},
+				"nullReason": {
+					"type": "string",
+					"minLength": 3
+				},
+				"note": {
+					"type": "string"
+				}
+			},
+			"allOf": [
+				{
+					"if": {
+						"properties": {
+							"value": {
+								"type": "null"
+							}
+						}
+					},
+					"then": {
+						"required": [
+							"nullReason"
+						]
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"readLevel": {
+								"enum": [
+									"measured",
+									"datasheet"
+								]
+							},
+							"value": {
+								"not": {
+									"type": "null"
+								}
+							}
+						},
+						"required": [
+							"readLevel"
+						]
+					},
+					"then": {
+						"required": [
+							"source"
+						],
+						"properties": {
+							"source": {
+								"type": "string",
+								"pattern": "^https?://"
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"readLevel": {
+								"const": "summary"
+							},
+							"value": {
+								"not": {
+									"type": "null"
+								}
+							}
+						},
+						"required": [
+							"readLevel"
+						]
+					},
+					"then": {
+						"required": [
+							"source"
+						],
+						"properties": {
+							"source": {
+								"type": "string",
+								"minLength": 3
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": {
+							"readLevel": {
+								"const": "assumed"
+							},
+							"value": {
+								"not": {
+									"type": "null"
+								}
+							}
+						},
+						"required": [
+							"readLevel"
+						]
+					},
+					"then": {
+						"required": [
+							"note"
+						]
+					}
+				}
+			]
+		}
+	}
 }

@@ -15,4 +15,4 @@ values need an http(s) source; `assumed` values need a note; a `commercial_game_
 entry can only be `reference` and never committed; a review fix hint is not code.
 
 Validate with any JSON Schema 2020-12 validator, for example `python3 -m jsonschema` or Ajv 2020.
-`rk validate <schema> <file>` is to build. `examples/` has a carpet example of each.
+`rk validate <file> [--schema NAME]` checks a file (built in 0.2.0). `examples/` has a carpet example of each.
