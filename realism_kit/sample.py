@@ -6,7 +6,12 @@
 For a material (builder name, spec dict or bpy Material) it builds
 
 * a flat square sample, ``size_m`` on a side (default 2.7 m), lying on the ground, and
-* optionally a floor-wall corner sample (two squares meeting at an edge),
+* optionally a floor-wall corner sample: the sampled material on the floor meeting a **neighbour**
+  surface on the wall. The wall is a neutral matte grey (``WALL_ALBEDO``, linear 0.5, roughness 0.9,
+  the same grey as the object-sample ground) unless ``wall=`` names another builder, spec or
+  material, so the junction shows how the sampled surface meets something else (never the sampled
+  material on both sides). The camera aims at the floor-wall junction, so the junction is in shot at
+  every distance; the manifest records where it falls in each frame (``junction_uv``).
 
 lights them with one neutral studio key light plus a flat world fill, and renders each from three
 camera distances (defaults 6.75 m, 2.25 m, 0.675 m: far, mid, near; at 0.225 m per unit that is 30,
@@ -44,6 +49,8 @@ KEY_OFFSET_M = (1.0, 1.4, 2.6)  # from the sample centre: left, toward the camer
 FILL_COLOUR = (0.8, 0.8, 0.8)
 FILL_STRENGTH = 0.25
 GROUND_ALBEDO = (0.5, 0.5, 0.5)
+WALL_ALBEDO = (0.5, 0.5, 0.5)  # neutral wall of the corner sample (linear RGB)
+WALL_ROUGHNESS = 0.9
 
 
 def _spec(subject):
@@ -93,6 +100,21 @@ def _ground_material():
     node.inputs["Base Color"].default_value = (*GROUND_ALBEDO, 1.0)
     node.inputs["Roughness"].default_value = 0.9
     return mat
+
+
+def _wall_material(wall, name):
+    """``(material, info)`` of the corner sample's wall: neutral grey for ``None``; else a builder
+    name or spec dict (built like the floor), or a bpy Material."""
+    if wall is None:
+        mat = bpy.data.materials.new("sample_wall")
+        mat.use_nodes = True
+        node = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        node.inputs["Base Color"].default_value = (*WALL_ALBEDO, 1.0)
+        node.inputs["Roughness"].default_value = WALL_ROUGHNESS
+        return mat, {"neutral": True, "albedo": list(WALL_ALBEDO), "roughness": WALL_ROUGHNESS}
+    if isinstance(wall, bpy.types.Material):
+        return wall, {"material": wall.name}
+    return _build_material(_spec(wall), name + "_wall")
 
 
 def _slug(value):
@@ -153,8 +175,9 @@ def sample(
 
     ``subject``: builder name or alias, spec dict (``builder``, ``params``, ``palette``, ``wear``,
     ``tile_size_m``), a bpy Material, a bpy Object or a list of Objects. ``params`` / ``palette`` /
-    ``wear`` / ``tile_size_m`` are shortcuts for a builder name. ``wall``: a spec for the wall of the
-    corner sample (default: the same material as the floor). ``look``: optional named look from
+    ``wear`` / ``tile_size_m`` are shortcuts for a builder name. ``wall``: the neighbour surface on the wall of
+    the corner sample: a builder name, a spec dict or a bpy Material (default: a neutral matte grey,
+    ``WALL_ALBEDO``; never the sampled material). ``look``: optional named look from
     ``realism_kit.looks``. Headless only. Replaces the current scene."""
     contract.require_background("sample.sample")
     os.makedirs(out_dir, exist_ok=True)
@@ -230,15 +253,14 @@ def sample(
         views.append(("flat", Vector((0.0, 0.0, 0.0)), Vector((0.0, -1.0, 0.0)), elevation_deg))
         manifest["subject"] = info
         if corner:
-            wall_mat = mat
-            if wall is not None:
-                wall_mat, winfo = _build_material(_spec(wall), name + "_wall")
-                manifest["wall"] = winfo
+            wall_mat, winfo = _wall_material(wall, name)
+            manifest["wall"] = winfo
             # a second floor + wall pair, shifted aside so the flat sample stays clean
             ox = size * 2.0
             _quad("corner_floor", [(ox - h, -h, 0), (ox + h, -h, 0), (ox + h, h, 0), (ox - h, h, 0)], mat)
             _quad("corner_wall", [(ox - h, h, 0), (ox + h, h, 0), (ox + h, h, size), (ox - h, h, size)], wall_mat)
-            views.append(("corner", Vector((ox, h * 0.55, size * 0.2)), Vector((0.0, -1.0, 0.0)), 30.0))
+            junction = Vector((ox, h, 0.0))  # middle of the floor-wall line
+            views.append(("corner", junction, Vector((0.0, -1.0, 0.0)), 30.0))
 
     # ---- lights, render settings -------------------------------------------------------------
     first_centre = views[0][1]
@@ -266,15 +288,20 @@ def sample(
             cam = render.add_camera("cam_%s_%s" % (view, _slug(dist_m)), pos, aim, fov_deg)
             fname = "%s_%s_%sm.png" % (name, view, _slug(dist_m))
             render.render_still(cam, os.path.join(out_dir, fname))
-            manifest["files"].append(
-                {
-                    "view": view,
-                    "distance_m": dist_m,
-                    "distance_units": round(d, 4),
-                    "camera_position_m": [round(units.to_metres(c), 4) for c in pos],
-                    "path": fname,
-                }
-            )
+            row = {
+                "view": view,
+                "distance_m": dist_m,
+                "distance_units": round(d, 4),
+                "camera_position_m": [round(units.to_metres(c), 4) for c in pos],
+                "path": fname,
+            }
+            if view == "corner":
+                from bpy_extras.object_utils import world_to_camera_view
+
+                bpy.context.view_layer.update()
+                uv = world_to_camera_view(scene, cam, aim)
+                row["junction_uv"] = [round(uv.x, 4), round(uv.y, 4)]  # 0..1 inside the frame
+            manifest["files"].append(row)
 
     manifest["distances_m"] = list(distances_m)
     manifest["out_dir"] = out_dir

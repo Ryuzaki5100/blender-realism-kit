@@ -61,6 +61,8 @@ def _parser():
     s.add_argument("--res", type=int, default=512)
     s.add_argument("--samples", type=int, default=64)
     s.add_argument("--no-corner", action="store_true")
+    s.add_argument("--wall", default=None, metavar="BUILDER", help="neighbour surface on the corner sample's wall (default: neutral grey)")
+    s.add_argument("--wall-param", action="append", default=[], metavar="K=V", help="parameters of the --wall builder")
     s.add_argument("--look", default=None)
     s.add_argument("--distances-m", default=None, help="comma-separated, default 6.75,2.25,0.675")
     b = sub.add_parser("bake")
@@ -134,6 +136,10 @@ def cmd_sample(args):
     if args.distances_m:
         kwargs["distances_m"] = tuple(float(x) for x in args.distances_m.split(","))
     spec = _spec(args)
+    if args.wall:
+        kwargs["wall"] = {"builder": args.wall, "params": _kv(args.wall_param)}
+    elif args.wall_param:
+        raise SystemExit("--wall-param needs --wall BUILDER")
     manifest = sample.sample(
         spec,
         args.out,
