@@ -108,7 +108,7 @@ def describe():
             "crestLift": "brightens crests, 0 = lum map as baked",
             "cavityDarkening": "darkens occluded pixels further, 0 = lum map as baked",
             "loopTone": "per-loop luminance variation (+-), from mask B",
-            "backing": "colour of the primary backing seen in cavities (hex or linear triple)",
+            "backing": "colour of the primary backing seen in cavities (hex or linear triple), shaded by its own occlusion",
             "targetY": "optional linear luminance the whole map is scaled to (None = as computed)",
         },
     }
@@ -122,7 +122,7 @@ DEFAULT_PALETTE = {
     "crestLift": 0.2,
     "cavityDarkening": 0.2,
     "loopTone": 0.08,
-    "backing": "#1A1810",
+    "backing": [0.04, 0.035, 0.02],
     "targetY": None,
 }
 
@@ -136,21 +136,27 @@ def _pointer(doc, ptr):
 
 
 def _pick(value, how):
+    """One number or colour out of a spec value. A value is a number, a ``[lo, hi]`` range, or a range
+    of colours ``[[r, g, b], [r, g, b]]``. ``how``: value | mid | lo | hi | luma (luminance of the
+    middle colour)."""
     if isinstance(value, dict) and "value" in value:
         value = value["value"]
     if isinstance(value, list) and value and isinstance(value[0], list):
-        return value  # a colour range etc: leave it to the caller
+        lo, hi = value[0], value[-1]
+        mid = [0.5 * (a + b) for a, b in zip(lo, hi)]
+        if how == "luma":
+            return 0.2126 * mid[0] + 0.7152 * mid[1] + 0.0722 * mid[2]
+        return {"value": value, "mid": mid, "lo": lo, "hi": hi}[how]
     if isinstance(value, list):
         return {"value": value, "mid": 0.5 * (value[0] + value[-1]), "lo": value[0], "hi": value[-1]}[how]
     return value
 
 
-def resolve(recipe, base_dir=".", spec=None):
-    """Return ``recipe`` with every ``{"$spec": ptr, "pick": ..}`` replaced by the spec value, and
-    ``resolved`` listing what was read (for the manifest). Missing keys fall back to DEFAULT_RECIPE."""
-    spec_file = recipe.get("specFile")
-    if spec is None and spec_file:
-        with open(os.path.join(base_dir, spec_file)) as fh:
+def resolve_refs(doc, base_dir=".", spec=None):
+    """``(doc with every {"$spec": ptr, "pick": ..} replaced, list of what was read)``. The spec is
+    ``spec`` or the file named by ``doc["specFile"]`` (relative to ``base_dir``)."""
+    if spec is None and isinstance(doc, dict) and doc.get("specFile"):
+        with open(os.path.join(base_dir, doc["specFile"])) as fh:
             spec = json.load(fh)
     used = []
 
@@ -158,18 +164,25 @@ def resolve(recipe, base_dir=".", spec=None):
         if isinstance(node, dict):
             if "$spec" in node:
                 if spec is None:
-                    raise ValueError("recipe uses $spec but has no specFile")
+                    raise ValueError("uses $spec but has no specFile")
                 value = _pick(_pointer(spec, node["$spec"]), node.get("pick", "value"))
                 if value is None:
                     raise ValueError("spec value %s is null" % node["$spec"])
                 used.append({"pointer": node["$spec"], "pick": node.get("pick", "value"), "value": value})
                 return value
-            return {k: walk(v) for k, v in node.items() if k != "note"}
+            return {k: walk(v) for k, v in node.items() if k not in ("note", "notes")}
         if isinstance(node, list):
             return [walk(v) for v in node]
         return node
 
-    out = _merge(DEFAULT_RECIPE, walk(recipe))
+    return walk(doc), used
+
+
+def resolve(recipe, base_dir=".", spec=None):
+    """Return ``recipe`` with every ``{"$spec": ptr, "pick": ..}`` replaced by the spec value, and
+    ``resolved`` listing what was read (for the manifest). Missing keys fall back to DEFAULT_RECIPE."""
+    walked, used = resolve_refs(recipe, base_dir, spec)
+    out = _merge(DEFAULT_RECIPE, walked)
     out["resolved"] = used
     return out
 
@@ -476,7 +489,7 @@ def luma(a):
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
-def colour_map(mask, ao, lum, palette):
+def colour_map(mask, ao, lum, palette, backing_tone=0.05):
     """Linear colour (h, w, 3) from the structure maps and a palette dict. Pure image maths."""
     pal = dict(DEFAULT_PALETTE, **palette)
     A, B, back = parse_colour(pal["a"]), parse_colour(pal["b"]), parse_colour(pal["backing"])
@@ -486,8 +499,9 @@ def colour_map(mask, ao, lum, palette):
     tone = 1.0 + float(pal["loopTone"]) * (mask[..., 2] - 0.5) * 2.0
     adj = (1.0 + float(pal["crestLift"]) * (mask[..., 1] - 0.5) * 2.0) * (1.0 - float(pal["cavityDarkening"]) * (1.0 - ao))
     # yarn colour carries the structure shading; the backing shows where the yarn is absent
-    is_yarn = np.clip((lum - float(DEFAULT_RECIPE["lum"]["backing"])) / 0.15, 0.0, 1.0)[..., None]
-    col = yarn * (tone * adj * lum)[..., None] * is_yarn + back * lum[..., None] * (1 - is_yarn)
+    is_yarn = np.clip((lum - backing_tone) / 0.15, 0.0, 1.0)[..., None]
+    back_shade = np.clip(lum / max(backing_tone, 1e-6), 0.0, 1.0)  # the backing's own occlusion, 0..1
+    col = yarn * (tone * adj * lum)[..., None] * is_yarn + back * back_shade[..., None] * (1 - is_yarn)
     col = np.maximum(col, 0.0)
     if pal.get("targetY"):
         col *= float(pal["targetY"]) / max(float(luma(col).mean()), 1e-9)
@@ -524,10 +538,13 @@ def colorize(out_dir, palette, overrides=None, stem=None):
     """Colour the structure maps in ``out_dir`` with ``palette`` (a dict, or a path to a JSON file) and
     write ``<stem>_color.png`` plus ``colour.json``. Structure maps are only read, never written.
     Returns the colour record (palette, mean linear colour, hash). numpy only, seconds."""
+    base = "."
     if isinstance(palette, str):
+        base = os.path.dirname(os.path.abspath(palette))
         with open(palette) as fh:
             palette = json.load(fh)
-    pal = dict(DEFAULT_PALETTE, **palette)
+    palette, used = resolve_refs(palette, base)
+    pal = dict(DEFAULT_PALETTE, **{k: v for k, v in palette.items() if k != "specFile"})
     pal.update(overrides or {})
     man = load_manifest(out_dir)
     if stem:
@@ -535,11 +552,12 @@ def colorize(out_dir, palette, overrides=None, stem=None):
     mask = _load_map(out_dir, man, "mask")
     ao = _load_map(out_dir, man, "ao")[..., 0]
     lum = _load_map(out_dir, man, "lum")[..., 0]
-    lin = colour_map(mask, ao, lum, pal)
+    lin = colour_map(mask, ao, lum, pal, float(man.get("recipe", {}).get("lum", {}).get("backing", 0.05)))
     path = _path(out_dir, _stem(man), "color")
     digest = pngio.write_png(path, linear_to_srgb(lin), bits=8)
     rec = {
         "palette": {k: pal[k] for k in sorted(pal)},
+        "resolved": used,
         "file": os.path.basename(path),
         "sha256": digest,
         "meanLinear": [round(float(v), 5) for v in lin.mean(axis=(0, 1))],

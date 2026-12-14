@@ -452,6 +452,13 @@
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
       "note": "Baked luminance of the primary backing seen in cavities, relative to yarn at 1.0 (owner_loop_olive has near-black cavities, not pure black)."
+    },
+    "loopAlongRowJitter": {
+      "value": 0.2,
+      "unit": "1",
+      "source": "owner_loop_olive (visual)",
+      "readLevel": "assumed",
+      "note": "Per-loop random shift along the row as a fraction of the stitch pitch (sigma), on top of the per-row stagger (/appearance/loopPositionJitter): loops are not evenly spaced in owner_loop_olive."
     }
   },
   "modulePitch": {

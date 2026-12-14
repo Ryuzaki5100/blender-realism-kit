@@ -193,6 +193,7 @@ def _parser():
     v.add_argument("--maps", default=None, metavar="DIR", help="material: use a microsurface map folder instead of a builder")
     v.add_argument("--preview", action="store_true", help="material: also render the preview set (swatch + sphere, eye-height tiled floor)")
     v.add_argument("--preview-res", type=int, default=1024)
+    v.add_argument("--subdir", default=None, help="write to work/renders/<subdir>/ (own index.json) instead of work/renders/")
 
     r = sub.add_parser(
         "compile-recipe",
@@ -269,7 +270,7 @@ def cmd_views(args):
 
     el = checks.Element(args.dir)
     _spec_level(el)
-    renders = os.path.join(el.work, "renders")
+    renders = os.path.join(el.work, "renders", *([args.subdir] if args.subdir else []))
     if args.target == "object":
         objs, source = cs.load_objects(el, args.blend, args.script)
         if not objs:

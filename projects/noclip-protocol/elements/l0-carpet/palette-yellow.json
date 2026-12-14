@@ -1,0 +1,29 @@
+{
+  "specFile": "spec.json",
+  "name": "yellow heather (owner decision 2026-12-14)",
+  "a": {
+    "$spec": "/appearance/heatherColourA/value",
+    "pick": "mid"
+  },
+  "b": {
+    "$spec": "/appearance/heatherColourB/value",
+    "pick": "mid"
+  },
+  "mix": {
+    "$spec": "/appearance/heatherMix/value",
+    "pick": "mid"
+  },
+  "crestLift": 0.2,
+  "cavityDarkening": 0.2,
+  "loopTone": 0.08,
+  "backing": [
+    0.04,
+    0.035,
+    0.02
+  ],
+  "targetY": {
+    "$spec": "/albedo/value",
+    "pick": "luma"
+  },
+  "note": "a, b, mix, targetY come from the spec; crestLift, cavityDarkening, loopTone and backing are look parameters of the colour step (tunable in seconds); backing is the dark primary backing seen in cavities."
+}

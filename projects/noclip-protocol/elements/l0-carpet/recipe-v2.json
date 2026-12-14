@@ -1,0 +1,96 @@
+{
+  "specFile": "spec.json",
+  "kind": "loop_pile",
+  "seed": 2026,
+  "note": "recipe-v2 for the microsurface method. rows and stitches are the patch layout (W = rows x rowPitch = 0.32512 m; stitch pitch = W / stitches = 2.709 mm, inside /dimensions/stitchPitch). Every other number is a spec pointer.",
+  "rows": 128,
+  "stitches": 120,
+  "rowPitchM": {
+    "$spec": "/dimensions/rowPitch/value"
+  },
+  "pileHeightM": {
+    "$spec": "/dimensions/pileHeight/value"
+  },
+  "heightJitter": {
+    "$spec": "/appearance/loopHeightJitter/value"
+  },
+  "yarn": {
+    "diameterM": {
+      "$spec": "/dimensions/yarnDiameter/value",
+      "pick": "mid"
+    },
+    "plies": {
+      "$spec": "/appearance/yarnPlies/value"
+    },
+    "twistTurnsPerM": {
+      "$spec": "/appearance/yarnTwistTurnsPerM/value"
+    },
+    "fibreRadiusM": {
+      "$spec": "/dimensions/fibreHairRadius/value"
+    }
+  },
+  "loop": {
+    "lengthFactor": {
+      "$spec": "/appearance/loopLengthFactor/value"
+    },
+    "lean": {
+      "$spec": "/appearance/loopLean/value"
+    },
+    "bow": {
+      "$spec": "/appearance/loopBow/value"
+    },
+    "rotationDeg": {
+      "$spec": "/appearance/loopRotationDeg/value"
+    },
+    "shape": {
+      "$spec": "/appearance/loopApexShape/value"
+    },
+    "rowWander": {
+      "$spec": "/appearance/rowWander/value"
+    },
+    "stitchStagger": {
+      "$spec": "/appearance/loopPositionJitter/value",
+      "pick": "hi"
+    },
+    "positionJitter": {
+      "$spec": "/appearance/loopAlongRowJitter/value"
+    },
+    "rowJitter": {
+      "$spec": "/appearance/rowJitter/value"
+    },
+    "embedM": {
+      "$spec": "/dimensions/legEmbedDepth/value"
+    }
+  },
+  "fuzz": {
+    "perLoop": {
+      "$spec": "/appearance/fuzzPerLoop/value"
+    },
+    "lengthM": {
+      "$spec": "/dimensions/fibreHairLength/value"
+    },
+    "radiusM": {
+      "$spec": "/dimensions/fibreHairRadius/value"
+    }
+  },
+  "ao": {
+    "distanceM": {
+      "$spec": "/dimensions/pileHeight/value",
+      "pick": "lo"
+    }
+  },
+  "roughness": {
+    "base": {
+      "$spec": "/roughness/value",
+      "pick": "lo"
+    },
+    "cavityGain": {
+      "$spec": "/appearance/roughnessCavityGain/value"
+    }
+  },
+  "lum": {
+    "backing": {
+      "$spec": "/appearance/backingTone/value"
+    }
+  }
+}
