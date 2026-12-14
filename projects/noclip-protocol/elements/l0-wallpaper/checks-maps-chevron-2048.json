@@ -1,0 +1,214 @@
+{
+  "element": "l0_wallpaper",
+  "kit": {
+    "commit": "e38f7519ad6af2245c21e4e6efd263d1773667f3",
+    "version": "0.3.0"
+  },
+  "ok": true,
+  "results": [
+    {
+      "check": "maps",
+      "command": "rk check maps --dir projects/noclip-protocol/elements/l0-wallpaper",
+      "items": [
+        {
+          "message": "l0_wallpaper_chevron_color.png",
+          "name": "color map",
+          "status": "pass",
+          "value": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "message": "l0_wallpaper_chevron_normal.png",
+          "name": "normal map",
+          "status": "pass",
+          "value": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "message": "l0_wallpaper_chevron_rough.png",
+          "name": "rough map",
+          "status": "pass",
+          "value": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "message": "l0_wallpaper_chevron_metal.png",
+          "name": "metal map",
+          "status": "pass",
+          "value": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "message": "all maps 2048x2048",
+          "name": "same size",
+          "status": "pass"
+        },
+        {
+          "limit": 2048,
+          "message": "2048x2048, expected 2048",
+          "name": "expected size",
+          "status": "pass",
+          "value": 2048
+        },
+        {
+          "message": "profile maxTextureSize is unconfirmed (null)",
+          "name": "engine size ceiling",
+          "status": "warn"
+        },
+        {
+          "message": "2048x2048",
+          "name": "power of two",
+          "status": "pass"
+        },
+        {
+          "limit": 1900.0,
+          "message": "1932 px per metre of a 1.060 m tile",
+          "name": "texel density",
+          "status": "pass",
+          "value": 1932.1
+        },
+        {
+          "limit": [
+            [
+              0.5,
+              0.45,
+              0.3
+            ],
+            [
+              0.66,
+              0.6,
+              0.44
+            ]
+          ],
+          "message": "mean linear (0.620, 0.560, 0.397) vs spec [[0.5, 0.45, 0.3], [0.66, 0.6, 0.44]]",
+          "name": "albedo vs spec",
+          "status": "pass",
+          "value": [
+            0.6201,
+            0.5598,
+            0.3965
+          ]
+        },
+        {
+          "limit": [
+            0.01,
+            0.97
+          ],
+          "message": "linear luminance p1 0.438, p99 0.611",
+          "name": "albedo physical bounds",
+          "status": "pass"
+        },
+        {
+          "limit": 0.02,
+          "message": "channel difference 0.0000",
+          "name": "roughness is single-valued",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": [
+            0.55,
+            0.85
+          ],
+          "message": "mean 0.703 vs spec [0.55, 0.85] (+-0.05)",
+          "name": "roughness vs spec",
+          "status": "pass",
+          "value": 0.7032
+        },
+        {
+          "limit": 0.02,
+          "message": "channel difference 0.0000",
+          "name": "metalness is single-valued",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": [
+            0.0,
+            0.0
+          ],
+          "message": "mean 0.000 vs spec [0.0, 0.0] (+-0.05)",
+          "name": "metalness vs spec",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "message": "(0.500, 0.500, 0.999), flat is (0.5, 0.5, 1.0)",
+          "name": "normal mean",
+          "status": "pass",
+          "value": [
+            0.5001,
+            0.5,
+            0.999
+          ]
+        },
+        {
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "message": "mean vector length 1.000",
+          "name": "normal length",
+          "status": "pass",
+          "value": 1.0002
+        },
+        {
+          "message": "green channel is opengl, profile wants opengl",
+          "name": "normal convention",
+          "status": "pass"
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0029, neighbour 0.0019, ratio 1.50 (limit ratio 2.00 or seam 0.0040)",
+          "name": "colour tiles seamlessly (top/bottom wrap)",
+          "status": "pass",
+          "value": 1.497
+        },
+        {
+          "message": "seam 0.0490, neighbour 0.0027, ratio 18.14: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "name": "colour left/right wrap (designed seam)",
+          "status": "warn",
+          "value": 18.144
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0327, neighbour 0.0329, ratio 1.00 (limit ratio 2.00 or seam 0.0040)",
+          "name": "normal tiles seamlessly (top/bottom wrap)",
+          "status": "pass",
+          "value": 0.996
+        },
+        {
+          "message": "seam 0.0596, neighbour 0.0331, ratio 1.80: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "name": "normal left/right wrap (designed seam)",
+          "status": "warn",
+          "value": 1.803
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0092, neighbour 0.0089, ratio 1.04 (limit ratio 2.00 or seam 0.0040)",
+          "name": "roughness tiles seamlessly (top/bottom wrap)",
+          "status": "pass",
+          "value": 1.042
+        },
+        {
+          "message": "seam 0.0367, neighbour 0.0090, ratio 4.06: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "name": "roughness left/right wrap (designed seam)",
+          "status": "warn",
+          "value": 4.062
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "20 pass, 0 fail, 4 warn, 0 skip"
+    }
+  ],
+  "schemaVersion": 1
+}

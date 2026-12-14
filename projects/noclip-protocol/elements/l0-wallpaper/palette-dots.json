@@ -1,0 +1,48 @@
+{
+  "specFile": "spec.json",
+  "ground": {
+    "$spec": "/appearance/colourGround/value"
+  },
+  "stripe": {
+    "$spec": "/appearance/colourStripe/value"
+  },
+  "chevron": {
+    "$spec": "/appearance/colourDot/value"
+  },
+  "dash": {
+    "$spec": "/appearance/colourDash/value"
+  },
+  "stripeOpacity": {
+    "$spec": "/appearance/haloOpacity/value"
+  },
+  "chevronOpacity": {
+    "$spec": "/appearance/dotOpacity/value"
+  },
+  "dashOpacity": {
+    "$spec": "/appearance/dashOpacity/value"
+  },
+  "rollToneAmp": {
+    "$spec": "/appearance/rollToneAmp/value"
+  },
+  "yellowAmp": {
+    "$spec": "/appearance/yellowAmp/value"
+  },
+  "yellowBlue": {
+    "$spec": "/appearance/yellowBlue/value"
+  },
+  "grainAmp": {
+    "$spec": "/appearance/grainAmp/value"
+  },
+  "gapOpacity": {
+    "$spec": "/appearance/gapOpacity/value"
+  },
+  "shadowDark": {
+    "$spec": "/appearance/shadowDark/value"
+  },
+  "dirtDark": {
+    "$spec": "/appearance/dirtDark/value"
+  },
+  "paleEdgeOpacity": {
+    "$spec": "/appearance/paleEdgeOpacity/value"
+  }
+}

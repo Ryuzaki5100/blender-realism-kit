@@ -1,0 +1,196 @@
+{
+  "element": "l0_ceiling_tile",
+  "kit": {
+    "commit": "e38f7519ad6af2245c21e4e6efd263d1773667f3",
+    "version": "0.3.0"
+  },
+  "ok": true,
+  "results": [
+    {
+      "check": "maps",
+      "command": "rk check maps --dir projects/noclip-protocol/elements/l0-ceiling-tile",
+      "items": [
+        {
+          "message": "l0_ceiling_tile_color.png",
+          "name": "color map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "l0_ceiling_tile_normal.png",
+          "name": "normal map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "l0_ceiling_tile_rough.png",
+          "name": "rough map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "l0_ceiling_tile_metal.png",
+          "name": "metal map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "all maps 1024x1024",
+          "name": "same size",
+          "status": "pass"
+        },
+        {
+          "limit": 1024,
+          "message": "1024x1024, expected 1024",
+          "name": "expected size",
+          "status": "pass",
+          "value": 1024
+        },
+        {
+          "message": "profile maxTextureSize is unconfirmed (null)",
+          "name": "engine size ceiling",
+          "status": "warn"
+        },
+        {
+          "message": "1024x1024",
+          "name": "power of two",
+          "status": "pass"
+        },
+        {
+          "limit": 1600.0,
+          "message": "1680 px per metre of a 0.610 m tile",
+          "name": "texel density",
+          "status": "pass",
+          "value": 1679.8
+        },
+        {
+          "limit": [
+            [
+              0.58,
+              0.54,
+              0.42
+            ],
+            [
+              0.76,
+              0.72,
+              0.58
+            ]
+          ],
+          "message": "mean linear (0.672, 0.635, 0.507) vs spec [[0.58, 0.54, 0.42], [0.76, 0.72, 0.58]]",
+          "name": "albedo vs spec",
+          "status": "pass",
+          "value": [
+            0.672,
+            0.6354,
+            0.5067
+          ]
+        },
+        {
+          "limit": [
+            0.01,
+            0.97
+          ],
+          "message": "linear luminance p1 0.495, p99 0.790",
+          "name": "albedo physical bounds",
+          "status": "pass"
+        },
+        {
+          "limit": 0.02,
+          "message": "channel difference 0.0000",
+          "name": "roughness is single-valued",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": [
+            0.7,
+            0.95
+          ],
+          "message": "mean 0.862 vs spec [0.7, 0.95] (+-0.05)",
+          "name": "roughness vs spec",
+          "status": "pass",
+          "value": 0.8624
+        },
+        {
+          "limit": 0.02,
+          "message": "channel difference 0.0000",
+          "name": "metalness is single-valued",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": [
+            0.0,
+            0.0
+          ],
+          "message": "mean 0.000 vs spec [0.0, 0.0] (+-0.05)",
+          "name": "metalness vs spec",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "message": "(0.500, 0.500, 0.933), flat is (0.5, 0.5, 1.0)",
+          "name": "normal mean",
+          "status": "pass",
+          "value": [
+            0.5001,
+            0.5001,
+            0.9326
+          ]
+        },
+        {
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "message": "mean vector length 1.000",
+          "name": "normal length",
+          "status": "pass",
+          "value": 1.0001
+        },
+        {
+          "message": "green channel is opengl, profile wants opengl",
+          "name": "normal convention",
+          "status": "pass"
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0000, neighbour 0.0089, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
+          "name": "colour tiles seamlessly",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0000, neighbour 0.0973, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
+          "name": "normal tiles seamlessly",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0000, neighbour 0.0100, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
+          "name": "roughness tiles seamlessly",
+          "status": "pass",
+          "value": 0.0
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "20 pass, 0 fail, 1 warn, 0 skip"
+    }
+  ],
+  "schemaVersion": 1
+}

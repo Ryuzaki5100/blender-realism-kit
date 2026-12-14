@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_wallpaper",
+  "entries": [
+    {
+      "id": "lore_note",
+      "title": "Lore note 60-lore/levels/level-0.md, revision 51 (mirror of Wikidot Level 0, CC BY-SA 3.0)",
+      "url": "https://backrooms-wiki.wikidot.com/level-0",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "attribution": "DivineAtlas, DrAkimoto, RobertGoerman, Backrooms Wiki, Level 0 - Threshold, rev 51"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Read 2026-12-14: Field description Walls, Ceiling and Light sections (lines about 60-170) and the build notes. Quoted claims are cited as 60-lore/levels/level-0.md rev 51."
+    },
+    {
+      "id": "ogphoto",
+      "title": "Wikidot Level 0 oglevel0.jpg: the original 2019 Backrooms photo (Bob Mazza, public domain); key wall and ceiling reference, 4x crops viewed",
+      "url": "https://archive.org/details/backrooms-photos/807OREGON/DSC00161.jpg",
+      "localPath": null,
+      "sha256": "9b59c099620297ad9228d19fdce57484be010e9bfd41ca8ea5d35fb3b95be57f",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Viewed in the game repo vault 60-lore/_media/level-0/. Reference and measured values only; no pixel is copied into any map. Crops for measurement were made in the scratchpad and discarded."
+    },
+    {
+      "id": "photo3",
+      "title": "Wikidot Level 0 image 3.jpg: pillar room render with ceiling vent (Alfarex 3D render)",
+      "url": "http://backrooms-wiki.wikidot.com/local--files/level-0/3",
+      "localPath": null,
+      "sha256": "2753ff29e695eed25225d8c72916335b25fa77405496160d1156da258ef73d9f",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Alfarex, via the Backrooms Wiki Level 0 page (credits table, note rev 51)"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "A render, not a real photo: mood and typology only."
+    },
+    {
+      "id": "photo4",
+      "title": "Wikidot Level 0 image 4.webp: hole field render, chair rails and troffers (Alfarex 3D render)",
+      "url": "http://backrooms-wiki.wikidot.com/local--files/level-0/1",
+      "localPath": null,
+      "sha256": "bfdfcc9e7cdd290056885954f0b47278b328f202084dbfc2bd18cf83158417e5",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Alfarex, via the Backrooms Wiki Level 0 page (credits table, note rev 51)"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "A render: mood only."
+    },
+    {
+      "id": "photo5",
+      "title": "Wikidot Level 0 image 5.jpg: unlit hallway with a ceiling vent (Alfarex 3D render)",
+      "url": "http://backrooms-wiki.wikidot.com/local--files/level-0/5",
+      "localPath": null,
+      "sha256": "b8c379396bcd4d94a06ff2aeb2aa7950f664147e2608073278e61502b22d2c4a",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Alfarex, via the Backrooms Wiki Level 0 page (credits table, note rev 51)"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "A render: vent and grid typology only."
+    },
+    {
+      "id": "wiki_wallpaper",
+      "title": "Wikipedia: Wallpaper (read 2026-12-14)",
+      "url": "https://en.wikipedia.org/wiki/Wallpaper",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Wikipedia contributors, Wallpaper"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Roll widths (American 27 in, European 52 cm), pattern repeat definition, matching."
+    },
+    {
+      "id": "research_wallpaper",
+      "title": "Kit research playbook research/blender/wallpaper-aged.md (own work), sections 1-7",
+      "url": "https://github.com/",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "own_work",
+        "name": "own work",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "own_photo",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Own text in this repository; section 7 added 2026-12-14. Its [MEM] numbers are marked assumed in the spec."
+    }
+  ]
+}

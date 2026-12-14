@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_wallpaper",
+  "level": "level-0",
+  "kind": "surface",
+  "product": "Aged paper/vinyl wallpaper on drywall, floor to ceiling, two printed patterns: a vertical chain-stripe with staggered double-chevron columns (pale grey-green on cream) and a fine quincunx diamond-dot; roll seams every roll width; yellowed by age, cream rather than yellow in itself",
+  "construction": "Printed roll goods hung in vertical drops on painted drywall. European roll width 0.52-0.53 m (Wikipedia, retail listings), seams every roll width with a faint dark gap (< 1 mm), slightly lifted and shadowed edges in places, a paste/dirt band either side. Printed ink sits on a lightly embossed paper/vinyl ground; the print is low contrast (ink about 10 percent darker than the ground in luminance). Lore (60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0), Field description 'Walls'): wallpaper floor to ceiling, a vertical chevron/zig-zag stripe (pale grey-green chevrons in columns on cream) and a fine dotted / small-diamond pattern, aged, yellowed, slight seam lines; the yellow comes from light on neutral cream, not yellow paint. One baked tile = one roll width square (a Roblox MaterialVariant has one StudsPerTile); per-position grime, tide marks, scuffs and the floor-to-ceiling gradient are engine layers (a repeating tile cannot hold them).",
+  "dimensions": {
+    "rollWidth": {
+      "value": 0.53,
+      "unit": "m",
+      "source": "https://en.wikipedia.org/wiki/Wallpaper (European rolled goods 52 cm x 10 m; American 27 in); research W3 residential 20.5-21 in",
+      "readLevel": "summary",
+      "note": "Seam pitch. The strongest scale cue on a wall. 0.52-0.53 m both in the article and retail listings; 0.53 m chosen."
+    },
+    "chevronStripePitch": {
+      "value": 0.08833,
+      "unit": "m",
+      "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
+      "readLevel": "assumed",
+      "note": "One chain stripe + one chevron column = 84-89 mm measured on oglevel0.jpg against the assumed outlet plate (oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7). 0.53 / 6 so a roll holds 6 stripes and the seam falls on a stripe edge."
+    },
+    "chevronRepeat": {
+      "value": 0.1325,
+      "unit": "m",
+      "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
+      "readLevel": "assumed",
+      "note": "Vertical repeat of the chevron in one column, 127-134 mm measured (oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7); 0.53 / 4 so the tile is periodic."
+    },
+    "chainWidth": {
+      "value": 0.034,
+      "unit": "m",
+      "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
+      "readLevel": "assumed",
+      "note": "Pale chain stripe width about 32-36 mm measured on the 4x crops (oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7)."
+    },
+    "chainFillet": {
+      "value": 0.0012,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Soft edge of the printed stripe; printed edges are never pixel-sharp (research/blender/wallpaper-aged.md section 3, 0.2-0.5 mm for a fine edge; widened to 1.2 mm for the stripe's soft fillet seen in the photo)."
+    },
+    "dashWidth": {
+      "value": 0.0055,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Width of the small dark diamond in the chain, about 4 mm on the crops."
+    },
+    "dashHeight": {
+      "value": 0.009,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Height of the dark diamond in the chain, about 7 mm on the crops."
+    },
+    "chevronSpan": {
+      "value": 0.056,
+      "unit": "m",
+      "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
+      "readLevel": "assumed",
+      "note": "Width of one double chevron (arrowhead): about 64 mm measured; 56 mm fits the 88 mm pitch with the 34 mm stripe."
+    },
+    "chevronRise": {
+      "value": 0.028,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Rise of the chevron apex over its ends: about 0.7 of the half span in the crops."
+    },
+    "chevronStroke": {
+      "value": 0.006,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Stroke of the chevron: about 4-6 mm on the crops (low-res photo, edges soft). 6 mm is 11.6 px at 1024 (above the 6 px rule). Raised from 5 mm after the first eye-height render read too faint."
+    },
+    "chevronGap": {
+      "value": 0.009,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Vertical gap between the two nested strokes of the double chevron."
+    },
+    "dotPitchAlongRow": {
+      "value": 0.06625,
+      "unit": "m",
+      "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
+      "readLevel": "assumed",
+      "note": "Dot spacing along a row about 66 mm (4x crop of the left wall, foreshortened wall, +-25 percent); 0.53 / 8."
+    },
+    "dotRowPitch": {
+      "value": 0.03313,
+      "unit": "m",
+      "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
+      "readLevel": "assumed",
+      "note": "Row pitch about 33 mm, rows offset by half a pitch (quincunx); 0.53 / 16 so the tile is periodic."
+    },
+    "dotHalfDiagonal": {
+      "value": 0.0035,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Half diagonal of the small diamond dot: about 4.5-7 mm across on the crop; 7 mm after the first render read too faint at 1 m (13.5 px at 1024)."
+    },
+    "dotHalo": {
+      "value": 0.0035,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Width of the faint pale halo around a dot (seen as a lighter ring in the crop)."
+    },
+    "misregistration": {
+      "value": [
+        0.0002,
+        0.00015
+      ],
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Print misregistration of the ink pass against the ground pass, 0.1-0.3 mm (research/blender/wallpaper-aged.md section 3)."
+    },
+    "seamGapWidth": {
+      "value": 0.0005,
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 2 (aging table: thin dark gap 0.3-1 mm)",
+      "readLevel": "summary",
+      "note": "0.5 mm = about 1 px at 1024, rendered by coverage."
+    },
+    "seamGapDepth": {
+      "value": 0.0003,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Depth of the gap in the height map."
+    },
+    "seamLiftHeight": {
+      "value": 0.0008,
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 2 (lifted edge 1-5 mm wide, up to 1-3 mm high; builder prompt: up to 2 mm)",
+      "readLevel": "summary",
+      "note": "Maximum lift of a seam edge; kept small (0.8 mm) because the lore says only 'slight seam lines'."
+    },
+    "seamLiftWidth": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 2 (lift 1-5 mm)",
+      "readLevel": "summary"
+    },
+    "seamShadowWidth": {
+      "value": 0.004,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Darkened strip beside a lifted edge."
+    },
+    "seamDirtBand": {
+      "value": 0.008,
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 2 (dirt and paste band 5-15 mm)",
+      "readLevel": "summary"
+    },
+    "seamSegment": {
+      "value": 0.25,
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 3 (lift mask random per seam segment of 0.2-1 m)",
+      "readLevel": "summary"
+    },
+    "seamPaleEdge": {
+      "value": 0.0006,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Width of the paler paper core exposed at a lifted edge."
+    },
+    "dropMatchError": {
+      "value": [
+        0.0,
+        0.003
+      ],
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 3 (rolls: drop match error 0-3 mm)",
+      "readLevel": "summary",
+      "note": "Per-roll vertical offset of the pattern; only visible on a 2-roll tile."
+    },
+    "embossAmplitude": {
+      "value": 0.0001,
+      "unit": "m",
+      "source": "research/blender/wallpaper-aged.md section 2 (emboss relief 0.05-0.3 mm; builder prompt 0.05-0.2 mm)",
+      "readLevel": "summary"
+    },
+    "embossCell": {
+      "value": 0.0015,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Size of the paper/vinyl stipple (1.5 mm = 2.9 px at 1024; stochastic, averages in mips)."
+    },
+    "grainCell": {
+      "value": 0.0006,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Paper fibre grain (about 1 px; averages in mips)."
+    },
+    "yellowCell": {
+      "value": 0.18,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Coarse cell of the uneven yellowing inside the tile; gradients over 1-2 m (research/blender/wallpaper-aged.md section 2) are an engine layer."
+    },
+    "yellowFineCell": {
+      "value": 0.06,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Fine cell of the uneven yellowing."
+    },
+    "heightMin": {
+      "value": -0.0005,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Height map floor: 0 = the ground plane, gap depth sits below, lift above."
+    },
+    "heightRange": {
+      "value": 0.0025,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Height map span in metres (16 bit over 2.5 mm)."
+    }
+  },
+  "albedo": {
+    "value": [
+      [
+        0.5,
+        0.45,
+        0.3
+      ],
+      [
+        0.66,
+        0.6,
+        0.44
+      ]
+    ],
+    "unit": "linear_rgb",
+    "source": "research/blender/wallpaper-aged.md section 2 (yellowed ground Y 0.45-0.60 linear, R:G:B about 1.00 : 0.90-0.95 : 0.55-0.70)",
+    "readLevel": "summary",
+    "note": "MAP MEAN incl. ink and seams. The ground is cream, not yellow paint: lore 60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0) ('the look comes from light colour on neutral materials, not from yellow paint'). Never above Y 0.85, never below 0.15."
+  },
+  "roughness": {
+    "value": [
+      0.55,
+      0.85
+    ],
+    "unit": "1",
+    "source": "research/blender/wallpaper-aged.md section 2 (vinyl 0.45-0.65, paper 0.75-0.9); research/roblox/materials-pbr.md section 3 (wallpaper 0.6-0.8)",
+    "readLevel": "summary",
+    "note": "Matt aged paper-vinyl in the photos (no specular). Map mean about 0.70; ink +0.05, seams and shadow vary +-0.1."
+  },
+  "metalness": {
+    "value": 0.0,
+    "unit": "1",
+    "readLevel": "assumed",
+    "note": "Printed paper/vinyl, non-metal."
+  },
+  "budget": {
+    "textureSize": {
+      "value": 1024,
+      "unit": "px",
+      "source": "research/roblox/materials-pbr.md section 2",
+      "readLevel": "assumed",
+      "note": "Tile = one roll (0.53 m) at 1024 px = 1,932 px/m. A 2048 px / 2-roll (1.06 m) tile at the same density is also baked. Engine ceiling unverified for MaterialVariant (4096 per research/roblox/materials-pbr.md section 2)."
+    }
+  },
+  "modulePitch": {
+    "tileSize1Roll": {
+      "value": 0.53,
+      "unit": "m",
+      "source": "https://en.wikipedia.org/wiki/Wallpaper",
+      "readLevel": "summary",
+      "note": "Tile = one roll wide and square; Roblox StudsPerTile = 0.53 / metresPerStud."
+    },
+    "tileSize2Roll": {
+      "value": 1.06,
+      "unit": "m",
+      "source": "https://en.wikipedia.org/wiki/Wallpaper",
+      "readLevel": "summary",
+      "note": "Two rolls with per-roll tone and drop-match variation."
+    },
+    "seamPitch": {
+      "value": 0.53,
+      "unit": "m",
+      "source": "https://en.wikipedia.org/wiki/Wallpaper",
+      "readLevel": "summary",
+      "note": "A vertical seam every roll width; falls on the tile edge."
+    }
+  },
+  "appearance": {
+    "rollsPerTile": {
+      "value": 1,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "1 for the 1024 tile, 2 for the 2048 tile (recipe --set rolls=2)."
+    },
+    "stripesPerRoll": {
+      "value": 6,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Integer so the tile is periodic and the seam falls on a stripe edge: 0.53 / 6 = 88.3 mm (measured 84-89 mm)."
+    },
+    "repeatsPerRoll": {
+      "value": 4,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "0.53 / 4 = 132.5 mm vertical repeat (measured 127-134 mm)."
+    },
+    "dashesPerRepeat": {
+      "value": 3,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Chain diamonds per chevron repeat (about 44 mm apart)."
+    },
+    "dotsPerRowPerRoll": {
+      "value": 8,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "0.53 / 8 = 66.25 mm."
+    },
+    "rowsPerRoll": {
+      "value": 16,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "0.53 / 16 = 33.1 mm; even so the half-offset rows wrap."
+    },
+    "inkDensityNoise": {
+      "value": 0.07,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Print density variation, 5-10 percent (research/blender/wallpaper-aged.md section 3)."
+    },
+    "liftShare": {
+      "value": 0.4,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Share of seam length that is lifted."
+    },
+    "normalStrength": {
+      "value": 1.5,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Normal-map gain over the physical slope: the physical emboss is 0.1 mm on a 0.5 mm texel and would read flat; 1.5x keeps it visible without reading as stucco (2x did in the first render). Documented exaggeration."
+    },
+    "roughnessBase": {
+      "value": 0.7,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Mean roughness, inside the spec range."
+    },
+    "roughnessInk": {
+      "value": 0.05,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Printed ink is matte than the ground."
+    },
+    "roughnessGrain": {
+      "value": 0.04,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Grain variation, uniform roughness is a CG tell (research/blender/realism-principles.md section 5)."
+    },
+    "roughnessDirt": {
+      "value": -0.05,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Paste band is slightly glossier."
+    },
+    "roughnessGap": {
+      "value": 0.1,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Gap is matte."
+    },
+    "roughnessShadow": {
+      "value": 0.08,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Dust in the shadow strip."
+    },
+    "colourGround": {
+      "value": [
+        0.62,
+        0.55,
+        0.38
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Cream ground, Y 0.55, R:G:B 1.00 : 0.89 : 0.61 (research/blender/wallpaper-aged.md section 2 ground Y 0.45-0.60, blue suppressed). sRGB (207,196,166)."
+    },
+    "colourStripe": {
+      "value": [
+        0.66,
+        0.6,
+        0.44
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Chain stripe about 5-6 percent lighter than the ground in luminance (measured by eye on the 4x crops; low contrast)."
+    },
+    "colourChevron": {
+      "value": [
+        0.42,
+        0.45,
+        0.33
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Pale grey-green ink, about 14 percent darker in luminance than the ground; grey-green hue seen in the photos (research/blender/wallpaper-aged.md ink DeltaY 5-15 percent)."
+    },
+    "colourDash": {
+      "value": [
+        0.34,
+        0.38,
+        0.28
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Dark diamond in the chain, about 20 percent darker than the ground."
+    },
+    "colourDot": {
+      "value": [
+        0.36,
+        0.39,
+        0.26
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Dot of the dot wallpaper: dark olive, about 22 percent darker than the ground (left wall of oglevel0.jpg)."
+    },
+    "stripeOpacity": {
+      "value": 0.9,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Print opacity."
+    },
+    "dotOpacity": {
+      "value": 0.95,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Dot print opacity."
+    },
+    "haloOpacity": {
+      "value": 0.5,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Pale halo around a dot, fainter than the chain stripe."
+    },
+    "chevronOpacity": {
+      "value": 0.9,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Print opacity."
+    },
+    "dashOpacity": {
+      "value": 0.9,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Print opacity."
+    },
+    "rollToneAmp": {
+      "value": 0.015,
+      "unit": "1",
+      "source": "research/blender/wallpaper-aged.md section 3 (per-roll tone +-1-2 percent)",
+      "readLevel": "summary"
+    },
+    "yellowAmp": {
+      "value": 0.02,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Uneven yellowing inside the tile, +-2 percent luminance: the carpet's lesson is that tone repeating every tile is visible, so it stays tiny."
+    },
+    "yellowBlue": {
+      "value": 0.05,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Extra blue drop with the yellowing field."
+    },
+    "grainAmp": {
+      "value": 0.015,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Paper grain, +-1.5 percent."
+    },
+    "gapOpacity": {
+      "value": 0.8,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Seam gap darkness."
+    },
+    "shadowDark": {
+      "value": 0.18,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Darkening of the strip beside a lifted edge."
+    },
+    "dirtDark": {
+      "value": 0.07,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Darkening of the paste/dirt band."
+    },
+    "paleEdgeOpacity": {
+      "value": 0.6,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Paler paper core at a lifted edge."
+    }
+  },
+  "wear": [
+    {
+      "cause": "Age: UV, smoke and paste ageing of paper and plasticiser",
+      "effect": "Warm, uneven shift of the ground, strongest high on the wall; the baked tile carries only +-2 percent unevenness, the height gradient is an engine layer",
+      "locations": [
+        "whole wall",
+        "stronger near the ceiling"
+      ],
+      "source": "research/blender/wallpaper-aged.md section 2",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Humidity cycling and paste drying faster at the edges (Resene problem solver)",
+      "effect": "Seams open slightly (< 1 mm gap), edge lifts 1-3 mm with a shadow; baked into the tile at the roll edge",
+      "locations": [
+        "every roll width",
+        "random lifted segments"
+      ],
+      "source": "research/blender/wallpaper-aged.md section 2 (W4)",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Leaks and rising damp; chairs and trolleys; dirt rising from the floor",
+      "effect": "Tide marks, scuffs, grime near the base: NOT in the tile; engine/decal layers",
+      "locations": [
+        "wall base",
+        "0.6-1.0 m height",
+        "below ceiling leaks"
+      ],
+      "source": "research/blender/wallpaper-aged.md section 2",
+      "readLevel": "summary"
+    }
+  ],
+  "commonMistakes": [
+    "Pattern as nested chevron lines across the wall; the key photo shows vertical chain stripes with staggered chevron columns",
+    "High-contrast print; real aged Level 0 paper is low contrast monochrome",
+    "Seam as a grout line (dark and wide); it is under 1 mm with a slight lift",
+    "Yellow paint instead of cream under yellow light",
+    "Uniform roughness; ink, seams, shadow and paste change it",
+    "Tide marks or a floor-to-ceiling gradient inside the tile: they would repeat every 0.53 m"
+  ],
+  "references": [
+    "lore_note",
+    "ogphoto",
+    "photo3",
+    "photo4",
+    "photo5",
+    "wiki_wallpaper",
+    "research_wallpaper"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "specFile": "spec.json",
+  "tile": {
+    "$spec": "/appearance/colourTile/value"
+  },
+  "grid": {
+    "$spec": "/appearance/colourGrid/value"
+  },
+  "frame": {
+    "$spec": "/appearance/colourFrame/value"
+  },
+  "slat": {
+    "$spec": "/appearance/colourSlat/value"
+  },
+  "slot": {
+    "$spec": "/appearance/colourSlot/value"
+  },
+  "fissureDark": {
+    "$spec": "/appearance/fissureDark/value"
+  },
+  "pinDark": {
+    "$spec": "/appearance/pinDark/value"
+  },
+  "contactDark": {
+    "$spec": "/appearance/contactDark/value"
+  },
+  "gridEdgeDark": {
+    "$spec": "/appearance/gridEdgeDark/value"
+  },
+  "mottleAmp": {
+    "$spec": "/appearance/mottleAmp/value"
+  },
+  "grainAmp": {
+    "$spec": "/appearance/grainAmp/value"
+  }
+}

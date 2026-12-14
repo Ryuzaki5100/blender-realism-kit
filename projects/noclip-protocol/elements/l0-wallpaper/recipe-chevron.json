@@ -1,0 +1,151 @@
+{
+  "kind": "wallpaper",
+  "pattern": "chevron",
+  "stem": "l0_wallpaper_chevron",
+  "specFile": "spec.json",
+  "seed": 1214,
+  "res": 1024,
+  "rollWidthM": {
+    "$spec": "/dimensions/rollWidth/value"
+  },
+  "rolls": {
+    "$spec": "/appearance/rollsPerTile/value"
+  },
+  "chevron": {
+    "stripesPerRoll": {
+      "$spec": "/appearance/stripesPerRoll/value"
+    },
+    "repeatsPerRoll": {
+      "$spec": "/appearance/repeatsPerRoll/value"
+    },
+    "chainWidthM": {
+      "$spec": "/dimensions/chainWidth/value"
+    },
+    "chainFilletM": {
+      "$spec": "/dimensions/chainFillet/value"
+    },
+    "dashWidthM": {
+      "$spec": "/dimensions/dashWidth/value"
+    },
+    "dashHeightM": {
+      "$spec": "/dimensions/dashHeight/value"
+    },
+    "dashesPerRepeat": {
+      "$spec": "/appearance/dashesPerRepeat/value"
+    },
+    "chevronSpanM": {
+      "$spec": "/dimensions/chevronSpan/value"
+    },
+    "chevronRiseM": {
+      "$spec": "/dimensions/chevronRise/value"
+    },
+    "chevronStrokeM": {
+      "$spec": "/dimensions/chevronStroke/value"
+    },
+    "chevronGapM": {
+      "$spec": "/dimensions/chevronGap/value"
+    }
+  },
+  "dots": {
+    "dotsPerRowPerRoll": {
+      "$spec": "/appearance/dotsPerRowPerRoll/value"
+    },
+    "rowsPerRoll": {
+      "$spec": "/appearance/rowsPerRoll/value"
+    },
+    "dotHalfDiagM": {
+      "$spec": "/dimensions/dotHalfDiagonal/value"
+    },
+    "haloM": {
+      "$spec": "/dimensions/dotHalo/value"
+    }
+  },
+  "print": {
+    "misregistrationM": {
+      "$spec": "/dimensions/misregistration/value"
+    },
+    "densityNoise": {
+      "$spec": "/appearance/inkDensityNoise/value"
+    }
+  },
+  "emboss": {
+    "amplitudeM": {
+      "$spec": "/dimensions/embossAmplitude/value"
+    },
+    "cellM": {
+      "$spec": "/dimensions/embossCell/value"
+    },
+    "grainCellM": {
+      "$spec": "/dimensions/grainCell/value"
+    }
+  },
+  "seams": {
+    "gapWidthM": {
+      "$spec": "/dimensions/seamGapWidth/value"
+    },
+    "gapDepthM": {
+      "$spec": "/dimensions/seamGapDepth/value"
+    },
+    "liftHeightM": {
+      "$spec": "/dimensions/seamLiftHeight/value"
+    },
+    "liftWidthM": {
+      "$spec": "/dimensions/seamLiftWidth/value"
+    },
+    "shadowWidthM": {
+      "$spec": "/dimensions/seamShadowWidth/value"
+    },
+    "dirtBandM": {
+      "$spec": "/dimensions/seamDirtBand/value"
+    },
+    "segmentM": {
+      "$spec": "/dimensions/seamSegment/value"
+    },
+    "liftShare": {
+      "$spec": "/appearance/liftShare/value"
+    },
+    "paleEdgeM": {
+      "$spec": "/dimensions/seamPaleEdge/value"
+    },
+    "dropMatchErrM": {
+      "$spec": "/dimensions/dropMatchError/value"
+    }
+  },
+  "yellowing": {
+    "cellM": {
+      "$spec": "/dimensions/yellowCell/value"
+    },
+    "fineCellM": {
+      "$spec": "/dimensions/yellowFineCell/value"
+    }
+  },
+  "roughness": {
+    "base": {
+      "$spec": "/appearance/roughnessBase/value"
+    },
+    "ink": {
+      "$spec": "/appearance/roughnessInk/value"
+    },
+    "grain": {
+      "$spec": "/appearance/roughnessGrain/value"
+    },
+    "dirt": {
+      "$spec": "/appearance/roughnessDirt/value"
+    },
+    "gap": {
+      "$spec": "/appearance/roughnessGap/value"
+    },
+    "shadow": {
+      "$spec": "/appearance/roughnessShadow/value"
+    }
+  },
+  "heightMinM": {
+    "$spec": "/dimensions/heightMin/value"
+  },
+  "heightRangeM": {
+    "$spec": "/dimensions/heightRange/value"
+  },
+  "normalStrength": {
+    "$spec": "/appearance/normalStrength/value"
+  }
+}

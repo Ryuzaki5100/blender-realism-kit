@@ -1,0 +1,124 @@
+{
+  "kind": "ceiling_tile",
+  "stem": "l0_ceiling_tile",
+  "specFile": "spec.json",
+  "seed": 1214,
+  "res": 1024,
+  "moduleM": {
+    "$spec": "/dimensions/moduleWidth/value"
+  },
+  "gridFaceM": {
+    "$spec": "/dimensions/gridFaceWidth/value"
+  },
+  "gridProudM": {
+    "$spec": "/dimensions/gridProud/value"
+  },
+  "gridEdgeRadiusM": {
+    "$spec": "/dimensions/gridEdgeRadius/value"
+  },
+  "contactShadowM": {
+    "$spec": "/dimensions/contactShadow/value"
+  },
+  "revealM": {
+    "$spec": "/dimensions/revealWidth/value"
+  },
+  "revealDropM": {
+    "$spec": "/dimensions/revealDrop/value"
+  },
+  "fissure": {
+    "coverage": {
+      "$spec": "/appearance/fissureCoverage",
+      "pick": "mid"
+    },
+    "lengthM": {
+      "$spec": "/dimensions/fissureLength/value"
+    },
+    "widthM": {
+      "$spec": "/dimensions/fissureWidth/value"
+    },
+    "depthM": {
+      "$spec": "/dimensions/fissureDepth/value"
+    },
+    "bendDeg": {
+      "$spec": "/dimensions/fissureBend/value"
+    }
+  },
+  "pinholes": {
+    "perCm2": {
+      "$spec": "/appearance/pinholeDensity",
+      "pick": "mid"
+    },
+    "diameterM": {
+      "$spec": "/dimensions/pinholeDiameter/value"
+    },
+    "depthM": {
+      "$spec": "/dimensions/pinholeDepth/value"
+    }
+  },
+  "grain": {
+    "cellM": {
+      "$spec": "/dimensions/grainCell/value"
+    },
+    "heightM": {
+      "$spec": "/dimensions/grainHeight/value"
+    }
+  },
+  "mottle": {
+    "cellM": {
+      "$spec": "/dimensions/mottleCell/value"
+    },
+    "fineCellM": {
+      "$spec": "/dimensions/mottleFineCell/value"
+    }
+  },
+  "vent": {
+    "enabled": false,
+    "sizeM": {
+      "$spec": "/dimensions/ventSize/value"
+    },
+    "frameM": {
+      "$spec": "/dimensions/ventFrame/value"
+    },
+    "slotM": {
+      "$spec": "/dimensions/ventSlot/value"
+    },
+    "pitchM": {
+      "$spec": "/dimensions/ventPitch/value"
+    },
+    "slotDepthM": {
+      "$spec": "/dimensions/ventSlotDepth/value"
+    },
+    "slatDepthM": {
+      "$spec": "/dimensions/ventSlatDepth/value"
+    }
+  },
+  "roughness": {
+    "tile": {
+      "$spec": "/appearance/roughnessTile/value"
+    },
+    "grid": {
+      "$spec": "/appearance/roughnessGrid/value"
+    },
+    "grain": {
+      "$spec": "/appearance/roughnessGrain/value"
+    },
+    "fissure": {
+      "$spec": "/appearance/roughnessFissure/value"
+    },
+    "frame": {
+      "$spec": "/appearance/roughnessFrame/value"
+    },
+    "slat": {
+      "$spec": "/appearance/roughnessSlat/value"
+    }
+  },
+  "heightMinM": {
+    "$spec": "/dimensions/heightMin/value"
+  },
+  "heightRangeM": {
+    "$spec": "/dimensions/heightRange/value"
+  },
+  "normalStrength": {
+    "$spec": "/appearance/normalStrength/value"
+  }
+}

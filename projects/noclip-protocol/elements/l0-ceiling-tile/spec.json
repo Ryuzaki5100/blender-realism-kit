@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_ceiling_tile",
+  "level": "level-0",
+  "kind": "surface",
+  "product": "Painted mineral-fibre fissured acoustic ceiling tile, 2 x 2 ft square lay-in in a 15/16 in white exposed T-bar grid (Armstrong Cortega / Fine Fissured class), aged cream-white; one baked tile = one grid module with half a tee on every edge; optional square louvred air-return vent tile",
+  "construction": "Wet-formed mineral fibre, factory latex paint, medium non-directional fissured texture (ASTM E1264 Type A, Form A1.2, Pattern E, LR 0.80, https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf), 5/8 in (15.9 mm) thick, resting on the flange of a 15/16 in (23.8 mm) white baked-enamel T-bar (https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/prelude-xl-data-sheet.pdf): from below the tee face sits 0.5-1 mm proud of the tile face with a hairline shadow. Lore (60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0), Field description 'Ceiling'): suspended drop ceiling of off-white acoustic tiles on a 0.6 x 0.6 m grid at 2.6-2.8 m, 0.6 x 1.2 m troffers, square air-return vents in some tiles. Per-tile variation (sag, stain, tone, replaced white tile, missing tile) is an engine layer.",
+  "dimensions": {
+    "moduleWidth": {
+      "value": 0.6096,
+      "unit": "m",
+      "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf",
+      "readLevel": "datasheet",
+      "note": "24 in square lay-in (Cortega item 770). Texture tile = one module."
+    },
+    "gridFaceWidth": {
+      "value": 0.0238,
+      "unit": "m",
+      "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/prelude-xl-data-sheet.pdf",
+      "readLevel": "datasheet",
+      "note": "15/16 in face. Half (11.9 mm) per tile edge in the baked tile."
+    },
+    "tileThickness": {
+      "value": 0.0159,
+      "unit": "m",
+      "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf",
+      "readLevel": "datasheet",
+      "note": "5/8 in. Not baked as geometry; the tee-to-tile step carries it."
+    },
+    "gridProud": {
+      "value": 0.0007,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Tee face proud of the tile face by 0.5-1 mm (research/blender/ceiling-tiles-tbar.md section 2, [MEM]); 0.7 mm."
+    },
+    "gridEdgeRadius": {
+      "value": 0.001,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Rolled/rounded tee edge about 1 mm ([MEM]; research/blender/realism-principles.md section 3 radii)."
+    },
+    "contactShadow": {
+      "value": 0.003,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Falloff length of the contact shadow on the tile beside the tee (research/blender/ceiling-tiles-tbar.md section 3: grid face with hairline shadow); about 3 mm."
+    },
+    "revealWidth": {
+      "value": 0.0015,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Width of the tile's own bevel/reveal beside the tee."
+    },
+    "revealDrop": {
+      "value": 0.0004,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Depth of that bevel."
+    },
+    "fissureLength": {
+      "value": [
+        0.002,
+        0.015
+      ],
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Fissures 2-15 mm long (research/blender/ceiling-tiles-tbar.md section 2, [MEM], not in the Cortega sheet). Lengths skewed short in the generator."
+    },
+    "fissureWidth": {
+      "value": [
+        0.0007,
+        0.0022
+      ],
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Fissure width; research gives 0.5-2 mm, drawn 0.7-2.2 mm so a fissure is at least 1.2 px at 1024 (below the 6 px rule: texture, not a repeating shape)."
+    },
+    "fissureDepth": {
+      "value": [
+        0.0005,
+        0.002
+      ],
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Fissure depth 0.5-2 mm (research/blender/ceiling-tiles-tbar.md section 2, [MEM])."
+    },
+    "fissureBend": {
+      "value": 35.0,
+      "unit": "deg",
+      "readLevel": "assumed",
+      "note": "Heading change per worm segment; fissures are worm-like, not straight."
+    },
+    "pinholeDiameter": {
+      "value": [
+        0.001,
+        0.0015
+      ],
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Pinholes 1-1.5 mm (research/blender/ceiling-tiles-tbar.md section 2, [MEM])."
+    },
+    "pinholeDepth": {
+      "value": 0.0015,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Pinhole depth."
+    },
+    "grainCell": {
+      "value": 0.0007,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Fine felt/pore grain of the painted fibre (about 1 px; averages in mips)."
+    },
+    "grainHeight": {
+      "value": 0.0001,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Grain height."
+    },
+    "mottleCell": {
+      "value": 0.08,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Coarse mottle inside the tile; per-tile tone is an engine layer."
+    },
+    "mottleFineCell": {
+      "value": 0.012,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Fine mottle."
+    },
+    "ventSize": {
+      "value": 0.4064,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Square return grille 16 in across; not in a datasheet. Lore only says 'square air-return vents in some tiles' (3.jpg, 5.jpg), about 0.3-0.45 m in the render."
+    },
+    "ventFrame": {
+      "value": 0.015,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Frame lip of the grille."
+    },
+    "ventSlot": {
+      "value": 0.006,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Louvre slot width (10 px at 1024)."
+    },
+    "ventPitch": {
+      "value": 0.014,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Louvre pitch."
+    },
+    "ventSlotDepth": {
+      "value": 0.004,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Slot depth into the plenum."
+    },
+    "ventSlatDepth": {
+      "value": 0.001,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Slats set back from the tile face."
+    },
+    "heightMin": {
+      "value": -0.0045,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Height map floor."
+    },
+    "heightRange": {
+      "value": 0.0055,
+      "unit": "m",
+      "readLevel": "assumed",
+      "note": "Height map span (16 bit over 5.5 mm)."
+    }
+  },
+  "albedo": {
+    "value": [
+      [
+        0.58,
+        0.54,
+        0.42
+      ],
+      [
+        0.76,
+        0.72,
+        0.58
+      ]
+    ],
+    "unit": "linear_rgb",
+    "source": "research/blender/ceiling-tiles-tbar.md section 2 (aged tile Y 0.55-0.70 from LR 0.80, Armstrong https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf)",
+    "readLevel": "summary",
+    "note": "MAP MEAN incl. grid face (white, Y 0.79), fissures and pinholes. Tile alone Y about 0.64 aged cream-white, grid slightly different white; never above LR 0.82 (T1/T2)."
+  },
+  "roughness": {
+    "value": [
+      0.7,
+      0.95
+    ],
+    "unit": "1",
+    "source": "research/blender/ceiling-tiles-tbar.md section 2 (painted mineral fibre 0.85-0.95; grid satin 0.30-0.45); research/roblox/materials-pbr.md section 3 (ceiling tile 0.9+)",
+    "readLevel": "summary",
+    "note": "Range of the MAP MEAN over both variants. Plain tile: tile 0.9, grid 0.38 (the gloss change reads the edge), 7.6 percent grid area, mean about 0.86 (inside 0.85-0.95). Vent variant: frame 0.4 and slats 0.5 over a 16 in square pull the mean to about 0.74, so the lower bound is 0.70; the plain-tile maps are also inside the tighter 0.85-0.95 band."
+  },
+  "metalness": {
+    "value": 0.0,
+    "unit": "1",
+    "readLevel": "assumed",
+    "note": "Painted tile and painted steel/aluminium tee, vent: non-metal in the map (the brief asks for no metal map)."
+  },
+  "budget": {
+    "textureSize": {
+      "value": 1024,
+      "unit": "px",
+      "source": "research/roblox/materials-pbr.md section 2",
+      "readLevel": "assumed",
+      "note": "Module 0.6096 m at 1024 px = 1,680 px/m. 2048 px (3,360 px/m) also baked."
+    }
+  },
+  "modulePitch": {
+    "tileSize": {
+      "value": 0.6096,
+      "unit": "m",
+      "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf",
+      "readLevel": "datasheet",
+      "note": "Roblox StudsPerTile = 0.6096 / metresPerStud."
+    },
+    "troffer": {
+      "value": [
+        0.6096,
+        1.2192
+      ],
+      "unit": "m",
+      "source": "research/blender/fluorescent-troffer.md; lore 60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0)",
+      "readLevel": "summary",
+      "note": "2 x 4 ft troffer = two modules; sits in the grid."
+    }
+  },
+  "appearance": {
+    "fissureCoverage": {
+      "value": [
+        0.1,
+        0.25
+      ],
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "10-25 percent of the area (research/blender/ceiling-tiles-tbar.md section 2, [MEM]); the recipe takes the mid 0.175 as the TARGET of drawn worm area; the measured coverage is in the manifest."
+    },
+    "pinholeDensity": {
+      "value": [
+        0.5,
+        1.0
+      ],
+      "unit": "per_cm2",
+      "readLevel": "assumed",
+      "note": "Pinholes 0.5-1 per cm2 ([MEM]); mid 0.75."
+    },
+    "normalStrength": {
+      "value": 1.5,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Normal gain; the physical relief is 0.5-2 mm on a 0.6 mm texel, so 1.5x is mild."
+    },
+    "roughnessTile": {
+      "value": 0.9,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Painted mineral fibre 0.85-0.95."
+    },
+    "roughnessGrid": {
+      "value": 0.38,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Baked enamel satin 0.3-0.45 ([MEM])."
+    },
+    "roughnessGrain": {
+      "value": 0.03,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Grain variation."
+    },
+    "roughnessFissure": {
+      "value": 0.03,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Fissures slightly rougher."
+    },
+    "roughnessFrame": {
+      "value": 0.4,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Vent frame, painted."
+    },
+    "roughnessSlat": {
+      "value": 0.5,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Vent slats, painted."
+    },
+    "colourTile": {
+      "value": [
+        0.68,
+        0.64,
+        0.5
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Aged cream-white tile, Y 0.64 (aged 0.55-0.70, research/blender/ceiling-tiles-tbar.md section 2). sRGB (213,205,184)."
+    },
+    "colourGrid": {
+      "value": [
+        0.8,
+        0.79,
+        0.75
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "White baked enamel, Y 0.79, a slightly different, cooler white than the tile (research/blender/ceiling-tiles-tbar.md section 4 'grid a slightly different white')."
+    },
+    "colourFrame": {
+      "value": [
+        0.76,
+        0.74,
+        0.68
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Vent frame."
+    },
+    "colourSlat": {
+      "value": [
+        0.55,
+        0.52,
+        0.42
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Vent slat face, shadowed paint, Y about 0.52."
+    },
+    "colourSlot": {
+      "value": [
+        0.04,
+        0.04,
+        0.035
+      ],
+      "unit": "linear_rgb",
+      "readLevel": "assumed",
+      "note": "Plenum shadow behind the slots."
+    },
+    "fissureDark": {
+      "value": 0.26,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Fissure bottoms 0.4-0.6 x base (research/blender/ceiling-tiles-tbar.md section 3); 0.35 darkening at full depth."
+    },
+    "pinDark": {
+      "value": 0.4,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Pinholes darker."
+    },
+    "contactDark": {
+      "value": 0.22,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Contact shadow beside the tee."
+    },
+    "gridEdgeDark": {
+      "value": 0.05,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Rolled tee edge falls off 5 percent."
+    },
+    "mottleAmp": {
+      "value": 0.02,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Mottle +-2 percent."
+    },
+    "grainAmp": {
+      "value": 0.025,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Grain +-2.5 percent."
+    }
+  },
+  "wear": [
+    {
+      "cause": "Age: smoke, UV, light",
+      "effect": "Yellowing of the tile (Y 0.80 new to 0.55-0.70)",
+      "locations": [
+        "whole tile"
+      ],
+      "source": "research/blender/ceiling-tiles-tbar.md section 2",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Humidity: mineral fibre is hydrophilic and sags when damp (Armstrong humidity page)",
+      "effect": "Sag 3-10 mm, rings, discolour: per tile, NOT in the shared tile texture; engine layer",
+      "locations": [
+        "a random 5-15 percent of tiles"
+      ],
+      "source": "research/blender/ceiling-tiles-tbar.md section 2 (T4)",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Handling when tiles are lifted",
+      "effect": "Grey fingerprints at the edges, chips; replaced whiter tiles: engine layer",
+      "locations": [
+        "tile edges"
+      ],
+      "source": "research/blender/ceiling-tiles-tbar.md section 2",
+      "readLevel": "summary"
+    }
+  ],
+  "commonMistakes": [
+    "Grid thin or too dark: it is 24 mm and white",
+    "Pure white tiles under the troffers: LR is at most 0.82",
+    "Fissures as regular noise or as hairlines; they are short, irregular, worm-like, with pinholes between",
+    "Tile face flush with the grid face (square lay-in: tee proud by 0.5-1 mm)",
+    "One identical tile everywhere with no variation layer"
+  ],
+  "references": [
+    "lore_note",
+    "ogphoto",
+    "photo3",
+    "photo4",
+    "photo5",
+    "armstrong_cortega",
+    "armstrong_prelude",
+    "research_ceiling"
+  ]
+}
