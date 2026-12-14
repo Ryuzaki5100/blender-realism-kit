@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "kind": "surface",
+  "product": "Tufted level-loop Berber-style commercial broadloom carpet, synthetic fibre, 1980s-1990s office/retail floor, aged and damp",
+  "construction": "Tufted pile loops in straight rows through a primary backing, bonded to a secondary backing; one continuous broadloom with no visible seam (lore). Real level-loop datasheets: gauge 1/10 in (2.54 mm rows), 100 percent solution-dyed nylon, pile yarn weight 518 g/m2 (Interface Employ Loop) to 712 g/m2 = 21 oz/sq yd (Tarkett Loop Stitch). Fibre of the game carpet is 'an unknown synthetic material' (lore): nylon and olefin (Berber is usually olefin) are both plausible. Loops are too small to resolve in the reference photos (640 px).",
+  "dimensions": {
+    "pileHeight": {
+      "value": [
+        0.0021,
+        0.0044
+      ],
+      "unit": "m",
+      "source": "https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf ; https://www.tarketthospitality.com/TarkettHospitality/media/PDFs/Resources/Specifications/DS_20211209_EN_Loop_Stitch.pdf?ext=.pdf",
+      "readLevel": "datasheet",
+      "note": "Interface Employ Loop 2.1 mm (+15/-10 percent); Tarkett Loop Stitch 0.172 in = 4.4 mm. Modern commercial tiles; a 1980s broadloom may differ (gap G1). Interval, not a tolerance."
+    },
+    "rowPitch": {
+      "value": 0.00254,
+      "unit": "m",
+      "source": "https://www.tarketthospitality.com/TarkettHospitality/media/PDFs/Resources/Specifications/DS_20211209_EN_Loop_Stitch.pdf?ext=.pdf ; https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
+      "readLevel": "datasheet",
+      "note": "Gauge 1/10 in = 39.4 rows per 10 cm in both datasheets; distance between tuft rows."
+    },
+    "stitchPitch": {
+      "value": [
+        0.00196,
+        0.00343
+      ],
+      "unit": "m",
+      "source": "https://www.tarketthospitality.com/TarkettHospitality/media/PDFs/Resources/Specifications/DS_20211209_EN_Loop_Stitch.pdf?ext=.pdf ; https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
+      "readLevel": "datasheet",
+      "note": "Distance between loops along a row. Tarkett: 7.4 stitches per inch = 3.43 mm. Interface: derived from 200,940 tufts/m2 and 394 rows/m = 510 stitches per metre = 1.96 mm. Derived by the spec author, inputs are datasheet values."
+    },
+    "loopDiameter": {
+      "value": null,
+      "unit": "m",
+      "readLevel": "assumed",
+      "nullReason": "No datasheet states a loop diameter and the reference photos (640 px) do not resolve loops. Bounded above by the row pitch 2.54 mm; stage 3 takes the loop width from rowPitch and stitchPitch."
+    },
+    "backedThickness": {
+      "value": 0.0051,
+      "unit": "m",
+      "source": "https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
+      "readLevel": "datasheet",
+      "note": "Interface Employ Loop total thickness 5.1 mm (+15/-10 percent) with its composite backing. Only for the junction with other floors and the wall; the game floor is a flat plane."
+    },
+    "trafficLaneWidth": {
+      "value": 0.61,
+      "unit": "m",
+      "source": "https://www.otesse.com/articles/office-corridor-carpet-cleaning",
+      "readLevel": "summary",
+      "note": "Two foot strip in a six foot corridor takes almost all traffic (trade article, opened). A design input for where wear goes, not a product property."
+    },
+    "stainDiameter": {
+      "value": [
+        0.2,
+        1.0
+      ],
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Estimated from the real photos against their rulers: blotches 0.3-1 m (mz159), one stain about 0.5-1 m near the pillar of known width about 0.3 m (mz157), spots and rings 0.2-0.4 m (mz164). Rulers are themselves assumed sizes."
+    }
+  },
+  "albedo": {
+    "value": [
+      [
+        0.167,
+        0.12,
+        0.071
+      ],
+      [
+        0.358,
+        0.276,
+        0.187
+      ]
+    ],
+    "unit": "linear_rgb",
+    "source": "https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
+    "readLevel": "assumed",
+    "note": "Range from damp-dark to dry-light fibre. Luminance is anchored by datasheet light reflectance Y (BS 8493) of Interface Employ Loop colourways: beige-tan Raffia, Caramel, Cotton 0.204, Sands 0.220, Ground 0.287 (light end), Nutmeg 0.126 (dark end, stands in for damp darkening). Chroma is assumed: CIE L*a*b* a*=3, b*=15 (brownish beige per lore 'closer to a brownish beige when viewed in isolation', 60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0)); a yellowed ageing variant is b*=22 (dark [0.172,0.121,0.050], light [0.369,0.277,0.148]). The reference photos are NOT used for chroma: the same room is brown-pink under warm light (mz157) and tan-yellow under fluorescent (mz159, mz161). Both ends lie in the 0.03-0.9 bound."
+  },
+  "roughness": {
+    "value": [
+      0.85,
+      1.0
+    ],
+    "unit": "1",
+    "source": "https://api.physicallybased.info/v2/materials",
+    "readLevel": "assumed",
+    "note": "Dead matt fibre, no specular highlight in any photo (mz159, mz161, mz164). The database has no carpet entry; matt fibrous analogues: Toilet Paper roughness 1.0 and diffuseRoughness 1.0, Sand 1.0, Gray Card 0.9 (read 2026-12-14). Sheen (the schema has no field): fibre sheen weight 0 to 0.1, only at grazing angles, assumed; damp areas darken but get no wet gloss (seen in mz157, mz159, mz164)."
+  },
+  "metalness": {
+    "value": 0.0,
+    "unit": "1",
+    "source": null,
+    "readLevel": "assumed",
+    "note": "Non-metal polymer fibre."
+  },
+  "ior": {
+    "value": [
+      1.49,
+      1.565
+    ],
+    "unit": "1",
+    "source": "https://scipoly.com/resources-documents/technical-library/refractive-index-of-polymers/",
+    "readLevel": "datasheet",
+    "note": "Supplier technical table (opened): polypropylene 1.49 (olefin Berber), nylon 6 1.53, nylon 6,6 1.565. Fibre of the game carpet is unknown, so an interval. Little effect on a rough surface."
+  },
+  "modulePitch": {
+    "broadloomRollWidth": {
+      "value": [
+        3.6576,
+        4.1148,
+        4.572
+      ],
+      "unit": "m",
+      "source": "https://www.commercialflooringestimating.com/articles/carpet-roll-width-seam-planning.html",
+      "readLevel": "summary",
+      "note": "12 ft, 13 ft 6 in and 15 ft rolls (trade article, opened). Interval at which a real seam would exist. Lore says the floor is one continuous piece, so no seam is drawn."
+    },
+    "visibleSeamPitch": {
+      "value": null,
+      "unit": "m",
+      "readLevel": "assumed",
+      "nullReason": "Lore: 'seamless ... a single continuous piece of carpet' (60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0)); none seen in mz157, mz159, mz160, mz161, mz164. No seam is a design decision, recorded here as null."
+    },
+    "tileEdge": {
+      "value": null,
+      "unit": "m",
+      "readLevel": "assumed",
+      "nullReason": "The carpet is broadloom, not tiles. For reference only: Interface Employ Loop 0.5 m square, Tarkett Loop Stitch 24 x 24 in = 0.6096 m (datasheets); do not use as a visible module."
+    },
+    "textureRepeatPeriod": {
+      "value": null,
+      "unit": "m",
+      "readLevel": "assumed",
+      "nullReason": "A real broadloom has no repeat. The engine texture period is a stage 9 bake choice, not a real-world value: the game currently uses studsPerTile 6 (= 1.35 m at 0.225 m/stud); the bake must hide it with world-space large marks."
+    }
+  },
+  "budget": {
+    "textureSize": {
+      "value": null,
+      "unit": "px",
+      "readLevel": "assumed",
+      "nullReason": "Engine ceiling and texel density not yet confirmed; set from the engine profile in stage 9-11."
+    }
+  },
+  "wear": [
+    {
+      "cause": "Foot traffic along the shortest line between openings",
+      "effect": "Pile tips lie over and fray; the band scatters light and reads greyer and slightly darker. Crush does not clean out; embedded soil does",
+      "locations": [
+        "strips about 0.6 m wide through the wide doorless gaps between partitions",
+        "centreline of long corridors",
+        "turning points at corners"
+      ],
+      "source": "https://www.otesse.com/articles/office-corridor-carpet-cleaning",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Air pushed through the pile along gaps filters fine soil out of the air",
+      "effect": "Narrow dark grey line with a sharp straight edge following the wall base",
+      "locations": [
+        "foot of partition walls that have no cove base",
+        "around floor or wall vents if present"
+      ],
+      "source": "https://www.otesse.com/articles/what-is-filtration-soiling-in-carpet",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Persistent dampness from unknown fluids (lore)",
+      "effect": "Irregular soft-edged darker blotches 0.2-1 m across spread over the open floor, matt, no puddle film; the carpet is darker where wetter",
+      "locations": [
+        "open floor, uneven everywhere",
+        "deeper and wetter in arch rooms",
+        "shallower and drier in pillar rooms",
+        "ankle-deep fluid in recessed blackout-zone floors"
+      ],
+      "source": "60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0), Article 'The Carpets' and Field description Floor",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Slow drying after wetting draws brown dissolved compounds from the backing to the tuft tips",
+      "effect": "Yellow-brown tide marks with a darker rim on the dried edge of a damp area",
+      "locations": [
+        "margins of damp patches",
+        "stain edges"
+      ],
+      "source": "https://www.dryconcepts.com/blog/cellulosic-browning/",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Spills and dropped debris on a vacated floor",
+      "effect": "Small dark spots and rings 0.2-0.4 m across, with occasional litter",
+      "locations": [
+        "scattered in large open rooms, away from walls"
+      ],
+      "source": null,
+      "readLevel": "assumed"
+    },
+    {
+      "cause": "Unexplained regional drift of the level (lore)",
+      "effect": "Texture and shade shift slightly and slowly across the level; the carpet is still one piece",
+      "locations": [
+        "over tens of metres, never a sharp edge"
+      ],
+      "source": "60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0), Article 'The Carpets'",
+      "readLevel": "summary"
+    }
+  ],
+  "commonMistakes": [
+    "Visible tile or seam lines: the lore carpet is one continuous piece",
+    "A glossy or wet-look surface for damp areas: the photos show darker matt pile, no specular film",
+    "Bright yellow albedo: the yellow comes from the light colour, the fibre is a brownish beige (lore)",
+    "Roughness 0.5 or a plastic look; smooth noise with no sense of loops or fibre",
+    "The same stain repeating at a visible period; stains evenly spread instead of irregular blotches",
+    "Even grime overlay: wear has a cause (lane, wall-base airflow, leak) and a place",
+    "Loops drawn larger than 2.5-3.5 mm pitch, or a shag/cut pile look",
+    "Taking colour from the reference photos, which carry a colour cast, or from another game's carpet"
+  ],
+  "references": [
+    "mz157",
+    "mz159",
+    "mz160",
+    "mz161",
+    "mz164",
+    "lore3",
+    "lore4",
+    "lore5",
+    "lore6",
+    "lore_note",
+    "tarkett_ls",
+    "interface_el",
+    "physbased",
+    "wiki_carpet",
+    "src_roll",
+    "src_traffic",
+    "src_filtration",
+    "src_browning",
+    "src_ri",
+    "src_gauge",
+    "gm01",
+    "gm06"
+  ]
+}

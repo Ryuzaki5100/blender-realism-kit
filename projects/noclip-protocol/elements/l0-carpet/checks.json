@@ -1,24 +1,34 @@
 {
-  "element": "l0-carpet",
+  "element": "l0_carpet",
   "kit": {
-    "commit": "697bd6c7643883ed59fd8ddd37fc14fb4e784469",
+    "commit": "1429c24101b8cd46c223ec62fae6d3210f1b25b8",
     "version": "0.1.0"
   },
   "ok": true,
   "results": [
     {
-      "check": "images",
-      "command": "rk check images --dir projects/noclip-protocol/elements/l0-carpet",
+      "check": "schemas",
+      "command": "rk check schemas --dir projects/noclip-protocol/elements/l0-carpet",
       "items": [
         {
-          "message": "no images found",
-          "name": "images",
-          "status": "skip"
+          "name": "spec.json",
+          "status": "pass",
+          "value": "spec"
+        },
+        {
+          "name": "provenance.json",
+          "status": "pass",
+          "value": "provenance"
+        },
+        {
+          "name": "checks.json",
+          "status": "pass",
+          "value": "checks"
         }
       ],
       "method": "rk",
-      "status": "skip",
-      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
+      "status": "pass",
+      "summary": "3 pass, 0 fail, 0 warn, 0 skip"
     },
     {
       "check": "provenance",
@@ -144,6 +154,94 @@
           "status": "warn"
         },
         {
+          "name": "listed gm01",
+          "status": "pass"
+        },
+        {
+          "name": "listed gm06",
+          "status": "pass"
+        },
+        {
+          "name": "listed interface_el",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore3",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore4",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore5",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore6",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore_note",
+          "status": "pass"
+        },
+        {
+          "name": "listed mz157",
+          "status": "pass"
+        },
+        {
+          "name": "listed mz159",
+          "status": "pass"
+        },
+        {
+          "name": "listed mz160",
+          "status": "pass"
+        },
+        {
+          "name": "listed mz161",
+          "status": "pass"
+        },
+        {
+          "name": "listed mz164",
+          "status": "pass"
+        },
+        {
+          "name": "listed physbased",
+          "status": "pass"
+        },
+        {
+          "name": "listed src_browning",
+          "status": "pass"
+        },
+        {
+          "name": "listed src_filtration",
+          "status": "pass"
+        },
+        {
+          "name": "listed src_gauge",
+          "status": "pass"
+        },
+        {
+          "name": "listed src_ri",
+          "status": "pass"
+        },
+        {
+          "name": "listed src_roll",
+          "status": "pass"
+        },
+        {
+          "name": "listed src_traffic",
+          "status": "pass"
+        },
+        {
+          "name": "listed tarkett_ls",
+          "status": "pass"
+        },
+        {
+          "name": "listed wiki_carpet",
+          "status": "pass"
+        },
+        {
           "name": "ref file refs/gm01_gallery_long_axis.jpg",
           "status": "pass"
         },
@@ -206,7 +304,7 @@
       ],
       "method": "rk",
       "status": "warn",
-      "summary": "32 pass, 0 fail, 7 warn, 0 skip"
+      "summary": "54 pass, 0 fail, 7 warn, 0 skip"
     }
   ],
   "schemaVersion": 1

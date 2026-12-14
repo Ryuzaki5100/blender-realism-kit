@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "note": "Hidden from the builder. Written at stage 2 from spec.json and the brief only. Each check is binary and answerable from images with no code. Shot ids follow docs/workflow.md: flat_far 6.75 m, flat_mid 2.25 m, flat_near 0.675 m flat samples, corner = carpet meeting a wall. Fraction passed is reported in review-N.json rubric_result and is not a gate by itself.",
+  "shotIds": {
+    "flat_far": "flat sample at 6.75 m",
+    "flat_mid": "flat sample at 2.25 m",
+    "flat_near": "flat sample at 0.675 m",
+    "corner": "corner sample, carpet meeting a wall"
+  },
+  "checks": [
+    {
+      "id": "RB-01",
+      "question": "Are individual loops of pile visible as small rounded tufts in rows at the closest distance?",
+      "axis": "material_truth",
+      "passIf": "At the near shot the surface breaks into small rounded loops lined up in faint straight rows, all about the same size.",
+      "failIf": "The near shot is smooth, noisy like sand or foam, or shows long strands, cut tufts or shag.",
+      "shots": [
+        "flat_near"
+      ]
+    },
+    {
+      "id": "RB-02",
+      "question": "Does the carpet read as a short, tight, matt pile and not as shag, velvet or a smooth sheet?",
+      "axis": "material_truth",
+      "passIf": "Short dense pile, soft broken light, no long fibres, no velvet sheen.",
+      "failIf": "Long loose fibres, a clear velvet or satin sheen, or a smooth plastic-like sheet.",
+      "shots": [
+        "flat_far",
+        "flat_mid",
+        "flat_near"
+      ]
+    },
+    {
+      "id": "RB-03",
+      "question": "Is there no visible specular highlight or wet film on the carpet, even in the damp areas?",
+      "axis": "material_truth",
+      "passIf": "Highlights are absent or only a faint dull glow at grazing angles; damp areas are darker but matt.",
+      "failIf": "Any glossy streak, shiny puddle, mirror-like reflection or wet-look sheen on the floor.",
+      "shots": [
+        "flat_far",
+        "flat_mid",
+        "flat_near",
+        "corner"
+      ]
+    },
+    {
+      "id": "RB-04",
+      "question": "Is the fibre colour a brownish beige or tan, and not a saturated yellow, green or orange, once the lighting is neutral?",
+      "axis": "palette",
+      "passIf": "Under neutral light the carpet is a muted brown-beige to tan with low saturation.",
+      "failIf": "Saturated yellow, olive-green, orange or grey fibre in neutral light.",
+      "shots": [
+        "flat_mid",
+        "flat_near"
+      ]
+    },
+    {
+      "id": "RB-05",
+      "question": "Is the light-to-dark variation of the carpet soft and cloud-like, with no hard-edged blocks?",
+      "axis": "material_truth",
+      "passIf": "Tone varies in soft large patches and fine mottling.",
+      "failIf": "Hard-edged blocks, a checkerboard, stripes or a printed pattern.",
+      "shots": [
+        "flat_far",
+        "flat_mid"
+      ]
+    },
+    {
+      "id": "RB-06",
+      "question": "Is the floor one continuous piece, with no seam lines, tile joints or grid?",
+      "axis": "construction",
+      "passIf": "No straight seam, tile edge or grid line crosses the carpet in any flat shot.",
+      "failIf": "A line, grid or joint pattern is visible across the floor.",
+      "shots": [
+        "flat_far",
+        "flat_mid",
+        "flat_near"
+      ]
+    },
+    {
+      "id": "RB-07",
+      "question": "Is there no repeat of the same stain or pattern within one frame?",
+      "axis": "material_truth",
+      "passIf": "No two marks in one frame look like copies of each other and no tiling grid is visible.",
+      "failIf": "The same blotch or texture patch repeats at a regular spacing.",
+      "shots": [
+        "flat_far",
+        "flat_mid"
+      ]
+    },
+    {
+      "id": "RB-08",
+      "question": "Are the stains irregular blotches of different sizes with soft edges, spread unevenly?",
+      "axis": "wear_cause",
+      "passIf": "Several irregular soft-edged dark patches of different sizes, denser in some areas than others.",
+      "failIf": "No stains, evenly spread dirt, or round stamp-like spots all the same size.",
+      "shots": [
+        "flat_far",
+        "flat_mid"
+      ]
+    },
+    {
+      "id": "RB-09",
+      "question": "Do the darker areas look damp (darker pile, soft edges) rather than painted-on, with a slightly browner or yellower tide mark at some edges?",
+      "axis": "wear_cause",
+      "passIf": "Dark areas read as wet fibre: darker and slightly more saturated, with a faint browner rim on at least one patch.",
+      "failIf": "Dark areas are flat grey overlays, hard-edged decals or uniform shading.",
+      "shots": [
+        "flat_mid",
+        "flat_near"
+      ]
+    },
+    {
+      "id": "RB-10",
+      "question": "Where wear is shown (a lane, a line along a wall), can you point to its cause and place?",
+      "axis": "wear_cause",
+      "passIf": "Any worn band lies along a likely route or opening, or a dark line follows a wall base; nothing is smeared evenly over the whole floor.",
+      "failIf": "Uniform dirt over the whole floor, or marks with no plausible place.",
+      "shots": [
+        "flat_far",
+        "corner"
+      ]
+    },
+    {
+      "id": "RB-11",
+      "question": "Is the pile scale believable against the reference object in the frame (a hand, shoe, door or wall socket)?",
+      "axis": "scale",
+      "passIf": "Loops and stains are small compared with the reference object, as for a commercial loop carpet a few millimetres tall.",
+      "failIf": "Loops look like rope, grass or pebbles, or are too small to see against the object.",
+      "shots": [
+        "flat_near",
+        "corner"
+      ]
+    },
+    {
+      "id": "RB-12",
+      "question": "Does the detail hold at all three distances: loops at near, mottling at mid, large soft patches at far, with no sudden blur or noise change?",
+      "axis": "material_truth",
+      "passIf": "Each distance shows its own scale of detail and none dissolves into either mush or sharp static.",
+      "failIf": "Near detail vanishes at mid distance, or far distance shows fine noise or a visible repeating pattern.",
+      "shots": [
+        "flat_far",
+        "flat_mid",
+        "flat_near"
+      ]
+    },
+    {
+      "id": "RB-13",
+      "question": "Where the carpet meets the wall, is there a real junction (cove base, a shadow gap, or a tidy meeting) and no razor-sharp bare line?",
+      "axis": "construction",
+      "passIf": "The carpet ends at a base, a small shadow or a slightly rounded pile edge at the wall.",
+      "failIf": "Carpet and wall meet in a perfectly sharp line with nothing between them.",
+      "shots": [
+        "corner"
+      ]
+    },
+    {
+      "id": "RB-14",
+      "question": "Is the carpet free of colour tints that come from the image look (found-footage, grain, vignette) in the neutral renders?",
+      "axis": "light",
+      "passIf": "The neutral renders show no heavy grade, grain or vignette over the carpet.",
+      "failIf": "A strong yellow or green cast, grain or vignette is present in a render meant to be neutral.",
+      "shots": [
+        "flat_far",
+        "flat_mid",
+        "flat_near",
+        "corner"
+      ]
+    }
+  ]
+}
