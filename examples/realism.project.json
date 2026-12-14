@@ -1,0 +1,11 @@
+{
+  "name": "example-roblox-game",
+  "metresPerUnit": 0.225,
+  "unitName": "stud",
+  "engine": "roblox",
+  "paths": {
+    "textures": "build/art/textures",
+    "exports": "build/exports",
+    "renders": "build/art/renders"
+  }
+}
