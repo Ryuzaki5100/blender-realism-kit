@@ -1,0 +1,7 @@
+ROUND A (written before reading spec/recipe/references/rubric)
+1. What/material: a floor covering in a mid-dark taupe/grey-brown, matte. At 0.675 m it shows a perfectly regular grid of small rectangular cells in rows (pitch roughly 3-4 mm), which reads as a woven textile (canvas/burlap, or woven-vinyl flooring) or a very tight level-loop commercial carpet. At 2.25 m and 6.75 m the texture vanishes and it reads as matte paint or linoleum. No tile joints visible: broadloom or sheet, if carpet.
+2. Size: the flat patch looks roughly 3-4 m square (cue: camera distance only; no joint, object or skirting to measure against). Feature: loop/cell ~2-4 mm.
+3. Missing: fibre fuzz/halo and grazing sheen; yarn heathering (multi-tone flecks); row irregularity of tufting; any pile height/thickness at the edge; skirting/gripper where it meets the wall; a seam.
+4. Real-thing faults: grid too regular and too crisp, like a printed or woven fabric rather than tufted pile (0.675 m images); no colour variation between loops (all); at 2.25 m (flat and corner) almost no texture: reads as painted floor; zero thickness at the wall junction (corner images). Rendering faults: razor edges of the patch (6.75 m images); flat even lighting; regular grid gives faint moire at 0.675 m far field; the low-frequency mottle is barely visible, so the surface looks CG-uniform.
+5. Muted, flat, dull.
+Render tell: uniform, perfectly regular micro-grid with no fibre softness, and flat paint look at mid range.

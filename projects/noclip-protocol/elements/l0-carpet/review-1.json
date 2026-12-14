@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "review": 1,
+  "round": "B",
+  "critic": "claude-opus-5-5 fresh critic agent (did not build; Round A answered from the six sample images before reading spec, recipe or rubric)",
+  "images": [
+    {"id": "S01", "kind": "render", "file": "work/renders/sample/l0_carpet_flat_6p75m.png"},
+    {"id": "S02", "kind": "render", "file": "work/renders/sample/l0_carpet_flat_2p25m.png"},
+    {"id": "S03", "kind": "render", "file": "work/renders/sample/l0_carpet_flat_0p675m.png"},
+    {"id": "S04", "kind": "render", "file": "work/renders/sample/l0_carpet_corner_6p75m.png"},
+    {"id": "S05", "kind": "render", "file": "work/renders/sample/l0_carpet_corner_2p25m.png"},
+    {"id": "S06", "kind": "render", "file": "work/renders/sample/l0_carpet_corner_0p675m.png"},
+    {"id": "REF1", "kind": "reference", "file": "work/refs/mz164_speckled_carpet_stains.jpg", "provenance": "mz164"},
+    {"id": "REF2", "kind": "reference", "file": "work/refs/mz159_arches_room_fluorescent.jpg", "provenance": "mz159"},
+    {"id": "REF3", "kind": "reference", "file": "work/refs/mz160_partitions_cove_base.jpg", "provenance": "mz160"}
+  ],
+  "answers": {
+    "whatIsIt": "A floor covering, matte taupe/grey-brown. At 0.675 m (S03, S06) a perfectly regular grid of small rectangular cells in rows, which reads as a woven textile (canvas/burlap or woven-vinyl flooring) or a very tight level-loop commercial carpet. At 2.25 m and 6.75 m (S01, S02, S04, S05) the texture vanishes and it reads as matte paint or linoleum. No joints: broadloom or sheet if carpet.",
+    "materials": [
+      "Woven textile or tight level-loop carpet (uncertain between the two), synthetic, matte, cell/loop pitch roughly 2-4 mm, machine-made, no visible seams"
+    ],
+    "estimatedSizeM": "Patch roughly 3-4 m square in S01/S04; loop/cell about 2-4 mm in S03. Cue: camera distance only; no joint, skirting or known object in frame.",
+    "missing": [
+      "Fibre fuzz/halo and any grazing sheen",
+      "Yarn heathering or flecks visible beyond arm's length",
+      "Row irregularity of real tufting; loops reading as rounded domes",
+      "Pile thickness or any junction at the wall (skirting, cove, shadow)",
+      "Any tonal variation across the field at 2-7 m"
+    ],
+    "wrongAsReal": [
+      "S03/S06: grid too regular and crisp in both directions, like a printed or woven fabric rather than tufted loops",
+      "S03: loops all the same tone; no colour variation between neighbours that holds at distance",
+      "S02/S05: almost no texture at 2.25 m, reads as a painted floor",
+      "S04-S06: zero pile thickness where carpet meets the wall"
+    ],
+    "renderFaults": [
+      "S01/S04: razor-sharp patch edges",
+      "S01-S06: CG-uniform surface; the low-frequency mottle is barely perceptible",
+      "S03: the regular micro-grid begins to shimmer/moire toward the top of the frame",
+      "S04-S06: carpet meets the wall in a bare hard line"
+    ],
+    "threeWords": ["muted", "flat", "dull"]
+  },
+  "scores": [
+    {"axis": "construction", "score": 2, "evidence": "S03 shows loops in straight parallel rows with no seam, tile joint or repeat line in S01-S03, which matches a one-piece broadloom (the bare wall line in S04-S06 belongs to the separate junction element, see R1-05)."},
+    {"axis": "scale", "score": 1, "evidence": "S03 loop size looks plausible for a few-millimetre gauge, but no frame contains a known object (shoe, socket plate) so the only cue is the camera distance in the file name."},
+    {"axis": "material_truth", "score": 1, "evidence": "S03 (crop, centre-bottom 3x) shows rectangular cells with crisp dark gridlines in both directions that read as woven canvas rather than rounded tufted loops, and S02 reads as flat paint; expected: soft rounded loops with dominant rows and faint columns at 0.675 m and a fine speckled grain at 2.25 m like REF1."},
+    {"axis": "palette", "score": 1, "evidence": "S03 and S06 read taupe/grey-brown and somewhat dark next to the 0.5 grey wall, not the warmer brownish beige the spec states (the hue is right, the value and saturation look low); expected a lighter, slightly warmer beige under the neutral light."},
+    {"axis": "intent", "score": 1, "evidence": "The tile is meant to read as carpet at 1-10 m but in S01, S02, S04 and S05 the flecks and mottle are present at too low a strength to see, so beyond about 1 m it is a plain matte plane, whereas REF1 and REF2 show grain and speckle at several metres."}
+  ],
+  "items": [
+    {
+      "id": "R1-01",
+      "axis": "intent",
+      "evidence": "S02 and S05 (2.25 m) and S01/S04 (6.75 m) show a uniform matte plane with only a lighting gradient; nothing says carpet. REF1 shows clearly speckled carpet at 2-6 m and REF2 a fine mottled grain at similar distances.",
+      "severity": "blocker",
+      "fixHint": "At 2-7 m the tile should show a fine speckled heather grain: light and dark yarn runs that span several neighbouring loops along a row (millimetres to a couple of centimetres), strong enough to survive mip averaging, plus a visible soft mottle. Recipe layers yarn_flecks (fleck clusters along rows instead of one hash per loop; fleck param toward the top of the spec contrast) and tonal_mottle (mottle param up). The spec caps ext_fleckSize at 1-3 mm, so stage 2 needs an added, assumed run-length/cluster value sourced from REF1 before the builder changes it.",
+      "images": ["S01", "S02", "S04", "S05", "REF1", "REF2"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R1-02",
+      "axis": "material_truth",
+      "evidence": "S03 (centre-bottom crop at 3x) shows identical rectangular cells separated by crisp dark lines of equal strength in both directions, a woven-mesh or canvas look; Round A could not decide between woven fabric and loop carpet.",
+      "severity": "major",
+      "fixHint": "Loops should read as small rounded domes with a soft crest highlight, slightly longer along the row than across it, with the gaps between rows clearly stronger than the gaps between stitches so rows dominate and columns stay faint; more height/tone jitter loop to loop and a slight waviness in the rows. Recipe layers pile_loops (loop shape, loopJitter), relief_normal (loopBump) and the cavity param of yarn_flecks (softer, row-weighted gap darkening).",
+      "images": ["S03", "S06"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R1-03",
+      "axis": "palette",
+      "evidence": "S03 and S06 read taupe/grey-brown and dark beside the 0.5 grey wall rather than the brownish beige of the spec; the cavity darkening in the gaps may be pulling the overall tone below the dry albedo range.",
+      "severity": "minor",
+      "fixHint": "The area-averaged colour of the tile (what is seen at 2-7 m) should sit inside spec /albedo, warm brownish beige; the cavity layer should redistribute light between crest and gap without lowering the mean. Builder to read the mean albedo of the colour output in Blender and compare with /albedo (recipe layers base_fibre_colour and yarn_flecks cavity).",
+      "images": ["S03", "S06"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R1-04",
+      "axis": "light",
+      "evidence": "No sample shot is at a grazing angle, so the sheen lobe the spec takes from mz157 cannot be judged; S01 shows no brightening toward the light.",
+      "severity": "minor",
+      "fixHint": "Add a low grazing-angle shot (a few degrees above the floor, toward the light) and check for a faint dull glow with no highlight (recipe layer sheen_lobe, spec ext_sheenWeight).",
+      "images": ["S01"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R1-05",
+      "axis": "construction",
+      "evidence": "S04-S06 show the carpet meeting the wall in a razor-sharp bare line with no shadow, pile edge or base; REF3 shows a cove base on some partitions.",
+      "severity": "minor",
+      "fixHint": "Not a tile fault: belongs to the carpet-wall junction element (references.md G6). Record it there; no change to this recipe.",
+      "images": ["S04", "S05", "S06", "REF3"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R1-06",
+      "axis": "scale",
+      "evidence": "No sample frame (S01-S06) contains an object of known size, so loop scale can only be inferred from the camera distance.",
+      "severity": "minor",
+      "fixHint": "Add a scale cue to the sample scene (a shoe or a wall socket plate at the corner) so the loop size can be judged against it.",
+      "images": ["S03", "S06"],
+      "disposition": "deferred"
+    }
+  ],
+  "rubricResult": {
+    "passed": 6,
+    "total": 14,
+    "failed": [
+      "RB-01 (S03: rectangular cells in a crisp two-way grid, not rounded loops in faint rows)",
+      "RB-05 (S01/S02: tonal variation barely perceptible; only a lighting gradient)",
+      "RB-08 (no stains: by design, engine layer E2)",
+      "RB-09 (no damp areas: by design, engine layers E2/E3; damp variant at 0)",
+      "RB-12 (S02: near detail vanishes at mid distance, mush at 2.25 m)",
+      "RB-13 (S04-S06: razor line at the wall; junction element, out of scope)",
+      "RB-10 CANNOT SEE (no wear shown, by design)",
+      "RB-11 CANNOT SEE (no reference object in any frame)"
+    ]
+  },
+  "weakestImage": "S02",
+  "total": 6
+}
