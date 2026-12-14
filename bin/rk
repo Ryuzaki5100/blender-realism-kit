@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# rk: run the realism kit in headless Blender.
+#   rk sample <builder> [--param k=v ...] --out DIR
+#   rk bake <builder> --size 1024 --out DIR
+#   rk describe [builder]
+#   rk test
+# Blender is found via $BLENDER, else the macOS default path. A realism.project.json is found from
+# the current directory upwards, or via $REALISM_PROJECT / --project.
+set -euo pipefail
+
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  [[ "$src" != /* ]] && src="$dir/$src"
+done
+ROOT="$(cd -P "$(dirname "$src")/.." && pwd)"
+
+BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
+if [ ! -x "$BLENDER" ]; then
+  echo "rk: Blender not found at $BLENDER; set BLENDER=/path/to/Blender" >&2
+  exit 127
+fi
+if [ $# -lt 1 ]; then
+  sed -n '2,8p' "$src" | sed 's/^# \{0,1\}//' >&2
+  exit 2
+fi
+
+cmd="$1"; shift
+case "$cmd" in
+  test) script="$ROOT/tests/run.py" ;;
+  sample|bake|describe) script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@" ;;
+  -h|--help|help) sed -n '2,8p' "$src" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  *) echo "rk: unknown command '$cmd' (sample | bake | describe | test)" >&2; exit 2 ;;
+esac
+
+exec "$BLENDER" -b --factory-startup --python-exit-code 1 --python "$script" -- "$@"
