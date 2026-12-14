@@ -1,0 +1,133 @@
+# blender-realism-kit
+
+A small, project-agnostic toolkit for building and judging realistic materials and props in Blender
+(headless or under an MCP bridge). It was extracted from a game project's Blender code; the core
+knows nothing about any game or engine. Everything is sized in **metres**; one project file says
+how many metres a modelling unit is.
+
+Version 0.1.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
+
+## What is in it
+
+| Module | What it does |
+|---|---|
+| `realism_kit.units` | The one unit scale: `m(metres) -> units`, `to_metres(units)`, project file loading and validation. |
+| `realism_kit.geometry` | bmesh helpers: boxes, world-scaled UVs, `Parts` (boxes, lathes, lofts, tubes, slabs, text), bevels, edge-wear attribute, `ground`, `seat_on_back`, tri / n-gon counts, bounds. |
+| `realism_kit.materials` | Registry of procedural PBR builders: 9 tileable surfaces (wallpaper, carpet, ceiling tile, drywall, concrete, ceramic, brushed metal, wet concrete, wood planks) and 11 object-space prop kinds. `build`, `describe`, `builders`. |
+| `realism_kit.bake` | Bake a material or an object to colour / normal / roughness / metalness (+ AO, emission) PNGs; configurable naming; seam error; tile preview; atlas save/load. |
+| `realism_kit.render` | Cycles setup (AgX where available), cameras, area lights from a colour temperature, haze, exposure, stills. |
+| `realism_kit.looks` | Optional named looks, e.g. `found_footage`. Nothing in the core applies one. |
+| `realism_kit.sample` | The **element sample**: a neutral review scene (flat square, floor-wall corner) rendered from three distances, plus a JSON manifest. This is what a critic judges. |
+| `realism_kit.measure` | Bounding box in metres and units; compare with a declared real-world size. |
+| `realism_kit.export` | FBX export with scale from units; engine profiles as JSON data (`export/engines/roblox.json`). |
+| `realism_kit.contract` | The `RESULT <id> {json}` line, write guards for MCP sessions, `run()` wrapper. |
+
+## Install
+
+There is nothing to install. The kit uses only `bpy`, `bmesh`, `mathutils` and numpy (all shipped
+with Blender). Put the repository on `sys.path` from any Blender script:
+
+```python
+import sys
+sys.path.insert(0, "/path/to/blender-realism-kit")
+from realism_kit import units, geometry, materials, bake, sample
+```
+
+Run headless with `blender -b --factory-startup --python script.py -- args`. Under an MCP bridge into
+a live Blender, run the same code through the bridge's `execute_blender_code`: writes (bakes,
+renders, FBX, `.blend`) are skipped or refused there because they misbehave in a GUI session (see
+`realism_kit.contract`); do them headless.
+
+## The project file
+
+Every project declares its unit scale once, in `realism.project.json` (see
+`examples/realism.project.json`):
+
+```json
+{
+  "name": "example-roblox-game",
+  "metresPerUnit": 0.225,
+  "unitName": "stud",
+  "engine": "roblox",
+  "paths": {"textures": "build/art/textures", "exports": "build/exports"}
+}
+```
+
+All five keys are required; `metresPerUnit` must be a positive number. The file is found from
+`$REALISM_PROJECT` (a path), else by walking up from the current working directory. Errors name the
+missing key. Tests and tools can also call `units.use_project({...})`.
+
+Changing `metresPerUnit` in that one file rescales everything built through the kit: geometry sized
+with `units.m()`, material tile sizes, bump heights, light power, camera distances, FBX scale. A
+sample rendered at 0.225 and at 0.305 m per unit is the same picture (the tests check this).
+
+## Command line
+
+`bin/rk` wraps headless Blender. It finds Blender through `$BLENDER` or the macOS default
+(`/Applications/Blender.app/Contents/MacOS/Blender`).
+
+```sh
+bin/rk describe                       # every builder
+bin/rk describe carpet                # params with defaults and ranges, palette, wear
+bin/rk sample carpet --param pile=1.2 --wear stain=0.2 --out out/carpet
+bin/rk bake carpet --size 1024 --out out/carpet
+bin/rk test                           # the headless test suite
+```
+
+Every command prints one `RESULT rk_<command> {json}` line and exits non-zero on failure.
+`sample` writes `<name>_flat_<d>m.png` and `<name>_corner_<d>m.png` (distances 6.75, 2.25, 0.675 m,
+i.e. 30 / 10 / 3 units at 0.225) and `manifest.json` (material, params, distances, light, render
+settings, files, kit version, kit git commit).
+
+## From a script
+
+```python
+from realism_kit import units, materials, bake, sample, measure, export
+
+mat = materials.build("carpet_loop", "carpet", {"pile": 1.2}, palette=["#A39A74", "#85795A"],
+                      wear={"stain": 0.2}, tile_size_m=1.35)     # tile size in METRES
+paths = bake.bake(mat, "out", "carpet", size=1024)               # carpet_color.png, _normal, _rough, _metal
+manifest = sample.sample("carpet_loop", "out/sample")            # what a critic judges
+print(materials.describe("carpet_loop"))                         # params, defaults, ranges
+```
+
+Normal maps are tangent space, OpenGL (+Y). Surface builders tile exactly (periodic noise).
+
+## Adding a project adapter
+
+A project adapter is three small things, all data or a few lines:
+
+1. A `realism.project.json` with the project's unit. Example, a Roblox game at 0.225 m per stud:
+   `examples/realism.project.json` (`"metresPerUnit": 0.225`, `"unitName": "stud"`).
+2. An engine profile, if the engine is not bundled: a JSON like `realism_kit/export/engines/roblox.json`
+   (FBX axes and scale mode, texture naming, normal convention, limits; mark what you have not
+   verified under `provenance`). Pass `engine="path/to/profile.json"`.
+3. Thin project scripts that call the kit with the project's own names, e.g. mapping a game's
+   material records to `materials.build(...)` calls and its asset ids to `bake` output names via
+   `naming={"template": ..., "suffixes": {...}}`.
+
+The adapter lives in the project, not in this repository.
+
+## Versioning
+
+`realism_kit/__init__.py` holds `__version__` (semantic versioning; 0.x may change the API).
+`realism_kit.kit_info()` returns the version and the git commit of the kit checkout; samples record
+both in their manifest so a render can be traced to the kit that made it. Changes go in
+`CHANGELOG.md`.
+
+## Tests
+
+`bin/rk test` runs `tests/test_*.py` headless: units round-trip and rescale, every builder builds
+and compiles in Cycles, a carpet sample renders PNGs and a manifest, a bake writes the maps, measure,
+FBX scale round trip, the RESULT contract. It takes a few seconds.
+
+## Layout
+
+```
+realism_kit/   the package (units, geometry, materials/, bake, render, looks/, sample, measure, export/, contract, cli)
+bin/rk         CLI wrapper
+tests/         headless tests (run.py is the runner)
+examples/      realism.project.json
+prompts/       prompt library (written later; placeholder)
+skill/         agent skill (written later; placeholder)
+```
