@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# extracted shader graphs and geometry keep the source's dense one-line expressions
+"realism_kit/materials/*.py" = ["E501"]
+"realism_kit/geometry.py" = ["E501"]
+"tests/*.py" = ["E402", "I001"]
+"realism_kit/cli.py" = ["E402"]

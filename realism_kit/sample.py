@@ -17,8 +17,9 @@ material and params, distances, light, render settings, file paths, kit version 
 Studio light (the documented defaults, all in the manifest):
 
 * key: a 2.0 m square area light, colour temperature 6500 K (D65: exactly white in the kit's
-  :func:`render.kelvin_to_rgb`), 30 W (Blender area-light watts for a scene in metres; scaled by 1 / metresPerUnit squared, so 592 W at 0.225 m per unit), 2.6 m above the sample centre,
-  1.4 m toward the camera side and 1.0 m to the left, aimed at the sample centre;
+  :func:`render.kelvin_to_rgb`), 30 W (Blender area-light watts for a scene in metres, scaled by
+  1 / metresPerUnit squared: 592 W at 0.225 m per unit), 2.6 m above the sample centre, 1.4 m toward
+  the camera side and 1.0 m to the left, aimed at the sample centre;
 * fill: a uniform world at (0.8, 0.8, 0.8) strength 0.25;
 * view transform AgX (Filmic then Standard when AgX is missing), exposure 0, Cycles, fixed seed.
 
@@ -33,7 +34,7 @@ import os
 import bpy
 from mathutils import Vector
 
-from . import __version__, bake, contract, geometry, kit_info, materials, render, units
+from . import contract, geometry, kit_info, materials, render, units
 
 DEFAULT_DISTANCES_M = (6.75, 2.25, 0.675)
 KEY_KELVIN = 6500.0
