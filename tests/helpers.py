@@ -34,6 +34,9 @@ def tmpdir(prefix="rk_test_"):
 
 
 def cleanup():
+    from realism_kit import materials
+
+    materials.reset_project_builders()
     while _dirs:
         shutil.rmtree(_dirs.pop(), ignore_errors=True)
 

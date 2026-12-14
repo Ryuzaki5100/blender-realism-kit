@@ -8,6 +8,7 @@
     rk describe [builder]        builders, or one builder's params with defaults and ranges
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
+    rk compile-recipe DIR        recipe -> registered builder scaffold or verification
     rk validate FILE [--schema]  (realism_kit/validate.py, no Blender)
     rk test                      (handled by bin/rk: runs tests/run.py)
 
@@ -100,6 +101,19 @@ def _parser():
     k.add_argument("--min-width", type=int, default=checks.MIN_IMAGE_WIDTH, help="images: smallest width (default 200)")
     k.add_argument("--fbx", default=None, help="roundtrip: FBX to re-import (default work/export/*.fbx, else export the build script)")
     k.add_argument("--files", nargs="*", default=None, help="literals: scripts to scan (default DIR/build_*.py)")
+
+    r = sub.add_parser(
+        "compile-recipe",
+        help="recipe -> registered builder scaffold (or verification)",
+        description="Validate recipe.md / recipe.json of an element directory. If its builder is "
+        "already registered, verify the parameter ranges against describe(); otherwise write a "
+        "scaffold projects/<project>/materials/<builder>.py that registers the builder (layer "
+        "functions still to be filled in by the agent). Exit 1 on any failure.",
+    )
+    r.add_argument("dir", help="element directory (or a recipe file)")
+    r.add_argument("--project-name", default=None, help="project folder under projects/ (default: from the path)")
+    r.add_argument("--projects-dir", default=None, help="projects root (default: the kit's projects/)")
+    r.add_argument("--force", action="store_true", help="overwrite an existing module")
     return p
 
 
@@ -150,6 +164,17 @@ def cmd_bake(args):
     if "color" in paths and mat.get("tile_size_units") is not None:
         out["seam_error_color"] = round(bake.seam_error(paths["color"]), 5)
     return out
+
+
+def cmd_compile_recipe(args):
+    from realism_kit import recipe
+
+    res = recipe.compile_recipe(args.dir, args.project_name, args.projects_dir, args.force)
+    for subject, status, message in res["rows"]:
+        if status != "pass":
+            print("%-5s %s: %s" % (status, subject, message))
+    res["rows"] = [{"subject": a, "status": b, "message": c} for a, b, c in res["rows"]]
+    return res
 
 
 def cmd_describe(args):
@@ -277,8 +302,8 @@ def main(argv=None):
     args = _parser().parse_args(argv)
     if getattr(args, "project", None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check}[args.cmd]
-    payload = contract.run("rk_" + args.cmd, fn, args)
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe}[args.cmd]
+    payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)
 

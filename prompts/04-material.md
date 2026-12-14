@@ -67,8 +67,10 @@ PNGs from `rk sample`), `checks.json` rows.
 ## Gate
 
 Machine:
-- `rk compile-recipe {dir}/recipe.md` (to build) or by hand: every recipe parameter exists in
-  `materials.describe(builder)` with the same range; no spec contradiction.
+- `rk compile-recipe {dir}`: the recipe validates, every `honours` pointer resolves in `spec.json`, and every
+  recipe parameter exists in `materials.describe(builder)` with the same range. For a new builder it writes
+  `projects/<name>/materials/<builder>.py` (registered, layer functions to fill in; layers the `base` builder
+  already covers are marked); run it again after writing the nodes to re-verify.
 - `materials.build(builder, ...)` succeeds; the Cycles sample renders: `rk sample {builder}
   --param ... --out {work}/renders/sample` (manifest lists kit version and commit).
 - `rk check maps --dir {dir} --maps-dir {work}/bake` (bake first: `rk bake`): mean linear albedo inside the
