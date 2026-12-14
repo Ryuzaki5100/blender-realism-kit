@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# rk: run the realism kit in headless Blender.
-#   rk sample <builder> [--param k=v ...] --out DIR
+# rk: run the realism kit (headless Blender; plain Python for the pure commands).
+#   rk describe [builder]                     builders, or one builder's params and ranges
+#   rk sample <builder> [--param k=v ...] [--wall <builder>] --out DIR
 #   rk bake <builder> --size 1024 --out DIR
-#   rk describe [builder]
+#   rk views --dir DIR --target <material|object> [--count 8]
+#   rk validate <file.json> [--schema NAME]   JSON Schema check (no Blender)
+#   rk compile-recipe <element dir>           recipe -> registered builder scaffold (no Blender)
+#   rk check <mesh|maps|lights|images|provenance|roundtrip|literals|all> --dir DIR
 #   rk test
-# Blender is found via $BLENDER, else the macOS default path. A realism.project.json is found from
-# the current directory upwards, or via $REALISM_PROJECT / --project.
+# Every command has --help. Blender is found via $BLENDER, else the macOS default path. A
+# realism.project.json is found from the current directory upwards, or via $REALISM_PROJECT / --project.
 set -euo pipefail
 
 src="${BASH_SOURCE[0]}"
@@ -17,21 +21,45 @@ done
 ROOT="$(cd -P "$(dirname "$src")/.." && pwd)"
 
 BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
+usage() { sed -n '2,12p' "$src" | sed 's/^# \{0,1\}//'; }
+if [ $# -lt 1 ]; then usage >&2; exit 2; fi
+
+# Pure-Python commands (no bpy) run in plain python3 >= 3.11 when there is one: fast, no Blender.
+pure_python() {
+  command -v python3 >/dev/null 2>&1 &&
+    python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null
+}
+
+cmd="$1"; shift
+want_help=0
+for a in "$@"; do [ "$a" = "--help" ] || [ "$a" = "-h" ] && want_help=1; done
+
+pure=0
+case "$cmd" in
+  test) script="$ROOT/tests/run.py" ;;
+  validate) pure=1; module="realism_kit.validate" ;;
+  compile-recipe) pure=1; module="realism_kit.cli"; set -- "$cmd" "$@" ;;
+  check)
+    script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@"
+    case "${2:-}" in provenance|literals) pure=1; module="realism_kit.cli" ;; esac ;;
+  sample|bake|describe|views) script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@" ;;
+  -h|--help|help) usage; exit 0 ;;
+  *) echo "rk: unknown command '$cmd' (describe | sample | bake | views | validate | compile-recipe | check | test)" >&2; exit 2 ;;
+esac
+
+# --help of any command needs no Blender either
+if [ "$want_help" = 1 ] && [ "$cmd" != "test" ]; then
+  pure=1; module="${module:-realism_kit.cli}"
+fi
+
+if [ "$pure" = 1 ] && pure_python; then
+  PYTHONPATH="$ROOT" exec python3 -P -m "$module" "$@"
+fi
 if [ ! -x "$BLENDER" ]; then
   echo "rk: Blender not found at $BLENDER; set BLENDER=/path/to/Blender" >&2
   exit 127
 fi
-if [ $# -lt 1 ]; then
-  sed -n '2,8p' "$src" | sed 's/^# \{0,1\}//' >&2
-  exit 2
+if [ "$pure" = 1 ]; then
+  case "$module" in realism_kit.validate) script="$ROOT/realism_kit/validate.py" ;; *) script="$ROOT/realism_kit/cli.py" ;; esac
 fi
-
-cmd="$1"; shift
-case "$cmd" in
-  test) script="$ROOT/tests/run.py" ;;
-  sample|bake|describe) script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@" ;;
-  -h|--help|help) sed -n '2,8p' "$src" | sed 's/^# \{0,1\}//'; exit 0 ;;
-  *) echo "rk: unknown command '$cmd' (sample | bake | describe | test)" >&2; exit 2 ;;
-esac
-
 exec "$BLENDER" -b --factory-startup --python-exit-code 1 --python "$script" -- "$@"
