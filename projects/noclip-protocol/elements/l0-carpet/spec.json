@@ -69,7 +69,7 @@
       "readLevel": "assumed",
       "note": "0.8 x rowPitch (2.54 mm); no datasheet gives it. Loops sit side by side with small gaps."
     },
-    "ext_fleckSize": {
+    "fleckSize": {
       "value": [
         0.001,
         0.003
@@ -77,29 +77,9 @@
       "unit": "m",
       "source": "mz164",
       "readLevel": "assumed",
-      "note": "EXTENSION (schema has no field). Size of the yarn flecks (light/dark specks), about one to two loop widths; mz164 shows flecks at the limit of 640 px."
+      "note": "Size of the yarn flecks (light/dark specks), about one to two loop widths; mz164 shows flecks at the limit of 640 px."
     },
-    "ext_fleckContrast": {
-      "value": [
-        0.05,
-        0.15
-      ],
-      "unit": "1",
-      "source": null,
-      "readLevel": "assumed",
-      "note": "EXTENSION. Relative luminance amplitude of the flecks around the base tone (fraction of base Y). Low: the carpet reads nearly uniform at 2 m."
-    },
-    "ext_dampDarkeningFactor": {
-      "value": [
-        0.5,
-        0.7
-      ],
-      "unit": "1",
-      "source": null,
-      "readLevel": "assumed",
-      "note": "EXTENSION. Luminance multiplier for wet pile (30-50 percent darker), no wet gloss. Not measured; seen only qualitatively (mz157, mz159)."
-    },
-    "ext_mottleScale": {
+    "mottleScale": {
       "value": [
         0.2,
         0.5
@@ -107,9 +87,9 @@
       "unit": "m",
       "source": "mz159",
       "readLevel": "assumed",
-      "note": "EXTENSION. Period of the soft tonal mottle (pile lean, dye uptake); in the tiling texture."
+      "note": "Period of the soft tonal mottle (pile lean, dye uptake); in the tiling texture."
     },
-    "ext_shadingPatchScale": {
+    "shadingPatchScale": {
       "value": [
         1.0,
         3.0
@@ -117,9 +97,9 @@
       "unit": "m",
       "source": "mz159 (3x crop of the floor)",
       "readLevel": "assumed",
-      "note": "EXTENSION. Size of large soft light/dark patches in the open floor (seen, estimated against the room width). Too large to live in a tiling texture: an engine layer."
+      "note": "Size of large soft light/dark patches in the open floor (seen, estimated against the room width). Too large to live in a tiling texture: an engine layer."
     },
-    "ext_stainEdgeSoftness": {
+    "stainEdgeSoftness": {
       "value": [
         0.05,
         0.2
@@ -127,9 +107,9 @@
       "unit": "m",
       "source": null,
       "readLevel": "assumed",
-      "note": "EXTENSION. Width of the transition from damp to dry at a blotch edge (soft, mz159)."
+      "note": "Width of the transition from damp to dry at a blotch edge (soft, mz159)."
     },
-    "ext_tideMarkRimWidth": {
+    "tideMarkRimWidth": {
       "value": [
         0.01,
         0.04
@@ -137,9 +117,9 @@
       "unit": "m",
       "source": "https://www.dryconcepts.com/blog/cellulosic-browning/",
       "readLevel": "assumed",
-      "note": "EXTENSION. Width of the browner rim at a dried edge. The source gives the mechanism, no width."
+      "note": "Width of the browner rim at a dried edge. The source gives the mechanism, no width."
     },
-    "ext_filtrationLineWidth": {
+    "filtrationLineWidth": {
       "value": [
         0.02,
         0.06
@@ -147,16 +127,9 @@
       "unit": "m",
       "source": "https://www.otesse.com/articles/what-is-filtration-soiling-in-carpet",
       "readLevel": "assumed",
-      "note": "EXTENSION. Width of the dark line along a wall base. The source describes a sharp straight line, no width."
+      "note": "Width of the dark line along a wall base. The source describes a sharp straight line, no width."
     },
-    "ext_rowDirectionDeg": {
-      "value": 0,
-      "unit": "deg",
-      "source": null,
-      "readLevel": "assumed",
-      "note": "EXTENSION. Tuft rows run straight and parallel in one direction over the whole broadloom (machine direction); 0 = along the texture U axis."
-    },
-    "ext_cornrowGroupSpacing": {
+    "cornrowGroupSpacing": {
       "value": [
         0.02,
         0.08
@@ -164,27 +137,17 @@
       "unit": "m",
       "source": null,
       "readLevel": "assumed",
-      "note": "EXTENSION. Corn-rowing: neighbouring rows lean together into faint lines every few rows; spacing of those lines. Visible only in grazing light at close range."
+      "note": "Corn-rowing: neighbouring rows lean together into faint lines every few rows; spacing of those lines. Visible only in grazing light at close range."
     },
-    "ext_cornrowAmplitude": {
+    "fleckClusterLength": {
       "value": [
-        0.0,
-        0.1
+        0.006,
+        0.025
       ],
-      "unit": "1",
-      "source": null,
+      "unit": "m",
+      "source": "images mz164, mz159 (work/refs); critic review-1 R1-01 (REF1, REF2)",
       "readLevel": "assumed",
-      "note": "EXTENSION. Relative strength of the corn-row lines (fraction of loop bump)."
-    },
-    "ext_sheenWeight": {
-      "value": [
-        0.0,
-        0.3
-      ],
-      "unit": "1",
-      "source": "mz157",
-      "readLevel": "assumed",
-      "note": "EXTENSION. Principled sheen weight for the fibre. Widened from 0-0.1: nylon loops show grazing sheen and the far floor in mz157 brightens toward the lights. Stage 4 settles the value inside this interval by looking at a grazing render."
+      "note": "Length of a light or dark yarn run along a row: a few loops up to about 2.5 cm. The photos show speckle and grain at several metres that a single-loop fleck (fleckSize 1-3 mm) cannot give once mip-averaged. Estimated, not measured; the single-loop fleckSize cap is kept."
     }
   },
   "albedo": {
@@ -203,7 +166,7 @@
     "unit": "linear_rgb",
     "source": "config/art/level-0/bible.json materials l0.floor palette #8C7F4C..#A6975C (game repo, pipeline-import worktree); cross-check https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
     "readLevel": "assumed",
-    "note": "DRY fibre target. Luminance from the game bible: palette Y 0.213 to 0.31 (the bible values are plausible albedo; datasheet new beige-tan colourways Raffia, Caramel, Cotton 0.204 and Sands 0.220 sit at the bottom of it, and Ground 0.287 near the top; Interface publishes luminance Y and L* only, no hue, and its colourway hue is known from names only). Hue from the lore, NOT from the bible palette or photos: 'closer to a brownish beige when viewed in isolation' (60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0)), set as CIE Lab a*=3, b*=15 (assumed). The bible palette hue is more yellow-olive, probably because it was matched to fluorescent-lit photos (inferred: the palette is close to a photo patch of mz159, #8E7950). Damp areas multiply luminance by factor ext_dampDarkeningFactor (0.5-0.7); darkest damp luminance about 0.107, [0.142,0.101,0.057]. Ageing yellow variant: b*=22. Not from the photos: different rooms and carpets, white balance unknown (mz157 brown-pink, mz159 and mz161 tan-yellow, mz160 mauve-brown, mz164 yellow-green). All inside the 0.03-0.9 bound."
+    "note": "DRY fibre target. Luminance from the game bible: palette Y 0.213 to 0.31 (the bible values are plausible albedo; datasheet new beige-tan colourways Raffia, Caramel, Cotton 0.204 and Sands 0.220 sit at the bottom of it, and Ground 0.287 near the top; Interface publishes luminance Y and L* only, no hue, and its colourway hue is known from names only). Hue from the lore, NOT from the bible palette or photos: 'closer to a brownish beige when viewed in isolation' (60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0)), set as CIE Lab a*=3, b*=15 (assumed). The bible palette hue is more yellow-olive, probably because it was matched to fluorescent-lit photos (inferred: the palette is close to a photo patch of mz159, #8E7950). Damp areas multiply luminance by factor appearance/dampDarkeningFactor (0.5-0.7); darkest damp luminance about 0.107, [0.142,0.101,0.057]. Ageing yellow variant: b*=22. Not from the photos: different rooms and carpets, white balance unknown (mz157 brown-pink, mz159 and mz161 tan-yellow, mz160 mauve-brown, mz164 yellow-green). All inside the 0.03-0.9 bound."
   },
   "roughness": {
     "value": [
@@ -213,7 +176,7 @@
     "unit": "1",
     "source": "https://api.physicallybased.info/v2/materials",
     "readLevel": "assumed",
-    "note": "Dead matt fibre, no specular highlight in any photo (mz159, mz161, mz164). The database has no carpet entry; matt fibrous analogues: Toilet Paper roughness 1.0 and diffuseRoughness 1.0, Sand 1.0, Gray Card 0.9 (read 2026-12-14). No distinct highlight in any photo, but the far floor brightens toward the ceiling lights at grazing angles (mz157): a sheen lobe exists, see dimensions ext_sheenWeight. Damp areas darken but get no wet gloss (mz157, mz159, mz164)."
+    "note": "Dead matt fibre, no specular highlight in any photo (mz159, mz161, mz164). The database has no carpet entry; matt fibrous analogues: Toilet Paper roughness 1.0 and diffuseRoughness 1.0, Sand 1.0, Gray Card 0.9 (read 2026-12-14). No distinct highlight in any photo, but the far floor brightens toward the ceiling lights at grazing angles (mz157): a sheen lobe exists, see /sheen. Damp areas darken but get no wet gloss (mz157, mz159, mz164)."
   },
   "metalness": {
     "value": 0.0,
@@ -231,6 +194,85 @@
     "source": "https://scipoly.com/resources-documents/technical-library/refractive-index-of-polymers/",
     "readLevel": "summary",
     "note": "Supplier reference table (opened, not a datasheet of the carpet fibre): polypropylene 1.49 (olefin Berber), nylon 6 1.53, nylon 6,6 1.565. Fibre of the game carpet is unknown, so an interval. Little effect on a rough surface."
+  },
+  "sheen": {
+    "value": [
+      0.0,
+      0.3
+    ],
+    "unit": "1",
+    "source": "mz157",
+    "readLevel": "assumed",
+    "note": "Principled sheen weight for the fibre. Widened from 0-0.1: nylon loops show grazing sheen and the far floor in mz157 brightens toward the lights. Stage 4 settles the value inside this interval by looking at a grazing render."
+  },
+  "appearance": {
+    "fleckContrast": {
+      "value": [
+        0.05,
+        0.15
+      ],
+      "unit": "1",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Relative luminance amplitude of the flecks around the base tone (fraction of base Y). Low: the carpet reads nearly uniform at 2 m."
+    },
+    "dampDarkeningFactor": {
+      "value": [
+        0.5,
+        0.7
+      ],
+      "unit": "1",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Luminance multiplier for wet pile (30-50 percent darker), no wet gloss. Not measured; seen only qualitatively (mz157, mz159)."
+    },
+    "rowDirectionDeg": {
+      "value": 0,
+      "unit": "deg",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Tuft rows run straight and parallel in one direction over the whole broadloom (machine direction); 0 = along the texture U axis."
+    },
+    "cornrowAmplitude": {
+      "value": [
+        0.0,
+        0.1
+      ],
+      "unit": "1",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Relative strength of the corn-row lines (fraction of loop bump)."
+    },
+    "fleckClusterContrast": {
+      "value": [
+        0.1,
+        0.25
+      ],
+      "unit": "1",
+      "source": "images mz164, mz159; critic review-1 R1-01",
+      "readLevel": "assumed",
+      "note": "Relative luminance amplitude of a yarn run around the base tone; larger than the single-loop fleckContrast so that it survives mip averaging over 2-8 loops."
+    },
+    "stitchDipFraction": {
+      "value": [
+        0.15,
+        0.35
+      ],
+      "unit": "1",
+      "source": "critic review-1 R1-02",
+      "readLevel": "assumed",
+      "note": "Depth of the dip between neighbouring stitches along a row as a fraction of loop height; the gap between rows is full depth, so rows dominate and columns stay faint."
+    },
+    "loopPositionJitter": {
+      "value": [
+        0.0,
+        0.5
+      ],
+      "unit": "1",
+      "source": "critic review-1 R1-02",
+      "readLevel": "assumed",
+      "note": "Random start offset of the stitches of each row, as a fraction of the stitch pitch (real tufting is not perfectly aligned across rows)."
+    }
   },
   "modulePitch": {
     "broadloomRollWidth": {

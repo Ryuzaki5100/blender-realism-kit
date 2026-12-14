@@ -1,7 +1,7 @@
 {
   "element": "l0_carpet",
   "kit": {
-    "commit": "2e695832a5bdaba8b8f6a651d71fd3963ee67a39",
+    "commit": "164cd0c8c66b13452a4366321b18f0e5616ae433",
     "version": "0.2.0"
   },
   "ok": true,
@@ -29,11 +29,187 @@
           "name": "checks.json",
           "status": "pass",
           "value": "checks"
+        },
+        {
+          "name": "review-1.json",
+          "status": "pass",
+          "value": "review"
         }
       ],
       "method": "rk",
       "status": "pass",
-      "summary": "4 pass, 0 fail, 0 warn, 0 skip"
+      "summary": "5 pass, 0 fail, 0 warn, 0 skip"
+    },
+    {
+      "check": "maps",
+      "command": "rk check maps --dir projects/noclip-protocol/elements/l0-carpet",
+      "items": [
+        {
+          "message": "l0_carpet_color.png",
+          "name": "color map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "l0_carpet_normal.png",
+          "name": "normal map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "l0_carpet_rough.png",
+          "name": "rough map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "l0_carpet_metal.png",
+          "name": "metal map",
+          "status": "pass",
+          "value": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "message": "all maps 1024x1024",
+          "name": "same size",
+          "status": "pass"
+        },
+        {
+          "message": "profile maxTextureSize is unconfirmed (null)",
+          "name": "engine size ceiling",
+          "status": "warn"
+        },
+        {
+          "message": "1024x1024",
+          "name": "power of two",
+          "status": "pass"
+        },
+        {
+          "limit": [
+            [
+              0.271,
+              0.204,
+              0.132
+            ],
+            [
+              0.386,
+              0.298,
+              0.204
+            ]
+          ],
+          "message": "mean linear (0.331, 0.253, 0.169) vs spec [[0.271, 0.204, 0.132], [0.386, 0.298, 0.204]]",
+          "name": "albedo vs spec",
+          "status": "pass",
+          "value": [
+            0.3314,
+            0.2532,
+            0.1695
+          ]
+        },
+        {
+          "limit": [
+            0.01,
+            0.97
+          ],
+          "message": "linear luminance p1 0.185, p99 0.362",
+          "name": "albedo physical bounds",
+          "status": "pass"
+        },
+        {
+          "limit": 0.02,
+          "message": "channel difference 0.0000",
+          "name": "roughness is single-valued",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": [
+            0.85,
+            1.0
+          ],
+          "message": "mean 0.928 vs spec [0.85, 1.0] (+-0.05)",
+          "name": "roughness vs spec",
+          "status": "pass",
+          "value": 0.9277
+        },
+        {
+          "limit": 0.02,
+          "message": "channel difference 0.0000",
+          "name": "metalness is single-valued",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "limit": [
+            0.0,
+            0.0
+          ],
+          "message": "mean 0.000 vs spec [0.0, 0.0] (+-0.05)",
+          "name": "metalness vs spec",
+          "status": "pass",
+          "value": 0.0
+        },
+        {
+          "message": "(0.503, 0.500, 0.960), flat is (0.5, 0.5, 1.0)",
+          "name": "normal mean",
+          "status": "pass",
+          "value": [
+            0.5028,
+            0.5,
+            0.9605
+          ]
+        },
+        {
+          "limit": [
+            0.9,
+            1.1
+          ],
+          "message": "mean vector length 1.000",
+          "name": "normal length",
+          "status": "pass",
+          "value": 1.0001
+        },
+        {
+          "message": "profile says 'tangent space, OpenGL (+Y up)'; the green channel direction cannot be read without a height map (pass --height)",
+          "name": "normal convention",
+          "status": "warn"
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0186, neighbour 0.0181, ratio 1.03 (limit ratio 2.00 or seam 0.0040)",
+          "name": "colour tiles seamlessly",
+          "status": "pass",
+          "value": 1.029
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0943, neighbour 0.0557, ratio 1.69 (limit ratio 2.00 or seam 0.0040)",
+          "name": "normal tiles seamlessly",
+          "status": "pass",
+          "value": 1.691
+        },
+        {
+          "limit": 2.0,
+          "message": "seam 0.0122, neighbour 0.0254, ratio 0.48 (limit ratio 2.00 or seam 0.0040)",
+          "name": "roughness tiles seamlessly",
+          "status": "pass",
+          "value": 0.48
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "17 pass, 0 fail, 2 warn, 0 skip"
     },
     {
       "check": "provenance",

@@ -36,22 +36,24 @@
     {
       "id": "yarn_flecks",
       "stage": "micro_detail",
-      "why": "Berber yarn is flecked: each loop takes a slightly different light or dark tone from the twisted multi-colour yarn.",
+      "why": "Berber yarn is flecked: each loop takes a slightly different light or dark tone from the twisted multi-colour yarn. Yarn also runs in streaks along a row, several loops long, with enough contrast to survive mip averaging (review-1 R1-01).",
       "nodes": [
         "ShaderNodeTexWhiteNoise",
         "ShaderNodeMath",
         "ShaderNodeMix"
       ],
-      "periodM": 0.003,
+      "periodM": 0.006,
       "visibleAtM": [
         0.675,
         2.25
       ],
       "honours": [
-        "/dimensions/ext_fleckSize",
-        "/dimensions/ext_fleckContrast",
+        "/dimensions/fleckSize",
+        "/appearance/fleckContrast",
         "/dimensions/stitchPitch",
-        "/dimensions/rowPitch"
+        "/dimensions/rowPitch",
+        "/dimensions/fleckClusterLength",
+        "/appearance/fleckClusterContrast"
       ],
       "params": [
         {
@@ -67,6 +69,13 @@
           "default": 0.3,
           "max": 0.6,
           "doc": "fraction of luminance lost in the gaps between loops (cavity occlusion in the colour map; the normal map cannot hold it at mip level)"
+        },
+        {
+          "name": "fleckCluster",
+          "min": 0,
+          "default": 1.0,
+          "max": 2,
+          "doc": "multiplier on the yarn-run (cluster) contrast along a row"
         }
       ]
     },
@@ -88,13 +97,15 @@
         "/dimensions/stitchPitch",
         "/dimensions/loopWidth",
         "/dimensions/pileHeight",
-        "/dimensions/ext_rowDirectionDeg"
+        "/appearance/rowDirectionDeg",
+        "/appearance/stitchDipFraction",
+        "/appearance/loopPositionJitter"
       ],
       "params": [
         {
           "name": "loopJitter",
           "min": 0,
-          "default": 0.35,
+          "default": 0.6,
           "max": 1,
           "doc": "per-loop height variation (fraction of the loop height)"
         },
@@ -104,6 +115,20 @@
           "default": 1,
           "max": 1000,
           "doc": "integer seed of all hashed variation"
+        },
+        {
+          "name": "columnDip",
+          "min": 0,
+          "default": 0.5,
+          "max": 1,
+          "doc": "0 = lower, 1 = upper end of the spec dip between stitches (rows dominate, columns stay faint)"
+        },
+        {
+          "name": "rowStagger",
+          "min": 0,
+          "default": 0.5,
+          "max": 1,
+          "doc": "scale of the spec random start offset of each row"
         }
       ]
     },
@@ -119,8 +144,8 @@
         0.675
       ],
       "honours": [
-        "/dimensions/ext_cornrowGroupSpacing",
-        "/dimensions/ext_cornrowAmplitude"
+        "/dimensions/cornrowGroupSpacing",
+        "/appearance/cornrowAmplitude"
       ],
       "params": [
         {
@@ -146,14 +171,14 @@
         6.75
       ],
       "honours": [
-        "/dimensions/ext_mottleScale",
-        "/dimensions/ext_fleckContrast"
+        "/dimensions/mottleScale",
+        "/appearance/fleckContrast"
       ],
       "params": [
         {
           "name": "mottle",
           "min": 0,
-          "default": 0.5,
+          "default": 1.0,
           "max": 1,
           "doc": "mottle amplitude, fraction of the spec fleck contrast maximum"
         }
@@ -201,7 +226,7 @@
         {
           "name": "loopBump",
           "min": 0,
-          "default": 0.25,
+          "default": 0.4,
           "max": 0.6,
           "doc": "visible loop relief as a fraction of the lower pile height bound (/dimensions/pileHeight)"
         }
@@ -218,7 +243,7 @@
         6.75
       ],
       "honours": [
-        "/dimensions/ext_sheenWeight",
+        "/sheen",
         "/ior"
       ],
       "params": [
@@ -251,7 +276,7 @@
         6.75
       ],
       "honours": [
-        "/dimensions/ext_dampDarkeningFactor"
+        "/appearance/dampDarkeningFactor"
       ],
       "params": [
         {
@@ -327,24 +352,26 @@ ShaderNodeMix between the two linear RGB ends of `/albedo` (dry range, hue a* 3 
 param `albedoMix`. Models one dye lot of brownish-beige fibre. Period: whole field. Reads at 0.675, 2.25, 6.75 m.
 
 ### 2 Macro variation: `tonal_mottle`
-Periodic 4D noise, 2 cycles per tile (period 0.325 m, inside `/dimensions/ext_mottleScale` 0.2-0.5 m),
+Periodic 4D noise, 2 cycles per tile (period 0.325 m, inside `/dimensions/mottleScale` 0.2-0.5 m),
 amplitude at most the spec fleck contrast maximum (0.15 relative luminance) times `mottle`, default 0.5 => about 0.075.
 Models pile lean and dye uptake. Reads at 2.25 and 6.75 m. The 1-3 m shading patches of the spec
-(`ext_shadingPatchScale`) are NOT here: they are engine layer E1.
+(`shadingPatchScale`) are NOT here: they are engine layer E1.
 
 ### 3 Micro detail: `pile_loops`, `yarn_flecks`, `cornrow_lean`
+
+Round 1 changes (review-1): loops are rounded domes across the row with only a faint dip between stitches along it (`columnDip`), rows start at random offsets (`rowStagger`), more height jitter; yarn tone also runs in streaks `/dimensions/fleckClusterLength` long along a row (`fleckCluster`), and the cavity darkening follows the across-row profile and is re-centred so it does not lower the mean luminance.
 - Rows: 256 per tile along V (rowDirection 0 deg = along U), stitches: 190 per row. Each loop is a dome
   across the row and along it, width 0.8 x row pitch (`/dimensions/loopWidth` 2.03 mm), so there is a
   gap of 0.2 x row pitch between rows. Per-loop height jitter `loopJitter`. Models a tufted level loop.
   Period 2.54 mm across, 3.42 mm along. Reads at 0.675 m only.
-- Flecks: each loop gets a hashed luminance factor within +-`/dimensions/ext_fleckContrast` x `fleck`, and
+- Flecks: each loop gets a hashed luminance factor within +-`/appearance/fleckContrast` x `fleck`, and
   cavity shading `cavity` darkens the gaps. Models flecked multi-colour yarn (mz164). Reads at 0.675 and 2.25 m.
-- Corn-rowing: row pairs lean together every `ext_cornrowGroupSpacing` (0.02-0.08 m; the builder picks an
+- Corn-rowing: row pairs lean together every `/dimensions/cornrowGroupSpacing` (0.02-0.08 m; the builder picks an
   integer number of rows) with amplitude between the spec limits (`cornrow`). Faint parallel lines, 0.675 m, raking light.
 
 ### 4 Roughness break-up: `fibre_roughness`, `sheen_lobe`
 Roughness = spec range [0.85, 1.0]: highest in the gaps, lowered by up to the full range on loop crests
-(`roughMix`). Metalness `/metalness` = 0. Sheen weight inside `/dimensions/ext_sheenWeight` by `sheen` (default
+(`roughMix`). Metalness `/metalness` = 0. Sheen weight inside `/sheen` by `sheen` (default
 mid = 0.15; a grazing render settles it), IOR from `/ior`. Models fibre scatter and grazing nylon sheen with
 no highlight. Reads at 6.75 m (grazing) and 0.675 m.
 
@@ -354,14 +381,14 @@ default 0.25 x 2.1 mm = 0.53 mm; the fraction is assumed: how much of the pile i
 
 ### 6 Wear masks: `damp_variant`
 Only the uniform wetness variant is in the tile: `damp` multiplies luminance by the spec factor
-(`/dimensions/ext_dampDarkeningFactor` 0.5-0.7), roughness unchanged (no wet gloss, seen in mz157/159/164).
+(`/appearance/dampDarkeningFactor` 0.5-0.7), roughness unchanged (no wet gloss, seen in mz157/159/164).
 Used for the arch rooms' deeper-wet variant. Wear marks with a place (stains, lane, line) are engine layers.
 
 ## Engine layers (not in the tile; each needs an asset from a later generator task)
 
 | Id | What | Spec values | Delivered as | Asset needed |
 |---|---|---|---|---|
-| E1 | Large soft shading patches | `ext_shadingPatchScale` 1-3 m, amplitude about 10 percent luminance, no hard edge | Non-tiling world-anchored low-frequency tint texture over the floor (the game already stacks such Textures on `l0.carpet`, studsU 239; keep that mechanism) | Seamless-by-region greyscale tint, 0.05 m per px at 54 m, several variants |
+| E1 | Large soft shading patches | `shadingPatchScale` 1-3 m, amplitude about 10 percent luminance, no hard edge | Non-tiling world-anchored low-frequency tint texture over the floor (the game already stacks such Textures on `l0.carpet`, studsU 239; keep that mechanism) | Seamless-by-region greyscale tint, 0.05 m per px at 54 m, several variants |
 | E2 | Damp blotches | `stainDiameter` 0.2-1 m, edge softness 0.05-0.2 m, luminance x0.5-0.7, no gloss | Decal / overlay part, multiply tint with soft alpha, scattered by the generator with a per-region density | 6-8 blotch alpha cards, 512 px each (about 2 mm/px for a 1 m blotch) |
 | E3 | Tide-mark rim | rim 0.01-0.04 m, browner (`wear[3]`) | Part of the E2 card: a thin brownish ring in the alpha edge | Rim channel inside the E2 cards; needs about 4 mm/px |
 | E4 | Traffic lanes | `trafficLaneWidth` 0.61 m, greyer and slightly darker, crush not soil | Decal strips along the routes through the wide gaps and corridor centrelines | 2-3 strip tiles, 0.61 m wide, seamlessly repeating along the length |
