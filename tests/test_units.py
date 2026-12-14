@@ -144,3 +144,120 @@ def test_bad_reference_errors():
             raise AssertionError("accepted bad reference %r" % (ref,))
         finally:
             units.reset()
+
+
+def _level_project(root, levels, default=0.225):
+    data = {"name": "p", "metresPerUnit": default, "unitName": "stud", "engine": "e", "paths": {}}
+    if levels is not None:
+        data["levels"] = levels
+    path = os.path.join(root, units.PROJECT_FILENAME)
+    with open(path, "w") as fh:
+        json.dump(data, fh)
+    return path
+
+
+def _clean_env():
+    units.reset()
+    return os.environ.pop(units.LEVEL_ENV_VAR, None)
+
+
+def test_level_default_without_override():
+    old = _clean_env()
+    try:
+        root = tmpdir()
+        pf = _level_project(root, None)
+        units.load_project(pf, reload=True)
+        close(units.metres_per_unit(), 0.225)
+        close(units.m(2.7, level="level-9"), 12.0)  # no levels block: default
+        pf = _level_project(root, {"level-1": {"metresPerUnit": 0.3}})
+        units.load_project(pf, reload=True)
+        close(units.m(2.7, level="level-0"), 12.0)  # level without an entry: default
+    finally:
+        units.reset()
+        if old is not None:
+            os.environ[units.LEVEL_ENV_VAR] = old
+
+
+def test_level_override_by_map():
+    old = _clean_env()
+    try:
+        root = tmpdir()
+        pf = _level_project(root, {"level-1": {"metresPerUnit": 0.3}})
+        units.load_project(pf, reload=True)
+        close(units.m(2.7, level="level-1"), 9.0)
+        close(units.m(2.7), 12.0)  # an explicit level does not stick
+        units.set_level("level-1")
+        close(units.m(2.7), 9.0)
+        close(units.load_project()["metresPerUnitDefault"], 0.225)
+        units.set_level(None)
+        os.environ[units.LEVEL_ENV_VAR] = "level-1"
+        close(units.m(2.7), 9.0)
+        del os.environ[units.LEVEL_ENV_VAR]
+        units.hint_level("level-1")  # spec.level fallback
+        close(units.m(2.7), 9.0)
+        os.environ[units.LEVEL_ENV_VAR] = "level-0"  # env beats the hint
+        close(units.m(2.7), 12.0)
+    finally:
+        units.reset()
+        os.environ.pop(units.LEVEL_ENV_VAR, None)
+        if old is not None:
+            os.environ[units.LEVEL_ENV_VAR] = old
+
+
+def test_level_override_by_pattern_reference():
+    old = _clean_env()
+    try:
+        root = tmpdir()
+        for lvl, body in (
+            ("level-0", {"id": "level-0"}),  # no scale key: default
+            ("level-1", {"id": "level-1", "scale": {"metresPerStud": 0.3}}),
+        ):
+            os.makedirs(os.path.join(root, "config", "levels", lvl))
+            with open(os.path.join(root, "config", "levels", lvl, "level.json"), "w") as fh:
+                json.dump(body, fh)
+        pf = _level_project(
+            root,
+            {"file": "config/levels/{level}/level.json", "key": "scale.metresPerStud", "fallback": "default"},
+        )
+        units.load_project(pf, reload=True)
+        close(units.m(2.7, level="level-1"), 9.0)
+        close(units.m(2.7, level="level-0"), 12.0)
+        close(units.m(2.7, level="level-404"), 12.0)  # missing level file: default
+        os.environ[units.LEVEL_ENV_VAR] = "level-1"
+        close(units.m(2.7), 9.0)
+    finally:
+        units.reset()
+        os.environ.pop(units.LEVEL_ENV_VAR, None)
+        if old is not None:
+            os.environ[units.LEVEL_ENV_VAR] = old
+
+
+def test_level_bad_values_error():
+    old = _clean_env()
+    try:
+        root = tmpdir()
+        os.makedirs(os.path.join(root, "c", "level-1"))
+        with open(os.path.join(root, "c", "level-1", "level.json"), "w") as fh:
+            json.dump({"scale": {"metresPerStud": -1}}, fh)
+        cases = (
+            ({"level-1": {"metresPerUnit": 0}}, "level-1", "positive"),
+            ({"level-1": {"metresPerUnit": "0.3"}}, "level-1", "positive"),
+            ({"level-1": {}}, "level-1", "metresPerUnit"),
+            ({"file": "c/{level}/level.json", "key": "scale.metresPerStud"}, "level-1", "positive"),
+            ({"file": "c/{level}/level.json", "key": "scale.metresPerStud", "fallback": "x"}, "level-1", "fallback"),
+            ({"file": "c/level.json", "key": "k"}, "level-1", "{level}"),
+            ({"level-1": {"metresPerUnit": 0.3}}, "../etc", "plain id"),
+        )
+        for levels, lvl, text in cases:
+            pf = _level_project(root, levels)
+            units.reset()
+            try:
+                units.load_project(pf, reload=True, level=lvl)
+            except units.ProjectError as exc:
+                check(text in str(exc), "message %r should mention %r" % (str(exc), text))
+            else:
+                raise AssertionError("accepted levels %r" % (levels,))
+    finally:
+        units.reset()
+        if old is not None:
+            os.environ[units.LEVEL_ENV_VAR] = old

@@ -18,6 +18,20 @@ stays the only copy)::
 ``file`` is relative to the project file; ``key`` may be dotted (``"scale.metresPerStud"``). The
 value is read each time the project is loaded (:func:`reload`/:func:`reset` pick up an edit).
 
+Levels (optional). One project can hold several levels whose architecture should feel larger or
+smaller against the player. ``metresPerUnit`` stays the project default; ``levels`` overrides it per
+level, either as an explicit map or as a pattern reference into the game's own level configs::
+
+    "levels": {"level-1": {"metresPerUnit": 0.3}}
+    "levels": {"file": "config/levels/{level}/level.json", "key": "scale.metresPerStud",
+               "fallback": "default"}
+
+A level with no entry, a missing level file or a missing key falls back to the project default
+(``fallback`` may only be ``"default"``); a value that is present but not a positive number is an
+error. The level is chosen by ``units.load_project(level=...)`` / ``units.m(x, level=...)``, else
+``units.set_level()``, else the environment variable ``REALISM_LEVEL`` (``rk --level <id>`` sets
+it), else ``units.hint_level()`` (the element spec's ``level``), else none (the default).
+
 The file is found, in order, by the environment variable ``REALISM_PROJECT`` (a file path), or by
 walking up from the current working directory. Everything built through the kit converts through
 :func:`m` and :func:`to_metres`; changing ``metresPerUnit`` in this one file rescales it all.
@@ -31,6 +45,7 @@ import os
 
 PROJECT_FILENAME = "realism.project.json"
 ENV_VAR = "REALISM_PROJECT"
+LEVEL_ENV_VAR = "REALISM_LEVEL"
 REQUIRED_KEYS = ("name", "metresPerUnit", "unitName", "engine", "paths")
 
 
@@ -39,6 +54,8 @@ class ProjectError(ValueError):
 
 
 _project = None
+_level = None  # explicit, set_level()
+_hint = None  # fallback, hint_level()
 
 
 def find_project_file(start=None):
@@ -60,8 +77,9 @@ def find_project_file(start=None):
         here = parent
 
 
-def resolve_reference(ref, base_dir, source="<dict>"):
-    """Value of a ``{"file": ..., "key": ...}`` reference (file relative to ``base_dir``)."""
+def resolve_reference(ref, base_dir, source="<dict>", missing=None, positive=True):
+    """Value of a ``{"file": ..., "key": ...}`` reference (file relative to ``base_dir``). With
+    ``missing`` given (a sentinel), a missing file or key returns it instead of raising."""
     if (
         not isinstance(ref, dict)
         or not isinstance(ref.get("file"), str)
@@ -75,6 +93,8 @@ def resolve_reference(ref, base_dir, source="<dict>"):
         )
     path = os.path.normpath(os.path.join(base_dir, ref["file"]))
     if not os.path.isfile(path):
+        if missing is not None:
+            return missing
         raise ProjectError(
             "%s: metresPerUnit references %s, which does not exist" % (source, path)
         )
@@ -85,11 +105,13 @@ def resolve_reference(ref, base_dir, source="<dict>"):
         raise ProjectError("%s: referenced file %s is not valid JSON (%s)" % (source, path, exc)) from exc
     for part in ref["key"].split("."):
         if not isinstance(node, dict) or part not in node:
+            if missing is not None:
+                return missing
             raise ProjectError(
                 "%s: key %r not found in %s (missing %r)" % (source, ref["key"], path, part)
             )
         node = node[part]
-    if isinstance(node, bool) or not isinstance(node, (int, float)) or not node > 0:
+    if positive and (isinstance(node, bool) or not isinstance(node, (int, float)) or not node > 0):
         raise ProjectError(
             "%s: %s key %r must be a positive number (metres per unit), got %r"
             % (source, path, ref["key"], node)
@@ -97,7 +119,64 @@ def resolve_reference(ref, base_dir, source="<dict>"):
     return float(node)
 
 
-def validate(data, source="<dict>", base_dir=None):
+_NO_VALUE = object()
+
+
+def _check_scale(value, source, where):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not value > 0:
+        raise ProjectError(
+            "%s: %s must be a positive number (metres per unit), got %r" % (source, where, value)
+        )
+    return float(value)
+
+
+def _check_level_id(level, source):
+    if (
+        not isinstance(level, str)
+        or not level
+        or level in (".", "..")
+        or any(c in level for c in "/\\\0")
+    ):
+        raise ProjectError("%s: level must be a plain id such as 'level-0', got %r" % (source, level))
+
+
+def resolve_level(levels, level, default, base_dir, source="<dict>"):
+    """Metres per unit for ``level`` from a project's ``levels`` block; ``default`` when ``level``
+    is None, ``levels`` is absent, the level has no entry, or a referenced file or key is missing."""
+    if level is None or levels is None:
+        return default
+    _check_level_id(level, source)
+    if not isinstance(levels, dict):
+        raise ProjectError("%s: levels must be an object, got %r" % (source, levels))
+    if "file" in levels:  # pattern reference
+        fallback = levels.get("fallback", "default")
+        if fallback != "default":
+            raise ProjectError('%s: levels.fallback must be "default", got %r' % (source, fallback))
+        pattern = levels["file"]
+        if not isinstance(pattern, str) or "{level}" not in pattern:
+            raise ProjectError('%s: levels.file must be a path containing "{level}", got %r' % (source, pattern))
+        ref = {"file": pattern.replace("{level}", level), "key": levels.get("key")}
+        value = resolve_reference(ref, base_dir, source, missing=_NO_VALUE, positive=False)
+        if value is _NO_VALUE:
+            return default
+        return _check_scale(value, source, "levels key %r for level %r" % (ref["key"], level))
+    entry = levels.get(level)
+    if entry is None:
+        return default
+    if not isinstance(entry, dict) or "metresPerUnit" not in entry:
+        raise ProjectError("%s: levels[%r] must be {\"metresPerUnit\": ...}, got %r" % (source, level, entry))
+    value = entry["metresPerUnit"]
+    if isinstance(value, dict):
+        return resolve_reference(value, base_dir, source)
+    return _check_scale(value, source, "levels[%r].metresPerUnit" % level)
+
+
+def effective_level(level=None):
+    """The level in force: ``level``, else set_level(), else $REALISM_LEVEL, else the hint."""
+    return level or _level or os.environ.get(LEVEL_ENV_VAR) or _hint or None
+
+
+def validate(data, source="<dict>", base_dir=None, level=None):
     """Check a project dict; returns it (a copy) or raises :class:`ProjectError`. A
     ``metresPerUnit`` reference is resolved against ``base_dir`` (default: the working directory)."""
     if not isinstance(data, dict):
@@ -110,9 +189,10 @@ def validate(data, source="<dict>", base_dir=None):
         )
     scale = data["metresPerUnit"]
     out = dict(data)
+    base = base_dir or os.getcwd()
     if isinstance(scale, dict):
         out["metresPerUnitRef"] = dict(scale)
-        scale = resolve_reference(scale, base_dir or os.getcwd(), source)
+        scale = resolve_reference(scale, base, source)
     if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not scale > 0:
         raise ProjectError(
             "%s: metresPerUnit must be a positive number (metres per modelling unit), got %r"
@@ -124,15 +204,29 @@ def validate(data, source="<dict>", base_dir=None):
     if not isinstance(data["paths"], dict):
         raise ProjectError("%s: paths must be an object, got %r" % (source, data["paths"]))
     out["metresPerUnit"] = float(scale)
+    out["metresPerUnitDefault"] = float(scale)
+    lvl = effective_level(level)
+    out["level"] = lvl
+    out["metresPerUnit"] = resolve_level(data.get("levels"), lvl, float(scale), base, source)
     return out
 
 
-def load_project(path=None, reload=False):
-    """Load, validate and cache the project. ``path`` overrides discovery. The returned dict also
-    carries ``_file`` (the file it came from) and ``_root`` (its directory)."""
+def load_project(path=None, reload=False, level=None):
+    """Load, validate and cache the project. ``path`` overrides discovery. ``level`` selects a
+    per-level scale (see the module docstring); absent, the project default applies. The returned
+    dict also carries ``_file`` (the file it came from), ``_root`` (its directory), ``level`` (the
+    level in force) and ``metresPerUnitDefault``."""
     global _project
     if _project is not None and path is None and not reload:
-        return _project
+        want = effective_level(level)
+        if _project.get("level") == want:
+            return _project
+        # same project, another level: re-resolve the scale only
+        data = _project["_raw"]
+        proj = validate(data, _project["_file"] or "<dict>", _project["_root"], want)
+        proj["_file"], proj["_root"], proj["_raw"] = _project["_file"], _project["_root"], data
+        _project = proj
+        return proj
     file = path or find_project_file()
     if file is None:
         raise ProjectError(
@@ -144,9 +238,10 @@ def load_project(path=None, reload=False):
             data = json.load(fh)
     except json.JSONDecodeError as exc:
         raise ProjectError("%s: not valid JSON (%s)" % (file, exc)) from exc
-    proj = validate(data, file, os.path.dirname(os.path.abspath(file)))
+    proj = validate(data, file, os.path.dirname(os.path.abspath(file)), level)
     proj["_file"] = os.path.abspath(file)
     proj["_root"] = os.path.dirname(proj["_file"])
+    proj["_raw"] = data
     _project = proj
     return proj
 
@@ -157,32 +252,48 @@ def use_project(data):
     proj = validate(data)
     proj["_file"] = None
     proj["_root"] = os.getcwd()
+    proj["_raw"] = data
     _project = proj
     return proj
 
 
 def reset():
-    """Forget the cached project (the next call reloads from disk)."""
-    global _project
+    """Forget the cached project and the chosen level (the next call reloads from disk)."""
+    global _project, _level, _hint
     _project = None
+    _level = None
+    _hint = None
 
 
-def metres_per_unit():
-    return load_project()["metresPerUnit"]
+def set_level(level):
+    """Choose the level whose scale applies from now on (None: back to env / hint / default)."""
+    global _level
+    _level = level
+
+
+def hint_level(level):
+    """Fallback level (an element spec's ``level``); loses to set_level() and $REALISM_LEVEL."""
+    global _hint
+    _hint = level
+
+
+def metres_per_unit(level=None):
+    """Metres per unit for ``level`` (default: the level in force, else the project default)."""
+    return load_project(level=level)["metresPerUnit"]
 
 
 def unit_name():
     return load_project()["unitName"]
 
 
-def m(metres):
+def m(metres, level=None):
     """Metres -> modelling units. ``m(2.7)`` is 12.0 units at 0.225 m per unit."""
-    return metres / metres_per_unit()
+    return metres / metres_per_unit(level)
 
 
-def to_metres(units):
+def to_metres(units, level=None):
     """Modelling units -> metres (inverse of :func:`m`)."""
-    return units * metres_per_unit()
+    return units * metres_per_unit(level)
 
 
 def vec_m(values):
