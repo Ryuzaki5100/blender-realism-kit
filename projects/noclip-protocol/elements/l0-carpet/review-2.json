@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "review": 2,
+  "round": "B",
+  "critic": "claude-opus-5-5 fresh critic agent (did not build; Round A answered from the six round2 images before reading spec, recipe, review-1 or rubric; Round A text in review-2-roundA.txt)",
+  "images": [
+    {"id": "S01", "kind": "render", "file": "work/renders/round2/l0_carpet_flat_6p75m.png"},
+    {"id": "S02", "kind": "render", "file": "work/renders/round2/l0_carpet_flat_2p25m.png"},
+    {"id": "S03", "kind": "render", "file": "work/renders/round2/l0_carpet_flat_0p675m.png"},
+    {"id": "S04", "kind": "render", "file": "work/renders/round2/l0_carpet_corner_6p75m.png"},
+    {"id": "S05", "kind": "render", "file": "work/renders/round2/l0_carpet_corner_2p25m.png"},
+    {"id": "S06", "kind": "render", "file": "work/renders/round2/l0_carpet_corner_0p675m.png"},
+    {"id": "REF1", "kind": "reference", "file": "work/refs/mz164_speckled_carpet_stains.jpg", "provenance": "mz164"},
+    {"id": "REF2", "kind": "reference", "file": "work/refs/mz159_arches_room_fluorescent.jpg", "provenance": "mz159"},
+    {"id": "REF3", "kind": "reference", "file": "work/refs/mz160_partitions_cove_base.jpg", "provenance": "mz160"}
+  ],
+  "answers": {
+    "whatIsIt": "A floor covering in mid taupe-brown, matte. First reading: a low dense ribbed/level-loop broadloom carpet (no seams). But close up (S03, S06, centre crop 3x) it is only fine perfectly parallel horizontal streaks with no individual loops, so it equally reads as brushed metal, streaked laminate or corduroy; at 2.25 m (S02, S05) it reads as brushed metal or fine-ribbed fabric more than carpet.",
+    "materials": ["Tufted level-loop / ribbed Berber-style broadloom, synthetic, matte, rows about 1-2 mm apart (uncertain; brushed laminate or corduroy-like ribbed fabric are equally plausible from S02/S03)"],
+    "estimatedSizeM": "Sample about 2.5-3 m square in S01/S04; rows about 1-2 mm at 0.675 m. Cue: camera distance in the file names and the wall height in S04 only; no known object in frame.",
+    "missing": [
+      "Individual loops or tufts breaking each row into beads, with crest highlights",
+      "Isotropic salt-and-pepper fleck (REF1) instead of horizontal dashes",
+      "Any pile thickness or soft edge where the floor meets the wall",
+      "Directional pile shading / nap"
+    ],
+    "wrongAsReal": [
+      "S03/S06: every row perfectly straight and parallel across the frame, like scanlines; real tufted rows wander and are beaded by the loops",
+      "S03: tone runs as stretched horizontal dashes, a brushed-metal or wood-grain cue rather than a pile cue",
+      "S04-S06: carpet meets the wall as a razor line with no thickness"
+    ],
+    "renderFaults": [
+      "S03/S06: horizontal aliasing / moire bands along the rows (scanline look), worst in the upper half",
+      "S02/S05: the texture collapses to fine brushed streaks; reads printed and flat",
+      "S01/S04: nearly uniform colour with very soft procedural cloud mottle",
+      "All: no self-shadowing in the pile; razor sample edges in S01"
+    ],
+    "threeWords": ["dull", "flat", "muffled"]
+  },
+  "scores": [
+    {"axis": "construction", "score": 2, "evidence": "S01-S03 show one continuous piece with tuft rows running straight in one direction and no seam, tile joint or grid line, as the spec's one-piece broadloom requires (the bare wall line in S04-S06 belongs to the junction element, R1-05)."},
+    {"axis": "scale", "score": 1, "evidence": "Row pitch in S03 looks plausible for a 2.5 mm gauge, but S01-S06 still contain no object of known size, so the only cue is the camera distance in the file name (R1-06 still open)."},
+    {"axis": "material_truth", "score": 1, "evidence": "S03 (centre crop 3x) has lost the round-1 grid but now shows unbroken horizontal streaks with no loop or stitch break along a row, which Round A read as corduroy/brushed metal; expected faintly beaded rows of small rounded loops."},
+    {"axis": "palette", "score": 2, "evidence": "S02 and S05 read as a muted, low-saturation brownish beige-taupe beside the neutral grey wall, and the builder's bake mean (0.331, 0.253, 0.169) sits at the middle of spec /albedo; only the darkest row gaps in S03 lean slightly cool grey."},
+    {"axis": "intent", "score": 1, "evidence": "S02/S05 at 2.25 m now carry visible grain where round 1 was blank, but the grain is directional streaking that reads as brushed metal, whereas REF1 (foreground) shows an isotropic speckled grain and REF2 a soft granular mottle; S01 at 6.75 m is a near-plain plane with faint cloud."}
+  ],
+  "items": [
+    {
+      "id": "R2-01",
+      "axis": "material_truth",
+      "evidence": "S03 and S06 (centre crops 3x): rows dominate completely; no loop, stitch dip or bead is visible along any row, so the close view reads as corduroy or brushed metal. Round-1 fix R1-02 over-corrected (grid -> continuous ribs).",
+      "severity": "blocker",
+      "fixHint": "At 0.675 m each row should break into a string of small rounded bumps (beads) with visible but weaker dips between stitches than between rows, slight bump-to-bump height and tone change, and rows that wander very slightly instead of ruling the frame. Recipe layers pile_loops (columnDip toward its upper end, loopJitter, rowStagger) and relief_normal (loopBump); the cavity param of yarn_flecks should darken stitch dips a little as well as row gaps. Stubborn axis (1 in review 1 and 2): pairwise test on stitch-dip strength, see R2-04.",
+      "images": ["S03", "S06"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R2-02",
+      "axis": "intent",
+      "evidence": "S02 and S05 (2.25 m): the new yarn-run streaks average into long horizontal dashes, giving a brushed-metal grain; REF1 foreground shows a granular, non-directional speckle and REF2 a soft granular mottle with no direction.",
+      "severity": "major",
+      "fixHint": "At 2-7 m the grain should look granular and roughly the same in every direction: short light/dark runs of a few loops (lower end of spec fleckClusterLength) mixed with more single-loop flecks, cluster contrast lowered so no line reads as a streak, while the overall speckle strength survives distance. Recipe layer yarn_flecks (fleckCluster down, fleck up) and tonal_mottle. Stubborn axis (1 in review 1 and 2): pairwise test on cluster length, see R2-05.",
+      "images": ["S02", "S05", "REF1", "REF2"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R2-03",
+      "axis": "material_truth",
+      "evidence": "S03 and S06 upper half: regular horizontal banding / moire where the rows approach about 2-3 screen pixels, a scanline artefact that no photograph of carpet shows.",
+      "severity": "major",
+      "fixHint": "Toward the far edge of the near shots the rows should fade smoothly into an even fine grain with no beating bands. Builder to check whether the banding comes from the render (sampling/filtering of a 4 px-per-row texture) or from the perfectly regular row pitch in pile_loops and cornrow_lean; slight per-row pitch variation (rowStagger, cornrow) would also break the beat.",
+      "images": ["S03", "S06"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R2-04",
+      "axis": "material_truth",
+      "evidence": "Pairwise proposal for R2-01: material_truth scored 1 in review-1 (S03 grid) and review-2 (S03 ribs).",
+      "severity": "minor",
+      "fixHint": "Render S03 (flat 0.675 m, same camera and seed) in three variants differing only in stitch-dip strength: A = round-1 two-way grid (equal dips), B = current (columnDip 0.5), C = columnDip at its maximum with loopJitter unchanged. Unlabelled side-by-side pairs A-B, A-C, B-C, positions swapped on a second pass; question: which reads more like tufted level-loop carpet (rows of small rounded loops)? No real close-up reference resolves loops (spec G1), so judge against the rubric RB-01 text, not a photo.",
+      "images": ["S03"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R2-05",
+      "axis": "intent",
+      "evidence": "Pairwise proposal for R2-02: intent scored 1 in review-1 (S02 blank) and review-2 (S02 streaked).",
+      "severity": "minor",
+      "fixHint": "Render S02 (flat 2.25 m) in three variants differing only in yarn-run length: A = fleckCluster 0 (single-loop flecks only, fleck at max), B = current, C = cluster length at the lower bound of spec fleckClusterLength with cluster contrast at its lower bound. Pairs A-B, A-C, B-C, swapped on a second pass, against REF1 (mz164, foreground crop); question: which grain is closer to the reference speckle?",
+      "images": ["S02", "REF1"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R2-06",
+      "axis": "scale",
+      "evidence": "S01-S06 still have no object of known size (R1-06 unchanged); RB-11 cannot be judged.",
+      "severity": "minor",
+      "fixHint": "Add a shoe or wall-socket plate at the corner in the sample scene.",
+      "images": ["S03", "S06"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R2-07",
+      "axis": "construction",
+      "evidence": "S04-S06: razor-sharp bare line where carpet meets the wall (R1-05 unchanged); REF3 shows a cove base.",
+      "severity": "minor",
+      "fixHint": "Junction element (references.md G6), not this tile.",
+      "images": ["S04", "S05", "S06", "REF3"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R2-08",
+      "axis": "light",
+      "evidence": "Still no grazing-angle shot (R1-04 unchanged); the sheen_lobe cannot be judged from S01-S06.",
+      "severity": "minor",
+      "fixHint": "Add a low grazing shot toward the light; expect a faint dull brightening, no highlight.",
+      "images": ["S01"],
+      "disposition": "deferred"
+    }
+  ],
+  "pairwise": [],
+  "rubricResult": {
+    "passed": 6,
+    "total": 14,
+    "failed": [
+      "RB-01 (S03: continuous horizontal ribs, no rounded loops)",
+      "RB-02 (S02: reads as a brushed smooth sheet, not short broken pile; passed in review-1)",
+      "RB-08 (no stains: by design, engine layer E2)",
+      "RB-09 (no damp areas: by design, engine layers E2/E3)",
+      "RB-12 (S03: near shot shows scanline banding/static instead of loops)",
+      "RB-13 (S04-S06: razor line at the wall; junction element, out of scope)",
+      "RB-10 CANNOT SEE (no wear, by design)",
+      "RB-11 CANNOT SEE (no reference object in any frame)"
+    ]
+  },
+  "weakestImage": "S03",
+  "total": 7
+}

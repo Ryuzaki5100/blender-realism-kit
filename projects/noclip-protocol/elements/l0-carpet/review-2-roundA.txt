@@ -1,0 +1,21 @@
+Review 2, Round A (blind; images only: round2/ flat and corner at 0.675, 2.25, 6.75 m; grey surface = neutral wall)
+
+1. What is it / made of: a floor covering, most likely a broadloom textile floor: a low, dense, ribbed or loop-row pile (commercial level-loop / "ribbed Berber"-style) in a mid taupe-brown, matte, no visible sheen. Module: reads as a continuous roll, no visible seams or tile edges. Made by tufting in parallel rows. Second reading, close up (flat 0.675 m, crop): it could equally be a brushed/streaked laminate or a horizontally striped woven vinyl; the texture is fine parallel streaks only, with no individual tufts, loops or fibre ends. At 2.25 m it reads like brushed metal or fine-ribbed fabric more than carpet.
+
+2. Size: the sample is roughly 2.5-3 m square in flat_6p75 / corner_6p75, judged only from the camera distances in the file names and the wall height in corner_6p75 (no known object in frame). Rows look about 1-2 mm pitch at 0.675 m; I cannot confirm without a measurement.
+
+3. Missing: individual pile tufts or loops and their tips catching light; any fibre fuzz or soft edge at the wall junction; directional pile shading (nap); faint backing/row irregularity; any tonal lot variation beyond the soft mottling.
+
+4. Wrong as a real thing:
+ - flat_0p675 / corner_0p675: every row is perfectly straight and parallel across the whole frame, like a scanline; real loop rows wander and the loops break the line into beads.
+ - flat_0p675: streaks are stretched horizontal dashes, which is a brushed-metal or wood-grain cue, not a pile cue.
+ - all: zero height relief at the junction in corner_0p675 / corner_2p25: the carpet meets the wall as a razor line with no thickness, as if paint.
+ Rendering faults:
+ - corner_0p675 and flat_0p675: strong horizontal aliasing/moire bands (scanline look) along the rows.
+ - flat_2p25 / corner_2p25: texture collapses to fine "brushed" streaks; the material reads flat and printed.
+ - flat_6p75 / corner_6p75: almost uniform flat colour with very soft cloudy blotches; nothing says textile at this distance except colour.
+ - all: no shadowing within the pile, so the surface looks like a 2D image on a plane; razor edge of the sample in flat_6p75.
+
+5. Three words: dull, flat, muffled.
+
+What makes it a render: perfect straight streaks, no relief, razor junction, uniform matte value, the soft procedural cloud mottling.
