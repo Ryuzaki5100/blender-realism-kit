@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet",
+  "entries": [
+    {
+      "id": "mz157",
+      "title": "Real photo DSC00157: long room, brown-pink carpet under warm light, dark stain bottom right",
+      "url": "https://archive.org/download/backrooms-photos/807OREGON/DSC00157.jpg",
+      "localPath": "refs/mz157_arches_room_warm_light.jpg",
+      "sha256": "036594cbd5af14965e373ea50da38a9c6dc9d7739dd367e942e286d17bb07d71",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": " Real photograph, Sony Cybershot, 2002, HobbyTown USA of Oshkosh (the empty store of the original Backrooms photo set, 'Original Backrooms Full Photo Set', archive.org item backrooms-photos, licenseurl CC0 read in the item metadata). Downloaded from archive.org; byte-identical to the Wikidot lore copy where noted. Not committed (kit rule: reference photos stay in work/)."
+    },
+    {
+      "id": "mz159",
+      "title": "Real photo DSC00159 ('Arches', Level 0 note image 2.jpg): carpet under fluorescent light",
+      "url": "https://archive.org/download/backrooms-photos/807OREGON/DSC00159.jpg",
+      "localPath": "refs/mz159_arches_room_fluorescent.jpg",
+      "sha256": "0deafdbd98967ef58b121b77d552f5f4faf60e31634c833034c4fd2f1c578d7a",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": " Real photograph, Sony Cybershot, 2002, HobbyTown USA of Oshkosh (the empty store of the original Backrooms photo set, 'Original Backrooms Full Photo Set', archive.org item backrooms-photos, licenseurl CC0 read in the item metadata). Downloaded from archive.org; byte-identical to the Wikidot lore copy where noted. Not committed (kit rule: reference photos stay in work/). sha256 equals the wikidot copy 60-lore/_media/level-0/2.jpg (credited Bob Mazza, CC0 1.0 in the note's image credits)."
+    },
+    {
+      "id": "mz160",
+      "title": "Real photo DSC00160: partitions, grey cove base at wall feet, wallpapered pillar",
+      "url": "https://archive.org/download/backrooms-photos/807OREGON/DSC00160.jpg",
+      "localPath": "refs/mz160_partitions_cove_base.jpg",
+      "sha256": "ea7ad068bb1994da790e07c64cb6b9dabd02fd11f8826749e323f25d4d1b6d37",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": " Real photograph, Sony Cybershot, 2002, HobbyTown USA of Oshkosh (the empty store of the original Backrooms photo set, 'Original Backrooms Full Photo Set', archive.org item backrooms-photos, licenseurl CC0 read in the item metadata). Downloaded from archive.org; byte-identical to the Wikidot lore copy where noted. Not committed (kit rule: reference photos stay in work/)."
+    },
+    {
+      "id": "mz161",
+      "title": "Real photo DSC00161 (the original Backrooms photo, Level 0 note oglevel0.jpg)",
+      "url": "https://archive.org/download/backrooms-photos/807OREGON/DSC00161.jpg",
+      "localPath": "refs/mz161_original_backrooms_photo.jpg",
+      "sha256": "9b59c099620297ad9228d19fdce57484be010e9bfd41ca8ea5d35fb3b95be57f",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": " Real photograph, Sony Cybershot, 2002, HobbyTown USA of Oshkosh (the empty store of the original Backrooms photo set, 'Original Backrooms Full Photo Set', archive.org item backrooms-photos, licenseurl CC0 read in the item metadata). Downloaded from archive.org; byte-identical to the Wikidot lore copy where noted. Not committed (kit rule: reference photos stay in work/). sha256 equals the wikidot copy oglevel0.jpg (credited 'Backrooms', Bob Mazza, CC0 1.0)."
+    },
+    {
+      "id": "mz164",
+      "title": "Real photo DSC00164: speckled carpet with dark spots, baseboard heaters, litter",
+      "url": "https://archive.org/download/backrooms-photos/807OREGON/DSC00164.jpg",
+      "localPath": "refs/mz164_speckled_carpet_stains.jpg",
+      "sha256": "d3cd13c586f5e3d7761e1b17a660b226c357baccc813425b890eedcd02b64fa6",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": " Real photograph, Sony Cybershot, 2002, HobbyTown USA of Oshkosh (the empty store of the original Backrooms photo set, 'Original Backrooms Full Photo Set', archive.org item backrooms-photos, licenseurl CC0 read in the item metadata). Downloaded from archive.org; byte-identical to the Wikidot lore copy where noted. Not committed (kit rule: reference photos stay in work/)."
+    },
+    {
+      "id": "mz_set",
+      "title": "Archive.org item: Original Backrooms Full Photo Set (110 JPEGs inspected by contact sheet; only mz157/159/160/161/164 show usable carpet and were kept)",
+      "url": "https://archive.org/details/backrooms-photos",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Item metadata licenseurl = https://creativecommons.org/publicdomain/zero/1.0/ . The other 105 files (RC-car track, people, building exteriors, plant rooms) were looked at and discarded; four 2048 px files show only a dirt RC track."
+    },
+    {
+      "id": "lore3",
+      "title": "Wikidot Level 0 image 3.jpg: pillar room (Alfarex 3D render, not a photo)",
+      "url": "https://backrooms-wiki.wikidot.com/local--files/level-0/3",
+      "localPath": "refs/lore3_pillars_render.jpg",
+      "sha256": "2753ff29e695eed25225d8c72916335b25fa77405496160d1156da258ef73d9f",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Alfarex, via the Backrooms Wiki Level 0 page (backrooms-wiki.wikidot.com/level-0)"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Credit table in note 60-lore/levels/level-0.md rev 51 lists it as Alfarex, CC BY-SA 4.0. It is a render: use as mood/typology only, never as real-carpet evidence. Copy for viewing in work/refs (ignored)."
+    },
+    {
+      "id": "lore4",
+      "title": "Wikidot Level 0 image 4.webp: holes room (Alfarex render); PNG conversion of the .webp",
+      "url": "https://backrooms-wiki.wikidot.com/local--files/level-0/1",
+      "localPath": "refs/lore4_holes_render.png",
+      "sha256": "7124f0a03109c86ae7462264379ecf3f9ba19a5b34e9e81e2ee88669855fc76d",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Alfarex, via the Backrooms Wiki Level 0 page (backrooms-wiki.wikidot.com/level-0)"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Credit table: 4, Alfarex, CC BY-SA 4.0. Render, mood only. Converted from webp with sips for viewing."
+    },
+    {
+      "id": "lore5",
+      "title": "Wikidot Level 0 image 5.jpg: blackout zone (Alfarex render)",
+      "url": "https://backrooms-wiki.wikidot.com/local--files/level-0/5",
+      "localPath": "refs/lore5_blackout_render.jpg",
+      "sha256": "b8c379396bcd4d94a06ff2aeb2aa7950f664147e2608073278e61502b22d2c4a",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Alfarex, via the Backrooms Wiki Level 0 page (backrooms-wiki.wikidot.com/level-0)"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Credit table: 5, Alfarex, CC BY-SA 4.0. Render, mood only."
+    },
+    {
+      "id": "lore6",
+      "title": "Wikidot Level 0 image 6.webp: Red Rooms, motion-blurred; PNG conversion",
+      "url": "https://backrooms-wiki.wikidot.com/level-0",
+      "localPath": "refs/lore6_red_rooms.png",
+      "sha256": "6fe00991d55eec15cba56567cfddb58a7bc6d880bb22ad97512f050c13c93fce",
+      "licence": {
+        "class": "unknown",
+        "name": "Not stated in the note's image credits",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "No credit row in the note for 6.webp. Licence unknown: reference only, not committed. Converted from webp with sips for viewing."
+    },
+    {
+      "id": "lore_note",
+      "title": "Lore note 60-lore/levels/level-0.md, revision 51 (mirror of Wikidot Level 0, CC BY-SA 3.0)",
+      "url": "https://backrooms-wiki.wikidot.com/level-0",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "attribution": "DivineAtlas, DrAkimoto, RobertGoerman, Backrooms Wiki, Level 0 - Threshold, rev 51"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Lore pack built 2026-12-14 with lore-pack.mjs level-0 --links --no-videos: revision 51, Gaps: none. Text read: Field description (Floor) and Article section 'The Carpets'. Quoted claims are cited as 60-lore/levels/level-0.md rev 51."
+    },
+    {
+      "id": "gm01",
+      "title": "Frame from another commercial game (video 'Escape the Backrooms'): long gallery axis",
+      "url": "file:///Users/ryuzaki/roblox/reference-images-and-videos/frames/gallery-01-long-axis.jpg",
+      "localPath": "refs/gm01_gallery_long_axis.jpg",
+      "sha256": "0c965c4d9ceddab7afc539c32d20547b83b33fb373ac8395348f0b4eb2c817fa",
+      "licence": {
+        "class": "commercial_game_media",
+        "name": "All rights reserved (other commercial game)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "engine_capture",
+        "date": "2026-12-14",
+        "by": "owner"
+      },
+      "allowedUses": [
+        "reference"
+      ],
+      "committed": false,
+      "notes": "Owner's reference folder. Looked at for mood and typology only (flat grey-green carpet, dim light). Never committed, never an image-to-3D input, no value read from it. Copy resized to 1200 px for viewing; work/ is git-ignored."
+    },
+    {
+      "id": "gm06",
+      "title": "Frame from another commercial game (video 'Escape the Backrooms'): desk row",
+      "url": "file:///Users/ryuzaki/roblox/reference-images-and-videos/frames/gallery-06-desk-row.jpg",
+      "localPath": "refs/gm06_gallery_desk_row.jpg",
+      "sha256": "ea4abe4196fbb784a9babd2231e59afa42efb838d79b830fd0a1d23ffd9e948f",
+      "licence": {
+        "class": "commercial_game_media",
+        "name": "All rights reserved (other commercial game)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "engine_capture",
+        "date": "2026-12-14",
+        "by": "owner"
+      },
+      "allowedUses": [
+        "reference"
+      ],
+      "committed": false,
+      "notes": "As gm01. Shows a mottled grey-green carpet with faint straight seam lines; a game's carpet, not evidence of a real product."
+    },
+    {
+      "id": "tarkett_ls",
+      "title": "Tarkett Loop Stitch #A0005 Product Specification (tufted patterned loop, TDX nylon, 24x24 in tile), 12/2021",
+      "url": "https://www.tarketthospitality.com/TarkettHospitality/media/PDFs/Resources/Specifications/DS_20211209_EN_Loop_Stitch.pdf?ext=.pdf",
+      "localPath": "refs/tarkett_ls_loop_stitch_datasheet.pdf",
+      "sha256": "f73dc5af3b34472fbd1d48a8202d92a24083155adcc1eaa17c9e3485b86f5ce5",
+      "licence": {
+        "class": "manufacturer_datasheet",
+        "name": "Manufacturer data sheet",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened and text-extracted with pdftotext. Numbers quoted in spec.json: face weight 21 oz/sq yd, gauge 1/10 (39.4 rows/10 cm), 7.4 stitches per inch, 74 tufts/sq in, pile height 0.172 in (4.4 mm), pile thickness 0.111 in, density 6,811 oz/cu yd, 24x24 in tile. The PDF is not committed."
+    },
+    {
+      "id": "interface_el",
+      "title": "Interface Employ Loop viewbook / technical specification (tufted level loop, 100% solution-dyed nylon, 50x50 cm tile)",
+      "url": "https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf",
+      "localPath": "refs/interface_el_employ_loop_viewbook.pdf",
+      "sha256": "4919de6e9c13b52f71ce4b45f663058e41f7ad281767183ecf7a857785e62b2f",
+      "licence": {
+        "class": "manufacturer_datasheet",
+        "name": "Manufacturer data sheet",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened and text-extracted with pdftotext. Numbers: pile yarn weight 518 g/m2, effective pile yarn weight 315 g/m2, total weight 3734 g/m2, pile height 2.1 mm, total thickness 5.1 mm, gauge 1/10 = 39.4 rows/10 cm, 200,940 tufts/m2, tile 50 x 50 cm +/-0.2%, light reflectance Y (BS 8493) and CIE L per colourway (Raffia 20.4, Caramel 20.4, Cotton 20.4, Sands 22.0, Ground 28.7, Nutmeg 12.6). The PDF is not committed."
+    },
+    {
+      "id": "physbased",
+      "title": "Physically Based database API v2 materials (122 entries, schema 2.2, updated 202611031901)",
+      "url": "https://api.physicallybased.info/v2/materials",
+      "localPath": "refs/physbased_materials_v2.json",
+      "sha256": "9f9b55460e01c69a24ca5021642e2980a33d852e0f77c5c5826f7d6c64e32692",
+      "licence": {
+        "class": "cc0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "official_api",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values",
+        "commit_to_repo"
+      ],
+      "committed": false,
+      "notes": "Header license 'CC0 1.0 Universal'. Searched all 122 names for carpet, fabric, wool, nylon, felt, cotton, polyester, rug, textile, fibre, velvet: none present. Analogue entries used as bounds only: Toilet Paper (roughness 1.0, diffuseRoughness 1.0), Sand (1.0), Gray Card (0.9), Office Paper (0.8)."
+    },
+    {
+      "id": "wiki_carpet",
+      "title": "Wikipedia: Carpet (opened via the MediaWiki extracts API)",
+      "url": "https://en.wikipedia.org/wiki/Carpet",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Wikipedia contributors, Carpet"
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Read for: Berber = loop pile, usually polypropylene (olefin); tufting; primary and secondary backing. Qualitative only."
+    },
+    {
+      "id": "src_roll",
+      "title": "Commercial Flooring Estimating: Carpet Roll Width and Seam Planning (12 ft, 13 ft 6 in, 15 ft rolls)",
+      "url": "https://www.commercialflooringestimating.com/articles/carpet-roll-width-seam-planning.html",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Web page, all rights reserved (facts only)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened, text read. Source of the 12 ft / 13 ft 6 in / 15 ft broadloom roll widths and 'avoid seams in high-traffic lanes'. Secondary trade article."
+    },
+    {
+      "id": "src_traffic",
+      "title": "Otesse: Office Corridor Carpet Cleaning and Traffic Lane Recovery",
+      "url": "https://www.otesse.com/articles/office-corridor-carpet-cleaning",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Web page, all rights reserved (facts only)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened, text read. Source of the traffic-lane mechanism (two foot strip in a six foot corridor; crush and abrasion scatter light and read grey)."
+    },
+    {
+      "id": "src_filtration",
+      "title": "Otesse: What Is Filtration Soiling in Carpet?",
+      "url": "https://www.otesse.com/articles/what-is-filtration-soiling-in-carpet",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Web page, all rights reserved (facts only)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened, text read. Dark line along wall bases, under doors, at vents; caused by airflow through pile, not foot traffic."
+    },
+    {
+      "id": "src_browning",
+      "title": "Dry Concepts: Understanding and Preventing Cellulosic Browning",
+      "url": "https://www.dryconcepts.com/blog/cellulosic-browning/",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Web page, all rights reserved (facts only)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened, text read. Moisture plus slow drying draws brown or yellow compounds from jute backing or cellulosic fibre to the tuft tips."
+    },
+    {
+      "id": "src_ri",
+      "title": "Scientific Polymer Products: Refractive Index of Polymers",
+      "url": "https://scipoly.com/resources-documents/technical-library/refractive-index-of-polymers/",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Web page, all rights reserved (facts only)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened, text read. Nylon 6 1.53, nylon 6,6 1.565, polypropylene (isotactic) 1.49."
+    },
+    {
+      "id": "src_gauge",
+      "title": "UNIJOY: Carpet Tile Gauge and Stitch Rate",
+      "url": "https://www.unijoycarpets.com/news/carpet-tile-gauge-stitch-rate-specification.html",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Web page, all rights reserved (facts only)",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-14",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Opened, text read. Defines gauge as row spacing (1/12 in = 2.12 mm) and stitch rate as insertions along a row. Cross-check of the definitions only."
+    }
+  ]
+}

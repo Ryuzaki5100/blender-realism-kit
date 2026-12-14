@@ -1,0 +1,213 @@
+{
+  "element": "l0-carpet",
+  "kit": {
+    "commit": "697bd6c7643883ed59fd8ddd37fc14fb4e784469",
+    "version": "0.1.0"
+  },
+  "ok": true,
+  "results": [
+    {
+      "check": "images",
+      "command": "rk check images --dir projects/noclip-protocol/elements/l0-carpet",
+      "items": [
+        {
+          "message": "no images found",
+          "name": "images",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
+    },
+    {
+      "check": "provenance",
+      "command": "rk check provenance --dir projects/noclip-protocol/elements/l0-carpet",
+      "items": [
+        {
+          "name": "schema",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry mz157",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry mz159",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry mz160",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry mz161",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry mz164",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry mz_set",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry lore3",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry lore4",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry lore5",
+          "status": "pass"
+        },
+        {
+          "message": "licence unknown: reference and measured values only",
+          "name": "entry lore6",
+          "status": "warn"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry lore_note",
+          "status": "pass"
+        },
+        {
+          "message": "commercial_game_media, uses reference",
+          "name": "entry gm01",
+          "status": "pass"
+        },
+        {
+          "message": "commercial_game_media, uses reference",
+          "name": "entry gm06",
+          "status": "pass"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry tarkett_ls",
+          "status": "pass"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry interface_el",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values,commit_to_repo",
+          "name": "entry physbased",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry wiki_carpet",
+          "status": "pass"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry src_roll",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry src_traffic",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry src_filtration",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry src_browning",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry src_ri",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry src_gauge",
+          "status": "warn"
+        },
+        {
+          "name": "ref file refs/gm01_gallery_long_axis.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/gm06_gallery_desk_row.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/interface_el_employ_loop_viewbook.pdf",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/lore3_pillars_render.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/lore4_holes_render.png",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/lore5_blackout_render.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/lore6_red_rooms.png",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/mz157_arches_room_warm_light.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/mz159_arches_room_fluorescent.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/mz160_partitions_cove_base.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/mz161_original_backrooms_photo.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/mz164_speckled_carpet_stains.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/physbased_materials_v2.json",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/tarkett_ls_loop_stitch_datasheet.pdf",
+          "status": "pass"
+        },
+        {
+          "name": "no refs/ committed",
+          "status": "pass"
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "32 pass, 0 fail, 7 warn, 0 skip"
+    }
+  ],
+  "schemaVersion": 1
+}
