@@ -1,11 +1,40 @@
 {
   "element": "l0_ceiling_tile",
   "kit": {
-    "commit": "e38f7519ad6af2245c21e4e6efd263d1773667f3",
+    "commit": "8e1671695f9e1eba1ee808bbad2c434133cff11c",
     "version": "0.3.0"
   },
-  "ok": true,
+  "ok": false,
   "results": [
+    {
+      "check": "schemas",
+      "command": "rk check schemas --dir projects/noclip-protocol/elements/l0-ceiling-tile",
+      "items": [
+        {
+          "name": "spec.json",
+          "status": "pass",
+          "value": "spec"
+        },
+        {
+          "name": "provenance.json",
+          "status": "pass",
+          "value": "provenance"
+        },
+        {
+          "name": "recipe.md",
+          "status": "pass",
+          "value": "recipe"
+        },
+        {
+          "name": "checks.json",
+          "status": "pass",
+          "value": "checks"
+        }
+      ],
+      "method": "rk",
+      "status": "pass",
+      "summary": "4 pass, 0 fail, 0 warn, 0 skip"
+    },
     {
       "check": "maps",
       "command": "rk check maps --dir projects/noclip-protocol/elements/l0-ceiling-tile",
@@ -88,13 +117,13 @@
               0.58
             ]
           ],
-          "message": "mean linear (0.553, 0.526, 0.431) vs spec [[0.58, 0.54, 0.42], [0.76, 0.72, 0.58]]",
+          "message": "mean linear (0.545, 0.516, 0.415) vs spec [[0.58, 0.54, 0.42], [0.76, 0.72, 0.58]]",
           "name": "albedo vs spec",
-          "status": "pass",
+          "status": "fail",
           "value": [
-            0.5534,
-            0.526,
-            0.4308
+            0.5454,
+            0.5163,
+            0.4149
           ]
         },
         {
@@ -102,7 +131,7 @@
             0.01,
             0.97
           ],
-          "message": "linear luminance p1 0.039, p99 0.790",
+          "message": "linear luminance p1 0.039, p99 0.678",
           "name": "albedo physical bounds",
           "status": "pass"
         },
@@ -141,13 +170,13 @@
           "value": 0.0
         },
         {
-          "message": "(0.500, 0.497, 0.937), flat is (0.5, 0.5, 1.0)",
+          "message": "(0.500, 0.497, 0.928), flat is (0.5, 0.5, 1.0)",
           "name": "normal mean",
           "status": "pass",
           "value": [
             0.5,
             0.4971,
-            0.9373
+            0.9285
           ]
         },
         {
@@ -167,29 +196,132 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0000, neighbour 0.0135, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0000, neighbour 0.0122, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
           "name": "colour tiles seamlessly",
           "status": "pass",
           "value": 0.0
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0000, neighbour 0.0601, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0000, neighbour 0.0754, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
           "name": "normal tiles seamlessly",
           "status": "pass",
           "value": 0.0
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0000, neighbour 0.0129, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0000, neighbour 0.0132, ratio 0.00 (limit ratio 2.00 or seam 0.0040)",
           "name": "roughness tiles seamlessly",
           "status": "pass",
           "value": 0.0
         }
       ],
       "method": "rk",
-      "status": "warn",
-      "summary": "20 pass, 0 fail, 1 warn, 0 skip"
+      "status": "fail",
+      "summary": "19 pass, 1 fail, 1 warn, 0 skip"
+    },
+    {
+      "check": "provenance",
+      "command": "rk check provenance --dir projects/noclip-protocol/elements/l0-ceiling-tile",
+      "items": [
+        {
+          "name": "schema",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry lore_note",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ogphoto",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry photo3",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry photo4",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry photo5",
+          "status": "pass"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry armstrong_cortega",
+          "status": "pass"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry armstrong_prelude",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,measured_values",
+          "name": "entry research_ceiling",
+          "status": "pass"
+        },
+        {
+          "name": "listed armstrong_cortega",
+          "status": "pass"
+        },
+        {
+          "name": "listed armstrong_prelude",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore_note",
+          "status": "pass"
+        },
+        {
+          "name": "listed ogphoto",
+          "status": "pass"
+        },
+        {
+          "name": "listed photo3",
+          "status": "pass"
+        },
+        {
+          "name": "listed photo4",
+          "status": "pass"
+        },
+        {
+          "name": "listed photo5",
+          "status": "pass"
+        },
+        {
+          "name": "listed research_ceiling",
+          "status": "pass"
+        },
+        {
+          "name": "no refs/ committed",
+          "status": "pass"
+        }
+      ],
+      "method": "rk",
+      "status": "pass",
+      "summary": "18 pass, 0 fail, 0 warn, 0 skip"
+    },
+    {
+      "check": "literals",
+      "command": "rk check literals --dir projects/noclip-protocol/elements/l0-ceiling-tile",
+      "items": [
+        {
+          "message": "no build_*.py in /Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/l0-ceiling-tile",
+          "name": "build scripts",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
     }
   ],
   "schemaVersion": 1

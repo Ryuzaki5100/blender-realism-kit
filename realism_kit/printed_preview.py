@@ -39,6 +39,7 @@ CEILING_H_M = 2.7
 TROFFER_M = (0.6096, 1.2192)  # 2 x 4 ft
 TARGET = {"wall": 0.40, "ceiling": 0.30}
 FILL = 0.10
+SPILL_FACTOR = 0.03  # uplight spill of each fixture as a fraction of the floor-bounce power (the 12 m bounce light carries far more watts)
 
 
 def _material_grey(albedo, name="grey", rough=0.9):
@@ -202,8 +203,8 @@ def preview_ceiling(out_dir_maps, out_dir, name=None, vent_maps=None, tile_size_
     rec = {"kit": kit_info(), "name": name, "tile_size_m": tile, "kind": "ceiling", "files": [], "rig": {}}
 
     def floor_light(power):
-        loc = Vector((units.m(cam_xy[0]), units.m(cam_xy[1] + 1.5), units.m(0.4)))
-        return render.add_area_light("bounce_floor", loc, Vector((units.m(cam_xy[0]), units.m(cam_xy[1] + 2.5), units.m(CEILING_H_M))), power, 4.0, KEY_KELVIN, size_y_m=4.0)
+        loc = Vector((units.m(cam_xy[0]), units.m(cam_xy[1] + 4.0), units.m(0.4)))
+        return render.add_area_light("bounce_floor", loc, Vector((units.m(cam_xy[0]), units.m(cam_xy[1] + 4.0), units.m(CEILING_H_M))), power, 12.0, KEY_KELVIN, size_y_m=12.0)
 
     # calibration on a grey ceiling at 45 degrees
     geometry.new_scene()
@@ -224,18 +225,25 @@ def preview_ceiling(out_dir_maps, out_dir, name=None, vent_maps=None, tile_size_
             p *= TARGET["ceiling"] / max(m, 1e-6)
         os.remove(tmp)
     rec["rig"] = {"floor_bounce_power_w": round(p, 1), "calibrated_to_linear_grey05": TARGET["ceiling"], "ceiling_height_m": CEILING_H_M,
-                  "lights": "4 x 4 m area light on the floor facing up (bounce), 6500 K; two emissive 2 x 4 ft troffer panels", "fill_world": FILL * 0.5,
+                  "lights": "12 x 12 m area light on the floor facing up (bounce), 6500 K; four 2 x 4 ft troffers with a white frame, an emissive lens (0.9) and an uplight spill (3 percent of the bounce power, 0.6 m below the ceiling)", "fill_world": FILL * 0.5,
                   "camera": {"height_m": round(eye_m, 4), "fov_deg": EYE_FOV_DEG}}
     geometry.new_scene()
     mat = microsurface.material_from_maps(os.path.abspath(out_dir_maps), name=name, tile_size_m=tile)
     vmat = microsurface.material_from_maps(os.path.abspath(vent_maps), name=name + "_vent", tile_size_m=tile) if vent_maps else None
     _ceiling_scene(mat, vmat, tile, tile)
     li = floor_light(p)
-    em = _emission("troffer", 14.0)
     z = CEILING_H_M - 0.004
+    frame_mat = _material_grey(0.8, "troffer_frame", rough=0.4)
+    lens_mat = _emission("troffer_lens", 0.9)  # lens radiance below clipping before the view transform
     for (x0, y0) in ((0.0, 2.0 * tile), (0.0, 6.0 * tile), (-3.0 * tile, 4.0 * tile), (3.0 * tile, 4.0 * tile)):
         x1, y1 = x0 + TROFFER_M[0], y0 + TROFFER_M[1]
-        t = _rect("troffer_%d_%d" % (round(x0 / tile), round(y0 / tile)), [(x0, y1, z), (x1, y1, z), (x1, y0, z), (x0, y0, z)], 0, em, (0, 1))
+        tag = "%d_%d" % (round(x0 / tile), round(y0 / tile))
+        _rect("troffer_frame_" + tag, [(x0, y1, z), (x1, y1, z), (x1, y0, z), (x0, y0, z)], 0, frame_mat, (0, 1))
+        m = 0.035  # frame width
+        _rect("troffer_lens_" + tag, [(x0 + m, y1 - m, z - 0.001), (x1 - m, y1 - m, z - 0.001), (x1 - m, y0 + m, z - 0.001), (x0 + m, y0 + m, z - 0.001)], 0, lens_mat, (0, 1))
+        # fixture spill: an upward area light just under the ceiling makes the light pool on the tiles round it
+        cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+        render.add_area_light("spill_" + tag, Vector((units.m(cx), units.m(cy), units.m(CEILING_H_M - 0.6))), Vector((units.m(cx), units.m(cy), units.m(CEILING_H_M))), p * SPILL_FACTOR, TROFFER_M[0] * 2.0, KEY_KELVIN, size_y_m=TROFFER_M[1] * 2.0)
     if vmat:
         x0, y0 = 1.0 * tile, 3.0 * tile
         _rect("vent_tile", [(x0, y0, CEILING_H_M - 0.002), (x0 + tile, y0, CEILING_H_M - 0.002), (x0 + tile, y0 + tile, CEILING_H_M - 0.002), (x0, y0 + tile, CEILING_H_M - 0.002)], 0, vmat, (0, 1))

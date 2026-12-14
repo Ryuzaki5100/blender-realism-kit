@@ -21,3 +21,6 @@ color, normal, rough, metal of tile-1024 (or -2048) and of vent-1024. Nothing up
 
 ## Critic: PENDING
 `critic-prompt.md` written; orchestrator runs it. Rounds used: 0 of 3.
+
+## Round 2 (review-1: 5/10 fail), 2026-12-14
+1) fissure length and width halved (1-7.5 mm, 0.4-1.1 mm), darkening .26->.13, pinholes 1.5 per cm2; 2) grid colour Y .79 -> .68 (within ~10 percent of tile Y .64); 3) preview rig: troffers have a white frame, a lens at 0.9 radiance and an uplight spill pool; 12 m floor bounce keeps the far ceiling bright (rig change, maps unchanged). Previews `work/previews/v3/`.

@@ -30,6 +30,12 @@
   "yellowBlue": {
     "$spec": "/appearance/yellowBlue/value"
   },
+  "printFade": {
+    "$spec": "/appearance/printFade/value"
+  },
+  "dirtYellow": {
+    "$spec": "/appearance/dirtYellow/value"
+  },
   "grainAmp": {
     "$spec": "/appearance/grainAmp/value"
   },

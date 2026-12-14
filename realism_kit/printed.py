@@ -95,6 +95,8 @@ WALLPAPER_PALETTE = {
     "rollToneAmp": 0.015,
     "yellowAmp": 0.02,
     "yellowBlue": 0.05,
+    "printFade": 0.0,
+    "dirtYellow": 0.0,
     "grainAmp": 0.015,
     "gapColour": [0.1, 0.08, 0.05],
     "gapOpacity": 0.8,
@@ -277,6 +279,9 @@ def wallpaper(r, n):
         d1 = np.maximum(np.abs(v - v1) / norm - stroke / 2.0, outside)
         d2 = np.maximum(np.abs(v - (v1 - gap)) / norm - stroke * 0.35, outside)
         ink1 = np.maximum(_cov(d1, texel), 0.8 * _cov(d2, texel))
+        if int(c.get("chevronLines", 2)) >= 3:
+            d3 = np.maximum(np.abs(v - (v1 - 2.0 * gap)) / norm - stroke / 2.0, outside)
+            ink1 = np.maximum(ink1, 0.9 * _cov(d3, texel))
     elif pat == "dots":
         c = r["dots"]
         pdx = rw / float(c["dotsPerRowPerRoll"])
@@ -362,8 +367,9 @@ def wallpaper_colour(maps, pal):
     P = dict(WALLPAPER_PALETTE, **pal)
     ink, seam, tone = maps["ink"], maps["seam"], maps["tone"]
     col = parse_colour(P["ground"])[None, None, :] * np.ones_like(ink[..., :3])
+    fade = 1.0 - float(P["printFade"]) * tone[..., 1]  # the print fades where the age field is high (UV, light)
     for chan, key, op in ((1, "stripe", "stripeOpacity"), (0, "chevron", "chevronOpacity"), (2, "dash", "dashOpacity")):
-        a = (ink[..., chan] * float(P[op]))[..., None]
+        a = (ink[..., chan] * float(P[op]) * fade)[..., None]
         col = col * (1.0 - a) + parse_colour(P[key])[None, None, :] * a
     rtone = (tone[..., 0] - 0.5) * 2.0
     yel = (tone[..., 1] - 0.5) * 2.0
@@ -371,6 +377,7 @@ def wallpaper_colour(maps, pal):
     col = col * (1.0 + float(P["rollToneAmp"]) * rtone + float(P["yellowAmp"]) * yel + float(P["grainAmp"]) * grain / 3.0)[..., None]
     col[..., 2] *= 1.0 - float(P["yellowBlue"]) * yel  # yellower where the field is high: blue drops
     col = col * (1.0 - float(P["dirtDark"]) * seam[..., 2] - float(P["shadowDark"]) * seam[..., 1])[..., None]
+    col[..., 2] *= 1.0 - float(P["dirtYellow"]) * seam[..., 2]  # paste and smoke stain: the seam band yellows
     pe = (seam[..., 3] * float(P["paleEdgeOpacity"]))[..., None]
     col = col * (1.0 - pe) + parse_colour(P["paleEdge"])[None, None, :] * pe
     g = (seam[..., 0] * float(P["gapOpacity"]))[..., None]

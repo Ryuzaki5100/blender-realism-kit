@@ -21,7 +21,7 @@
       "note": "One chain stripe + one chevron column = 84-89 mm measured on oglevel0.jpg against the assumed outlet plate (oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7). 0.53 / 6 so a roll holds 6 stripes and the seam falls on a stripe edge."
     },
     "chevronRepeat": {
-      "value": 0.1325,
+      "value": 0.06625,
       "unit": "m",
       "source": "oglevel0.jpg 4x crops (outlet plate assumed 0.070 x 0.115 m, research/blender/realism-principles.md section 2 [MEM]); research/blender/wallpaper-aged.md section 7",
       "readLevel": "assumed",
@@ -41,13 +41,13 @@
       "note": "Soft edge of the printed stripe; printed edges are never pixel-sharp (research/blender/wallpaper-aged.md section 3, 0.2-0.5 mm for a fine edge; widened to 1.2 mm for the stripe's soft fillet seen in the photo)."
     },
     "dashWidth": {
-      "value": 0.0055,
+      "value": 0.01,
       "unit": "m",
       "readLevel": "assumed",
       "note": "Width of the small dark diamond in the chain, about 4 mm on the crops."
     },
     "dashHeight": {
-      "value": 0.009,
+      "value": 0.02,
       "unit": "m",
       "readLevel": "assumed",
       "note": "Height of the dark diamond in the chain, about 7 mm on the crops."
@@ -66,13 +66,13 @@
       "note": "Rise of the chevron apex over its ends: about 0.7 of the half span in the crops."
     },
     "chevronStroke": {
-      "value": 0.006,
+      "value": 0.0045,
       "unit": "m",
       "readLevel": "assumed",
       "note": "Stroke of the chevron: about 4-6 mm on the crops (low-res photo, edges soft). 6 mm is 11.6 px at 1024 (above the 6 px rule). Raised from 5 mm after the first eye-height render read too faint."
     },
     "chevronGap": {
-      "value": 0.009,
+      "value": 0.0065,
       "unit": "m",
       "readLevel": "assumed",
       "note": "Vertical gap between the two nested strokes of the double chevron."
@@ -92,7 +92,7 @@
       "note": "Row pitch about 33 mm, rows offset by half a pitch (quincunx); 0.53 / 16 so the tile is periodic."
     },
     "dotHalfDiagonal": {
-      "value": 0.0035,
+      "value": 0.0045,
       "unit": "m",
       "readLevel": "assumed",
       "note": "Half diagonal of the small diamond dot: about 4.5-7 mm across on the crop; 7 mm after the first render read too faint at 1 m (13.5 px at 1024)."
@@ -295,10 +295,10 @@
       "note": "Integer so the tile is periodic and the seam falls on a stripe edge: 0.53 / 6 = 88.3 mm (measured 84-89 mm)."
     },
     "repeatsPerRoll": {
-      "value": 4,
+      "value": 8,
       "unit": "1",
       "readLevel": "assumed",
-      "note": "0.53 / 4 = 132.5 mm vertical repeat (measured 127-134 mm)."
+      "note": "0.53 / 8 = 66 mm vertical repeat. ROUND 2 (review-1 change 1): halved from 132.5 mm so the nested Vs nearly touch as in oglevel0.jpg."
     },
     "dashesPerRepeat": {
       "value": 3,
@@ -384,9 +384,9 @@
     },
     "colourStripe": {
       "value": [
-        0.66,
-        0.6,
-        0.44
+        0.585,
+        0.52,
+        0.37
       ],
       "unit": "linear_rgb",
       "readLevel": "assumed",
@@ -394,9 +394,9 @@
     },
     "colourChevron": {
       "value": [
-        0.42,
-        0.45,
-        0.33
+        0.66,
+        0.65,
+        0.58
       ],
       "unit": "linear_rgb",
       "readLevel": "assumed",
@@ -404,9 +404,9 @@
     },
     "colourDash": {
       "value": [
-        0.34,
-        0.38,
-        0.28
+        0.66,
+        0.65,
+        0.58
       ],
       "unit": "linear_rgb",
       "readLevel": "assumed",
@@ -414,9 +414,9 @@
     },
     "colourDot": {
       "value": [
-        0.36,
-        0.39,
-        0.26
+        0.3,
+        0.33,
+        0.2
       ],
       "unit": "linear_rgb",
       "readLevel": "assumed",
@@ -429,7 +429,7 @@
       "note": "Print opacity."
     },
     "dotOpacity": {
-      "value": 0.95,
+      "value": 1.0,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Dot print opacity."
@@ -476,26 +476,44 @@
       "readLevel": "assumed",
       "note": "Paper grain, +-1.5 percent."
     },
+    "chevronLines": {
+      "value": 3,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "ROUND 2: three nested lines per V, grey-white, +10-15 percent value over the ground (review-1 change 1)."
+    },
+    "printFade": {
+      "value": 0.25,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Cause: UV/light fades the print (wallpaper-aged section 2: print contrast drops 20-50 percent in exposed areas); position-independent part only, 0-25 percent by the age field. The floor-height scuff band and the top-of-wall yellowing are position-dependent: engine layers, not baked."
+    },
+    "dirtYellow": {
+      "value": 0.08,
+      "unit": "1",
+      "readLevel": "assumed",
+      "note": "Cause: paste and smoke stain along every roll seam: the paste band loses blue, position-independent."
+    },
     "gapOpacity": {
-      "value": 0.8,
+      "value": 0.24,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Seam gap darkness."
     },
     "shadowDark": {
-      "value": 0.18,
+      "value": 0.054,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Darkening of the strip beside a lifted edge."
     },
     "dirtDark": {
-      "value": 0.07,
+      "value": 0.021,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Darkening of the paste/dirt band."
     },
     "paleEdgeOpacity": {
-      "value": 0.6,
+      "value": 0.18,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Paler paper core at a lifted edge."

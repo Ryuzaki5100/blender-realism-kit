@@ -33,6 +33,9 @@
     "dashesPerRepeat": {
       "$spec": "/appearance/dashesPerRepeat/value"
     },
+    "chevronLines": {
+      "$spec": "/appearance/chevronLines/value"
+    },
     "chevronSpanM": {
       "$spec": "/dimensions/chevronSpan/value"
     },

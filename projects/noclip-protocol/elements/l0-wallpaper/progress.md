@@ -21,3 +21,6 @@ Wall-base grime strip (0-0.3 m) and floor-to-ceiling yellowing gradient (Texture
 
 ## Critic: PENDING
 `critic-prompt.md` is written; the orchestrator runs the blind critic (the hidden rubric was not opened or written by the builder). Rounds used: 0 of 3.
+
+## Round 2 (review-1: 5/10 fail), 2026-12-14
+1) chevron: 3 nested lines, vertical repeat 132.5 -> 66 mm, grey-white at +12 percent value; 2) chain band: beaded band, bead every 22 mm (10 x 20 mm), grey-white on a slightly darker band; 3) seam contrast -70 percent (gap .8->.24, shadow, dirt, pale edge), dots 9 mm and darker, ageing tied to cause inside the tile only: print fade 25 percent by the age field (UV) and paste-yellowed seam band. NOT baked (position dependent, engine layers): floor-height scuff band, top-of-wall yellowing. Previews `work/previews/v4/`.

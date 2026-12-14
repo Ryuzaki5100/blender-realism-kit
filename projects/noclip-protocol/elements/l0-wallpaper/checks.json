@@ -1,7 +1,7 @@
 {
   "element": "l0_wallpaper",
   "kit": {
-    "commit": "0f6c46054d17403363215866b7ae0f8c4424ab23",
+    "commit": "8e1671695f9e1eba1ee808bbad2c434133cff11c",
     "version": "0.3.0"
   },
   "ok": true,
@@ -117,13 +117,13 @@
               0.44
             ]
           ],
-          "message": "mean linear (0.617, 0.549, 0.379) vs spec [[0.5, 0.45, 0.3], [0.66, 0.6, 0.44]]",
+          "message": "mean linear (0.614, 0.546, 0.377) vs spec [[0.5, 0.45, 0.3], [0.66, 0.6, 0.44]]",
           "name": "albedo vs spec",
           "status": "pass",
           "value": [
-            0.6173,
-            0.5486,
-            0.3793
+            0.6143,
+            0.5459,
+            0.3766
           ]
         },
         {
@@ -131,7 +131,7 @@
             0.01,
             0.97
           ],
-          "message": "linear luminance p1 0.403, p99 0.580",
+          "message": "linear luminance p1 0.358, p99 0.567",
           "name": "albedo physical bounds",
           "status": "pass"
         },
@@ -147,10 +147,10 @@
             0.55,
             0.85
           ],
-          "message": "mean 0.700 vs spec [0.55, 0.85] (+-0.05)",
+          "message": "mean 0.701 vs spec [0.55, 0.85] (+-0.05)",
           "name": "roughness vs spec",
           "status": "pass",
-          "value": 0.7003
+          "value": 0.7007
         },
         {
           "limit": 0.02,
@@ -196,16 +196,16 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0021, neighbour 0.0016, ratio 1.35 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0023, neighbour 0.0017, ratio 1.32 (limit ratio 2.00 or seam 0.0040)",
           "name": "colour tiles seamlessly (top/bottom wrap)",
           "status": "pass",
-          "value": 1.346
+          "value": 1.32
         },
         {
-          "message": "seam 0.0599, neighbour 0.0019, ratio 31.57: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "message": "seam 0.0277, neighbour 0.0018, ratio 15.27: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
           "name": "colour left/right wrap (designed seam)",
           "status": "warn",
-          "value": 31.574
+          "value": 15.274
         },
         {
           "limit": 2.0,
@@ -222,16 +222,16 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0088, neighbour 0.0086, ratio 1.02 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0088, neighbour 0.0087, ratio 1.01 (limit ratio 2.00 or seam 0.0040)",
           "name": "roughness tiles seamlessly (top/bottom wrap)",
           "status": "pass",
-          "value": 1.017
+          "value": 1.014
         },
         {
-          "message": "seam 0.0361, neighbour 0.0088, ratio 4.13: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "message": "seam 0.0361, neighbour 0.0088, ratio 4.11: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
           "name": "roughness left/right wrap (designed seam)",
           "status": "warn",
-          "value": 4.128
+          "value": 4.111
         }
       ],
       "method": "rk",

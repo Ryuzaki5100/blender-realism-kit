@@ -1,11 +1,40 @@
 {
   "element": "l0_wallpaper",
   "kit": {
-    "commit": "e38f7519ad6af2245c21e4e6efd263d1773667f3",
+    "commit": "8e1671695f9e1eba1ee808bbad2c434133cff11c",
     "version": "0.3.0"
   },
   "ok": true,
   "results": [
+    {
+      "check": "schemas",
+      "command": "rk check schemas --dir projects/noclip-protocol/elements/l0-wallpaper",
+      "items": [
+        {
+          "name": "spec.json",
+          "status": "pass",
+          "value": "spec"
+        },
+        {
+          "name": "provenance.json",
+          "status": "pass",
+          "value": "provenance"
+        },
+        {
+          "name": "recipe.md",
+          "status": "pass",
+          "value": "recipe"
+        },
+        {
+          "name": "checks.json",
+          "status": "pass",
+          "value": "checks"
+        }
+      ],
+      "method": "rk",
+      "status": "pass",
+      "summary": "4 pass, 0 fail, 0 warn, 0 skip"
+    },
     {
       "check": "maps",
       "command": "rk check maps --dir projects/noclip-protocol/elements/l0-wallpaper",
@@ -88,13 +117,13 @@
               0.44
             ]
           ],
-          "message": "mean linear (0.620, 0.560, 0.396) vs spec [[0.5, 0.45, 0.3], [0.66, 0.6, 0.44]]",
+          "message": "mean linear (0.617, 0.557, 0.408) vs spec [[0.5, 0.45, 0.3], [0.66, 0.6, 0.44]]",
           "name": "albedo vs spec",
           "status": "pass",
           "value": [
-            0.62,
-            0.5597,
-            0.3965
+            0.6166,
+            0.5573,
+            0.4081
           ]
         },
         {
@@ -102,7 +131,7 @@
             0.01,
             0.97
           ],
-          "message": "linear luminance p1 0.443, p99 0.605",
+          "message": "linear luminance p1 0.518, p99 0.629",
           "name": "albedo physical bounds",
           "status": "pass"
         },
@@ -118,10 +147,10 @@
             0.55,
             0.85
           ],
-          "message": "mean 0.703 vs spec [0.55, 0.85] (+-0.05)",
+          "message": "mean 0.710 vs spec [0.55, 0.85] (+-0.05)",
           "name": "roughness vs spec",
           "status": "pass",
-          "value": 0.7032
+          "value": 0.7097
         },
         {
           "limit": 0.02,
@@ -167,16 +196,16 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0031, neighbour 0.0019, ratio 1.59 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0030, neighbour 0.0030, ratio 0.99 (limit ratio 2.00 or seam 0.0040)",
           "name": "colour tiles seamlessly (top/bottom wrap)",
           "status": "pass",
-          "value": 1.589
+          "value": 0.988
         },
         {
-          "message": "seam 0.0450, neighbour 0.0027, ratio 16.62: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "message": "seam 0.0225, neighbour 0.0037, ratio 6.16: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
           "name": "colour left/right wrap (designed seam)",
           "status": "warn",
-          "value": 16.623
+          "value": 6.157
         },
         {
           "limit": 2.0,
@@ -193,21 +222,115 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0092, neighbour 0.0088, ratio 1.04 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0093, neighbour 0.0095, ratio 0.98 (limit ratio 2.00 or seam 0.0040)",
           "name": "roughness tiles seamlessly (top/bottom wrap)",
           "status": "pass",
-          "value": 1.041
+          "value": 0.981
         },
         {
-          "message": "seam 0.0364, neighbour 0.0090, ratio 4.03: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
+          "message": "seam 0.0367, neighbour 0.0099, ratio 3.71: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview",
           "name": "roughness left/right wrap (designed seam)",
           "status": "warn",
-          "value": 4.026
+          "value": 3.71
         }
       ],
       "method": "rk",
       "status": "warn",
       "summary": "20 pass, 0 fail, 4 warn, 0 skip"
+    },
+    {
+      "check": "provenance",
+      "command": "rk check provenance --dir projects/noclip-protocol/elements/l0-wallpaper",
+      "items": [
+        {
+          "name": "schema",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry lore_note",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ogphoto",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry photo3",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry photo4",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry photo5",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry wiki_wallpaper",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,measured_values",
+          "name": "entry research_wallpaper",
+          "status": "pass"
+        },
+        {
+          "name": "listed lore_note",
+          "status": "pass"
+        },
+        {
+          "name": "listed ogphoto",
+          "status": "pass"
+        },
+        {
+          "name": "listed photo3",
+          "status": "pass"
+        },
+        {
+          "name": "listed photo4",
+          "status": "pass"
+        },
+        {
+          "name": "listed photo5",
+          "status": "pass"
+        },
+        {
+          "name": "listed research_wallpaper",
+          "status": "pass"
+        },
+        {
+          "name": "listed wiki_wallpaper",
+          "status": "pass"
+        },
+        {
+          "name": "no refs/ committed",
+          "status": "pass"
+        }
+      ],
+      "method": "rk",
+      "status": "pass",
+      "summary": "16 pass, 0 fail, 0 warn, 0 skip"
+    },
+    {
+      "check": "literals",
+      "command": "rk check literals --dir projects/noclip-protocol/elements/l0-wallpaper",
+      "items": [
+        {
+          "message": "no build_*.py in /Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/l0-wallpaper",
+          "name": "build scripts",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
     }
   ],
   "schemaVersion": 1

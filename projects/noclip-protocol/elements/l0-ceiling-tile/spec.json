@@ -59,8 +59,8 @@
     },
     "fissureLength": {
       "value": [
-        0.002,
-        0.015
+        0.001,
+        0.0075
       ],
       "unit": "m",
       "readLevel": "assumed",
@@ -68,8 +68,8 @@
     },
     "fissureWidth": {
       "value": [
-        0.0007,
-        0.0022
+        0.0004,
+        0.0011
       ],
       "unit": "m",
       "readLevel": "assumed",
@@ -252,8 +252,8 @@
     },
     "pinholeDensity": {
       "value": [
-        0.5,
-        1.0
+        1.0,
+        2.0
       ],
       "unit": "per_cm2",
       "readLevel": "assumed",
@@ -313,9 +313,9 @@
     },
     "colourGrid": {
       "value": [
-        0.8,
-        0.79,
-        0.75
+        0.7,
+        0.68,
+        0.6
       ],
       "unit": "linear_rgb",
       "readLevel": "assumed",
@@ -323,9 +323,9 @@
     },
     "colourFrame": {
       "value": [
-        0.76,
-        0.74,
-        0.68
+        0.7,
+        0.67,
+        0.58
       ],
       "unit": "linear_rgb",
       "readLevel": "assumed",
@@ -352,13 +352,13 @@
       "note": "Plenum shadow behind the slots."
     },
     "fissureDark": {
-      "value": 0.26,
+      "value": 0.13,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Fissure bottoms 0.4-0.6 x base (research/blender/ceiling-tiles-tbar.md section 3); 0.35 darkening at full depth."
     },
     "pinDark": {
-      "value": 0.4,
+      "value": 0.3,
       "unit": "1",
       "readLevel": "assumed",
       "note": "Pinholes darker."
