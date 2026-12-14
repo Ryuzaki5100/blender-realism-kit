@@ -319,12 +319,12 @@ def sample(
 # from GAME EYE HEIGHT, to judge tiling repetition and the read at distance.
 #
 # Documented rig (all recorded in the manifest):
-#   swatch: key = 2.0 m square area light, 6500 K, 125 W (calibrated: the swatch renders as its own colour; the 30 W of the element sample is about 0.4 of that), 3.0 m from the swatch
+#   swatch: key = 2.0 m square area light, 6500 K, 150 W (calibrated: the swatch renders as its own colour; the 30 W of the element sample is about 0.4 of that), 3.0 m from the swatch
 #           centre, 24 degrees above the horizon, from the left (raking); soft fill = world (0.8, 0.8,
 #           0.8) at strength 0.30 + a 3.0 m square area fill, 6500 K, 10 W, 3.5 m away on the camera
 #           side, 40 degrees up. Flat swatch 0.7 m square (left) and a 0.36 m sphere (right) on the
 #           neutral grey ground; camera 2.2 m back, 38 degrees up, 40 degrees horizontal FOV.
-#   eye:    sun, 6500 K, strength 4.2 (calibrated: a map of mean sRGB (156,143,64) renders as (157,146,83) on the floor) from the camera's left, 38 degrees up, 100 degrees
+#   eye:    sun, 6500 K, strength 5.0 (recalibrated with yarn-tinted sheen 0.5, review-5 R5-03: a map of mean sRGB (156,143,64) renders as (157,146,83) on the floor) from the camera's left, 38 degrees up, 100 degrees
 #           round from the view direction; world fill 0.8 grey at 0.30; a 400 m square floor tiled 1:1 at
 #           ``tile_size_m``; camera at ``eye_height`` (project key ``eyeHeightUnits``, default 5.5
 #           units, e.g. 1.24 m at 0.225 m per unit; a Roblox character's eye), horizontal FOV 70
@@ -337,8 +337,8 @@ EYE_DISTANCES_M = (1.0, 3.0, 10.0)
 PREVIEW_SWATCH_M = 0.7
 PREVIEW_SPHERE_M = 0.36
 PREVIEW_FILL_WORLD = 0.30
-PREVIEW_SUN_STRENGTH = 4.2
-PREVIEW_KEY_POWER_W = 125.0
+PREVIEW_SUN_STRENGTH = 5.0
+PREVIEW_KEY_POWER_W = 150.0
 PREVIEW_VIEW_TRANSFORM = ("Standard",)
 PREVIEW_SUN_ELEVATION_DEG = 38.0
 PREVIEW_SUN_AZIMUTH_DEG = 100.0

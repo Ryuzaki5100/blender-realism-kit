@@ -1,7 +1,7 @@
 {
   "element": "l0_carpet",
   "kit": {
-    "commit": "0e3ac0cd35c1640afb5575563c353e1b5463dc0c",
+    "commit": "0b1c0921fe285b925d879032ab6952da2a54e745",
     "version": "0.3.0"
   },
   "ok": true,
@@ -121,13 +121,13 @@
               0.115
             ]
           ],
-          "message": "mean linear (0.371, 0.311, 0.100) vs spec [[0.29, 0.25, 0.075], [0.43, 0.38, 0.115]]",
+          "message": "mean linear (0.360, 0.311, 0.135) vs spec [[0.29, 0.25, 0.075], [0.43, 0.38, 0.115]]",
           "name": "albedo vs spec",
           "status": "pass",
           "value": [
-            0.3707,
-            0.3113,
-            0.1
+            0.3596,
+            0.3111,
+            0.1347
           ]
         },
         {
@@ -135,7 +135,7 @@
             0.01,
             0.97
           ],
-          "message": "linear luminance p1 0.014, p99 0.703",
+          "message": "linear luminance p1 0.012, p99 0.693",
           "name": "albedo physical bounds",
           "status": "pass"
         },
@@ -151,10 +151,10 @@
             0.55,
             0.9
           ],
-          "message": "mean 0.739 vs spec [0.55, 0.9] (+-0.05)",
+          "message": "mean 0.738 vs spec [0.55, 0.9] (+-0.05)",
           "name": "roughness vs spec",
           "status": "pass",
-          "value": 0.7388
+          "value": 0.7375
         },
         {
           "limit": 0.02,
@@ -174,13 +174,13 @@
           "value": 0.0
         },
         {
-          "message": "(0.501, 0.501, 0.866), flat is (0.5, 0.5, 1.0)",
+          "message": "(0.501, 0.499, 0.857), flat is (0.5, 0.5, 1.0)",
           "name": "normal mean",
           "status": "pass",
           "value": [
-            0.5009,
-            0.5012,
-            0.8662
+            0.5008,
+            0.4995,
+            0.8569
           ]
         },
         {
@@ -200,24 +200,24 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.1234, neighbour 0.1061, ratio 1.16 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.1309, neighbour 0.1143, ratio 1.14 (limit ratio 2.00 or seam 0.0040)",
           "name": "colour tiles seamlessly",
           "status": "pass",
-          "value": 1.163
+          "value": 1.145
         },
         {
           "limit": 2.0,
-          "message": "seam 0.1226, neighbour 0.1082, ratio 1.13 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.1299, neighbour 0.1144, ratio 1.14 (limit ratio 2.00 or seam 0.0040)",
           "name": "normal tiles seamlessly",
           "status": "pass",
-          "value": 1.133
+          "value": 1.136
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0595, neighbour 0.0499, ratio 1.19 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0600, neighbour 0.0483, ratio 1.24 (limit ratio 2.00 or seam 0.0040)",
           "name": "roughness tiles seamlessly",
           "status": "pass",
-          "value": 1.194
+          "value": 1.241
         }
       ],
       "method": "rk",

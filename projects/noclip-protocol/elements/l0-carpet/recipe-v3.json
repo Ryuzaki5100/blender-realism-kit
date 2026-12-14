@@ -4,7 +4,7 @@
   "seed": 2027,
   "note": "recipe-v3 (attempt 3, playbook research/blender/carpet-loop-pile.md). rows 128, stitches 150 (stitch pitch 2.167 mm). Other numbers are spec pointers.",
   "rows": 128,
-  "stitches": 150,
+  "stitches": 152,
   "rowPitchM": {
     "$spec": "/dimensions/rowPitch/value"
   },
