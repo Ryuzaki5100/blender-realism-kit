@@ -89,3 +89,32 @@ the fastest giveaway of a CG ceiling.
 > 10–25 % of area) plus scattered 1–1.5 mm pinholes. Bake one tile at 2048 px with half a tee per side. Make 4–8
 > variants (seed, 90° rotation, stains with rings, yellowing) and 5–15 % sag 3–10 mm. Perimeter wall angle 22 mm.
 > Cite Cortega/Prelude numbers from this file.
+
+## 7. Addendum 2026-12-14: Level 0 ceiling, one texture tile = one grid module (stage 0 for `l0-ceiling-tile`)
+
+Lore note `60-lore/levels/level-0.md` revision 51 (Wikidot), Field description "Ceiling": suspended drop ceiling
+of off-white acoustic tiles (about 0.6 x 0.6 m grid) at about 2.6-2.8 m; recessed 0.6 x 1.2 m troffers; **square
+air-return vents in some tiles** (`3.jpg`, `5.jpg`). Looked at `oglevel0.jpg`, `3.jpg`, `4.webp`, `5.jpg` (reference only).
+What they show: a very finely textured, nearly uniform off-white (yellowed by the light) surface; the grid is only
+a faint, low-contrast set of lines (a thin shadow line either side of a same-colour white bar), so the grid must
+be present but subtle; a vent reads as a small dark louvered slot or rectangle in `3.jpg`.
+
+**Numbers for the baked tile (module 0.6096 m = 24 in, T1/T3; Cortega is Pattern E, medium texture, LR 0.80, T1):**
+- Visible tile face = module minus one tee face: 609.6 - 23.8 = 585.8 mm. The tile texture is centred on the
+  module, so each edge carries half a tee (11.9 mm) and the texture is wrapped by the tee joint lines.
+- Square lay-in: the tee face sits 0.5-1 mm proud of the tile face (section 2); a contact shadow of about 3 mm on the
+  tile beside the tee; tee corner rounded (face edge radius about 1 mm, [MEM]). Tegular and Suprafine (14.3 mm)
+  are alternatives, not baked.
+- Fissure statistics to hit (section 2, [MEM]): elongated, 2-15 mm long, 0.5-2 mm wide, 0.5-2 mm deep, 10-25 percent
+  of the area, plus pinholes 1-1.5 mm at 0.5-1 per cm2. Check: the baked coverage is MEASURED and written to
+  the manifest; do not claim it.
+- Texel density: 1024 px per 0.6096 m = 1,680 px/m (0.595 mm per px); 2048 px = 3,360 px/m. Tee face 23.8 mm =
+  40 px at 1024. Fissure widths 0.5-2 mm are 0.8-3.4 px at 1024: **below the 6 px rule**, so they are stochastic
+  texture (averaged by mips), not repeating shapes; the pinholes are 1.7-2.5 px (same rule). The tee edge
+  rounding (1 mm) is 1.7 px and is carried by the normal map only.
+- Return vent variant (assumed, not in a datasheet): square grille 0.4064 m (16 in) across with a 15 mm frame, parallel
+  louvres at 14 mm pitch (6 mm slots, 8 mm slats), slots dark (plenum shadow), slat Y about 0.55, frame like the tee
+  white. Painted steel/aluminium; metalness stays 0 in the map as painted.
+- One tile = one module, so every tile of a ceiling is identical; **per-tile variation (sag, stain, tone,
+  replaced white tile, missing tile) is an engine layer**: part Color jitter 2-5 percent and 90-degree rotation
+  (fissured is non-directional, T1), per research/roblox/materials-pbr.md section 6.

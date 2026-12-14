@@ -104,3 +104,48 @@ repeat with the tile. Texel density ≥ 1024 px/m (realism-principles.md §6).
 > in height and roughness (vinyl 0.45–0.65). Put yellowing gradients, tide-mark stains (pale interior, sharp
 > darker brown rim 2–8 mm, nested rings) and scuffs in separate non-tiling layers. Check at 0.5 m grazing and
 > at 3 m frontal; cite every number to the spec or this file.
+
+## 7. Addendum 2026-12-14: Level 0 wallpaper, measured against the lore photos (stage 0 for `l0-wallpaper`)
+
+Lore note `60-lore/levels/level-0.md` revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0), Field
+description "Walls": wallpaper floor to ceiling; **two patterns**, a vertical chevron/zig-zag stripe and a fine
+dotted/small-diamond; "aged, yellowed albedo and slight seam lines"; the yellow is the light on cream, not paint.
+Reference images (reference only, never copied): `60-lore/_media/level-0/oglevel0.jpg` (key), `3.jpg`, `4.webp`.
+
+| # | Source | What it gives |
+|---|---|---|
+| W10 | Wikipedia "Wallpaper", https://en.wikipedia.org/wiki/Wallpaper (read 2026-12-14 [SRC]) | American rolled goods 27 in (69 cm) x 27 ft; **European 52 cm (20 in) x 10 m**; "pattern repeat" = smallest rectangle that tiles the whole pattern; adjacent pieces are hung so the pattern continues (straight or drop match) |
+| W11 | `oglevel0.jpg` 4x crops of the right wall (outlet and wall detail) and left wall, looked at 2026-12-14 | Structure of both patterns (below) |
+
+**What the key photo actually shows (looked at, not recalled).**
+- *Chevron wallpaper* is NOT nested chevron lines across the wall. It is **vertical chain stripes alternating with
+  plain cream columns**. Each chain stripe is a pale (lighter than ground) band with a dark grey-green dotted
+  centre (small diamonds spaced about a third of the chevron repeat) and soft pale fillets; each cream column
+  carries one small up-pointing **double chevron (arrowhead)** in pale grey-green, one per vertical repeat,
+  **half-dropped between neighbouring columns** (staggered). Contrast is low (ink about 10 percent darker than
+  ground; stripe about 5 percent lighter).
+- Scale: the beige outlet plate (assumed 0.070 x 0.115 m, realism-principles.md section 2) is about 55 x 85 px in a
+  4x crop = 786 px/m; the stripe-to-stripe pitch is 66-70 px = **84-89 mm**; the chevron repeat in one column
+  is about 100-105 px = **127-134 mm**; chevron width about 50 px = 64 mm; chain stripe width about 28 px = 36
+  mm. Perspective makes this +-15 percent. [assumed, derived from an assumed plate size]
+- *Dot wallpaper* (left wall): a **quincunx lattice** (rows offset by half a pitch) of tiny dark-olive dots or
+  diamonds, about 4-5 mm across, with a faint pale halo; rows about 6 px (4x: 25 px) apart; row pitch about 33 mm and
+  dot spacing along a row about 66 mm [assumed, same plate-scale route, foreshortened wall so +-25 percent].
+- Seams: not resolvable in the 640 px photos (the lore says "slight seam lines"); the wall top and base show a
+  dark shadow line, the left partition edge a darker vertical band.
+
+**Numbers chosen (all in the element spec, each marked assumed where it is):** roll width 0.53 m (W3, W10);
+chevron cell = roll width / 6 = 88.3 mm wide (6 stripes per roll), vertical repeat = roll width / 4 = 132.5 mm
+(both inside the measured ranges, and integer per roll so seams fall on a stripe edge); dot lattice = 8 dots per
+row per roll (66.25 mm), 16 rows per roll (33.1 mm). Tile = one roll wide and square (0.53 x 0.53 m) because a
+Roblox `MaterialVariant` has ONE `StudsPerTile`; a 2-roll tile (1.06 m) carries per-roll tone variation.
+
+**Texel density (realism-principles.md section 6):** 1024 px per 0.53 m = 1,932 px/m (0.518 mm per px), near the 2,048
+px/m eye-level tier; 2048 px per 1.06 m is the same density. Chevron stroke 4 mm = 7.7 px, chain diamond 4 x 7 mm =
+8 x 13 px, dot 4.5 mm = 8.7 px: all above the 6 px rule. The seam gap (0.4-0.6 mm, about 1 px) is a line, rendered
+by coverage; emboss and paper grain are below 1 px and are stochastic (they average in mips).
+
+**A repeating tile cannot hold a vertical gradient.** "Grime near the floor", "stronger yellowing high up",
+tide marks and scuffs are position-dependent: they are engine layers (a wall-base grime `Texture`, a
+height-gradient overlay), listed in the element progress file. The tile carries only subtle uneven yellowing
+(+-2 percent) and per-roll tone (+-1.5 percent).
