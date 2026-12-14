@@ -20,6 +20,7 @@ Version 0.3.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 | `realism_kit.sample` | The **element sample**: a neutral review scene (flat square, floor-wall corner) rendered from three distances, plus a JSON manifest. This is what a critic judges. |
 | `realism_kit.microsurface`, `realism_kit.pngio` | Modelled micro-geometry patch (loop pile) baked to height / normal / AO / cavity / roughness / ID-mask / luminance maps, then coloured from a palette in seconds. See Micro-surface below. |
 | `realism_kit.macro` | Large-scale, seamless overlay maps (soft blotches, pile-lay patches, optional broadloom seams) at a stated physical size, as a multiplier field (grey, mean 0.5) and an RGBA decal for Roblox `Texture`. See Macro overlay below. |
+| `realism_kit.printed`, `realism_kit.printed_preview` | Printed and moulded tileable surfaces drawn in 2D (numpy, seconds): wallpaper rolls (chevron chain-stripe, dot lattice) and a 2 x 2 ft fissured ceiling tile with half a T-bar on every edge (and a louvred vent variant); colour is a separate palette step; eye-height wall and ceiling previews. See Printed surfaces below. |
 | `realism_kit.measure` | Bounding box in metres and units; compare with a declared real-world size. |
 | `realism_kit.export` | FBX export with scale from units; engine profiles as JSON data (`export/engines/roblox.json`). |
 | `realism_kit.validate`, `checks`, `checks_scene`, `recipe`, `views`, `photometry` | The gate tools behind `rk validate`, `rk check`, `rk compile-recipe`, `rk views`; see Command line. |
@@ -71,6 +72,29 @@ pixels with alpha lighten), per-layer greys, `manifest.json` (stats, seam test, 
 Roblox: a `Texture` with `StudsPerTileU/V = W / metresPerStud`, Transparency 0 (raise to weaken), Color3
 white, per-chunk offsets. Blend space and Texture origin are unverified. Traffic lanes, stains and damp
 depend on layout and are not baked. Element example: `projects/noclip-protocol/elements/l0-carpet-macro/`.
+
+## Printed surfaces: wallpaper and ceiling tile
+
+`printed` draws flat prints and shallow reliefs straight into maps (no 3D geometry, numpy only, about a second
+per tile). Everything is in metres and periodic, so one texture tile is one roll width (wallpaper: the roll
+seam sits ON the tile edge, a 2-roll tile adds per-roll tone and drop-match variation) or one grid module (ceiling:
+tile plus half a tee on each edge). Edges are anti-aliased by signed-distance coverage.
+
+```sh
+bin/rk printed build recipe.json --out DIR [--res 1024] [--stem S] [--set rolls=2]     # structure maps
+bin/rk printed colorize DIR --palette palette.json                                      # colour only, seconds
+bin/rk printed tile DIR --out tiled.png --n 2                                           # 2 x 2 tile check
+bin/rk printed preview DIR --kind wall|ceiling --out OUT [--vent-dir VENT_DIR] [--agx]  # calibrated eye-height renders
+bin/rk check maps --dir E --maps-dir DIR --stem S --seam-axes y                         # y: gate only top/bottom wrap
+```
+
+`build` writes `<stem>_height` (16 bit), `_normal` (OpenGL), `_rough`, `_metal` (zero) and mask maps
+(`_ink`/`_seam`/`_tone` for wallpaper, `_mask`/`_tone` for the ceiling) plus `manifest.json`; `colorize` writes
+`_color.png` and `colour.json`. The wall preview (1 m and 3 m, four 2 x 4 ft cool-white troffer area lights) and the
+ceiling preview (looking up 30 and 45 degrees from eye height, emissive troffers, floor bounce) calibrate the light
+power so a neutral grey reads a stated linear value. Element examples: `projects/noclip-protocol/elements/l0-wallpaper/`,
+`l0-ceiling-tile/`. A repeating tile cannot hold position-dependent grime, gradients or per-tile sag: those are
+engine layers listed in each element's `progress.md`.
 
 ## Install
 

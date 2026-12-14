@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `printed` (new): tileable wallpaper (`pattern` chevron | dots; roll seam on the tile edge with gap, lift, shadow and
+  paste band; per-roll tone and drop match; ink misregistration and density noise; emboss and paper grain) and
+  `ceiling_tile` (fissured mineral-fibre tile with half a T-bar on each edge, contact shadow, measured fissure
+  coverage, pinholes, optional louvred vent) generated directly as maps, then coloured from a palette.
+  `rk printed build|colorize|tile|preview|describe`; `printed_preview` renders the wall at 1 and 3 m and the ceiling
+  30 and 45 degrees up with the light power calibrated to a stated grey.
+- `rk check maps --seam-axes y`: gate only the top/bottom wrap and report the left/right wrap as a warning, for a
+  surface with a DESIGNED seam on the tile edge (a wallpaper roll edge).
+- Tests: 107 (was 99).
+
 - `macro` (new): tileable large-scale overlay maps. `rk macro build|preview|describe`; layers blotch
   (multi-octave, 2-sigma amplitude), crush (anisotropic two-tone pile-lay patches) and seams (off by
   default); outputs a mean-0.5 grey multiplier, an RGBA decal form for Roblox `Texture` with hue-keeping

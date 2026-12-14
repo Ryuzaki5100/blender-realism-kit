@@ -63,16 +63,23 @@ def png_size(path):
     return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
 
 
-def seam_stats(a):
+def seam_stats(a, axes="xy"):
     """Offset test for tiling. Roll the image by half in both axes so the wrap-around seam lands in
     the middle, then compare the mean absolute difference across the two seam lines (``seam``) with
     the mean absolute difference between any two neighbouring rows / columns (``baseline``).
-    A periodic texture has ``ratio`` near 1; a texture that does not wrap has a larger one."""
+    A periodic texture has ``ratio`` near 1; a texture that does not wrap has a larger one.
+    ``axes``: ``"xy"`` (default), ``"y"`` or ``"x"`` to test one wrap only."""
     a = np.asarray(a, dtype=np.float64)
     h, w = a.shape[:2]
     r = np.roll(a, (h // 2, w // 2), axis=(0, 1))
-    seam = (np.abs(r[h // 2] - r[h // 2 - 1]).mean() + np.abs(r[:, w // 2] - r[:, w // 2 - 1]).mean()) / 2
-    base = (np.abs(np.diff(r, axis=0)).mean() + np.abs(np.diff(r, axis=1)).mean()) / 2
+    sy, sx = np.abs(r[h // 2] - r[h // 2 - 1]).mean(), np.abs(r[:, w // 2] - r[:, w // 2 - 1]).mean()
+    by, bx = np.abs(np.diff(r, axis=0)).mean(), np.abs(np.diff(r, axis=1)).mean()
+    if axes == "y":  # only the top / bottom wrap (the left / right wrap carries a designed seam)
+        seam, base = sy, by
+    elif axes == "x":
+        seam, base = sx, bx
+    else:
+        seam, base = (sy + sx) / 2, (by + bx) / 2
     return {"seam": float(seam), "baseline": float(base), "ratio": float(seam / max(base, 1e-4))}
 
 
@@ -378,6 +385,7 @@ def check_maps(
     seam_abs_ok=checks.SEAM_ABS_OK,
     min_density=None,
     tile_m=None,
+    seam_axes="xy",
 ):
     """Texture gate of stages 4 and 9, on the PNGs in ``map_dir``.
 
@@ -393,7 +401,10 @@ def check_maps(
     profile when a ``height`` map is available (without one: a warning, the kit's bake writes OpenGL).
     Tiling (``spec.kind == "surface"`` unless ``tiling`` says otherwise): the offset seam test
     (:func:`seam_stats`) on colour, normal and roughness: ``ratio <= seam_ratio_max`` (2.0) or
-    ``seam <= seam_abs_ok`` (0.004)."""
+    ``seam <= seam_abs_ok`` (0.004). ``seam_axes="y"`` is for a surface with a DESIGNED vertical seam on
+    the left / right wrap (a wallpaper roll edge on the tile edge): the gate then applies to the
+    top / bottom wrap only, and the left / right wrap is reported as a warning with its numbers, so it
+    is never silently skipped (judge it in the tiled preview)."""
     c = Check("maps")
     spec = spec or {}
     stem = stem or spec.get("element")
@@ -513,15 +524,24 @@ def check_maps(
         for kind in ("color", "normal", "rough"):
             if kind not in arrays:
                 continue
-            s = seam_stats(arrays[kind])
+            s = seam_stats(arrays[kind], seam_axes)
             ok = s["ratio"] <= seam_ratio_max or s["seam"] <= seam_abs_ok
+            suffix = " (top/bottom wrap)" if seam_axes == "y" else ""
             c.add(
-                "%s tiles seamlessly" % KIND_LABEL[kind],
+                "%s tiles seamlessly%s" % (KIND_LABEL[kind], suffix),
                 PASS if ok else FAIL,
                 "seam %.4f, neighbour %.4f, ratio %.2f (limit ratio %.2f or seam %.4f)" % (s["seam"], s["baseline"], s["ratio"], seam_ratio_max, seam_abs_ok),
                 value=round(s["ratio"], 3),
                 limit=seam_ratio_max,
             )
+            if seam_axes == "y":
+                sx = seam_stats(arrays[kind], "x")
+                c.add(
+                    "%s left/right wrap (designed seam)" % KIND_LABEL[kind],
+                    WARN,
+                    "seam %.4f, neighbour %.4f, ratio %.2f: a roll seam is drawn ON the tile edge on purpose; look at the tiled preview" % (sx["seam"], sx["baseline"], sx["ratio"]),
+                    value=round(sx["ratio"], 3),
+                )
     else:
         c.add("tiles seamlessly", SKIP, "element is not a tiling surface")
     return c

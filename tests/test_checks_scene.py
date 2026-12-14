@@ -215,6 +215,24 @@ def test_maps_catch_bad_content():
     check(_status(res, "tiles seamlessly") == checks.SKIP)
 
 
+def test_seam_axes_y_gates_only_the_top_bottom_wrap_and_warns_on_the_designed_seam():
+    project()
+    out = tmpdir()
+    n = 128
+    y, x = np.mgrid[0:n, 0:n] / float(n)
+    # periodic in y; a bright line only at the left edge: a designed roll seam at the tile edge
+    col = 0.3 + 0.05 * np.sin(2 * np.pi * 4 * y) + 0.02 * np.sin(2 * np.pi * 3 * x)
+    col = np.where(x < 0.02, col + 0.35, col)
+    rgb = np.stack([col, col, col], axis=2)
+    write_png(os.path.join(out, "t_color.png"), rgb)
+    spec = _spec_surface(albedo={"value": [[0.0, 0.0, 0.0], [0.9, 0.9, 0.9]]})
+    full = cs.check_maps(out, spec, None, stem="t", kinds=["color"])
+    check(_status(full, "colour tiles") == checks.FAIL, full.items)
+    part = cs.check_maps(out, spec, None, stem="t", kinds=["color"], seam_axes="y")
+    check(_status(part, "colour tiles seamlessly (top/bottom wrap)") == checks.PASS, part.items)
+    check(_status(part, "colour left/right wrap (designed seam)") == checks.WARN, part.items)
+
+
 # ---- lights --------------------------------------------------------------------------------------
 LIGHT_SPEC = {"light": {"kelvin": {"value": 4100}, "lumens": {"value": 2850}}}
 

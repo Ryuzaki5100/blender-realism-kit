@@ -13,6 +13,11 @@
     rk macro build RECIPE --out DIR [--res 1024] [--seed N] [--tile DIR] [--set a.b=V]   tileable large-scale overlay
     rk macro preview DIR --tile TILE_DIR --out OUT [--transparency 0]   eye-height renders with / without
     rk macro describe
+    rk printed build RECIPE --out DIR [--res 1024] [--stem S] [--seed N] [--set a.b=V]   wallpaper / ceiling-tile maps (numpy)
+    rk printed colorize DIR --palette P.json [--set k=v]   colour from masks, structure untouched
+    rk printed preview DIR --out OUT --kind wall|ceiling [--vent-dir DIR]   eye-height wall / ceiling renders
+    rk printed tile DIR --out F.png [--n 2]   n x n tiled colour map
+    rk printed describe
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
     rk compile-recipe DIR        recipe -> registered builder scaffold or verification
@@ -163,6 +168,46 @@ def _parser():
     cp.add_argument("--project", default=None)
     cp.add_argument("--level", default=None, help=LEVEL_HELP)
 
+    pr = sub.add_parser(
+        "printed",
+        help="printed / moulded tileable surfaces (wallpaper, ceiling tile): structure maps, then colour",
+        description="build: recipe.json -> height/normal/rough/metal + mask maps (numpy, seconds). colorize: palette -> "
+        "colour map, structure untouched. preview: wall at 1 and 3 m or ceiling looking up, calibrated rig. "
+        "tile: n x n tiled colour map. describe: recipe and palette documentation.",
+    )
+    prs = pr.add_subparsers(dest="pr_cmd", required=True)
+    pb = prs.add_parser("build")
+    pb.add_argument("recipe")
+    pb.add_argument("--out", required=True)
+    pb.add_argument("--res", type=int, default=None)
+    pb.add_argument("--stem", default=None)
+    pb.add_argument("--seed", type=int, default=None)
+    pb.add_argument("--set", action="append", default=[], metavar="a.b=V")
+    pb.add_argument("--project", default=None)
+    pb.add_argument("--level", default=None, help=LEVEL_HELP)
+    pc = prs.add_parser("colorize")
+    pc.add_argument("dir")
+    pc.add_argument("--palette", required=True)
+    pc.add_argument("--set", action="append", default=[], metavar="K=V")
+    pc.add_argument("--stem", default=None)
+    prs.add_parser("describe")
+    pt = prs.add_parser("tile")
+    pt.add_argument("dir")
+    pt.add_argument("--out", required=True)
+    pt.add_argument("--n", type=int, default=2)
+    pv = prs.add_parser("preview")
+    pv.add_argument("dir")
+    pv.add_argument("--out", required=True)
+    pv.add_argument("--kind", choices=["wall", "ceiling"], required=True)
+    pv.add_argument("--vent-dir", default=None, help="ceiling: map folder of a vent tile to lay in the grid")
+    pv.add_argument("--name", default=None)
+    pv.add_argument("--res", type=int, default=1024)
+    pv.add_argument("--samples", type=int, default=64)
+    pv.add_argument("--agx", action="store_true", help="AgX view transform (look render) instead of Standard")
+    pv.add_argument("--power-w", type=float, default=None, help="skip the calibration and use this light power")
+    pv.add_argument("--project", default=None)
+    pv.add_argument("--level", default=None, help=LEVEL_HELP)
+
     k = sub.add_parser(
         "check",
         help="machine gates of the stage files",
@@ -189,6 +234,7 @@ def _parser():
     k.add_argument("--tile-m", type=float, default=None, help="maps: tile size in metres, for texel density")
     k.add_argument("--min-density", type=float, default=None, help="maps: minimum px per metre")
     k.add_argument("--tiling", choices=["yes", "no"], default=None, help="maps: force or skip the seam test")
+    k.add_argument("--seam-axes", choices=["xy", "y"], default="xy", help="maps: y = gate only the top/bottom wrap (a designed seam sits on the left/right edge, reported as a warning)")
     k.add_argument("--images-dir", default=None, help="images: check every PNG in this folder")
     k.add_argument("--min-width", type=int, default=checks.MIN_IMAGE_WIDTH, help="images: smallest width (default 200)")
     k.add_argument("--fbx", default=None, help="roundtrip: FBX to re-import (default work/export/*.fbx, else export the build script)")
@@ -432,6 +478,33 @@ def cmd_macro(args):
     raise SystemExit("unknown macro command")
 
 
+def cmd_printed(args):
+    from realism_kit import printed
+
+    if args.pr_cmd == "describe":
+        return printed.describe()
+    if args.pr_cmd == "build":
+        man = printed.build(args.recipe, args.out, res=args.res, stem=args.stem, seed=args.seed, overrides=_dotted(args.set))
+        return {"out": os.path.abspath(args.out), "manifest": os.path.join(os.path.abspath(args.out), "manifest.json"), "res": man["res"],
+                "patchSizeM": man["patchSizeM"], "pixelsPerMetre": man["pixelsPerMetre"], "maps": man["maps"], "stats": man["stats"]}
+    if args.pr_cmd == "colorize":
+        rec = printed.colorize(args.dir, args.palette, overrides=_kv(args.set), stem=args.stem)
+        return {"color": os.path.join(args.dir, rec["file"]), "sha256": rec["sha256"], "meanLinear": rec["meanLinear"], "meanLuminance": rec["meanLuminance"]}
+    if args.pr_cmd == "tile":
+        return {"file": printed.tile_colour_preview(args.dir, args.out, args.n)}
+    if args.pr_cmd == "preview":
+        from realism_kit import printed_preview as pp
+
+        vt = ("AgX",) if args.agx else ("Standard",)
+        common = dict(name=args.name, resolution=(args.res, int(args.res * 2 / 3)), samples=args.samples, view_transform=vt, power_w=args.power_w)
+        if args.kind == "wall":
+            man = pp.preview_wall(os.path.abspath(args.dir), os.path.abspath(args.out), **common)
+        else:
+            man = pp.preview_ceiling(os.path.abspath(args.dir), os.path.abspath(args.out), vent_maps=args.vent_dir and os.path.abspath(args.vent_dir), **common)
+        return {"files": [os.path.join(man["out_dir"], f["path"]) for f in man["files"]], "rig": man["rig"]}
+    raise SystemExit("unknown printed command")
+
+
 def cmd_compile_recipe(args):
     from realism_kit import recipe
 
@@ -486,7 +559,7 @@ def _blender_check(name, el, args, state):
         tiling = None if args.tiling is None else args.tiling == "yes"
         return cs.check_maps(
             mdir, spec, profile, stem=args.stem, size=args.size, tiling=tiling, height=args.height,
-            min_density=args.min_density, tile_m=args.tile_m,
+            min_density=args.min_density, tile_m=args.tile_m, seam_axes=args.seam_axes,
         )
     if name == "lights":
         sources, notes = [], []
@@ -571,7 +644,7 @@ def main(argv=None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
     if getattr(args, "level", None):
         os.environ["REALISM_LEVEL"] = args.level
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro}[args.cmd]
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro, "printed": cmd_printed}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)
