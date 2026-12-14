@@ -26,7 +26,7 @@ bin/rk views --dir $E --target material --maps .../v5/1024 --preview --subdir v5
 | Fibre heather | 3.5 hairs per loop (0.5-1.5 mm) each with its own colour number; colour step: score = 0.1 ply + 0.9 isotropic noise (cell 0.5 mm), colour B at the mix by rank (0.25-0.4, mid 0.325) | CP section 2 "Colour structure" and section 4 Colour: fibre heather is isotropic salt-and-pepper, ply heather at most weight 0.1 |
 | Roughness and sheen | legs 0.85, crests 0.62 (`/appearance/roughnessLegs`, `roughnessCrest`), spec roughness range 0.55-0.9; sheen 0.5 in previews (spec 0.3-0.8) | CP section 4 Shading, RP section 5 |
 | Crest lift, cavity | crest lift 0.15; backing linear 0.04 (palette); cavity area measured on the lum map | CP section 4 Colour |
-| Meso tone | +-5 percent luminance, 5 cm cells (colour step) | CP section 5.1, RP section 4 layer 3 |
+| Meso tone | REMOVED from the tile: any variation inside a 0.325 m tile repeats every 0.325 m; moved to the engine macro maps | CP section 5.1, RP section 4 layer 3 (placed in a non-tiling layer) |
 | Texel rule | see below | RP section 6 |
 | Previews | Standard (calibrated) for colour, AgX for one look render; the view transform is recorded per shot in `index.json` | RP section 7 |
 

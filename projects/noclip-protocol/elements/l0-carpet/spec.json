@@ -526,20 +526,6 @@
       "readLevel": "assumed",
       "note": "Correlation length of the fibre-scale colour noise. About 1.6 px at 1024 px: a stochastic speckle, not a repeating feature, so the 6 px rule does not apply; it averages in mips."
     },
-    "mesoToneAmplitude": {
-      "value": 0.05,
-      "unit": "1",
-      "source": "research/blender/carpet-loop-pile.md section 5 (meso tone +-4-6 percent)",
-      "readLevel": "assumed",
-      "note": "Luminance drift inside the tile, +-5 percent."
-    },
-    "mesoToneCell": {
-      "value": 0.05,
-      "unit": "m",
-      "source": "research/blender/carpet-loop-pile.md section 5 (3-8 cm)",
-      "readLevel": "assumed",
-      "note": "Cell size of the meso drift; 6.5 cells across the 0.325 m patch, integer cycles tile."
-    },
     "roughnessLegs": {
       "value": 0.85,
       "unit": "1",

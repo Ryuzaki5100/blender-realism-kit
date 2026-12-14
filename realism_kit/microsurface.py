@@ -908,6 +908,13 @@ def material_from_maps(out_dir, name="microsurface", tile_size_m=None, stem=None
         if key in bsdf.inputs:
             bsdf.inputs[key].default_value = sheen
             break
+    if "Sheen Tint" in bsdf.inputs:  # tint the sheen with the yarn's own mean colour, so it does not desaturate
+        carr, _ = pngio.read_png(_path(out_dir, stem, "color"))
+        mean = srgb_to_linear(carr).mean(axis=(0, 1))
+        try:
+            bsdf.inputs["Sheen Tint"].default_value = (float(mean[0]), float(mean[1]), float(mean[2]), 1.0)
+        except TypeError:
+            pass
     if "Sheen Roughness" in bsdf.inputs:
         bsdf.inputs["Sheen Roughness"].default_value = sheen_roughness
     mat["sheen_weight"] = float(sheen)

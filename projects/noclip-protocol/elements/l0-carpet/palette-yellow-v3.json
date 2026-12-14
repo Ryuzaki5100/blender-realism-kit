@@ -35,11 +35,5 @@
   },
   "fibreCellM": {
     "$spec": "/appearance/fibreSpeckleCell/value"
-  },
-  "mesoAmplitude": {
-    "$spec": "/appearance/mesoToneAmplitude/value"
-  },
-  "mesoCellM": {
-    "$spec": "/appearance/mesoToneCell/value"
   }
 }
