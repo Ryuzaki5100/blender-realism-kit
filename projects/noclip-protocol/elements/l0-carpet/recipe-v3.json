@@ -1,0 +1,107 @@
+{
+  "specFile": "spec.json",
+  "kind": "loop_pile",
+  "seed": 2027,
+  "note": "recipe-v3 (attempt 3, playbook research/blender/carpet-loop-pile.md). rows 128, stitches 150 (stitch pitch 2.167 mm). Other numbers are spec pointers.",
+  "rows": 128,
+  "stitches": 150,
+  "rowPitchM": {
+    "$spec": "/dimensions/rowPitch/value"
+  },
+  "pileHeightM": {
+    "$spec": "/dimensions/pileHeight/value"
+  },
+  "heightJitter": {
+    "$spec": "/appearance/loopHeightJitter/value"
+  },
+  "yarn": {
+    "diameterM": {
+      "$spec": "/dimensions/yarnDiameter/value",
+      "pick": "mid"
+    },
+    "plies": {
+      "$spec": "/appearance/yarnPlies/value"
+    },
+    "twistTurnsPerM": {
+      "$spec": "/appearance/yarnTwistTurnsPerM/value"
+    },
+    "fibreRadiusM": {
+      "$spec": "/dimensions/fibreHairRadius/value"
+    },
+    "segmentsPerLoop": {
+      "$spec": "/appearance/yarnSegmentsPerLoop/value"
+    },
+    "plySeparation": {
+      "$spec": "/appearance/yarnPlySeparation/value"
+    }
+  },
+  "loop": {
+    "lengthFactor": {
+      "$spec": "/appearance/loopLengthFactor/value"
+    },
+    "lean": {
+      "$spec": "/appearance/loopLean/value"
+    },
+    "bow": {
+      "$spec": "/appearance/loopBow/value"
+    },
+    "rotationDeg": {
+      "$spec": "/appearance/loopRotationDeg/value"
+    },
+    "shape": {
+      "$spec": "/appearance/loopApexShape/value"
+    },
+    "rowWander": {
+      "$spec": "/appearance/rowWander/value"
+    },
+    "stitchStagger": {
+      "$spec": "/appearance/loopPositionJitter/value",
+      "pick": "hi"
+    },
+    "positionJitter": {
+      "$spec": "/appearance/loopAlongRowJitter/value"
+    },
+    "rowJitter": {
+      "$spec": "/appearance/rowJitter/value"
+    },
+    "embedM": {
+      "$spec": "/dimensions/legEmbedDepth/value"
+    },
+    "wanderCycles": {
+      "$spec": "/appearance/rowWanderCyclesPerPatch/value"
+    }
+  },
+  "fuzz": {
+    "perLoop": {
+      "$spec": "/appearance/fuzzPerLoop/value"
+    },
+    "lengthM": {
+      "$spec": "/dimensions/fibreHairLength/value"
+    },
+    "radiusM": {
+      "$spec": "/dimensions/fibreHairRadius/value"
+    },
+    "randomColour": true
+  },
+  "ao": {
+    "distanceM": {
+      "$spec": "/dimensions/aoDistance/value"
+    }
+  },
+  "roughness": {
+    "base": {
+      "$spec": "/appearance/roughnessLegs/value"
+    },
+    "crest": {
+      "$spec": "/appearance/roughnessCrest/value"
+    },
+    "cavityGain": {
+      "$spec": "/appearance/roughnessCavityGain/value"
+    }
+  },
+  "lum": {
+    "backing": {
+      "$spec": "/appearance/backingTone/value"
+    }
+  }
+}

@@ -7,13 +7,13 @@
   "dimensions": {
     "pileHeight": {
       "value": [
-        0.0021,
-        0.0028
+        0.0038,
+        0.0051
       ],
       "unit": "m",
-      "source": "https://www.interface.com/content/dam/interfaceinc/interface/products/a-e/employ/employ-viewbook/Employ%20Loop%20Viewbook.pdf ; https://www.tarketthospitality.com/TarkettHospitality/media/PDFs/Resources/Specifications/DS_20211209_EN_Loop_Stitch.pdf?ext=.pdf",
-      "readLevel": "datasheet",
-      "note": "Level loop: Interface Employ Loop (tufted LEVEL loop) 2.1 mm (+15/-10 percent) is the lower bound. Upper bound 2.8 mm is the 'Pile Thickness' (0.111 in) of Tarkett Loop Stitch, a Tufted PATTERNED (multi-level) loop, so it is a labelled upper bound, not a level-loop value; Tarkett's 4.4 mm is its average pile height over several loop levels and is not used. Modern commercial tiles; a 1980s broadloom may differ (gap G1)."
+      "source": "research/blender/carpet-loop-pile.md sources C1-C3 (Interface Spandrel product page https://interface.com/US/en-US/products/9722C; Milliken spec; Yale standard 09 68 00)",
+      "readLevel": "summary",
+      "note": "Level loop: Interface Employ Loop (tufted LEVEL loop) 2.1 mm (+15/-10 percent) is the lower bound. Upper bound 2.8 mm is the 'Pile Thickness' (0.111 in) of Tarkett Loop Stitch, a Tufted PATTERNED (multi-level) loop, so it is a labelled upper bound, not a level-loop value; Tarkett's 4.4 mm is its average pile height over several loop levels and is not used. Modern commercial tiles; a 1980s broadloom may differ (gap G1). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): level-loop broadloom and tile specs list finished pile 0.15-0.20 in (3.8-5.1 mm): Interface Spandrel 0.2 in (C1, https://interface.com/US/en-US/products/9722C), Milliken 0.15 in (C2), Yale max 0.187 in (C3). Replaces the earlier 2.1-2.8 mm (Employ Loop / Tarkett), which gave squat loops; a loop must be taller than the 2.0-2.6 mm yarn is wide to read as a pill."
     },
     "rowPitch": {
       "value": 0.00254,
@@ -151,23 +151,23 @@
     },
     "yarnDiameter": {
       "value": [
-        0.0021,
+        0.0024,
         0.0026
       ],
       "unit": "m",
       "source": null,
       "readLevel": "assumed",
-      "note": "Envelope diameter of the whole twisted yarn (all plies) at a loop. No datasheet gives it. Chosen so the visible loop width matches loopWidth 2.03 mm (rows nearly touch, cavities small, as in owner_loop_olive). Mass check: Interface 518 g/m2 / 200,940 tufts per m2 = 2.58 mg per tuft; about 9 mm of yarn per tuft gives 0.29 g/m (286 tex); solid nylon (1.14 g/cm3) would be 0.57 mm across, so a 1.6 to 2.2 mm envelope means a loosely bulked yarn (fill 8 to 15 percent). A lighter yarn would be thinner: stage 7 risk, not measured. ROUND 1 FIX (review-3 R3-01): range raised from 1.6-2.2 mm to 2.1-2.6 mm; the critic found loops too thin and rope-like against owner_loop_olive, whose loops are near-touching pills about as wide as the 2.54 mm row pitch. Assumed; the mass check above is then a fill factor of 6-9 percent, a loose heavy bulk yarn."
+      "note": "Envelope diameter of the whole twisted yarn (all plies) at a loop. No datasheet gives it. Chosen so the visible loop width matches loopWidth 2.03 mm (rows nearly touch, cavities small, as in owner_loop_olive). Mass check: Interface 518 g/m2 / 200,940 tufts per m2 = 2.58 mg per tuft; about 9 mm of yarn per tuft gives 0.29 g/m (286 tex); solid nylon (1.14 g/cm3) would be 0.57 mm across, so a 1.6 to 2.2 mm envelope means a loosely bulked yarn (fill 8 to 15 percent). A lighter yarn would be thinner: stage 7 risk, not measured. ROUND 1 FIX (review-3 R3-01): range raised from 1.6-2.2 mm to 2.1-2.6 mm; the critic found loops too thin and rope-like against owner_loop_olive, whose loops are near-touching pills about as wide as the 2.54 mm row pitch. Assumed; the mass check above is then a fill factor of 6-9 percent, a loose heavy bulk yarn. ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): section 4: crown yarn envelope 2.0-2.6 mm, flattened ellipse about 1.3:1; derived round envelope 1.3-1.5 mm spreading to 2-2.5 mm at a flattened crown (section 2, DER). ATTEMPT 3 tuning: top of the playbook range, because with 2.3 mm pills in a 2.54 x 2.32 mm cell the backing covered 26 percent of the map (playbook limit 15); measured on a quarter-size test patch."
     },
     "fibreHairLength": {
       "value": [
-        0.0003,
-        0.0009
+        0.0005,
+        0.0015
       ],
       "unit": "m",
       "source": null,
       "readLevel": "assumed",
-      "note": "Length of the short loose fibre tips that stand off the yarn (owner_loop_olive shows them at loop edges; owner_sphere_yellow shows many on a cut pile). Estimated from the two owner images; no datasheet."
+      "note": "Length of the short loose fibre tips that stand off the yarn (owner_loop_olive shows them at loop edges; owner_sphere_yellow shows many on a cut pile). Estimated from the two owner images; no datasheet. ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): section 4 fuzz layer: hairs 0.5-1.5 mm."
     },
     "fibreHairRadius": {
       "value": 2e-05,
@@ -182,6 +182,13 @@
       "source": null,
       "readLevel": "assumed",
       "note": "How far loop legs sink below the top of the backing in the model (hides the leg ends). Modelling constant, not a product property."
+    },
+    "aoDistance": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "research/blender/carpet-loop-pile.md section 4 (Bake)",
+      "readLevel": "assumed",
+      "note": "AO ray length for the bake, at most 3 mm per the playbook."
     }
   },
   "albedo": {
@@ -204,13 +211,13 @@
   },
   "roughness": {
     "value": [
-      0.85,
-      1.0
+      0.55,
+      0.9
     ],
     "unit": "1",
     "source": "https://api.physicallybased.info/v2/materials",
     "readLevel": "assumed",
-    "note": "Dead matt fibre, no specular highlight in any photo (mz159, mz161, mz164). The database has no carpet entry; matt fibrous analogues: Toilet Paper roughness 1.0 and diffuseRoughness 1.0, Sand 1.0, Gray Card 0.9 (read 2026-12-14). No distinct highlight in any photo, but the far floor brightens toward the ceiling lights at grazing angles (mz157): a sheen lobe exists, see /sheen. Damp areas darken but get no wet gloss (mz157, mz159, mz164)."
+    "note": "Dead matt fibre, no specular highlight in any photo (mz159, mz161, mz164). The database has no carpet entry; matt fibrous analogues: Toilet Paper roughness 1.0 and diffuseRoughness 1.0, Sand 1.0, Gray Card 0.9 (read 2026-12-14). No distinct highlight in any photo, but the far floor brightens toward the ceiling lights at grazing angles (mz157): a sheen lobe exists, see /sheen. Damp areas darken but get no wet gloss (mz157, mz159, mz164). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md section 4): range widened to 0.55-0.9, crests 0.55-0.7 and legs 0.75-0.9, because the owner olive reference shows bright crests; this overrides the earlier 'no highlight in any 1990s photo' reading (different carpet, owner decision to follow the owner references)."
   },
   "metalness": {
     "value": 0.0,
@@ -231,13 +238,13 @@
   },
   "sheen": {
     "value": [
-      0.0,
-      0.3
+      0.3,
+      0.8
     ],
     "unit": "1",
     "source": "mz157",
     "readLevel": "assumed",
-    "note": "Principled sheen weight for the fibre. Widened from 0-0.1: nylon loops show grazing sheen and the far floor in mz157 brightens toward the lights. Stage 4 settles the value inside this interval by looking at a grazing render."
+    "note": "Principled sheen weight for the fibre. Widened from 0-0.1: nylon loops show grazing sheen and the far floor in mz157 brightens toward the lights. Stage 4 settles the value inside this interval by looking at a grazing render. ATTEMPT 3: playbook section 4 recommends weight 0.3-0.8, sheen roughness 0.3-0.5 (Blender 5.3 manual, Principled BSDF); preview uses 0.5."
   },
   "appearance": {
     "fleckContrast": {
@@ -345,54 +352,54 @@
     },
     "heatherMix": {
       "value": [
-        0.3,
+        0.25,
         0.4
       ],
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Fraction of plies in colour B (owner_sphere_yellow is about 47 percent saturated yellow and 38 percent near-white by pixels; a carpet reads less flecked, so lower). FIX round 1 (review-3): R3-02, less grey-white. FIX round 2 (review-4 R4-03: mix only; colours unchanged)."
+      "note": "Fraction of plies in colour B (owner_sphere_yellow is about 47 percent saturated yellow and 38 percent near-white by pixels; a carpet reads less flecked, so lower). FIX round 1 (review-3): R3-02, less grey-white. FIX round 2 (review-4 R4-03: mix only; colours unchanged). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): mix 0.25-0.40 (section 4); the owner colours are unchanged."
     },
     "loopHeightJitter": {
-      "value": 0.12,
+      "value": 0.065,
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Relative per-loop spread (sigma) added to the pile height range; owner_loop_olive shows loops of clearly different height."
+      "note": "Relative per-loop spread (sigma) added to the pile height range; owner_loop_olive shows loops of clearly different height. ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): level loop is not perfectly level: height +-5-8 percent, more than 10 percent reads multi-level (section 4)."
     },
     "loopLengthFactor": {
       "value": [
-        0.6,
-        0.8
+        1.1,
+        1.25
       ],
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Loop length along the row as a multiple of the stitch pitch; above 1 the loops overlap and push each other (owner_loop_olive: overlapping, worm-like loops of varying length). FIX round 1 (review-3): R3-01, loops shorter so they read as pills, not rope dashes. FIX round 2 (review-4 R4-01: shorter, pill-like loops)."
+      "note": "Loop length along the row as a multiple of the stitch pitch; above 1 the loops overlap and push each other (owner_loop_olive: overlapping, worm-like loops of varying length). FIX round 1 (review-3): R3-01, loops shorter so they read as pills, not rope dashes. FIX round 2 (review-4 R4-01: shorter, pill-like loops). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): MEANING CHANGED: now the crown FOOTPRINT length including the yarn width, as a multiple of the stitch pitch (section 4: 0.9-1.05, crowns touch end to end). The v3/v4 values were centre-line lengths. TUNED: 0.9-1.05 left 26 percent backing; 1.1-1.25 (footprint overlap of at most about 0.3-0.5 mm) brought the cavity area to 12 percent, inside the playbook's 15 percent limit. Deviation from the 0.9-1.05 crown length, justified by the coverage rule (section 2: 75-90 percent)."
     },
     "loopLean": {
       "value": [
-        -0.3,
-        0.3
+        -0.12,
+        0.12
       ],
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Sideways shift of the loop apex across the row as a fraction of loop height; loops lie over to either side."
+      "note": "Sideways shift of the loop apex across the row as a fraction of loop height; loops lie over to either side. ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): lean 0-8 degrees (section 4), about 0.12 of loop height."
     },
     "loopBow": {
-      "value": 0.1,
+      "value": 0.05,
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Sideways bend of the plan shape as a fraction of loop length (sigma): the curved worm shape."
+      "note": "Sideways bend of the plan shape as a fraction of loop length (sigma): the curved worm shape. ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): small bend only; the playbook asks for pills, not worms."
     },
     "loopRotationDeg": {
-      "value": 10.0,
+      "value": 6.0,
       "unit": "deg",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Plan rotation of the loop axis against the row (sigma, clipped at 2.5 sigma): loops of owner_loop_olive sit at varying angles inside wavy rows. FIX round 1 (review-3): R3-01, a little more angle to soften row stripes. FIX round 2 (review-4 R4-01: loops read as braided rope dashes; owner_loop_olive loops are short round pills at modest angles)."
+      "note": "Plan rotation of the loop axis against the row (sigma, clipped at 2.5 sigma): loops of owner_loop_olive sit at varying angles inside wavy rows. FIX round 1 (review-3): R3-01, a little more angle to soften row stripes. FIX round 2 (review-4 R4-01: loops read as braided rope dashes; owner_loop_olive loops are short round pills at modest angles). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): yaw 0-10 degrees (section 4)."
     },
     "loopApexShape": {
       "value": [
@@ -405,18 +412,18 @@
       "note": "Exponent of the loop's arch profile (below 1 a boxy arch, above 1 pointed); the loops are squashed and round-topped. FIX round 1 (review-3): R3-01, rounder boxier tops. FIX round 2 (review-4 R4-01: rounder domed crests)."
     },
     "rowWander": {
-      "value": 0.4,
+      "value": 0.2,
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Wander of each row's centre line as a fraction of the row pitch (two periodic sinusoids per row): the wavy rows of owner_loop_olive; the same mechanism as the R2-03 plan (breaks the pixel beat). FIX round 1 (review-3): R3-01, wavier rows. FIX round 2 (review-4 R4-02: ruled rows; owner_loop_olive rows wander)."
+      "note": "Wander of each row's centre line as a fraction of the row pitch (two periodic sinusoids per row): the wavy rows of owner_loop_olive; the same mechanism as the R2-03 plan (breaks the pixel beat). FIX round 1 (review-3): R3-01, wavier rows. FIX round 2 (review-4 R4-02: ruled rows; owner_loop_olive rows wander). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): amplitude 0.15-0.25 of the row pitch (section 4), as a SMOOTH low-frequency curve, not per-loop jitter."
     },
     "rowJitter": {
-      "value": 0.15,
+      "value": 0.06,
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Per-loop jitter across the row as a fraction of the row pitch. FIX round 2 (review-4 R4-02: cavities should be isolated dots, not continuous dashes)."
+      "note": "Per-loop jitter across the row as a fraction of the row pitch. FIX round 2 (review-4 R4-02: cavities should be isolated dots, not continuous dashes). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): per-loop lateral jitter at most 0.08 of the pitch."
     },
     "yarnPlies": {
       "value": 3,
@@ -433,11 +440,11 @@
       "note": "Ply twist rate in turns per metre of yarn: about one ply turn per 4.5 mm, so one to two turns on a loop; owner_loop_olive shows ridges at that spacing. FIX round 2 (review-4 R4-01: fewer twist turns so chevrons weaken)."
     },
     "fuzzPerLoop": {
-      "value": 2.5,
+      "value": 3.5,
       "unit": "count",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Loose fibre tips per loop (Poisson mean); low density, owner_loop_olive shows them as fine light threads at loop edges. FIX round 1 (review-3): R3-01, fuzzier loops (the critic missed a fibre halo)."
+      "note": "Loose fibre tips per loop (Poisson mean); low density, owner_loop_olive shows them as fine light threads at loop edges. FIX round 1 (review-3): R3-01, fuzzier loops (the critic missed a fibre halo). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): 2-5 hairs per loop (section 4)."
     },
     "roughnessCavityGain": {
       "value": 0.12,
@@ -454,25 +461,25 @@
       "note": "Baked luminance of the primary backing seen in cavities, relative to yarn at 1.0 (owner_loop_olive has near-black cavities, not pure black). FIX round 1 (review-3): R3-01, cavities a touch lighter, not pure black."
     },
     "loopAlongRowJitter": {
-      "value": 0.35,
+      "value": 0.15,
       "unit": "1",
       "source": "owner_loop_olive (visual)",
       "readLevel": "assumed",
-      "note": "Per-loop random shift along the row as a fraction of the stitch pitch (sigma), on top of the per-row stagger (/appearance/loopPositionJitter): loops are not evenly spaced in owner_loop_olive. FIX round 2 (review-4 R4-02: loops not evenly spaced along the row)."
+      "note": "Per-loop random shift along the row as a fraction of the stitch pitch (sigma), on top of the per-row stagger (/appearance/loopPositionJitter): loops are not evenly spaced in owner_loop_olive. FIX round 2 (review-4 R4-02: loops not evenly spaced along the row). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): along-row jitter 0.1-0.2 of a stitch."
     },
     "yarnSegmentsPerLoop": {
-      "value": 10,
+      "value": 4,
       "unit": "count",
       "source": "owner_sphere_yellow (visual); critic review-3 R3-02",
       "readLevel": "assumed",
-      "note": "Colour segments per ply along one loop: the heather colour changes along a ply, giving fine speckle like the isotropic mix of owner_sphere_yellow instead of whole plies of one colour. FIX round 2 (review-4 R4-03: finer, more isotropic heather speckle like owner_sphere_yellow)."
+      "note": "Colour segments per ply along one loop: the heather colour changes along a ply, giving fine speckle like the isotropic mix of owner_sphere_yellow instead of whole plies of one colour. FIX round 2 (review-4 R4-03: finer, more isotropic heather speckle like owner_sphere_yellow). ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): ply heather is secondary (weight 0.1); fibre heather carries the speckle."
     },
     "crestLift": {
-      "value": 0.35,
+      "value": 0.15,
       "unit": "1",
       "source": "critic review-3 R3-01",
       "readLevel": "assumed",
-      "note": "Relative brightening of loop crests in the colour map (owner_loop_olive: bright crests, dark cavities); a look parameter of colorize."
+      "note": "Relative brightening of loop crests in the colour map (owner_loop_olive: bright crests, dark cavities); a look parameter of colorize. ATTEMPT 3 (playbook research/blender/carpet-loop-pile.md): crowns +10-20 percent luminance vs legs."
     },
     "cavityDarkening": {
       "value": 0.1,
@@ -494,6 +501,58 @@
       "source": "critic review-4 R4-03; owner_sphere_yellow (visual)",
       "readLevel": "assumed",
       "note": "1 = each loose fibre tip takes its own random colour number, so colour B appears on hairs at the palette mix; 0 = the parent ply's."
+    },
+    "rowWanderCyclesPerPatch": {
+      "value": [
+        14,
+        35
+      ],
+      "unit": "count",
+      "source": "research/blender/carpet-loop-pile.md section 4 (wavelength 4-10 stitches)",
+      "readLevel": "assumed",
+      "note": "Whole sine cycles of the row-centre wander over the patch (140 stitches: wavelength 4-10 stitches). Integer so the patch tiles."
+    },
+    "heatherPlyWeight": {
+      "value": 0.1,
+      "unit": "1",
+      "source": "research/blender/carpet-loop-pile.md section 4 (Colour)",
+      "readLevel": "assumed",
+      "note": "Weight of the ply-segment number in the colour-B score; the rest is isotropic fibre-scale noise (fibre heather, REF_sphere-like speckle)."
+    },
+    "fibreSpeckleCell": {
+      "value": 0.0005,
+      "unit": "m",
+      "source": "research/blender/carpet-loop-pile.md section 4 (0.3-0.6 mm cells)",
+      "readLevel": "assumed",
+      "note": "Correlation length of the fibre-scale colour noise. About 1.6 px at 1024 px: a stochastic speckle, not a repeating feature, so the 6 px rule does not apply; it averages in mips."
+    },
+    "mesoToneAmplitude": {
+      "value": 0.05,
+      "unit": "1",
+      "source": "research/blender/carpet-loop-pile.md section 5 (meso tone +-4-6 percent)",
+      "readLevel": "assumed",
+      "note": "Luminance drift inside the tile, +-5 percent."
+    },
+    "mesoToneCell": {
+      "value": 0.05,
+      "unit": "m",
+      "source": "research/blender/carpet-loop-pile.md section 5 (3-8 cm)",
+      "readLevel": "assumed",
+      "note": "Cell size of the meso drift; 6.5 cells across the 0.325 m patch, integer cycles tile."
+    },
+    "roughnessLegs": {
+      "value": 0.85,
+      "unit": "1",
+      "source": "research/blender/carpet-loop-pile.md section 4 (Shading: 0.75-0.9 on legs)",
+      "readLevel": "assumed",
+      "note": "Roughness of legs and cavities."
+    },
+    "roughnessCrest": {
+      "value": 0.62,
+      "unit": "1",
+      "source": "research/blender/carpet-loop-pile.md section 4 (0.55-0.7 on crests); owner_loop_olive shows bright crests",
+      "readLevel": "assumed",
+      "note": "Roughness of loop tops (nylon lustre)."
     }
   },
   "modulePitch": {
@@ -525,7 +584,7 @@
       "unit": "m",
       "readLevel": "assumed",
       "source": "recipe-v2.md (kit microsurface bake choice)",
-      "note": "The engine texture period of the modelled patch: 128 rows x 2.54 mm = 0.32512 m = 1.445 studs at 0.225 m per stud (8.0 px per row pitch at 1024 px, 16 at 2048). Not a real-world value (a broadloom has no repeat); the macro layers E1-E8 of recipe.md hide it."
+      "note": "The engine texture period of the modelled patch: 128 rows x 2.54 mm = 0.32512 m = 1.445 studs at 0.225 m per stud (8.0 px per row pitch at 1024 px, 16 at 2048). Not a real-world value (a broadloom has no repeat); the macro layers E1-E8 of recipe.md hide it. ATTEMPT 3: 150 stitches per row, stitch pitch 2.167 mm."
     }
   },
   "budget": {

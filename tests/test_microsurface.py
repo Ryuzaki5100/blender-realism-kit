@@ -163,3 +163,38 @@ def test_preview_set_renders_swatch_and_eye_height_views():
     eye = man["eye"]
     check(abs(eye["height_units"] - 5.5) < 1e-9 and abs(eye["height_m"] - 5.5 * 0.225) < 1e-3, eye)
     check(os.path.isfile(os.path.join(pdir, "preview.json")))
+
+
+def test_fibre_heather_is_isotropic_and_exact_in_mix():
+    rng = np.random.default_rng(3)
+    n = 96
+    mask = np.zeros((n, n, 3))
+    mask[..., 0] = rng.random((n, n))
+    ones = np.ones((n, n))
+    pal = {"a": [0.0, 0.0, 0.0], "b": [1.0, 1.0, 1.0], "mix": 0.3, "plyWeight": 0.0, "fibreCellM": 0.0006, "crestLift": 0, "cavityDarkening": 0, "loopTone": 0}
+    col = ms.colour_map(mask, ones, ones, pal, backing_tone=0.05, texel_m=0.0003)[..., 0]
+    check(abs(col.mean() - 0.3) < 0.01, "exactly the mix of colour B by rank: %.3f" % col.mean())
+    c = col - col.mean()
+    ax = abs((c * np.roll(c, 2, axis=1)).mean())
+    ay = abs((c * np.roll(c, 2, axis=0)).mean())
+    check(abs(ax - ay) < 0.25 * max(ax, ay, 1e-6) + 0.01, "no preferred direction: %.4f vs %.4f" % (ax, ay))
+
+
+def test_roughness_is_lower_on_crests_and_meso_tone_tiles():
+    ao = np.ones((8, 8))
+    p = {"base": 0.85, "crest": 0.6, "cavityGain": 0.0, "fuzzGain": 0.0}
+    low = ms.roughness_map(ao, ao, p, crest=np.ones((8, 8)))
+    high = ms.roughness_map(ao, ao, p, crest=np.zeros((8, 8)))
+    check(abs(low.mean() - 0.6) < 1e-9 and abs(high.mean() - 0.85) < 1e-9, (low.mean(), high.mean()))
+    noise = ms.periodic_noise((64, 64), 4.0, 1)
+    check(abs(noise.mean() - 0.5) < 0.01, "uniform")
+    check(ms.__dict__["DEFAULT_PALETTE"]["mesoAmplitude"] == 0.0, "colour step defaults keep old behaviour")
+    s = cs.seam_stats(noise[:, :, None])
+    check(s["ratio"] <= 2.0, "periodic noise tiles: %.2f" % s["ratio"])
+
+
+def test_crown_footprint_semantics_and_smooth_wander():
+    g, r = ms.make_geometry(dict(TINY, rows=8, stitches=14, yarn={"diameterM": 0.0023}, loop={"lengthFactor": [0.95, 0.95]}))
+    check(g.info["triangles"] > 0 and r["loop"]["wanderCycles"] == [14, 35])
+    # footprint: with yarn as wide as the pitch the centre line falls back to minCentreM, never negative
+    check(r["loop"]["minCentreM"] > 0)

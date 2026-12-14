@@ -70,7 +70,9 @@ DEFAULT_RECIPE = {
         "segmentsPerLoop": 0,  # colour segments per ply along a loop (0 = one colour per ply)
     },
     "loop": {
-        "lengthFactor": [0.9, 1.45],  # loop plan length / stitch pitch
+        "lengthFactor": [0.9, 1.05],  # crown FOOTPRINT length (incl. the yarn) / stitch pitch
+        "minCentreM": 0.0004,  # shortest centre-line arch (a pill when the yarn is as wide as the pitch)
+        "wanderCycles": [14, 35],  # row-centre wander: whole cycles over the patch (wavelength 4-10 stitches at 140)
         "lean": [-0.55, 0.55],  # apex sideways shift / loop height
         "bow": 0.18,  # sideways bend of the plan shape / loop length (sigma)
         "rotationDeg": 22.0,  # plan rotation of the loop axis (sigma)
@@ -84,7 +86,7 @@ DEFAULT_RECIPE = {
     "fuzz": {"randomColour": False, "perLoop": 0.6, "lengthM": [0.0003, 0.0009], "radiusM": 0.00002},
     "tube": {"samples": 24, "sides": 6},
     "ao": {"distanceM": 0.0025},
-    "roughness": {"base": 0.9, "cavityGain": 0.08, "fuzzGain": 0.0},
+    "roughness": {"base": 0.9, "crest": 0.9, "cavityGain": 0.08, "fuzzGain": 0.0},
     "lum": {"backing": 0.05, "cavity": 0.65, "crest": 0.35},
     "render": {"filterWidthPx": 1.0},
 }
@@ -100,7 +102,8 @@ def describe():
             "pileHeightM": "[lo, hi] metres; each loop's top above the backing",
             "yarn.segmentsPerLoop": "colour segments per ply along a loop: mask R changes per segment (fine heather speckle); 0 = whole ply",
             "yarn.plies": "2 or 3 twisted plies swept to tubes; diameterM is the whole yarn",
-            "loop.*": "irregularity: length, lean, bow, rotation, row wander, stagger",
+            "loop.*": "irregularity: crown footprint length (x stitch pitch), lean, bow, rotation, row wander (smooth, wanderCycles per patch), stagger",
+            "roughness": "base on legs/cavities, crest on loop tops (mask G, squared), plus cavityGain * (1 - AO)",
             "fuzz": "short hairs per loop (set perLoop 0 to switch off)",
             "$spec": 'any number may be {"$spec": "/json/pointer", "pick": "value|mid|lo|hi"} into recipe.specFile',
         },
@@ -113,6 +116,9 @@ def describe():
             "loopTone": "per-loop luminance variation (+-), from mask B",
             "backing": "colour of the primary backing seen in cavities (hex or linear triple), shaded by its own occlusion",
             "targetY": "optional linear luminance the whole map is scaled to (None = as computed)",
+            "plyWeight": "1 = heather by ply segment (mask R); < 1 = blend with isotropic fibre noise (fibre heather), exact mix by rank",
+            "fibreCellM": "correlation length of the fibre-scale noise in metres",
+            "mesoAmplitude, mesoCellM": "tileable luminance drift (+-fraction) at a cell size in metres",
         },
     }
 
@@ -127,6 +133,11 @@ DEFAULT_PALETTE = {
     "loopTone": 0.08,
     "backing": [0.04, 0.035, 0.02],
     "targetY": None,
+    "plyWeight": 1.0,
+    "fibreCellM": 0.0005,
+    "mesoAmplitude": 0.0,
+    "mesoCellM": 0.05,
+    "noiseSeed": 7,
 }
 
 
@@ -259,6 +270,7 @@ def loop_pile(r, rng):
     s_ = math.sin(math.pi / plies)
     ply_r = yarn_r * s_ / (1.0 + s_)
     helix = (yarn_r - ply_r) * float(y["plySeparation"])
+    ply_r = yarn_r - helix  # nested plies fill the same yarn envelope (separation < 1 fuses them)
     n = rows * stitches
 
     ri, ki = np.meshgrid(np.arange(rows), np.arange(stitches), indexing="ij")
@@ -266,7 +278,9 @@ def loop_pile(r, rng):
     stagger = rng.random(rows) * float(lp["stitchStagger"])
     cx = (ki + 0.5 + stagger[ri]) * ps + rng.normal(0, float(lp["positionJitter"]), n) * ps
     # row centre lines wander as two periodic sinusoids per row (integer cycles over W: tiles)
-    f1, f2 = rng.integers(1, 4, rows), rng.integers(3, 8, rows)
+    wc = [int(v) for v in lp["wanderCycles"]]
+    f1 = rng.integers(wc[0], wc[1] + 1, rows)
+    f2 = np.maximum(1, np.rint(f1 * rng.uniform(1.4, 2.0, rows))).astype(int)
     p1, p2 = rng.random(rows) * 2 * np.pi, rng.random(rows) * 2 * np.pi
     wander = float(lp["rowWander"]) * pr * (0.65 * np.sin(2 * np.pi * f1[ri] * cx / size + p1[ri]) + 0.35 * np.sin(2 * np.pi * f2[ri] * cx / size + p2[ri]))
     cy = (ri + 0.5) * pr + wander + rng.normal(0, float(lp["rowJitter"]), n) * pr
@@ -275,7 +289,7 @@ def loop_pile(r, rng):
 
     lo, hi = (float(v) for v in r["pileHeightM"])
     H = rng.uniform(lo, hi, n) * np.clip(1.0 + rng.normal(0, float(r["heightJitter"]), n), 0.6, 1.4)
-    L = ps * rng.uniform(*lp["lengthFactor"], n)
+    L = np.maximum(ps * rng.uniform(*lp["lengthFactor"], n) - float(y["diameterM"]), float(lp["minCentreM"]))
     lean = rng.uniform(*lp["lean"], n) * H
     bow = rng.normal(0, float(lp["bow"]), n) * L
     theta = np.clip(rng.normal(0, np.radians(float(lp["rotationDeg"])), n), -2.5 * np.radians(float(lp["rotationDeg"])), 2.5 * np.radians(float(lp["rotationDeg"])))
@@ -461,9 +475,13 @@ def cavity_from_height(height, texel_m, height_range_m, radius_m=0.0006, gain=4.
     return np.clip(0.5 + gain * d / max(radius_m, 1e-9) * 0.5, 0.0, 1.0)
 
 
-def roughness_map(ao, cavity, p):
-    """Roughness = base + cavityGain * (1 - ao), + fuzzGain where the cavity map is convex fuzz."""
-    return np.clip(float(p["base"]) + float(p["cavityGain"]) * (1.0 - ao) + float(p["fuzzGain"]) * (cavity - 0.5), 0.0, 1.0)
+def roughness_map(ao, cavity, p, crest=None):
+    """Roughness = base (legs, cavities) blending to ``crest`` on loop tops (crest mask squared) +
+    cavityGain * (1 - ao) + fuzzGain where the cavity map is convex fuzz."""
+    base = float(p["base"])
+    if crest is not None:
+        base = base + (float(p["crest"]) - base) * np.clip(crest, 0.0, 1.0) ** 2
+    return np.clip(base + float(p["cavityGain"]) * (1.0 - ao) + float(p["fuzzGain"]) * (cavity - 0.5), 0.0, 1.0)
 
 
 def lum_map(ao, crest, tone, p):
@@ -499,12 +517,35 @@ def luma(a):
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
-def colour_map(mask, ao, lum, palette, backing_tone=0.05):
-    """Linear colour (h, w, 3) from the structure maps and a palette dict. Pure image maths."""
+def periodic_noise(shape, sigma_px, seed):
+    """Tileable noise, uniform on 0..1 (rank transform), correlation length ~ ``sigma_px`` pixels."""
+    rng = np.random.default_rng(int(seed))
+    n = gaussian_blur_periodic(rng.standard_normal(shape), max(float(sigma_px), 0.01)) if sigma_px > 0.3 else rng.standard_normal(shape)
+    ranks = np.empty(n.size)
+    ranks[np.argsort(n, axis=None)] = np.arange(n.size)
+    return (ranks / max(n.size - 1, 1)).reshape(shape)
+
+
+def colour_map(mask, ao, lum, palette, backing_tone=0.05, texel_m=None):
+    """Linear colour (h, w, 3) from the structure maps and a palette dict. Pure image maths.
+
+    Heather: ``plyWeight`` 1 colours by the mask R (ply segments); below 1 the colour-B score blends the
+    ply number with isotropic fibre-scale noise (cell ``fibreCellM``), then plies take colour B at exactly
+    ``mix`` by rank (fibre heather: salt-and-pepper, no direction). ``mesoAmplitude`` adds a
+    tileable +-luminance tone drift with cell ``mesoCellM``."""
     pal = dict(DEFAULT_PALETTE, **palette)
     A, B, back = parse_colour(pal["a"]), parse_colour(pal["b"]), parse_colour(pal["backing"])
     soft = 0.03
-    wb = np.clip((float(pal["mix"]) - mask[..., 0]) / soft + 0.5, 0.0, 1.0)[..., None]
+    score = mask[..., 0]
+    pw = float(pal["plyWeight"])
+    if pw < 1.0:
+        texel = texel_m or 0.0003
+        fibre = periodic_noise(score.shape, 0.5 * float(pal["fibreCellM"]) / texel, pal["noiseSeed"])
+        sc = pw * score + (1.0 - pw) * fibre
+        order = np.empty(sc.size)
+        order[np.argsort(sc, axis=None)] = np.arange(sc.size)
+        score = (order / max(sc.size - 1, 1)).reshape(sc.shape)
+    wb = np.clip((float(pal["mix"]) - score) / soft + 0.5, 0.0, 1.0)[..., None]
     yarn = A * (1 - wb) + B * wb
     tone = 1.0 + float(pal["loopTone"]) * (mask[..., 2] - 0.5) * 2.0
     adj = (1.0 + float(pal["crestLift"]) * (mask[..., 1] - 0.5) * 2.0) * (1.0 - float(pal["cavityDarkening"]) * (1.0 - ao))
@@ -512,6 +553,9 @@ def colour_map(mask, ao, lum, palette, backing_tone=0.05):
     is_yarn = np.clip((lum - backing_tone) / 0.15, 0.0, 1.0)[..., None]
     back_shade = np.clip(lum / max(backing_tone, 1e-6), 0.0, 1.0)  # the backing's own occlusion, 0..1
     col = yarn * (tone * adj * lum)[..., None] * is_yarn + back * back_shade[..., None] * (1 - is_yarn)
+    if float(pal["mesoAmplitude"]) > 0 and texel_m:
+        meso = periodic_noise(score.shape, 0.5 * float(pal["mesoCellM"]) / texel_m, int(pal["noiseSeed"]) + 1)
+        col = col * (1.0 + float(pal["mesoAmplitude"]) * (meso - 0.5) * 2.0)[..., None]
     col = np.maximum(col, 0.0)
     if pal.get("targetY"):
         col *= float(pal["targetY"]) / max(float(luma(col).mean()), 1e-9)
@@ -562,7 +606,7 @@ def colorize(out_dir, palette, overrides=None, stem=None):
     mask = _load_map(out_dir, man, "mask")
     ao = _load_map(out_dir, man, "ao")[..., 0]
     lum = _load_map(out_dir, man, "lum")[..., 0]
-    lin = colour_map(mask, ao, lum, pal, float(man.get("recipe", {}).get("lum", {}).get("backing", 0.05)))
+    lin = colour_map(mask, ao, lum, pal, float(man.get("recipe", {}).get("lum", {}).get("backing", 0.05)), man.get("texelM"))
     path = _path(out_dir, _stem(man), "color")
     digest = pngio.write_png(path, linear_to_srgb(lin), bits=8)
     rec = {
@@ -766,7 +810,7 @@ def bake_geometry(geo, recipe, out_dir, res=1024, samples=48, stem="ms"):
     texel = geo.size_m / res
     zmax = geo.info["heightMaxM"]
     cav = cavity_from_height(height, texel, zmax)
-    rough = roughness_map(aom, cav, recipe["roughness"])
+    rough = roughness_map(aom, cav, recipe["roughness"], mask[..., 1])
     lum = lum_map(aom, mask[..., 1], tone, recipe["lum"])
     maps = {
         "height": (height, 16),
@@ -827,7 +871,7 @@ def build(recipe_path, out_dir, res=1024, samples=48, stem=None, seed=None, over
 
 
 # ---- a Blender material from the maps (for previews) ---------------------------------------------------------
-def material_from_maps(out_dir, name="microsurface", tile_size_m=None, stem=None, sheen=0.0):
+def material_from_maps(out_dir, name="microsurface", tile_size_m=None, stem=None, sheen=0.0, sheen_roughness=0.4):
     """Principled material from a map folder: colour (sRGB), roughness, OpenGL normal map. Carries
     ``tile_size_m`` / ``tile_size_units`` so the kit's world UVs tile it 1:1. Headless or GUI."""
     import bpy
@@ -864,6 +908,9 @@ def material_from_maps(out_dir, name="microsurface", tile_size_m=None, stem=None
         if key in bsdf.inputs:
             bsdf.inputs[key].default_value = sheen
             break
+    if "Sheen Roughness" in bsdf.inputs:
+        bsdf.inputs["Sheen Roughness"].default_value = sheen_roughness
+    mat["sheen_weight"] = float(sheen)
     mat["tile_size_m"] = tile
     mat["tile_size_units"] = units.m(tile)
     mat["builder"] = "microsurface"

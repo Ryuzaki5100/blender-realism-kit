@@ -129,6 +129,8 @@ def _parser():
     mp.add_argument("--project", default=None)
     mp.add_argument("--level", default=None, help=LEVEL_HELP)
     mp.add_argument("--name", default=None)
+    mp.add_argument("--sheen", type=float, default=0.0)
+    mp.add_argument("--agx", action="store_true", help="AgX view transform (look render); default Standard (colour check)")
 
     k = sub.add_parser(
         "check",
@@ -193,6 +195,8 @@ def _parser():
     v.add_argument("--maps", default=None, metavar="DIR", help="material: use a microsurface map folder instead of a builder")
     v.add_argument("--preview", action="store_true", help="material: also render the preview set (swatch + sphere, eye-height tiled floor)")
     v.add_argument("--preview-res", type=int, default=1024)
+    v.add_argument("--sheen", type=float, default=0.0, help="material from --maps: Principled sheen weight (default 0)")
+    v.add_argument("--agx", action="store_true", help="material: AgX view transform for the preview set (look render; default Standard)")
     v.add_argument("--standard", action="store_true", help="material: Standard view transform (no AgX tone curve) for the flat/corner sample")
     v.add_argument("--key-power-w", type=float, default=None, help="material: key power of the flat/corner sample (default 30)")
     v.add_argument("--subdir", default=None, help="write to work/renders/<subdir>/ (own index.json) instead of work/renders/")
@@ -295,7 +299,7 @@ def cmd_views(args):
             from realism_kit import geometry, microsurface
 
             geometry.new_scene()
-            subject = microsurface.material_from_maps(os.path.abspath(args.maps), name=el.id, tile_size_m=args.tile_size_m)
+            subject = microsurface.material_from_maps(os.path.abspath(args.maps), name=el.id, tile_size_m=args.tile_size_m, sheen=args.sheen)
             builder = "microsurface"
         else:
             builder = args.builder
@@ -314,6 +318,7 @@ def cmd_views(args):
                 "id": "S%02d_%s_%s" % (n, f["view"], sample._slug(f["distance_m"])), "kind": "render", "view": f["view"],
                 "file": "sample/" + f["path"], "camera_position_m": f["camera_position_m"],
                 "distance_m": f["distance_m"], "fov_deg": args.fov, "seed": man["render"].get("seed", 0),
+                "view_transform": man["render"].get("view_transform"),
                 **({"junction_uv": f["junction_uv"]} if "junction_uv" in f else {}),
             })
         settings = {"render": man["render"], "light": man["light"], "subject": man["subject"],
@@ -322,13 +327,15 @@ def cmd_views(args):
             pv_subject = subject if args.maps else subject
             pm = sample.preview(pv_subject, os.path.join(renders, "preview"), name=el.id,
                                 resolution=(args.preview_res, int(args.preview_res * 2 / 3)), samples=args.samples,
-                                **({"key_power_w": args.key_power_w} if args.key_power_w else {}))
+                                **({"key_power_w": args.key_power_w} if args.key_power_w else {}),
+                                **({"view_transform": ("AgX",)} if args.agx else {}))
             for n, f in enumerate(pm["files"], start=1):
                 shots.append({
                     "id": "P%02d_%s%s" % (n, f["view"], ("_" + sample._slug(f["distance_m"])) if "distance_m" in f else ""),
                     "kind": "render", "view": "preview_" + f["view"], "file": "preview/" + f["path"],
                     "camera_position_m": f["camera_position_m"], "distance_m": f.get("distance_m"),
                     "fov_deg": sample.EYE_FOV_DEG if f["view"] == "eye" else 40.0, "seed": 0,
+                    "view_transform": pm["render"].get("view_transform"),
                 })
             settings["preview"] = {k: pm[k] for k in ("render", "swatch_rig", "eye", "tile_size_m")}
         doc = views.write_index(renders, el.id, "material", shots, settings)
@@ -369,9 +376,10 @@ def cmd_microsurface(args):
         from realism_kit import geometry, sample
 
         geometry.new_scene()
-        mat = ms.material_from_maps(os.path.abspath(args.dir), name=args.name or "microsurface", tile_size_m=args.tile_size_m)
+        mat = ms.material_from_maps(os.path.abspath(args.dir), name=args.name or "microsurface", tile_size_m=args.tile_size_m, sheen=args.sheen)
         man = sample.preview(mat, os.path.abspath(args.out), name=args.name or ms.load_manifest(args.dir)["stem"],
-                             resolution=(args.res, int(args.res * 2 / 3)), samples=args.samples)
+                             resolution=(args.res, int(args.res * 2 / 3)), samples=args.samples,
+                             **({"view_transform": ("AgX",)} if args.agx else {}))
         return {"files": [os.path.join(man["out_dir"], f["path"]) for f in man["files"]], "manifest": os.path.join(man["out_dir"], "preview.json")}
     raise SystemExit("unknown microsurface command")
 
