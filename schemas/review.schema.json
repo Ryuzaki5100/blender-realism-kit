@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blender-realism-kit.local/schemas/review.schema.json",
+  "title": "Critic output (stage 7, and Round C at stage 11)",
+  "type": "object",
+  "required": ["schemaVersion", "element", "review", "round", "images", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "element": {"type": "string"},
+    "review": {"type": "integer", "minimum": 1, "description": "Review number n in review-n.json."},
+    "round": {"enum": ["A", "B", "C"]},
+    "critic": {"type": "string", "description": "Agent or model id, to show it is not the builder."},
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "file"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["render", "reference", "engine_capture"]},
+          "file": {"type": "string"},
+          "provenance": {"type": "string"}
+        }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "description": "Round A free answers.",
+      "properties": {
+        "whatIsIt": {"type": "string"},
+        "materials": {"type": "array", "items": {"type": "string"}},
+        "estimatedSizeM": {"type": "string"},
+        "missing": {"type": "array", "items": {"type": "string"}},
+        "wrongAsReal": {"type": "array", "items": {"type": "string"}},
+        "renderFaults": {"type": "array", "items": {"type": "string"}},
+        "threeWords": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}}
+      }
+    },
+    "scores": {
+      "type": "array",
+      "description": "Round B / C axis scores.",
+      "items": {
+        "type": "object",
+        "required": ["axis", "score", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "axis": {"$ref": "#/$defs/axis"},
+          "score": {"enum": [0, 1, 2]},
+          "evidence": {"type": "string", "minLength": 10, "description": "One sentence that names an image id."}
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "description": "Numbered fix list. Empty only when every score is 2.",
+      "items": {
+        "type": "object",
+        "required": ["id", "axis", "evidence", "severity", "fixHint"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[0-9]+-[0-9]{2}$"},
+          "axis": {"$ref": "#/$defs/axis"},
+          "evidence": {"type": "string", "minLength": 10, "description": "What is seen, naming the image id."},
+          "severity": {"enum": ["blocker", "major", "minor"]},
+          "fixHint": {"type": "string", "description": "What the picture should show instead. Not code."},
+          "images": {"type": "array", "items": {"type": "string"}},
+          "disposition": {"enum": ["fix", "deferred"], "description": "At most 3 items are fix per round."}
+        }
+      }
+    },
+    "pairwise": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["axis", "left", "right", "pass1", "pass2"],
+        "additionalProperties": false,
+        "properties": {
+          "axis": {"$ref": "#/$defs/axis"},
+          "left": {"type": "string"},
+          "right": {"type": "string"},
+          "pass1": {"enum": ["LEFT", "RIGHT"]},
+          "pass2": {"enum": ["LEFT", "RIGHT"], "description": "Positions swapped; compare after mapping back."},
+          "winner": {"type": ["string", "null"], "description": "Variant id, or null when the passes disagree."},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "rubricResult": {
+      "type": "object",
+      "properties": {
+        "passed": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 1},
+        "failed": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "weakestImage": {"type": "string"},
+    "total": {"type": "integer", "minimum": 0},
+    "pass": {"type": "boolean", "description": "Computed by the orchestrator from scores, not stated by the critic."}
+  },
+  "allOf": [
+    {"if": {"properties": {"round": {"const": "A"}}, "required": ["round"]}, "then": {"required": ["answers"]}},
+    {"if": {"properties": {"round": {"enum": ["B", "C"]}}, "required": ["round"]}, "then": {"required": ["scores"]}}
+  ],
+  "$defs": {
+    "axis": {"enum": ["construction", "scale", "material_truth", "wear_cause", "light", "palette", "intent", "other"]}
+  }
+}

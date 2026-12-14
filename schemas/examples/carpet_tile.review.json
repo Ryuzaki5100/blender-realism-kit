@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "element": "carpet_tile",
+  "review": 1,
+  "round": "B",
+  "critic": "fresh-agent-example",
+  "images": [
+    {"id": "S01", "kind": "render", "file": "renders/carpet_flat_6.75m.png"},
+    {"id": "S02", "kind": "render", "file": "renders/carpet_flat_2.25m.png"},
+    {"id": "S03", "kind": "render", "file": "renders/carpet_flat_0.675m.png"},
+    {"id": "REF1", "kind": "reference", "file": "refs/ref_02.jpg", "provenance": "ref_02"}
+  ],
+  "scores": [
+    {"axis": "construction", "score": 1, "evidence": "S03 shows the loops but no joint line or tile edge anywhere in the flat sample."},
+    {"axis": "material_truth", "score": 1, "evidence": "S03 reads as carpet, but the loops are too regular next to REF1."},
+    {"axis": "wear_cause", "score": 0, "evidence": "S01 and S02 show an even surface with no mark that has a source."},
+    {"axis": "palette", "score": 2, "evidence": "S02 matches the warm olive-beige of REF1 under the same light."}
+  ],
+  "items": [
+    {
+      "id": "R1-01",
+      "axis": "wear_cause",
+      "evidence": "S01 shows no traffic band or stain; the carpet is uniformly clean at every distance.",
+      "severity": "major",
+      "fixHint": "A darker, flatter band along the likely walking line and one tide-mark ring near a ceiling joint.",
+      "images": ["S01", "S02"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R1-02",
+      "axis": "material_truth",
+      "evidence": "S03 shows loops in perfectly even rows with identical brightness, unlike REF1.",
+      "severity": "minor",
+      "fixHint": "Loops differing slightly in height and brightness, rows not machine-straight.",
+      "images": ["S03", "REF1"],
+      "disposition": "fix"
+    }
+  ],
+  "weakestImage": "S01",
+  "total": 4,
+  "pass": false
+}

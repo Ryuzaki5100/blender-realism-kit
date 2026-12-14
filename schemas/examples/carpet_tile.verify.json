@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "element": "carpet_tile",
+  "review": 1,
+  "verifier": "fresh-agent-example",
+  "items": [
+    {
+      "id": "R1-01",
+      "status": "applied",
+      "before": "renders/carpet_flat_6.75m.png",
+      "after": "renders/r1-S01.png",
+      "evidence": "AFTER shows one brown ring with a darker edge and a slightly darker band; BEFORE was uniform."
+    },
+    {
+      "id": "R1-02",
+      "status": "not_applied",
+      "before": "renders/carpet_flat_0.675m.png",
+      "after": "renders/r1-S03.png",
+      "evidence": "The loop rows in AFTER look identical to BEFORE; no variation in loop height is visible.",
+      "decision": "redo"
+    }
+  ],
+  "newFaults": [],
+  "allApplied": false
+}

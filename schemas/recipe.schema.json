@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blender-realism-kit.local/schemas/recipe.schema.json",
+  "title": "Material recipe front matter (stage 4)",
+  "description": "The machine-readable header of recipe.md (YAML or JSON between --- fences). The prose sections below it explain each layer; this header is what the compiler and checks read.",
+  "type": "object",
+  "required": ["schemaVersion", "element", "builder", "layers"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "element": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "builder": {"type": "string", "description": "Registry name the recipe compiles to."},
+    "base": {"type": ["string", "null"], "description": "Existing builder reused as the starting point, if any."},
+    "specRef": {"type": "string", "description": "Path to spec.json."},
+    "tileSizeM": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "stage", "why", "nodes", "params"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "stage": {"enum": ["base_albedo", "macro_variation", "micro_detail", "roughness_breakup", "normal_bump", "wear"]},
+          "why": {"type": "string", "minLength": 10, "description": "The real mechanism this layer models."},
+          "nodes": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Shader node types (not names)."},
+          "periodM": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "Size of the pattern in metres."},
+          "visibleAtM": {"type": "array", "items": {"type": "number"}, "description": "Distances where this layer must read."},
+          "honours": {"type": "array", "items": {"type": "string", "pattern": "^/"}, "description": "JSON pointers into spec.json."},
+          "cause": {"type": "string", "description": "Required for wear layers."},
+          "params": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "min", "default", "max"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {"type": "string"},
+                "min": {"type": "number"},
+                "default": {"type": "number"},
+                "max": {"type": "number"},
+                "doc": {"type": "string"}
+              }
+            }
+          }
+        },
+        "allOf": [
+          {"if": {"properties": {"stage": {"const": "wear"}}, "required": ["stage"]}, "then": {"required": ["cause"]}}
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "element": "carpet_tile",
+  "entries": [
+    {
+      "id": "ref_01",
+      "title": "Physically Based database, light sources: fluorescent tube",
+      "url": "https://api.physicallybased.info/v2/lightsources",
+      "localPath": null,
+      "sha256": null,
+      "licence": {"class": "cc0", "name": "CC0-1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "attribution": null},
+      "obtained": {"method": "official_api", "date": "2026-12-14", "by": "builder"},
+      "allowedUses": ["reference", "measured_values", "commit_to_repo"],
+      "committed": true,
+      "notes": "Values only; 4000 K entry used as a cross-check for the lamp datasheet."
+    },
+    {
+      "id": "ref_02",
+      "title": "Example: customer photo of a loop-pile carpet (illustrative entry)",
+      "url": "https://example.invalid/photo-of-carpet",
+      "localPath": "refs/ref_02.jpg",
+      "sha256": null,
+      "licence": {"class": "open_attribution", "name": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "attribution": "Photographer name, source page"},
+      "obtained": {"method": "manual_download", "date": "2026-12-14", "by": "owner"},
+      "allowedUses": ["reference", "measured_values"],
+      "committed": false,
+      "notes": "Placeholder showing the shape of an attribution entry; the URL is not real."
+    },
+    {
+      "id": "ref_03",
+      "title": "TCP F32T8/741 lamp data sheet",
+      "url": "https://assets.1000bulbs.com/pdf/tcp-31032741-specs.pdf",
+      "localPath": null,
+      "sha256": null,
+      "licence": {"class": "manufacturer_datasheet", "name": "Manufacturer data sheet", "url": null, "attribution": null},
+      "obtained": {"method": "read_only_no_copy", "date": "2026-12-14", "by": "builder"},
+      "allowedUses": ["reference", "measured_values"],
+      "committed": false,
+      "notes": "Numbers quoted in spec.json; the PDF is not copied into the repository."
+    },
+    {
+      "id": "ref_04",
+      "title": "Example: frame from another commercial game (illustrative entry)",
+      "url": "https://example.invalid/game-capture",
+      "localPath": null,
+      "sha256": null,
+      "licence": {"class": "commercial_game_media", "name": "All rights reserved", "url": null, "attribution": null},
+      "obtained": {"method": "own_photo", "date": "2026-12-14", "by": "owner"},
+      "allowedUses": ["reference"],
+      "committed": false,
+      "notes": "Looked at, never committed, never an image-to-3D input. Shows the only permitted shape of such an entry."
+    }
+  ]
+}

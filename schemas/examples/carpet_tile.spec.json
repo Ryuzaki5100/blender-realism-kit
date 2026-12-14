@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "element": "carpet_tile",
+  "kind": "surface",
+  "product": "Commercial loop-pile carpet tile, solution-dyed nylon, level loop, heavy-duty backing",
+  "construction": "Tufted level-loop pile on a primary backing, bonded to a rigid secondary backing; cut into square tiles laid in a monolithic or ashlar pattern with butt joints.",
+  "dimensions": {
+    "pileHeight": {
+      "value": [0.0044, 0.0047],
+      "unit": "m",
+      "source": "Commercial level-loop carpet specifications: Yale 09 68 00, Cornell 096800, Northwestern 09 6816 (pile ~0.175-0.187 in); search summary, documents not opened",
+      "readLevel": "summary"
+    },
+    "gauge": {
+      "value": 0.00254,
+      "unit": "m",
+      "source": "Same specifications (gauge 1/10 in, 8-9 stitches per inch); search summary, documents not opened",
+      "readLevel": "summary",
+      "note": "1/10 in = 2.54 mm between needle rows."
+    },
+    "tileEdge": {
+      "value": 0.5,
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Common 500 mm square module; the real product line must be named from a datasheet before shipping."
+    },
+    "jointWidth": {
+      "value": null,
+      "unit": "m",
+      "readLevel": "assumed",
+      "nullReason": "Butt joints are visually near zero; no figure found. Judge from reference close-ups."
+    }
+  },
+  "albedo": {
+    "value": [[0.235, 0.191, 0.102], [0.366, 0.323, 0.175]],
+    "unit": "linear_rgb",
+    "source": "realism_kit carpet_loop default palette (#85795A to #A39A74) converted to linear",
+    "readLevel": "assumed",
+    "note": "A beige-olive commercial carpet. Replace with a value read from a reference photograph under known light; stays inside the 0.03-0.9 bound."
+  },
+  "roughness": {
+    "value": [0.85, 0.98],
+    "unit": "1",
+    "source": null,
+    "readLevel": "assumed",
+    "note": "Dead matt fibre. The game project's realism notes use about 0.95 for carpet; not measured."
+  },
+  "metalness": {"value": 0.0, "unit": "1", "source": null, "readLevel": "assumed", "note": "Non-metal."},
+  "ior": {"value": 1.53, "unit": "1", "source": null, "readLevel": "assumed", "note": "Typical for nylon 6,6; little effect on a rough fibre surface."},
+  "light": {
+    "kelvin": {
+      "value": 4100,
+      "unit": "K",
+      "source": "https://assets.1000bulbs.com/pdf/tcp-31032741-specs.pdf",
+      "readLevel": "datasheet",
+      "note": "F32T8/741 lamp in the setting's troffers."
+    },
+    "lumens": {
+      "value": 2850,
+      "unit": "lm",
+      "source": "https://assets.1000bulbs.com/pdf/tcp-31032741-specs.pdf",
+      "readLevel": "datasheet",
+      "note": "Initial lumens per lamp; mean 2710."
+    },
+    "cri": {
+      "value": 75,
+      "unit": "1",
+      "source": "https://assets.1000bulbs.com/pdf/tcp-31032741-specs.pdf",
+      "readLevel": "datasheet"
+    }
+  },
+  "modulePitch": {
+    "broadloomRollWidth": {
+      "value": 3.66,
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Common US 12 ft roll width; not verified. Gives a seam line every 3.66 m for broadloom (not for tiles)."
+    }
+  },
+  "budget": {
+    "textureSize": {
+      "value": null,
+      "unit": "px",
+      "readLevel": "assumed",
+      "nullReason": "Engine ceiling unconfirmed; set from the engine profile after stage 11."
+    }
+  },
+  "wear": [
+    {
+      "cause": "Foot traffic along the shortest route between doors",
+      "effect": "Pile flattens and darkens with ground-in soil; sheen rises in a band",
+      "locations": ["door thresholds", "corridor centreline", "in front of counters"],
+      "readLevel": "assumed"
+    },
+    {
+      "cause": "Roof or pipe leak",
+      "effect": "Brown tide-mark ring with a darker edge, fibre stiff",
+      "locations": ["beneath pipe runs", "beneath ceiling joints", "room corners"],
+      "readLevel": "assumed"
+    },
+    {
+      "cause": "Age and cleaning chemicals",
+      "effect": "Even warm yellowing, stronger near vents and windows",
+      "locations": ["whole field", "near air supply"],
+      "readLevel": "assumed"
+    }
+  ],
+  "commonMistakes": [
+    "Smooth noise instead of individual loops",
+    "The same stain repeating every tile",
+    "Roughness 0.5 (reads as plastic)",
+    "No joint or threshold where carpet meets another floor"
+  ],
+  "references": ["ref_01", "ref_02"]
+}

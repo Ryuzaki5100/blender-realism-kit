@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "element": "carpet_tile",
+  "builder": "carpet_loop",
+  "base": "carpet_loop",
+  "specRef": "spec.json",
+  "tileSizeM": 1.35,
+  "layers": [
+    {
+      "id": "base_colour",
+      "stage": "base_albedo",
+      "why": "Solution-dyed nylon has one dye lot colour; two palette stops cover pile lean and shadowed loop sides.",
+      "nodes": ["ShaderNodeValToRGB", "ShaderNodeBsdfPrincipled"],
+      "honours": ["/albedo"],
+      "params": []
+    },
+    {
+      "id": "pile_loops",
+      "stage": "micro_detail",
+      "why": "Level-loop pile is rows of small loops; each loop is a bright rim and dark centre at close range.",
+      "nodes": ["ShaderNodeTexVoronoi", "ShaderNodeBump"],
+      "periodM": 0.003,
+      "visibleAtM": [0.675],
+      "honours": ["/dimensions/gauge", "/dimensions/pileHeight"],
+      "params": [
+        {"name": "loops", "min": 16, "default": 60, "max": 256, "doc": "loop cells per tile"},
+        {"name": "pile", "min": 0, "default": 1.0, "max": 4, "doc": "loop bump strength"},
+        {"name": "speckle", "min": 0, "default": 1.0, "max": 4, "doc": "loop shading in the colour map"}
+      ]
+    },
+    {
+      "id": "dye_mottle",
+      "stage": "macro_variation",
+      "why": "Pile lean and dye uptake vary slowly across the field, visible from 2-10 m.",
+      "nodes": ["ShaderNodeTexNoise", "ShaderNodeMix"],
+      "periodM": 0.4,
+      "visibleAtM": [2.25, 6.75],
+      "honours": ["/albedo"],
+      "params": [{"name": "mottle", "min": 0, "default": 0.5, "max": 2}]
+    },
+    {
+      "id": "fibre_matt",
+      "stage": "roughness_breakup",
+      "why": "Fibre scatters light in every direction; roughness stays high with slight lift where pile is crushed.",
+      "nodes": ["ShaderNodeMapRange"],
+      "honours": ["/roughness"],
+      "params": []
+    },
+    {
+      "id": "leak_stain",
+      "stage": "wear",
+      "why": "Water carries soil and tannins into the pile and leaves a darker rim as it dries.",
+      "cause": "Roof or pipe leak",
+      "nodes": ["ShaderNodeTexNoise", "ShaderNodeMapRange"],
+      "periodM": 0.9,
+      "honours": ["/wear/1"],
+      "params": [{"name": "stain", "min": 0, "default": 0.0, "max": 1}]
+    }
+  ]
+}

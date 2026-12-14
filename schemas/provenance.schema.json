@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blender-realism-kit.local/schemas/provenance.schema.json",
+  "title": "Provenance ledger (every third-party input)",
+  "type": "object",
+  "required": ["schemaVersion", "element", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "element": {"type": "string"},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "url", "licence", "obtained", "allowedUses", "committed"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "title": {"type": "string"},
+          "url": {"type": "string", "minLength": 3},
+          "localPath": {"type": ["string", "null"]},
+          "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "licence": {
+            "type": "object",
+            "required": ["class", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "class": {"enum": ["cc0", "open_attribution", "permissive", "manufacturer_datasheet", "own_work", "commercial_game_media", "proprietary_other", "unknown"]},
+              "name": {"type": "string", "description": "SPDX id or the licence's name."},
+              "url": {"type": ["string", "null"]},
+              "attribution": {"type": ["string", "null"], "description": "Credit line if the licence needs one."}
+            }
+          },
+          "obtained": {
+            "type": "object",
+            "required": ["method", "date"],
+            "additionalProperties": false,
+            "properties": {
+              "method": {"enum": ["manual_download", "official_api", "mcp_tool", "engine_capture", "own_render", "own_photo", "read_only_no_copy"]},
+              "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+              "by": {"type": "string"}
+            }
+          },
+          "allowedUses": {
+            "type": "array",
+            "items": {"enum": ["reference", "measured_values", "texture_source", "ship_in_game", "commit_to_repo", "image_to_3d_input"]},
+            "uniqueItems": true
+          },
+          "committed": {"type": "boolean", "description": "True if the file is in version control."},
+          "notes": {"type": "string"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"licence": {"properties": {"class": {"const": "commercial_game_media"}}, "required": ["class"]}}},
+            "then": {
+              "properties": {
+                "committed": {"const": false},
+                "allowedUses": {"items": {"const": "reference"}}
+              }
+            }
+          },
+          {
+            "if": {"properties": {"licence": {"properties": {"class": {"enum": ["unknown", "proprietary_other"]}}, "required": ["class"]}}},
+            "then": {"properties": {"allowedUses": {"items": {"enum": ["reference", "measured_values"]}}, "committed": {"const": false}}}
+          },
+          {
+            "if": {"properties": {"licence": {"properties": {"class": {"const": "open_attribution"}}, "required": ["class"]}}},
+            "then": {"properties": {"licence": {"required": ["attribution"]}}}
+          },
+          {
+            "if": {"properties": {"allowedUses": {"contains": {"const": "commit_to_repo"}}}, "required": ["allowedUses"]},
+            "then": {"properties": {"licence": {"properties": {"class": {"enum": ["cc0", "open_attribution", "permissive", "own_work"]}}}}}
+          }
+        ]
+      }
+    }
+  }
+}
