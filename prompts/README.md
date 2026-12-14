@@ -5,6 +5,7 @@ The stage prompts for building and judging one realistic element with an agent. 
 
 | # | File | Gate in one line |
 |---|---|---|
+| 00 | `00-research.md` | Playbook in `research/` with sources, numbers, checklist; cited by the recipe |
 | 01 | `01-reference-study.md` | Every reference has provenance; every part observed |
 | 02 | `02-spec.md` | `spec.json` valid, sourced; hidden rubric written |
 | 03 | `03-geometry.md` | Size, mesh and junction checks pass |
