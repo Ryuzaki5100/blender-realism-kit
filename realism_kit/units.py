@@ -5,8 +5,8 @@ A project file ``realism.project.json`` declares how many metres one modelling u
     {
       "name": "my-game",
       "metresPerUnit": 0.225,
-      "unitName": "stud",
-      "engine": "roblox",
+      "unitName": "unit",
+      "engine": "generic",
       "paths": {"textures": "build/textures", "exports": "build/exports"}
     }
 
