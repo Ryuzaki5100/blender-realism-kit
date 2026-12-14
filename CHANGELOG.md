@@ -19,7 +19,7 @@
   with soft fill, and a large floor tiled 1:1 seen from game eye height (project key `eyeHeightUnits`,
   default 5.5 units) looking at the floor 1, 3 and 10 m ahead. Rig values are documented in `sample.py`
   and written to `preview.json`.
-- Tests: 91 (was 80).
+- Tests: 90 (was 80).
 
 ## 0.2.1
 
