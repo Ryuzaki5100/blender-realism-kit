@@ -66,6 +66,7 @@ DEFAULT_RECIPE = {
         "plies": 3,
         "twistTurnsPerM": 330.0,
         "fibreRadiusM": 0.00003,
+        "segmentsPerLoop": 0,  # colour segments per ply along a loop (0 = one colour per ply)
     },
     "loop": {
         "lengthFactor": [0.9, 1.45],  # loop plan length / stitch pitch
@@ -96,6 +97,7 @@ def describe():
         "recipeNotes": {
             "rows, stitches, rowPitchM": "patch size W = rows * rowPitchM (metres); square; stitch pitch = W / stitches",
             "pileHeightM": "[lo, hi] metres; each loop's top above the backing",
+            "yarn.segmentsPerLoop": "colour segments per ply along a loop: mask R changes per segment (fine heather speckle); 0 = whole ply",
             "yarn.plies": "2 or 3 twisted plies swept to tubes; diameterM is the whole yarn",
             "loop.*": "irregularity: length, lean, bow, rotation, row wander, stagger",
             "fuzz": "short hairs per loop (set perLoop 0 to switch off)",
@@ -280,6 +282,8 @@ def loop_pile(r, rng):
     embed = float(lp["embedM"])
     phase0 = rng.random(n) * 2 * np.pi
     ply_u = rng.random((n, plies))
+    nseg = int(y["segmentsPerLoop"])
+    seg_u = rng.random((n, plies, max(nseg, 1)))
     loop_id = rng.random(n)
 
     t = np.linspace(0.0, 1.0, ns)
@@ -307,7 +311,11 @@ def loop_pile(r, rng):
         blocks.append(ring)
         crest = np.clip((pc[:, :, 2] + embed) / np.maximum(top + embed, 1e-9), 0.0, 1.0)
         crest_b.append(np.repeat(crest[:, :, None], sides, axis=2))
-        ply_b.append(np.broadcast_to(ply_u[:, p][:, None, None], (n, ns, sides)))
+        if nseg > 0:  # fine heather: a random colour number per ply segment
+            idx = np.minimum((np.arange(ns) * nseg) // ns, nseg - 1)
+            ply_b.append(np.broadcast_to(seg_u[:, p, :][:, idx][:, :, None], (n, ns, sides)))
+        else:
+            ply_b.append(np.broadcast_to(ply_u[:, p][:, None, None], (n, ns, sides)))
     per = ns * sides
     yarn_v = np.stack(blocks, axis=1).reshape(n, plies * per, 3)
     yarn_crest = np.stack(crest_b, axis=1).reshape(n, plies * per)

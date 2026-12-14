@@ -27,6 +27,9 @@
     },
     "fibreRadiusM": {
       "$spec": "/dimensions/fibreHairRadius/value"
+    },
+    "segmentsPerLoop": {
+      "$spec": "/appearance/yarnSegmentsPerLoop/value"
     }
   },
   "loop": {

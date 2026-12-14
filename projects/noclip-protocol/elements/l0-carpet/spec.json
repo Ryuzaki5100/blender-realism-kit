@@ -151,13 +151,13 @@
     },
     "yarnDiameter": {
       "value": [
-        0.0016,
-        0.0022
+        0.0021,
+        0.0026
       ],
       "unit": "m",
       "source": null,
       "readLevel": "assumed",
-      "note": "Envelope diameter of the whole twisted yarn (all plies) at a loop. No datasheet gives it. Chosen so the visible loop width matches loopWidth 2.03 mm (rows nearly touch, cavities small, as in owner_loop_olive). Mass check: Interface 518 g/m2 / 200,940 tufts per m2 = 2.58 mg per tuft; about 9 mm of yarn per tuft gives 0.29 g/m (286 tex); solid nylon (1.14 g/cm3) would be 0.57 mm across, so a 1.6 to 2.2 mm envelope means a loosely bulked yarn (fill 8 to 15 percent). A lighter yarn would be thinner: stage 7 risk, not measured."
+      "note": "Envelope diameter of the whole twisted yarn (all plies) at a loop. No datasheet gives it. Chosen so the visible loop width matches loopWidth 2.03 mm (rows nearly touch, cavities small, as in owner_loop_olive). Mass check: Interface 518 g/m2 / 200,940 tufts per m2 = 2.58 mg per tuft; about 9 mm of yarn per tuft gives 0.29 g/m (286 tex); solid nylon (1.14 g/cm3) would be 0.57 mm across, so a 1.6 to 2.2 mm envelope means a loosely bulked yarn (fill 8 to 15 percent). A lighter yarn would be thinner: stage 7 risk, not measured. ROUND 1 FIX (review-3 R3-01): range raised from 1.6-2.2 mm to 2.1-2.6 mm; the critic found loops too thin and rope-like against owner_loop_olive, whose loops are near-touching pills about as wide as the 2.54 mm row pitch. Assumed; the mass check above is then a fill factor of 6-9 percent, a loose heavy bulk yarn."
     },
     "fibreHairLength": {
       "value": [
@@ -187,20 +187,20 @@
   "albedo": {
     "value": [
       [
-        0.232,
-        0.217,
-        0.109
+        0.29,
+        0.25,
+        0.075
       ],
       [
-        0.338,
-        0.316,
-        0.158
+        0.43,
+        0.38,
+        0.115
       ]
     ],
     "unit": "linear_rgb",
     "source": "owner decision 2026-12-14 ('go with yellow'); visual references owner_loop_olive and owner_sphere_yellow (reference only, owner-supplied 2026-12-14); luminance Y 0.213 to 0.31 unchanged from config/art/level-0/bible.json materials l0.floor (game repo, pipeline-import worktree)",
     "readLevel": "assumed",
-    "note": "DRY fibre target, linear RGB range. OWNER DECISION 2026-12-14: the colour target moves from the lore's brownish beige (a*=3, b*=15; 60-lore/levels/level-0.md revision 51, Wikidot https://backrooms-wiki.wikidot.com/level-0) to the saturated yellow / olive-yellow of the owner's two reference textures; the lore hue is superseded for the fibre colour on purpose (the owner can tune colour at any time: colour is a parameter of the microsurface palette, not of the structure). Hue measured in place from the reference images (full-frame means; never copied): carpet-ref-sphere-yellow-white.png (sphere disc) mean sRGB (162,153,94) = linear (0.384,0.345,0.167), yellow strands (149,138,45), near-white strands (189,183,154), Y 0.34; carpet-ref-loop-olive.png (webp) mean sRGB (92,90,59) = linear (0.172,0.168,0.086), Y 0.16 (dark cavities pull it down). Chroma ratio b/Y 0.49 (sphere), 0.53 (olive), r/Y 1.13 and 1.05. Range = the unchanged bible luminance Y 0.213 to 0.31 at that chroma: r/Y 1.09, g/Y 1.02, b/Y 0.51. Damp areas still multiply luminance by dampDarkeningFactor (0.5-0.7). The two-tone heather behind the mean is in /appearance/heatherColourA, /heatherColourB, /heatherMix."
+    "note": "DRY fibre target, linear RGB range. OWNER DECISION 2026-12-14: the colour target moves from the lore's brownish beige (a*=3, b*=15; 60-lore/levels/level-0.md revision 51, Wikidot https://backrooms-wiki.wikidot.com/level-0) to the saturated yellow / olive-yellow of the owner's two reference textures; the lore hue is superseded for the fibre colour on purpose (the owner can tune colour at any time: colour is a parameter of the microsurface palette, not of the structure). Hue measured in place from the reference images (full-frame means; never copied): carpet-ref-sphere-yellow-white.png (sphere disc) mean sRGB (162,153,94) = linear (0.384,0.345,0.167), yellow strands (149,138,45), near-white strands (189,183,154), Y 0.34; carpet-ref-loop-olive.png (webp) mean sRGB (92,90,59) = linear (0.172,0.168,0.086), Y 0.16 (dark cavities pull it down). Chroma ratio b/Y 0.49 (sphere), 0.53 (olive), r/Y 1.13 and 1.05. Range = the unchanged bible luminance Y 0.213 to 0.31 at that chroma: r/Y 1.09, g/Y 1.02, b/Y 0.51. Damp areas still multiply luminance by dampDarkeningFactor (0.5-0.7). The two-tone heather behind the mean is in /appearance/heatherColourA, /heatherColourB, /heatherMix. FIX round 1 (review-3 R3-03, owner decision 2026-12-14 stands): the range moves to brighter, more yellow (luminance mid 0.31, b/Y about 0.30) because lit renders read khaki; the bible luminance 0.213-0.31 is no longer the bound."
   },
   "roughness": {
     "value": [
@@ -310,48 +310,48 @@
     "heatherColourA": {
       "value": [
         [
-          0.26,
-          0.22,
-          0.02
+          0.34,
+          0.28,
+          0.025
         ],
         [
-          0.38,
-          0.33,
-          0.04
+          0.42,
+          0.34,
+          0.035
         ]
       ],
       "unit": "1",
       "source": "owner decision 2026-12-14; owner_sphere_yellow (visual)",
       "readLevel": "assumed",
-      "note": "Linear RGB range of the main yarn colour: the saturated yellow strands of owner_sphere_yellow (mean sRGB (149,138,45) = linear (0.30,0.25,0.03)). Final map brightness is scaled to /albedo (palette targetY)."
+      "note": "Linear RGB range of the main yarn colour: the saturated yellow strands of owner_sphere_yellow (mean sRGB (149,138,45) = linear (0.30,0.25,0.03)). Final map brightness is scaled to /albedo (palette targetY). FIX round 1 (review-3): R3-03, toward lemon yellow (red above green, almost no blue) so it reads yellow when lit."
     },
     "heatherColourB": {
       "value": [
         [
+          0.58,
           0.5,
-          0.46,
-          0.32
+          0.28
         ],
         [
-          0.62,
+          0.66,
           0.58,
-          0.44
+          0.36
         ]
       ],
       "unit": "1",
       "source": "owner decision 2026-12-14; owner_sphere_yellow (visual)",
       "readLevel": "assumed",
-      "note": "Linear RGB range of the second heather colour: the near-white strands of owner_sphere_yellow (mean sRGB (189,183,154) = linear (0.51,0.47,0.32)), a touch lighter for the loops of owner_loop_olive's bright crests."
+      "note": "Linear RGB range of the second heather colour: the near-white strands of owner_sphere_yellow (mean sRGB (189,183,154) = linear (0.51,0.47,0.32)), a touch lighter for the loops of owner_loop_olive's bright crests. FIX round 1 (review-3): R3-02, warmer cream instead of grey-white."
     },
     "heatherMix": {
       "value": [
-        0.25,
-        0.45
+        0.2,
+        0.3
       ],
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Fraction of plies in colour B (owner_sphere_yellow is about 47 percent saturated yellow and 38 percent near-white by pixels; a carpet reads less flecked, so lower)."
+      "note": "Fraction of plies in colour B (owner_sphere_yellow is about 47 percent saturated yellow and 38 percent near-white by pixels; a carpet reads less flecked, so lower). FIX round 1 (review-3): R3-02, less grey-white."
     },
     "loopHeightJitter": {
       "value": 0.12,
@@ -362,13 +362,13 @@
     },
     "loopLengthFactor": {
       "value": [
-        0.85,
-        1.2
+        0.8,
+        1.0
       ],
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Loop length along the row as a multiple of the stitch pitch; above 1 the loops overlap and push each other (owner_loop_olive: overlapping, worm-like loops of varying length)."
+      "note": "Loop length along the row as a multiple of the stitch pitch; above 1 the loops overlap and push each other (owner_loop_olive: overlapping, worm-like loops of varying length). FIX round 1 (review-3): R3-01, loops shorter so they read as pills, not rope dashes."
     },
     "loopLean": {
       "value": [
@@ -388,28 +388,28 @@
       "note": "Sideways bend of the plan shape as a fraction of loop length (sigma): the curved worm shape."
     },
     "loopRotationDeg": {
-      "value": 20.0,
+      "value": 28.0,
       "unit": "deg",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Plan rotation of the loop axis against the row (sigma, clipped at 2.5 sigma): loops of owner_loop_olive sit at varying angles inside wavy rows."
+      "note": "Plan rotation of the loop axis against the row (sigma, clipped at 2.5 sigma): loops of owner_loop_olive sit at varying angles inside wavy rows. FIX round 1 (review-3): R3-01, a little more angle to soften row stripes."
     },
     "loopApexShape": {
       "value": [
-        0.6,
-        1.1
+        0.5,
+        0.7
       ],
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Exponent of the loop's arch profile (below 1 a boxy arch, above 1 pointed); the loops are squashed and round-topped."
+      "note": "Exponent of the loop's arch profile (below 1 a boxy arch, above 1 pointed); the loops are squashed and round-topped. FIX round 1 (review-3): R3-01, rounder boxier tops."
     },
     "rowWander": {
-      "value": 0.12,
+      "value": 0.18,
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Wander of each row's centre line as a fraction of the row pitch (two periodic sinusoids per row): the wavy rows of owner_loop_olive; the same mechanism as the R2-03 plan (breaks the pixel beat)."
+      "note": "Wander of each row's centre line as a fraction of the row pitch (two periodic sinusoids per row): the wavy rows of owner_loop_olive; the same mechanism as the R2-03 plan (breaks the pixel beat). FIX round 1 (review-3): R3-01, wavier rows."
     },
     "rowJitter": {
       "value": 0.06,
@@ -433,11 +433,11 @@
       "note": "Ply twist rate in turns per metre of yarn: about one ply turn per 4.5 mm, so one to two turns on a loop; owner_loop_olive shows ridges at that spacing."
     },
     "fuzzPerLoop": {
-      "value": 0.8,
+      "value": 2.5,
       "unit": "count",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Loose fibre tips per loop (Poisson mean); low density, owner_loop_olive shows them as fine light threads at loop edges."
+      "note": "Loose fibre tips per loop (Poisson mean); low density, owner_loop_olive shows them as fine light threads at loop edges. FIX round 1 (review-3): R3-01, fuzzier loops (the critic missed a fibre halo)."
     },
     "roughnessCavityGain": {
       "value": 0.12,
@@ -447,11 +447,11 @@
       "note": "Roughness added in occluded pixels, times (1 - AO): cavities are matter and fluffier. Keeps the map mean inside /roughness."
     },
     "backingTone": {
-      "value": 0.1,
+      "value": 0.15,
       "unit": "1",
       "source": "owner_loop_olive and owner_sphere_yellow (visual), owner decision 2026-12-14",
       "readLevel": "assumed",
-      "note": "Baked luminance of the primary backing seen in cavities, relative to yarn at 1.0 (owner_loop_olive has near-black cavities, not pure black)."
+      "note": "Baked luminance of the primary backing seen in cavities, relative to yarn at 1.0 (owner_loop_olive has near-black cavities, not pure black). FIX round 1 (review-3): R3-01, cavities a touch lighter, not pure black."
     },
     "loopAlongRowJitter": {
       "value": 0.2,
@@ -459,6 +459,27 @@
       "source": "owner_loop_olive (visual)",
       "readLevel": "assumed",
       "note": "Per-loop random shift along the row as a fraction of the stitch pitch (sigma), on top of the per-row stagger (/appearance/loopPositionJitter): loops are not evenly spaced in owner_loop_olive."
+    },
+    "yarnSegmentsPerLoop": {
+      "value": 5,
+      "unit": "count",
+      "source": "owner_sphere_yellow (visual); critic review-3 R3-02",
+      "readLevel": "assumed",
+      "note": "Colour segments per ply along one loop: the heather colour changes along a ply, giving fine speckle like the isotropic mix of owner_sphere_yellow instead of whole plies of one colour."
+    },
+    "crestLift": {
+      "value": 0.35,
+      "unit": "1",
+      "source": "critic review-3 R3-01",
+      "readLevel": "assumed",
+      "note": "Relative brightening of loop crests in the colour map (owner_loop_olive: bright crests, dark cavities); a look parameter of colorize."
+    },
+    "cavityDarkening": {
+      "value": 0.1,
+      "unit": "1",
+      "source": "critic review-3 R3-01",
+      "readLevel": "assumed",
+      "note": "Extra darkening of occluded pixels in the colour map on top of the baked lum; lowered from 0.2 because the cavities were too black."
     }
   },
   "modulePitch": {

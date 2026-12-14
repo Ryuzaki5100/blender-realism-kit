@@ -1,7 +1,7 @@
 {
   "element": "l0_carpet",
   "kit": {
-    "commit": "04934f8e701ca2dc4145ddd4b6f203b6f29f8287",
+    "commit": "58606f05506a0a9bb3b52e1b051cbe37b39ca5ea",
     "version": "0.3.0"
   },
   "ok": true,
@@ -111,23 +111,23 @@
         {
           "limit": [
             [
-              0.232,
-              0.217,
-              0.109
+              0.29,
+              0.25,
+              0.075
             ],
             [
-              0.338,
-              0.316,
-              0.158
+              0.43,
+              0.38,
+              0.115
             ]
           ],
-          "message": "mean linear (0.297, 0.265, 0.112) vs spec [[0.232, 0.217, 0.109], [0.338, 0.316, 0.158]]",
+          "message": "mean linear (0.375, 0.312, 0.080) vs spec [[0.29, 0.25, 0.075], [0.43, 0.38, 0.115]]",
           "name": "albedo vs spec",
           "status": "pass",
           "value": [
-            0.297,
-            0.2651,
-            0.1122
+            0.3748,
+            0.3121,
+            0.08
           ]
         },
         {
@@ -135,7 +135,7 @@
             0.01,
             0.97
           ],
-          "message": "linear luminance p1 0.015, p99 0.656",
+          "message": "linear luminance p1 0.014, p99 0.682",
           "name": "albedo physical bounds",
           "status": "pass"
         },
@@ -151,10 +151,10 @@
             0.85,
             1.0
           ],
-          "message": "mean 0.898 vs spec [0.85, 1.0] (+-0.05)",
+          "message": "mean 0.895 vs spec [0.85, 1.0] (+-0.05)",
           "name": "roughness vs spec",
           "status": "pass",
-          "value": 0.8976
+          "value": 0.8948
         },
         {
           "limit": 0.02,
@@ -174,13 +174,13 @@
           "value": 0.0
         },
         {
-          "message": "(0.500, 0.500, 0.904), flat is (0.5, 0.5, 1.0)",
+          "message": "(0.500, 0.500, 0.893), flat is (0.5, 0.5, 1.0)",
           "name": "normal mean",
           "status": "pass",
           "value": [
-            0.5004,
-            0.5005,
-            0.9036
+            0.5003,
+            0.5003,
+            0.893
           ]
         },
         {
@@ -200,24 +200,24 @@
         },
         {
           "limit": 2.0,
-          "message": "seam 0.1065, neighbour 0.0955, ratio 1.11 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0890, neighbour 0.0803, ratio 1.11 (limit ratio 2.00 or seam 0.0040)",
           "name": "colour tiles seamlessly",
           "status": "pass",
-          "value": 1.115
+          "value": 1.109
         },
         {
           "limit": 2.0,
-          "message": "seam 0.1246, neighbour 0.1229, ratio 1.01 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.1328, neighbour 0.1264, ratio 1.05 (limit ratio 2.00 or seam 0.0040)",
           "name": "normal tiles seamlessly",
           "status": "pass",
-          "value": 1.014
+          "value": 1.05
         },
         {
           "limit": 2.0,
-          "message": "seam 0.0189, neighbour 0.0190, ratio 0.99 (limit ratio 2.00 or seam 0.0040)",
+          "message": "seam 0.0198, neighbour 0.0197, ratio 1.01 (limit ratio 2.00 or seam 0.0040)",
           "name": "roughness tiles seamlessly",
           "status": "pass",
-          "value": 0.995
+          "value": 1.006
         }
       ],
       "method": "rk",

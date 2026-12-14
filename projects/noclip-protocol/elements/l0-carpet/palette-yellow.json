@@ -13,8 +13,12 @@
     "$spec": "/appearance/heatherMix/value",
     "pick": "mid"
   },
-  "crestLift": 0.2,
-  "cavityDarkening": 0.2,
+  "crestLift": {
+    "$spec": "/appearance/crestLift/value"
+  },
+  "cavityDarkening": {
+    "$spec": "/appearance/cavityDarkening/value"
+  },
   "loopTone": 0.08,
   "backing": [
     0.04,

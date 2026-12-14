@@ -170,6 +170,7 @@ def sample(
     look=None,
     device="cpu",
     seed=0,
+    view_transform=None,
 ):
     """Render the element sample of ``subject`` into ``out_dir``; returns (and writes) the manifest.
 
@@ -265,8 +266,9 @@ def sample(
     # ---- lights, render settings -------------------------------------------------------------
     first_centre = views[0][1]
     manifest["light"] = _setup_lights(first_centre, views[0][2], kelvin, key_power_w, key_size_m)
+    vt = {"view_transform": tuple(view_transform)} if view_transform else {}
     settings = render.setup_cycles(
-        samples=samples, resolution=resolution, denoise=denoise, device=device, seed=seed
+        samples=samples, resolution=resolution, denoise=denoise, device=device, seed=seed, **vt
     )
     if look:
         from . import looks
@@ -317,22 +319,27 @@ def sample(
 # from GAME EYE HEIGHT, to judge tiling repetition and the read at distance.
 #
 # Documented rig (all recorded in the manifest):
-#   swatch: key = 2.0 m square area light, 6500 K, 30 W (as the element sample), 3.0 m from the swatch
+#   swatch: key = 2.0 m square area light, 6500 K, 125 W (calibrated: the swatch renders as its own colour; the 30 W of the element sample is about 0.4 of that), 3.0 m from the swatch
 #           centre, 24 degrees above the horizon, from the left (raking); soft fill = world (0.8, 0.8,
 #           0.8) at strength 0.30 + a 3.0 m square area fill, 6500 K, 10 W, 3.5 m away on the camera
 #           side, 40 degrees up. Flat swatch 0.7 m square (left) and a 0.36 m sphere (right) on the
 #           neutral grey ground; camera 2.2 m back, 38 degrees up, 40 degrees horizontal FOV.
-#   eye:    sun, 6500 K, strength 3.0 (W per m^2) from the camera's left, 38 degrees up, 100 degrees
+#   eye:    sun, 6500 K, strength 4.2 (calibrated: a map of mean sRGB (156,143,64) renders as (157,146,83) on the floor) from the camera's left, 38 degrees up, 100 degrees
 #           round from the view direction; world fill 0.8 grey at 0.30; a 400 m square floor tiled 1:1 at
 #           ``tile_size_m``; camera at ``eye_height`` (project key ``eyeHeightUnits``, default 5.5
 #           units, e.g. 1.24 m at 0.225 m per unit; a Roblox character's eye), horizontal FOV 70
 #           degrees, 3:2 frame, looking at the floor point 1, 3 and 10 m ahead.
+# Round-1 fix (review-3 R3-03): the first preview rig used AgX and a 3.0 sun, so a map of mean sRGB
+# (136,129,74) rendered as (126,116,78) or darker. The preview now uses the Standard view transform and
+# lights calibrated so an albedo renders as itself (see the numbers in preview.json).
 EYE_HEIGHT_UNITS = 5.5
 EYE_DISTANCES_M = (1.0, 3.0, 10.0)
 PREVIEW_SWATCH_M = 0.7
 PREVIEW_SPHERE_M = 0.36
 PREVIEW_FILL_WORLD = 0.30
-PREVIEW_SUN_STRENGTH = 3.0
+PREVIEW_SUN_STRENGTH = 4.2
+PREVIEW_KEY_POWER_W = 125.0
+PREVIEW_VIEW_TRANSFORM = ("Standard",)
 PREVIEW_SUN_ELEVATION_DEG = 38.0
 PREVIEW_SUN_AZIMUTH_DEG = 100.0
 EYE_FOV_DEG = 70.0
@@ -425,6 +432,9 @@ def preview(
     denoise=True,
     device="cpu",
     seed=0,
+    view_transform=PREVIEW_VIEW_TRANSFORM,
+    key_power_w=None,
+    sun_strength=None,
 ):
     """Render the preview set of a surface into ``out_dir`` and write ``preview.json``.
 
@@ -453,8 +463,10 @@ def preview(
         "project": {"name": units.load_project()["name"], "metresPerUnit": units.metres_per_unit(), "unitName": units.unit_name()},
         "files": [],
     }
-    settings = render.setup_cycles(samples=samples, resolution=resolution, denoise=denoise, device=device, seed=seed)
+    settings = render.setup_cycles(samples=samples, resolution=resolution, denoise=denoise, device=device, seed=seed, view_transform=view_transform)
     man["render"] = settings
+    key_power_w = PREVIEW_KEY_POWER_W if key_power_w is None else key_power_w
+    sun_strength = PREVIEW_SUN_STRENGTH if sun_strength is None else sun_strength
 
     # ---- swatch + sphere under a raking key ---------------------------------------------------------
     g = units.m(3.0)
@@ -467,7 +479,7 @@ def preview(
     aim = Vector(((x_sw + x_sp) / 2, 0.0, units.m(0.06)))
     d, el = units.m(3.0), math.radians(24.0)
     key_pos = aim + Vector((-d * math.cos(el), 0.0, d * math.sin(el)))  # from the left
-    render.add_area_light("preview_key", key_pos, aim, KEY_POWER_W, KEY_SIZE_M, KEY_KELVIN)
+    render.add_area_light("preview_key", key_pos, aim, key_power_w, KEY_SIZE_M, KEY_KELVIN)
     fd, fel = units.m(3.5), math.radians(40.0)
     fill_pos = aim + Vector((fd * math.cos(fel) * 0.5, -fd * math.cos(fel) * 0.87, fd * math.sin(fel)))
     render.add_area_light("preview_fill", fill_pos, aim, 10.0, 3.0, KEY_KELVIN)
@@ -478,7 +490,7 @@ def preview(
     render.render_still(cam, os.path.join(out_dir, fname))
     man["files"].append({"view": "swatch", "path": fname, "camera_position_m": [round(units.to_metres(c), 4) for c in cam_pos]})
     man["swatch_rig"] = {
-        "key": {"kelvin": KEY_KELVIN, "power_w": KEY_POWER_W, "size_m": KEY_SIZE_M, "distance_m": 3.0, "elevation_deg": 24.0, "from": "left"},
+        "key": {"kelvin": KEY_KELVIN, "power_w": key_power_w, "size_m": KEY_SIZE_M, "distance_m": 3.0, "elevation_deg": 24.0, "from": "left"},
         "fill_area": {"kelvin": KEY_KELVIN, "power_w": 10.0, "size_m": 3.0, "distance_m": 3.5, "elevation_deg": 40.0},
         "fill_world": {"colour": list(FILL_COLOUR), "strength": PREVIEW_FILL_WORLD},
         "swatch_m": PREVIEW_SWATCH_M,
@@ -492,13 +504,13 @@ def preview(
         bpy.data.lights.remove(light)
     eye_u = eye_height_units()
     _uv_plane("preview_floor", (0.0, 0.0, 0.0), units.m(400.0), tile, mat)
-    _sun("preview_sun", PREVIEW_SUN_ELEVATION_DEG, 90.0 + PREVIEW_SUN_AZIMUTH_DEG, PREVIEW_SUN_STRENGTH, KEY_KELVIN)
+    _sun("preview_sun", PREVIEW_SUN_ELEVATION_DEG, 90.0 + PREVIEW_SUN_AZIMUTH_DEG, sun_strength, KEY_KELVIN)
     render.set_world_colour(FILL_COLOUR, PREVIEW_FILL_WORLD)
     man["eye"] = {
         "height_units": eye_u,
         "height_m": round(units.to_metres(eye_u), 4),
         "fov_deg": EYE_FOV_DEG,
-        "sun": {"kelvin": KEY_KELVIN, "strength": PREVIEW_SUN_STRENGTH, "elevation_deg": PREVIEW_SUN_ELEVATION_DEG, "azimuth_from_view_deg": PREVIEW_SUN_AZIMUTH_DEG},
+        "sun": {"kelvin": KEY_KELVIN, "strength": sun_strength, "elevation_deg": PREVIEW_SUN_ELEVATION_DEG, "azimuth_from_view_deg": PREVIEW_SUN_AZIMUTH_DEG},
         "fill_world": {"colour": list(FILL_COLOUR), "strength": PREVIEW_FILL_WORLD},
         "floor_m": 400.0,
         "tiles_per_metre": 1.0 / tile,

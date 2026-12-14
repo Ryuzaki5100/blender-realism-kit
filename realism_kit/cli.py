@@ -193,6 +193,8 @@ def _parser():
     v.add_argument("--maps", default=None, metavar="DIR", help="material: use a microsurface map folder instead of a builder")
     v.add_argument("--preview", action="store_true", help="material: also render the preview set (swatch + sphere, eye-height tiled floor)")
     v.add_argument("--preview-res", type=int, default=1024)
+    v.add_argument("--standard", action="store_true", help="material: Standard view transform (no AgX tone curve) for the flat/corner sample")
+    v.add_argument("--key-power-w", type=float, default=None, help="material: key power of the flat/corner sample (default 30)")
     v.add_argument("--subdir", default=None, help="write to work/renders/<subdir>/ (own index.json) instead of work/renders/")
 
     r = sub.add_parser(
@@ -303,7 +305,9 @@ def cmd_views(args):
                        "palette": [c.strip() for c in args.palette.split(",")] if args.palette else None,
                        "tile_size_m": args.tile_size_m}
         man = sample.sample(subject, os.path.join(renders, "sample"), resolution=(args.res, args.res),
-                            samples=args.samples, wall=wall, fov_deg=args.fov, name=el.id if args.maps else None)
+                            samples=args.samples, wall=wall, fov_deg=args.fov, name=el.id if args.maps else None,
+                            view_transform=("Standard",) if args.standard else None,
+                            **({"key_power_w": args.key_power_w} if args.key_power_w else {}))
         shots = []
         for n, f in enumerate(man["files"], start=1):
             shots.append({
@@ -317,7 +321,8 @@ def cmd_views(args):
         if args.preview:
             pv_subject = subject if args.maps else subject
             pm = sample.preview(pv_subject, os.path.join(renders, "preview"), name=el.id,
-                                resolution=(args.preview_res, int(args.preview_res * 2 / 3)), samples=args.samples)
+                                resolution=(args.preview_res, int(args.preview_res * 2 / 3)), samples=args.samples,
+                                **({"key_power_w": args.key_power_w} if args.key_power_w else {}))
             for n, f in enumerate(pm["files"], start=1):
                 shots.append({
                     "id": "P%02d_%s%s" % (n, f["view"], ("_" + sample._slug(f["distance_m"])) if "distance_m" in f else ""),
