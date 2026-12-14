@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "element": "l0_carpet_macro",
+  "kind": "surface",
+  "product": "Large-scale tone overlay for the Level 0 carpet: soft blotches, pile-lay patches and (off) broadloom seams, baked once as a seamless map at a stated physical size and laid over the 0.325 m loop tile",
+  "construction": "Not a material: a world-anchored multiplier field around 1.0 (luminance only) that hides the 0.325 m repeat of the tile and gives the floor room-scale tone at 3-10 m. Companion of l0-carpet (spec dimensions.textureRepeatPeriod, modulePitch). Traffic lanes, stains and damp depend on room layout and are generator work, not baked here. Lore: one continuous broadloom, no visible seam (60-lore/levels/level-0.md revision 51, Wikidot level-0), so the seam layer is off.",
+  "dimensions": {
+    "broadloomWidth": {
+      "value": 3.6576,
+      "unit": "m",
+      "source": "https://www.commercialflooringestimating.com/articles/carpet-roll-width-seam-planning.html",
+      "readLevel": "summary",
+      "note": "12 ft roll width (l0-carpet spec modulePitch.broadloomRollWidth; playbook research/blender/carpet-loop-pile.md section 2 macro point 1: 'seams every 3.66 m'). The map size W is 4 widths = 14.63 m so a seam would land on the wrap."
+    },
+    "blotchAmplitude": {
+      "value": [0.05, 0.1],
+      "unit": "1",
+      "source": "research/blender/carpet-loop-pile.md section 5 item 2 ('0.5-3 m blotches, +-5-10 percent luminance')",
+      "readLevel": "summary",
+      "note": "Fraction of luminance, the ~95 percent range (2 sigma) of the deviation; the recipe takes the mid value 0.075. Playbook text is from memory and observed photos ([MEM]), not a measurement. Owner test 2026-12-14: the tile alone is too clean beyond a few metres and the old blotchy carpet read better there, so the upper half of the range is the first thing to try."
+    },
+    "blotchCells": {
+      "value": [0.5, 3.0],
+      "unit": "m",
+      "source": "research/blender/carpet-loop-pile.md section 5 item 2",
+      "readLevel": "summary",
+      "note": "Blotch size 0.5-3 m; four octaves 3.0 / 1.5 / 0.8 / 0.5 m with weights 1 / 0.7 / 0.5 / 0.35 (weights assumed: a red-ish spectrum so the large cells lead)."
+    },
+    "crushAmplitude": {
+      "value": [0.03, 0.05],
+      "unit": "1",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Peak luminance deviation of the pile-lay patches. The playbook (section 2 macro point 3) says 'large soft patches where pile lay changes the reflected light' with no number; set below the blotch amplitude so it modulates rather than dominates. Mid 0.04."
+    },
+    "crushPatchSize": {
+      "value": [0.9, 0.5],
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "Length x width of an elongated patch (aspect 1.8; a first try at 1.4 x 0.4 read as water ripples in the 3 m render). Not in the playbook. The patch direction is one angle for the whole map (0 = along U); the engine can rotate nothing, so the generator picks the Texture orientation by part rotation only if needed."
+    },
+    "seamStep": {
+      "value": [0.02, 0.04],
+      "unit": "1",
+      "source": "projects/noclip-protocol/elements/l0-carpet/progress.md 'Macro maps the engine side needs' item (3): +-3 percent tone step",
+      "readLevel": "assumed",
+      "note": "Strip-to-strip tone step of a real broadloom seam (playbook section 2 macro point 1: 'slight tone change when pile lay differs'). The 3 percent is the builder's note, not a datasheet. Layer amplitude 0: lore says no seam."
+    },
+    "mapSize": {
+      "value": 14.6304,
+      "unit": "m",
+      "source": null,
+      "readLevel": "assumed",
+      "note": "W = 4 x 3.6576. Roblox Texture StudsPerTile = W / 0.225 = 65.02 studs. 14.6 m is ~45 repeats of the 0.325 m tile and 5 blotch cells of the largest octave: a repeat is only visible on a straight look-down of a 15 m corridor, and the per-chunk OffsetStuds shifts it (research/roblox/materials-pbr.md section 6 item 4)."
+    },
+    "mapResolution": {
+      "value": 1024,
+      "unit": "px",
+      "source": "research/roblox/materials-pbr.md section 2",
+      "readLevel": "summary",
+      "note": "Roblox renders up to 4096 for Texture since 2026-01-30, but the content here is >= 0.5 m (35 px at 1024, 14.3 mm per px), so 1024 loses nothing and costs a quarter of 2048 in texture memory (memory is per pixel, not file size). Use 2048 only if a cell below 0.3 m is added."
+    }
+  },
+  "albedo": {
+    "value": [1.0, 1.0],
+    "unit": "multiplier",
+    "source": null,
+    "readLevel": "assumed",
+    "note": "Not an albedo: the overlay's mean multiplier on the tile's albedo (1.0 = the tile's measured colour stays the mean). Tests hold the mean within 0.005."
+  },
+  "roughness": {
+    "value": null,
+    "unit": "1",
+    "readLevel": "assumed",
+    "nullReason": "The overlay is colour only: a Roblox Texture carries no roughness. A glossier flattened pile (playbook section 5 item 3) is generator work on the MaterialVariant or a second variant."
+  },
+  "references": ["research/blender/carpet-loop-pile.md", "research/roblox/materials-pbr.md"]
+}

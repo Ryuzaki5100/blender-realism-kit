@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "distance_m": 1.0,
+      "path": "plain_eye_1m.png",
+      "variant": "plain"
+    },
+    {
+      "distance_m": 3.0,
+      "path": "plain_eye_3m.png",
+      "variant": "plain"
+    },
+    {
+      "distance_m": 10.0,
+      "path": "plain_eye_10m.png",
+      "variant": "plain"
+    },
+    {
+      "distance_m": 25.0,
+      "path": "plain_eye_25m.png",
+      "variant": "plain"
+    },
+    {
+      "distance_m": 1.0,
+      "path": "overlay_eye_1m.png",
+      "variant": "overlay"
+    },
+    {
+      "distance_m": 3.0,
+      "path": "overlay_eye_3m.png",
+      "variant": "overlay"
+    },
+    {
+      "distance_m": 10.0,
+      "path": "overlay_eye_10m.png",
+      "variant": "overlay"
+    },
+    {
+      "distance_m": 25.0,
+      "path": "overlay_eye_25m.png",
+      "variant": "overlay"
+    },
+    {
+      "note": "overlay tiled 2 x 2, contrast x4",
+      "path": "overlay_2x2.png",
+      "variant": "map"
+    }
+  ],
+  "kit": {
+    "commit": "cfd103ddd003edca5c3be169b9bae1ef17af3a59",
+    "dirty": true,
+    "version": "0.3.0"
+  },
+  "macro": {
+    "layer_blotch": "l0_carpet_macro_layer_blotch.png",
+    "layer_crush": "l0_carpet_macro_layer_crush.png",
+    "overlay": "l0_carpet_macro_overlay.png",
+    "overlay_rgba": "l0_carpet_macro_overlay_rgba.png"
+  },
+  "render": {
+    "denoise": true,
+    "device": "CPU",
+    "engine": "CYCLES",
+    "resolution": [
+      1024,
+      682
+    ],
+    "samples": 64,
+    "seed": 0,
+    "view_transform": "Standard"
+  },
+  "sheen": 0.5,
+  "tile_m": 0.32512,
+  "transparency": 0.0
+}

@@ -1,0 +1,149 @@
+{
+  "files": {
+    "layer_blotch": "l0_carpet_macro_layer_blotch.png",
+    "layer_crush": "l0_carpet_macro_layer_crush.png",
+    "overlay": "l0_carpet_macro_overlay.png",
+    "overlay_rgba": "l0_carpet_macro_overlay_rgba.png"
+  },
+  "kind": "carpet_macro",
+  "kit": {
+    "commit": "cfd103ddd003edca5c3be169b9bae1ef17af3a59",
+    "dirty": true,
+    "version": "0.3.0"
+  },
+  "multiplier": {
+    "greyMean": 0.4999999864228559,
+    "mean": 0.9999999728457118
+  },
+  "pixelsPerMetre": 69.9912510936133,
+  "recipe": {
+    "broadloomWidthM": 3.6576,
+    "kind": "carpet_macro",
+    "layers": {
+      "blotch": {
+        "amplitude": 0.07500000000000001,
+        "cellsM": [
+          3.0,
+          1.5,
+          0.8,
+          0.5
+        ],
+        "softClip": 2.5,
+        "weights": [
+          1.0,
+          0.7,
+          0.5,
+          0.35
+        ]
+      },
+      "crush": {
+        "amplitude": 0.04,
+        "angleDeg": 0,
+        "lengthM": 0.9,
+        "sharpness": 1.8,
+        "widthM": 0.5
+      },
+      "seams": {
+        "amplitude": 0.0,
+        "axis": "u",
+        "dipDepth": 0.5,
+        "dipM": 0.02,
+        "edgeM": 0.02,
+        "stepAmplitude": 0.03
+      }
+    },
+    "overlay": {
+      "blend": "linear",
+      "dither": true,
+      "tileMeanLinear": [
+        0.3596009797390302,
+        0.31111980150100194,
+        0.13472046234606852
+      ]
+    },
+    "res": 1024,
+    "seed": 1214,
+    "specFile": "spec.json",
+    "stem": "l0_carpet_macro",
+    "widths": 4
+  },
+  "res": 1024,
+  "resolved": [
+    {
+      "pick": "value",
+      "pointer": "/dimensions/broadloomWidth/value",
+      "value": 3.6576
+    },
+    {
+      "pick": "mid",
+      "pointer": "/dimensions/blotchAmplitude",
+      "value": 0.07500000000000001
+    },
+    {
+      "pick": "mid",
+      "pointer": "/dimensions/crushAmplitude",
+      "value": 0.04
+    },
+    {
+      "pick": "mid",
+      "pointer": "/dimensions/seamStep",
+      "value": 0.03
+    }
+  ],
+  "seamRatio": {
+    "blotch": 1.0303545987307134,
+    "crush": 1.2044288895331405,
+    "overlay": 1.1441390520021684
+  },
+  "seed": 1214,
+  "sha256": {
+    "layer_blotch": "4209166c999cd95bec832ce51cdafb43a9482235639031f4d4b2dac511469a76",
+    "layer_crush": "23c918e6cd75effabeb33d144a1b5135539af31bc47ece9e9176ea5dd6254a6f",
+    "overlay": "0bcb8805d3cb01b441c3638d612867f4f6a69747ee28715f51ae7e247ee41286",
+    "overlay_rgba": "b2fe717bb3821fec4199eb6721f5019916412fe0353074eee5e779dbc21086df"
+  },
+  "sizeM": 14.6304,
+  "stats": {
+    "blotch": {
+      "max": 0.08670746797823554,
+      "maxAbs": 0.0899860055550999,
+      "mean": -2.168404344971009e-19,
+      "min": -0.0899860055550999,
+      "p2_5": -0.06878353902409963,
+      "p97_5": 0.06834038392080696,
+      "std": 0.037500000000000006
+    },
+    "crush": {
+      "max": 0.04,
+      "maxAbs": 0.04,
+      "mean": -2.7834500899770248e-08,
+      "min": -0.039460796092188874,
+      "p2_5": -0.03935884077365782,
+      "p97_5": 0.039933832341402964,
+      "std": 0.03124118965524646
+    },
+    "total": {
+      "max": 0.12613297507676788,
+      "maxAbs": 0.12613297507676788,
+      "mean": -2.7834500899905773e-08,
+      "min": -0.12217976713376233,
+      "p2_5": -0.09764855593216254,
+      "p97_5": 0.08879909065846521,
+      "std": 0.0486787781508214
+    }
+  },
+  "stem": "l0_carpet_macro",
+  "texelM": 0.0142875,
+  "usage": {
+    "OffsetStuds": "seeded per chunk from the chunk's world origin modulo StudsPerTile so the overlay is world-anchored and continuous across parts (assumed convention: verify in Studio)",
+    "StudsPerTileU": 65.024,
+    "StudsPerTileV": 65.024,
+    "Transparency": "0.0 gives the baked amplitude (the spec value); raise toward 0.5 to weaken, never use it to strengthen",
+    "blend": "linear",
+    "blendNote": "baked for a linear-light blend; if Roblox blends encoded values the effect is about 2.2 x too strong: rebuild with overlay.blend=srgb or set Transparency about 0.55 (not verified)",
+    "container": "Texture on the floor part, Face Top, Color3 white (the black/hue pixels carry the tone)",
+    "image": "<stem>_overlay_rgba.png (straight alpha). The grey <stem>_overlay.png is the multiply form (base * 2 * g) for engines that can multiply",
+    "metresPerStud": 0.225,
+    "mip": "features are >= 0.5 m (35 px at 1024), they survive every mip a floor at 10 m uses"
+  }
+}
