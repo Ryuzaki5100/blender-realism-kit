@@ -2,15 +2,18 @@
 
     rk sample <builder> [--param k=v ...] [--wear k=v ...] [--palette '#hex,#hex'] [--tile-size-m M]
                         [--size-m 2.7] [--res 512] [--samples 64] [--no-corner] [--look NAME]
-                        [--project FILE] --out DIR
+                        [--project FILE] [--level ID] --out DIR
     rk bake <builder> [--size 1024] [--maps color,normal,rough,metal] [--param k=v ...] [--stem S]
-                        [--project FILE] --out DIR
+                        [--project FILE] [--level ID] --out DIR
     rk describe [builder]        builders, or one builder's params with defaults and ranges
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
     rk compile-recipe DIR        recipe -> registered builder scaffold or verification
     rk validate FILE [--schema]  (realism_kit/validate.py, no Blender)
     rk test                      (handled by bin/rk: runs tests/run.py)
+
+``--level ID`` (same as ``REALISM_LEVEL``) picks that level's metres-per-unit from the project file's
+``levels``; without it the element spec's ``level`` is used, else the project default.
 
 Every command prints one ``RESULT <id> {json}`` line. Values of ``--param`` / ``--wear`` are parsed
 as JSON when possible (``pile=1.2``, ``motif=chevron``).
@@ -27,6 +30,18 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from realism_kit import checks, contract  # noqa: E402
+
+
+LEVEL_HELP = "level id whose metres-per-unit applies (default: the spec's level, else the project default)"
+
+
+def _spec_level(el):
+    """An element spec's ``level`` is the fallback when no --level / REALISM_LEVEL is given."""
+    from realism_kit import units
+
+    level = (el.spec or {}).get("level")
+    if level:
+        units.hint_level(level)
 
 
 def _kv(items):
@@ -53,6 +68,7 @@ def _parser():
         sp.add_argument("--palette", default=None, help="comma-separated colours (hex or r g b)")
         sp.add_argument("--tile-size-m", type=float, default=None)
         sp.add_argument("--project", default=None, help="path to realism.project.json")
+        sp.add_argument("--level", default=None, help=LEVEL_HELP)
         sp.add_argument("--out", required=True)
 
     s = sub.add_parser("sample")
@@ -83,6 +99,7 @@ def _parser():
     k.add_argument("which", choices=list(checks.CHECKS) + ["all"])
     k.add_argument("--dir", required=True, help="element directory (projects/<name>/elements/<id>)")
     k.add_argument("--project", default=None, help="path to realism.project.json")
+    k.add_argument("--level", default=None, help=LEVEL_HELP)
     k.add_argument("--engine", default=None, help="engine profile name or path (default: the project's)")
     k.add_argument("--no-write", action="store_true", help="do not touch checks.json")
     k.add_argument("--strict", action="store_true", help="warnings fail too")
@@ -116,6 +133,7 @@ def _parser():
     v.add_argument("--target", required=True, choices=["material", "object"])
     v.add_argument("--count", type=int, default=8, help="object: how many of the 8 views (default 8)")
     v.add_argument("--project", default=None, help="path to realism.project.json")
+    v.add_argument("--level", default=None, help=LEVEL_HELP)
     v.add_argument("--res", type=int, default=512)
     v.add_argument("--samples", type=int, default=64)
     v.add_argument("--blend", default=None, help="object: a .blend instead of running build_<element>.py")
@@ -206,6 +224,7 @@ def cmd_views(args):
     from realism_kit import recipe, sample, validate, views
 
     el = checks.Element(args.dir)
+    _spec_level(el)
     renders = os.path.join(el.work, "renders")
     if args.target == "object":
         objs, source = cs.load_objects(el, args.blend, args.script)
@@ -338,6 +357,7 @@ def _blender_check(name, el, args, state):
 
 def cmd_check(args):
     el = checks.Element(args.dir)
+    _spec_level(el)
     names = list(checks.CHECKS) if args.which == "all" else [args.which]
     needs_spec = {"mesh", "maps", "lights", "roundtrip"}
     state, results = {}, []
@@ -384,6 +404,8 @@ def main(argv=None):
     args = _parser().parse_args(argv)
     if getattr(args, "project", None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
+    if getattr(args, "level", None):
+        os.environ["REALISM_LEVEL"] = args.level
     fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():

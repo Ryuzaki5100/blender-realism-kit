@@ -22,6 +22,11 @@
 			"type": "string",
 			"pattern": "^[a-z0-9_]+$"
 		},
+		"level": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Optional level id (e.g. level-0) whose unit scale applies to this element; absent: the project default. The kit uses it when no --level / REALISM_LEVEL is given."
+		},
 		"kind": {
 			"enum": [
 				"surface",

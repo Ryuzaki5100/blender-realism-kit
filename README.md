@@ -67,6 +67,21 @@ value is read when the project loads; call `units.reset()` to pick up an edit in
 `$REALISM_PROJECT` (a path), else by walking up from the current working directory. Errors name the
 missing key. Tests and tools can also call `units.use_project({...})`.
 
+### Per-level scale
+
+`metresPerUnit` is the project default. Levels with a different architecture can override it with
+the optional `levels` key, either an explicit map or a pattern reference into the game's level configs:
+
+```json
+"levels": {"level-1": {"metresPerUnit": 0.3}}
+"levels": {"file": "config/levels/{level}/level.json", "key": "scale.metresPerStud", "fallback": "default"}
+```
+
+Select the level with `rk ... --level <id>`, `REALISM_LEVEL=<id>`, `units.load_project(level=...)`,
+`units.m(x, level=...)`, or the element spec's optional `level`. A level with no entry, a missing level
+file or a missing key uses the project default (`fallback` can only be `"default"`); a value that is
+present but not a positive number is an error. Real sizes stay in metres; only the unit changes.
+
 Changing `metresPerUnit` in that one file rescales everything built through the kit: geometry sized
 with `units.m()`, material tile sizes, bump heights, light power, camera distances, FBX scale. A
 sample rendered at 0.225 and at 0.305 m per unit is the same picture (the tests check this).

@@ -62,7 +62,9 @@ critic that scores everything top marks has not looked: ask for the weakest imag
    it (with a source or `assumed`); it does not invent one in a script. A dimension check compares
    against the spec value, never against a number the builder derived.
 2. **One unit.** `realism.project.json` says metres per unit; code uses `units.m()`. Never type a
-   conversion factor.
+   conversion factor. Real sizes are always metres, taken from the level's typology or bible. The
+   unit scale is the project default unless the level overrides it (`levels` in the project file,
+   `--level <id>`, or `level` in `spec.json`); never hardcode a level's scale.
 3. **Images** shown to any model are labelled `Image k: <shot id>, <render|reference|engine capture>,
    <provenance id>` and have a long edge of at most 2576 px (1568 on a standard-vision tier). No
    image below 200 px wide. Check with `rk check images --dir {dir}`.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1
+
+- Per-level unit scale. `realism.project.json` `metresPerUnit` stays the project default; the optional
+  `levels` overrides it per level, as a map `{"<id>": {"metresPerUnit": n | reference}}` or a pattern
+  reference `{"file": ".../{level}/level.json", "key": "...", "fallback": "default"}`. A level with no
+  entry, or a missing level file or key, uses the default; a bad value is an error.
+- `units.load_project(level=)`, `units.m(x, level=)`, `to_metres`, `metres_per_unit(level=)`,
+  `set_level`, `hint_level`; environment `REALISM_LEVEL`; CLI `--level <id>` on sample, bake, views, check.
+- `spec.schema.json`: optional `level`, used when no `--level` is given.
+
 ## 0.2.0 (unreleased)
 
 Gate tools of the stage files, all with `--help`, all printing a `RESULT` line and exiting non-zero on failure.
