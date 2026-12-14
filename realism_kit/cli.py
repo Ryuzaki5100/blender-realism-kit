@@ -6,6 +6,10 @@
     rk bake <builder> [--size 1024] [--maps color,normal,rough,metal] [--param k=v ...] [--stem S]
                         [--project FILE] [--level ID] --out DIR
     rk describe [builder]        builders, or one builder's params with defaults and ranges
+    rk microsurface build RECIPE --out DIR [--res 1024] [--samples 48] [--set a.b=V]
+    rk microsurface colorize DIR --palette P.json [--set k=v]   (re-colour in seconds)
+    rk microsurface preview DIR --out OUT      swatch + sphere + eye-height tiled floor
+    rk microsurface describe                   recipe and palette documentation
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
     rk compile-recipe DIR        recipe -> registered builder scaffold or verification
@@ -80,6 +84,7 @@ def _parser():
     s.add_argument("--wall", default=None, metavar="BUILDER", help="neighbour surface on the corner sample's wall (default: neutral grey)")
     s.add_argument("--wall-param", action="append", default=[], metavar="K=V", help="parameters of the --wall builder")
     s.add_argument("--look", default=None)
+    s.add_argument("--preview", action="store_true", help="also render the preview set (swatch + sphere, eye-height tiled floor)")
     s.add_argument("--distances-m", default=None, help="comma-separated, default 6.75,2.25,0.675")
     b = sub.add_parser("bake")
     common(b)
@@ -89,6 +94,41 @@ def _parser():
     b.add_argument("--samples", type=int, default=32)
     d = sub.add_parser("describe")
     d.add_argument("builder", nargs="?")
+
+    ms = sub.add_parser(
+        "microsurface",
+        help="modelled micro-geometry patch -> structure maps; colour as a separate step",
+        description="build: recipe.json -> high-poly tileable patch -> height/normal/ao/cavity/rough/mask/lum maps "
+        "in --out (Blender, minutes). colorize: re-colour the maps with a palette JSON (seconds, structure "
+        "maps untouched). describe: recipe and palette documentation. preview: the standard material "
+        "preview set (swatch + sphere, eye-height tiled floor) of a map folder.",
+    )
+    mss = ms.add_subparsers(dest="ms_cmd", required=True)
+    mb = mss.add_parser("build")
+    mb.add_argument("recipe")
+    mb.add_argument("--out", required=True)
+    mb.add_argument("--res", type=int, default=1024)
+    mb.add_argument("--samples", type=int, default=48)
+    mb.add_argument("--stem", default=None)
+    mb.add_argument("--seed", type=int, default=None)
+    mb.add_argument("--set", action="append", default=[], metavar="a.b=V", help="override a recipe value (dotted path, JSON value)")
+    mb.add_argument("--project", default=None)
+    mb.add_argument("--level", default=None, help=LEVEL_HELP)
+    mc = mss.add_parser("colorize")
+    mc.add_argument("dir")
+    mc.add_argument("--palette", required=True, help="palette JSON file")
+    mc.add_argument("--set", action="append", default=[], metavar="K=V", help="override a palette value")
+    mc.add_argument("--stem", default=None)
+    mss.add_parser("describe")
+    mp = mss.add_parser("preview")
+    mp.add_argument("dir", help="map folder (structure maps + colour)")
+    mp.add_argument("--out", required=True)
+    mp.add_argument("--tile-size-m", type=float, default=None)
+    mp.add_argument("--res", type=int, default=1024)
+    mp.add_argument("--samples", type=int, default=64)
+    mp.add_argument("--project", default=None)
+    mp.add_argument("--level", default=None, help=LEVEL_HELP)
+    mp.add_argument("--name", default=None)
 
     k = sub.add_parser(
         "check",
@@ -150,6 +190,9 @@ def _parser():
     v.add_argument("--tile-size-m", type=float, default=None)
     v.add_argument("--wall", default=None, metavar="BUILDER", help="material: neighbour wall builder (default neutral grey)")
     v.add_argument("--wall-param", action="append", default=[], metavar="K=V")
+    v.add_argument("--maps", default=None, metavar="DIR", help="material: use a microsurface map folder instead of a builder")
+    v.add_argument("--preview", action="store_true", help="material: also render the preview set (swatch + sphere, eye-height tiled floor)")
+    v.add_argument("--preview-res", type=int, default=1024)
 
     r = sub.add_parser(
         "compile-recipe",
@@ -197,10 +240,11 @@ def cmd_sample(args):
         look=args.look,
         **kwargs,
     )
-    return {
-        "manifest": os.path.join(manifest["out_dir"], "manifest.json"),
-        "files": [os.path.join(manifest["out_dir"], f["path"]) for f in manifest["files"]],
-    }
+    files = [os.path.join(manifest["out_dir"], f["path"]) for f in manifest["files"]]
+    if args.preview:
+        pm = sample.preview(spec, args.out)
+        files += [os.path.join(pm["out_dir"], f["path"]) for f in pm["files"]]
+    return {"manifest": os.path.join(manifest["out_dir"], "manifest.json"), "files": files}
 
 
 def cmd_bake(args):
@@ -243,15 +287,22 @@ def cmd_views(args):
         settings["source"] = os.path.relpath(source, el.dir) if os.path.isabs(source) else source
         doc = views.write_index(renders, el.id, "object", shots, settings)
     else:
-        builder = args.builder
-        if not builder:
-            builder = validate.read_instance(recipe.find_recipe(el.dir))["builder"]
-        spec = {"builder": builder, "params": _kv(args.param), "wear": _kv(args.wear),
-                "palette": [c.strip() for c in args.palette.split(",")] if args.palette else None,
-                "tile_size_m": args.tile_size_m}
         wall = {"builder": args.wall, "params": _kv(args.wall_param)} if args.wall else None
-        man = sample.sample(spec, os.path.join(renders, "sample"), resolution=(args.res, args.res),
-                            samples=args.samples, wall=wall, fov_deg=args.fov)
+        if args.maps:
+            from realism_kit import geometry, microsurface
+
+            geometry.new_scene()
+            subject = microsurface.material_from_maps(os.path.abspath(args.maps), name=el.id, tile_size_m=args.tile_size_m)
+            builder = "microsurface"
+        else:
+            builder = args.builder
+            if not builder:
+                builder = validate.read_instance(recipe.find_recipe(el.dir))["builder"]
+            subject = {"builder": builder, "params": _kv(args.param), "wear": _kv(args.wear),
+                       "palette": [c.strip() for c in args.palette.split(",")] if args.palette else None,
+                       "tile_size_m": args.tile_size_m}
+        man = sample.sample(subject, os.path.join(renders, "sample"), resolution=(args.res, args.res),
+                            samples=args.samples, wall=wall, fov_deg=args.fov, name=el.id if args.maps else None)
         shots = []
         for n, f in enumerate(man["files"], start=1):
             shots.append({
@@ -262,9 +313,61 @@ def cmd_views(args):
             })
         settings = {"render": man["render"], "light": man["light"], "subject": man["subject"],
                     "wall": man.get("wall"), "distances_m": man["distances_m"]}
+        if args.preview:
+            pv_subject = subject if args.maps else subject
+            pm = sample.preview(pv_subject, os.path.join(renders, "preview"), name=el.id,
+                                resolution=(args.preview_res, int(args.preview_res * 2 / 3)), samples=args.samples)
+            for n, f in enumerate(pm["files"], start=1):
+                shots.append({
+                    "id": "P%02d_%s%s" % (n, f["view"], ("_" + sample._slug(f["distance_m"])) if "distance_m" in f else ""),
+                    "kind": "render", "view": "preview_" + f["view"], "file": "preview/" + f["path"],
+                    "camera_position_m": f["camera_position_m"], "distance_m": f.get("distance_m"),
+                    "fov_deg": sample.EYE_FOV_DEG if f["view"] == "eye" else 40.0, "seed": 0,
+                })
+            settings["preview"] = {k: pm[k] for k in ("render", "swatch_rig", "eye", "tile_size_m")}
         doc = views.write_index(renders, el.id, "material", shots, settings)
     return {"index": os.path.join(renders, "index.json"), "target": args.target, "count": len(shots),
             "settingsHash": doc["settingsHash"], "files": [os.path.join(renders, s["file"]) for s in shots]}
+
+
+def _dotted(items):
+    out = {}
+    for item in items or []:
+        key, val = item.split("=", 1)
+        try:
+            val = json.loads(val)
+        except json.JSONDecodeError:
+            pass
+        cur = out
+        parts = key.split(".")
+        for part in parts[:-1]:
+            cur = cur.setdefault(part, {})
+        cur[parts[-1]] = val
+    return out
+
+
+def cmd_microsurface(args):
+    from realism_kit import microsurface as ms
+
+    if args.ms_cmd == "describe":
+        return ms.describe()
+    if args.ms_cmd == "build":
+        man = ms.build(args.recipe, args.out, res=args.res, samples=args.samples, stem=args.stem, seed=args.seed, overrides=_dotted(args.set))
+        return {"out": os.path.abspath(args.out), "manifest": os.path.join(os.path.abspath(args.out), "manifest.json"),
+                "maps": man["maps"], "patchSizeM": man["patchSizeM"], "texelM": man["texelM"], "pixelsPerRowPitch": man["pixelsPerRowPitch"],
+                "triangles": man["geometry"]["triangles"]}
+    if args.ms_cmd == "colorize":
+        rec = ms.colorize(args.dir, args.palette, overrides=_kv(args.set), stem=args.stem)
+        return {"color": os.path.join(args.dir, rec["file"]), "sha256": rec["sha256"], "meanLinear": rec["meanLinear"], "meanLuminance": rec["meanLuminance"]}
+    if args.ms_cmd == "preview":
+        from realism_kit import geometry, sample
+
+        geometry.new_scene()
+        mat = ms.material_from_maps(os.path.abspath(args.dir), name=args.name or "microsurface", tile_size_m=args.tile_size_m)
+        man = sample.preview(mat, os.path.abspath(args.out), name=args.name or ms.load_manifest(args.dir)["stem"],
+                             resolution=(args.res, int(args.res * 2 / 3)), samples=args.samples)
+        return {"files": [os.path.join(man["out_dir"], f["path"]) for f in man["files"]], "manifest": os.path.join(man["out_dir"], "preview.json")}
+    raise SystemExit("unknown microsurface command")
 
 
 def cmd_compile_recipe(args):
@@ -406,7 +509,7 @@ def main(argv=None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
     if getattr(args, "level", None):
         os.environ["REALISM_LEVEL"] = args.level
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views}[args.cmd]
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)

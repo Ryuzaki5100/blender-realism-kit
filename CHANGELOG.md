@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0
+
+- `microsurface` (new): a modelled, tileable micro-geometry patch baked to maps, with COLOUR as a separate
+  fast step. `microsurface.build(recipe, out, res, samples)` generates a W x W metre patch (loop pile:
+  wavy jittered rows of loops with random height, lean, bow, rotation and overlap; 2 to 3 twisted plies
+  swept to tubes; fibre fuzz; a backing plane; border loops copied across the edge so it tiles) and renders it
+  top-down (orthographic Cycles, emission passes) to `height` (16 bit), `normal` (tangent, OpenGL),
+  `ao`, `cavity`, `rough`, `metal`, `mask` (ply random / crest / per-loop random) and `lum`
+  (luminance-only albedo), plus `manifest.json` (recipe, resolved spec values, seed, texel size, kit commit,
+  map hashes). `microsurface.colorize(dir, palette)` writes `<stem>_color.png` from the mask, AO and lum maps
+  in seconds with numpy only and never touches a structure map. Recipe numbers may be `{"$spec": pointer}`
+  into an element spec. New kinds register in `microsurface.KINDS` (only `loop_pile` ships).
+- `rk microsurface build|colorize|preview|describe`.
+- `pngio` (new): deterministic, dependency-free 8/16-bit PNG reader/writer for map data.
+- `sample.preview()` and `rk sample --preview` / `rk views --target material --preview [--maps DIR]`: the
+  material preview set added next to the flat/corner sample: a flat swatch and a sphere under a raking key
+  with soft fill, and a large floor tiled 1:1 seen from game eye height (project key `eyeHeightUnits`,
+  default 5.5 units) looking at the floor 1, 3 and 10 m ahead. Rig values are documented in `sample.py`
+  and written to `preview.json`.
+- Tests: 91 (was 80).
+
 ## 0.2.1
 
 - Per-level unit scale. `realism.project.json` `metresPerUnit` stays the project default; the optional

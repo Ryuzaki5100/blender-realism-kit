@@ -5,7 +5,7 @@ A small, project-agnostic toolkit for building and judging realistic materials a
 knows nothing about any game or engine. Everything is sized in **metres**; one project file says
 how many metres a modelling unit is.
 
-Version 0.2.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
+Version 0.3.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 
 ## What is in it
 
@@ -18,10 +18,39 @@ Version 0.2.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 | `realism_kit.render` | Cycles setup (AgX where available), cameras, area lights from a colour temperature, haze, exposure, stills. |
 | `realism_kit.looks` | Optional named looks, e.g. `found_footage`. Nothing in the core applies one. |
 | `realism_kit.sample` | The **element sample**: a neutral review scene (flat square, floor-wall corner) rendered from three distances, plus a JSON manifest. This is what a critic judges. |
+| `realism_kit.microsurface`, `realism_kit.pngio` | Modelled micro-geometry patch (loop pile) baked to height / normal / AO / cavity / roughness / ID-mask / luminance maps, then coloured from a palette in seconds. See Micro-surface below. |
 | `realism_kit.measure` | Bounding box in metres and units; compare with a declared real-world size. |
 | `realism_kit.export` | FBX export with scale from units; engine profiles as JSON data (`export/engines/roblox.json`). |
 | `realism_kit.validate`, `checks`, `checks_scene`, `recipe`, `views`, `photometry` | The gate tools behind `rk validate`, `rk check`, `rk compile-recipe`, `rk views`; see Command line. |
 | `realism_kit.contract` | The `RESULT <id> {json}` line, write guards for MCP sessions, `run()` wrapper. |
+
+## Micro-surface: model the structure once, tune the colour forever
+
+A shader cannot make irregular loops, deep cavities or yarn detail. `microsurface` models a **tileable
+W x W metre patch** of real geometry (loop pile: wavy jittered rows, per-loop height / lean / bow / rotation,
+2 to 3 twisted plies, fibre fuzz), bakes it top-down to maps, and colours the maps in a separate step.
+
+```sh
+bin/rk microsurface describe                                   # recipe and palette keys, defaults
+bin/rk microsurface build recipe.json --out DIR --res 1024     # minutes: geometry + 5 Cycles passes
+bin/rk microsurface colorize DIR --palette palette.json        # seconds: numpy only, no re-render
+bin/rk microsurface preview DIR --out OUT                      # swatch + sphere + eye-height tiled floor
+```
+
+Structure maps (`<stem>_height` 16 bit, `_normal` OpenGL, `_ao`, `_cavity`, `_rough`, `_metal`, `_mask`,
+`_lum`) and `manifest.json` (recipe, seed, texel size, kit commit, map hashes) are written once by `build`.
+`colorize` writes `_color.png` and `colour.json` only: height and normal stay byte-identical. `_mask` is
+the ID map: R = a random number per ply (plies with R below the palette `mix` take colour B, the rest A:
+a two-tone heather), G = crest (0 at the backing, 1 at the top of each loop), B = random per loop. Palette:
+`a`, `b` (hex sRGB or linear triple), `mix`, `crestLift`, `cavityDarkening`, `loopTone`, `backing`,
+`targetY`. Recipe numbers may be `{"$spec": "/dimensions/rowPitch/value"}` into the element spec, so every
+number traces to it. Size and texel maths: W = rows x rowPitch; pixels per row pitch = res / rows. The
+bake and colour halves work on any tileable `Geometry`; a new kind (woven cloth, fissured tile) is one
+function registered in `microsurface.KINDS`.
+
+The preview set (`sample.preview`) shows relief and distance, which the flat sample hides: a swatch and a
+sphere under a raking 6500 K key (30 W area, 24 degrees up, from the left) plus soft fill, and a 400 m floor
+tiled 1:1 seen from eye height (`eyeHeightUnits` in the project file, default 5.5 units) at 1, 3 and 10 m.
 
 ## Install
 

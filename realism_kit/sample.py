@@ -309,3 +309,212 @@ def sample(
         json.dump(manifest, fh, indent=2, sort_keys=True)
         fh.write("\n")
     return manifest
+
+
+# ---- preview set: relief and game-eye views ------------------------------------------------------------
+# The flat sample is dim and straight-on, which hides relief. The preview set adds, for a surface
+# material: a swatch + sphere under a RAKING key (so micro-relief shows) and a large tiled floor seen
+# from GAME EYE HEIGHT, to judge tiling repetition and the read at distance.
+#
+# Documented rig (all recorded in the manifest):
+#   swatch: key = 2.0 m square area light, 6500 K, 30 W (as the element sample), 3.0 m from the swatch
+#           centre, 24 degrees above the horizon, from the left (raking); soft fill = world (0.8, 0.8,
+#           0.8) at strength 0.30 + a 3.0 m square area fill, 6500 K, 10 W, 3.5 m away on the camera
+#           side, 40 degrees up. Flat swatch 0.7 m square (left) and a 0.36 m sphere (right) on the
+#           neutral grey ground; camera 2.2 m back, 38 degrees up, 40 degrees horizontal FOV.
+#   eye:    sun, 6500 K, strength 3.0 (W per m^2) from the camera's left, 38 degrees up, 100 degrees
+#           round from the view direction; world fill 0.8 grey at 0.30; a 400 m square floor tiled 1:1 at
+#           ``tile_size_m``; camera at ``eye_height`` (project key ``eyeHeightUnits``, default 5.5
+#           units, e.g. 1.24 m at 0.225 m per unit; a Roblox character's eye), horizontal FOV 70
+#           degrees, 3:2 frame, looking at the floor point 1, 3 and 10 m ahead.
+EYE_HEIGHT_UNITS = 5.5
+EYE_DISTANCES_M = (1.0, 3.0, 10.0)
+PREVIEW_SWATCH_M = 0.7
+PREVIEW_SPHERE_M = 0.36
+PREVIEW_FILL_WORLD = 0.30
+PREVIEW_SUN_STRENGTH = 3.0
+PREVIEW_SUN_ELEVATION_DEG = 38.0
+PREVIEW_SUN_AZIMUTH_DEG = 100.0
+EYE_FOV_DEG = 70.0
+
+
+def eye_height_units():
+    """Camera eye height in project units: the project file's ``eyeHeightUnits`` else 5.5."""
+    proj = units.load_project()
+    return float((proj.get("_raw") or proj).get("eyeHeightUnits", EYE_HEIGHT_UNITS))
+
+
+def _uv_mesh(name, verts, quads, uvs, material):
+    import bmesh
+
+    bm = bmesh.new()
+    vs = [bm.verts.new(v) for v in verts]
+    uv = bm.loops.layers.uv.new("UVMap")
+    for q in quads:
+        f = bm.faces.new([vs[i] for i in q])
+        f.smooth = True
+        for loop, i in zip(f.loops, q):
+            loop[uv].uv = uvs[i]
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    me.materials.append(material)
+    return obj
+
+
+def _uv_plane(name, centre, size, tile, material):
+    """Square on the ground, UV = metres / tile (so one tile of the texture is ``tile`` metres)."""
+    cx, cy, cz = centre
+    h = size / 2
+    verts = [(cx - h, cy - h, cz), (cx + h, cy - h, cz), (cx + h, cy + h, cz), (cx - h, cy + h, cz)]
+    n = units.to_metres(size) / tile
+    return _uv_mesh(name, verts, [(0, 1, 2, 3)], [(0, 0), (n, 0), (n, n), (0, n)], material)
+
+
+def _uv_sphere(name, centre, radius, tile_m, material, seg=48, rings=24):
+    import math as _m
+
+    cx, cy, cz = centre
+    nu = max(1, round(2 * _m.pi * units.to_metres(radius) / tile_m))  # integer repeats: the seam tiles
+    nv = _m.pi * units.to_metres(radius) / tile_m
+    verts, uvs = [], []
+    for j in range(rings + 1):
+        th = _m.pi * j / rings
+        for i in range(seg + 1):
+            ph = 2 * _m.pi * i / seg
+            verts.append((cx + radius * _m.sin(th) * _m.cos(ph), cy + radius * _m.sin(th) * _m.sin(ph), cz + radius * _m.cos(th)))
+            uvs.append((nu * i / seg, nv * (1 - j / rings)))
+    quads = []
+    for j in range(rings):
+        for i in range(seg):
+            a = j * (seg + 1) + i
+            quads.append((a, a + 1, a + seg + 2, a + seg + 1))
+    # one vertex per (ring, segment) with a duplicated seam column: UVs per vertex are consistent
+    return _uv_mesh(name, verts, quads, uvs, material)
+
+
+def _sun(name, elevation_deg, azimuth_deg, strength, kelvin):
+    data = bpy.data.lights.new(name, "SUN")
+    data.energy = strength
+    data.color = render.kelvin_to_rgb(kelvin)
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    el, az = math.radians(elevation_deg), math.radians(azimuth_deg)
+    # the sun shines along -(direction toward the light); direction toward the light:
+    toward = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
+    obj.rotation_euler = (-toward).to_track_quat("-Z", "Y").to_euler()
+    return obj
+
+
+def _clear_scene_objects():
+    for o in list(bpy.context.scene.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+
+
+def preview(
+    subject,
+    out_dir,
+    name=None,
+    tile_size_m=None,
+    eye_distances_m=EYE_DISTANCES_M,
+    resolution=(1024, 683),
+    samples=64,
+    denoise=True,
+    device="cpu",
+    seed=0,
+):
+    """Render the preview set of a surface into ``out_dir`` and write ``preview.json``.
+
+    ``subject``: a bpy Material (the current scene's other objects are removed) or a builder name /
+    spec dict (built in a fresh scene). Files: ``<name>_preview_swatch.png`` and
+    ``<name>_eye_<d>m.png`` for each eye distance. Returns the manifest. Headless only."""
+    contract.require_background("sample.preview")
+    os.makedirs(out_dir, exist_ok=True)
+    out_dir = os.path.abspath(out_dir)
+    if isinstance(subject, bpy.types.Material):
+        mat, info = subject, {"material": subject.name}
+        name = name or subject.name
+        _clear_scene_objects()
+    else:
+        spec = _spec(subject)
+        name = name or spec["builder"]
+        geometry.new_scene()
+        mat, info = _build_material(spec, name)
+    tile = float(tile_size_m or mat.get("tile_size_m") or geometry.DEFAULT_TILE_M)
+    scene = bpy.context.scene
+    man = {
+        "kit": kit_info(),
+        "name": name,
+        "subject": info,
+        "tile_size_m": tile,
+        "project": {"name": units.load_project()["name"], "metresPerUnit": units.metres_per_unit(), "unitName": units.unit_name()},
+        "files": [],
+    }
+    settings = render.setup_cycles(samples=samples, resolution=resolution, denoise=denoise, device=device, seed=seed)
+    man["render"] = settings
+
+    # ---- swatch + sphere under a raking key ---------------------------------------------------------
+    g = units.m(3.0)
+    _quad("preview_ground", [(-g, -g, -units.m(0.0005)), (g, -g, -units.m(0.0005)), (g, g, -units.m(0.0005)), (-g, g, -units.m(0.0005))], _ground_material())
+    sw = units.m(PREVIEW_SWATCH_M)
+    sp = units.m(PREVIEW_SPHERE_M) / 2
+    x_sw, x_sp = -units.m(0.45), units.m(0.38)
+    _uv_plane("preview_swatch", (x_sw, 0.0, 0.0), sw, tile, mat)
+    _uv_sphere("preview_sphere", (x_sp, 0.0, sp), sp, tile, mat)
+    aim = Vector(((x_sw + x_sp) / 2, 0.0, units.m(0.06)))
+    d, el = units.m(3.0), math.radians(24.0)
+    key_pos = aim + Vector((-d * math.cos(el), 0.0, d * math.sin(el)))  # from the left
+    render.add_area_light("preview_key", key_pos, aim, KEY_POWER_W, KEY_SIZE_M, KEY_KELVIN)
+    fd, fel = units.m(3.5), math.radians(40.0)
+    fill_pos = aim + Vector((fd * math.cos(fel) * 0.5, -fd * math.cos(fel) * 0.87, fd * math.sin(fel)))
+    render.add_area_light("preview_fill", fill_pos, aim, 10.0, 3.0, KEY_KELVIN)
+    render.set_world_colour(FILL_COLOUR, PREVIEW_FILL_WORLD)
+    cam_pos = aim + Vector((0.0, -units.m(2.2) * math.cos(math.radians(38)), units.m(2.2) * math.sin(math.radians(38))))
+    cam = render.add_camera("preview_cam", cam_pos, aim, 40.0)
+    fname = "%s_preview_swatch.png" % name
+    render.render_still(cam, os.path.join(out_dir, fname))
+    man["files"].append({"view": "swatch", "path": fname, "camera_position_m": [round(units.to_metres(c), 4) for c in cam_pos]})
+    man["swatch_rig"] = {
+        "key": {"kelvin": KEY_KELVIN, "power_w": KEY_POWER_W, "size_m": KEY_SIZE_M, "distance_m": 3.0, "elevation_deg": 24.0, "from": "left"},
+        "fill_area": {"kelvin": KEY_KELVIN, "power_w": 10.0, "size_m": 3.0, "distance_m": 3.5, "elevation_deg": 40.0},
+        "fill_world": {"colour": list(FILL_COLOUR), "strength": PREVIEW_FILL_WORLD},
+        "swatch_m": PREVIEW_SWATCH_M,
+        "sphere_diameter_m": PREVIEW_SPHERE_M,
+        "fov_deg": 40.0,
+    }
+
+    # ---- game eye height over a large tiled floor -----------------------------------------------------
+    _clear_scene_objects()
+    for light in [li for li in bpy.data.lights]:
+        bpy.data.lights.remove(light)
+    eye_u = eye_height_units()
+    _uv_plane("preview_floor", (0.0, 0.0, 0.0), units.m(400.0), tile, mat)
+    _sun("preview_sun", PREVIEW_SUN_ELEVATION_DEG, 90.0 + PREVIEW_SUN_AZIMUTH_DEG, PREVIEW_SUN_STRENGTH, KEY_KELVIN)
+    render.set_world_colour(FILL_COLOUR, PREVIEW_FILL_WORLD)
+    man["eye"] = {
+        "height_units": eye_u,
+        "height_m": round(units.to_metres(eye_u), 4),
+        "fov_deg": EYE_FOV_DEG,
+        "sun": {"kelvin": KEY_KELVIN, "strength": PREVIEW_SUN_STRENGTH, "elevation_deg": PREVIEW_SUN_ELEVATION_DEG, "azimuth_from_view_deg": PREVIEW_SUN_AZIMUTH_DEG},
+        "fill_world": {"colour": list(FILL_COLOUR), "strength": PREVIEW_FILL_WORLD},
+        "floor_m": 400.0,
+        "tiles_per_metre": 1.0 / tile,
+    }
+    for dist in eye_distances_m:
+        cam_pos = Vector((0.0, 0.0, eye_u))
+        target = Vector((0.0, units.m(dist), 0.0))
+        cam = render.add_camera("eye_%s" % _slug(dist), cam_pos, target, EYE_FOV_DEG, far_m=2000.0)
+        fname = "%s_eye_%sm.png" % (name, _slug(dist))
+        render.render_still(cam, os.path.join(out_dir, fname))
+        man["files"].append(
+            {"view": "eye", "distance_m": dist, "path": fname, "camera_position_m": [0.0, 0.0, round(units.to_metres(eye_u), 4)],
+             "pitch_deg": round(math.degrees(math.atan2(eye_u, units.m(dist))), 1)}
+        )
+    man["out_dir"] = out_dir
+    with open(os.path.join(out_dir, "preview.json"), "w") as fh:
+        json.dump(man, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    return man
