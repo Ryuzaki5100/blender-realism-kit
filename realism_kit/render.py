@@ -136,10 +136,13 @@ def add_camera(name, location, look_at, fov_deg, near_m=0.02, far_m=900.0):
 
 def add_area_light(name, location, target, power_w, size_m, kelvin=6500.0, size_y_m=None):
     """Rectangular area light at ``location`` aimed at ``target`` (both in units). ``power_w`` is
-    Blender's area-light power in watts; ``size_m`` the edge in metres; colour from ``kelvin``."""
+    Blender's area-light power in watts for a scene modelled in metres (1 unit = 1 m); it is
+    multiplied by 1 / metresPerUnit squared so the lighting is the same at any project scale
+    (irradiance falls with the square of the distance in Blender units). ``size_m`` is the edge
+    in metres; colour from ``kelvin``."""
     data = bpy.data.lights.new(name, "AREA")
     data.shape = "RECTANGLE" if size_y_m else "SQUARE"
-    data.energy = float(power_w)
+    data.energy = float(power_w) / units.metres_per_unit() ** 2
     data.size = units.m(size_m)
     if size_y_m:
         data.size_y = units.m(size_y_m)
