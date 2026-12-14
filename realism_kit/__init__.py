@@ -10,7 +10,7 @@ The core knows nothing about any game or engine. One project file, ``realism.pro
 declares the unit scale (see :mod:`realism_kit.units`).
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def kit_info():

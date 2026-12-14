@@ -100,21 +100,20 @@ def normal_green_direction(normal, height):
 # ---- scene gathering ---------------------------------------------------------------------------
 def load_objects(element, blend=None, script=None):
     """Mesh objects to check: from ``blend`` (a .blend file), else by running the element's build
-    script (``script``, default the first ``build_*.py``) in a clean scene, else the objects already
-    in the scene. Returns ``(objects, source)``; the list is empty when there is nothing."""
+    script (``script``, default the first ``build_*.py``) in a clean scene. Returns
+    ``(objects, source)``; with neither, the list is empty (the factory-startup cube is not an
+    element, so the current scene is not used)."""
     if blend:
         bpy.ops.wm.open_mainfile(filepath=blend)
         source = blend
     else:
         script = script or (element.build_scripts() or [None])[0]
-        if script:
-            geometry.new_scene()
-            runpy.run_path(script, run_name="__main__")
-            source = script
-        else:
-            source = "current scene"
-    objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
-    return objs, source
+        if not script:
+            return [], "nothing to load (no build_*.py, no --blend)"
+        geometry.new_scene()
+        runpy.run_path(script, run_name="__main__")
+        source = script
+    return [o for o in bpy.context.scene.objects if o.type == "MESH"], source
 
 
 # ---- mesh ----------------------------------------------------------------------------------------

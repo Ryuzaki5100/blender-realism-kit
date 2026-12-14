@@ -5,7 +5,7 @@ A small, project-agnostic toolkit for building and judging realistic materials a
 knows nothing about any game or engine. Everything is sized in **metres**; one project file says
 how many metres a modelling unit is.
 
-Version 0.1.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
+Version 0.2.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 
 ## What is in it
 
@@ -20,6 +20,7 @@ Version 0.1.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 | `realism_kit.sample` | The **element sample**: a neutral review scene (flat square, floor-wall corner) rendered from three distances, plus a JSON manifest. This is what a critic judges. |
 | `realism_kit.measure` | Bounding box in metres and units; compare with a declared real-world size. |
 | `realism_kit.export` | FBX export with scale from units; engine profiles as JSON data (`export/engines/roblox.json`). |
+| `realism_kit.validate`, `checks`, `checks_scene`, `recipe`, `views`, `photometry` | The gate tools behind `rk validate`, `rk check`, `rk compile-recipe`, `rk views`; see Command line. |
 | `realism_kit.contract` | The `RESULT <id> {json}` line, write guards for MCP sessions, `run()` wrapper. |
 
 ## Install
@@ -81,7 +82,24 @@ bin/rk describe carpet                # params with defaults and ranges, palette
 bin/rk sample carpet --param pile=1.2 --wear stain=0.2 --out out/carpet
 bin/rk bake carpet --size 1024 --out out/carpet
 bin/rk test                           # the headless test suite
+bin/rk validate spec.json             # JSON Schema check, no Blender (schema inferred; --schema NAME)
+bin/rk check all --dir projects/<name>/elements/<id>   # machine gates, writes checks.json
+bin/rk check mesh|maps|lights|images|provenance|roundtrip|literals|schemas --dir DIR
+bin/rk compile-recipe projects/<name>/elements/<id>    # verify, or scaffold a registered builder
+bin/rk views --dir DIR --target object [--count 8]     # 8 standard views + work/renders/index.json
+bin/rk sample carpet --wall concrete --out out/s       # corner wall is a neighbour (default neutral grey)
 ```
+
+Gate thresholds (all parameters; defaults in `realism_kit/checks.py` and `checks_scene.py`): size
+tolerance 2 percent of the spec value; seam ratio at most 2.0 (offset test; real kit bakes measure
+0.4 to 1.8) or seam at most 0.004; albedo mean inside the spec range +-0.03 (linear); roughness and
+metalness mean +-0.05; flat normal mean within 0.04 of 0.5 and blue at least 0.85; light Kelvin 1
+percent, lumens 5 percent, colour 0.02 per channel; images 200 to 2576 px, mean luma 0.03 to 0.92,
+at most 25 percent clipped; approved renders at most 1024 px. `warn` (for example an engine limit that
+is still null) does not fail a gate. Lumens become Blender watts at 683 lm/W (`realism_kit.photometry`,
+a convention, not calibrated). The normal-map convention can only be read against a height map
+(`--height`); without one it is a warning. A PNG does not record Blender's colour space, so colour
+versus non-colour is judged by content.
 
 Every command prints one `RESULT rk_<command> {json}` line and exits non-zero on failure.
 `sample` writes `<name>_flat_<d>m.png` and `<name>_corner_<d>m.png` (distances 6.75, 2.25, 0.675 m,

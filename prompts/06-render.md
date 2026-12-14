@@ -17,8 +17,8 @@ Render the review set for "{element}":
  - the element sample: flat square and floor-wall corner at the three distances
    (`rk sample` or sample.sample; neutral look) ;
  - eight views of the object or assembly: front, back, left, right, top, a low 3/4 and a high 3/4,
-   and one 0.5 m close-up of the most visible junction (`rk views`, to build; until then script the
-   cameras with render.add_camera);
+   and one 0.5 m close-up of the most visible junction (`rk views --dir {dir} --target object`, writes
+   `{work}/renders/index.json`; copy or adapt it to `{dir}/render-index.json`);
  - the setting shots from the brief ({shots}).
 Use the colour view transform {view_transform} for material judgement and AgX only for a separate
 "look" set. Fixed seed, fixed exposure, long edge at most 2576 px. Write {dir}/render-index.json:

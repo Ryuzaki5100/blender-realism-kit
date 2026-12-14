@@ -264,7 +264,7 @@ def _norm(p):
     return os.path.normpath(p).lstrip("./")
 
 
-def check_provenance(element):
+def check_provenance(element, kit_root=None):
     """Every third-party input is listed with an allowed licence; nothing from ``refs/`` is committed.
 
     * ``provenance.json`` exists and validates against the schema;
@@ -275,7 +275,11 @@ def check_provenance(element):
       ``committed: false``; open attribution carries a credit line;
     * every file in ``{work}/refs/`` is some entry's ``localPath``; an entry with a ``sha256`` and a
       file on disk matches it;
-    * ``git ls-files`` of the element directory lists nothing under ``refs/`` or ``work/``.
+    * ``git ls-files`` of the element directory lists nothing under ``refs/`` or ``work/``;
+    * a reference-only row (class ``commercial_game_media``, or ``allowedUses`` inside
+      ``["reference"]``) has no copy anywhere in the kit tree (``kit_root``, default this checkout),
+      git-ignored or not: no file at its ``localPath`` (relative to the element or ``work/``) and no
+      file with its ``sha256``. docs/licences.md: such media is never copied into a repository.
     """
     from . import validate
 
@@ -352,6 +356,7 @@ def check_provenance(element):
     for ref, where in sorted(wanted.items()):
         c.add("listed %s" % ref, PASS if ref in by_id else FAIL, "" if ref in by_id else "%s names it, provenance.json does not" % where)
 
+    _check_reference_only_copies(c, el, entries, kit_root or ROOT)
     refs_dir = os.path.join(el.work, "refs")
     if os.path.isdir(refs_dir):
         listed = {_norm(e["localPath"]) for e in entries if e.get("localPath")}
@@ -370,6 +375,47 @@ def check_provenance(element):
         bad = [t for t in tracked if re.search(r"(^|/)(refs|work)/", t)]
         c.add("no refs/ committed", FAIL if bad else PASS, ("tracked: " + ", ".join(bad[:5])) if bad else "")
     return c
+
+
+def _is_reference_only(e):
+    return e["licence"]["class"] == "commercial_game_media" or set(e["allowedUses"]) <= {"reference"}
+
+
+def _check_reference_only_copies(c, el, entries, kit_root):
+    import hashlib
+
+    rows = [e for e in entries if _is_reference_only(e)]
+    if not rows:
+        return
+    found = {e["id"]: [] for e in rows}
+    for e in rows:
+        local = e.get("localPath")
+        if local and not os.path.isabs(local):
+            for base in (el.dir, el.work):
+                if os.path.isfile(os.path.join(base, local)):
+                    found[e["id"]].append(os.path.join(base, local))
+    by_sha = {e["sha256"]: e["id"] for e in rows if e.get("sha256")}
+    if by_sha:
+        for dirpath, dirs, files in os.walk(kit_root):
+            dirs[:] = [d for d in dirs if d != ".git"]
+            for f in files:
+                path = os.path.join(dirpath, f)
+                try:
+                    if os.path.islink(path) or os.path.getsize(path) > 200_000_000:
+                        continue
+                    with open(path, "rb") as fh:
+                        digest = hashlib.sha256(fh.read()).hexdigest()
+                except OSError:
+                    continue
+                if digest in by_sha:
+                    found[by_sha[digest]].append(path)
+    for e in rows:
+        hits = sorted(set(found[e["id"]]))
+        label = "reference-only %s has no copy in the kit" % e["id"]
+        if hits:
+            c.add(label, FAIL, "copy inside the kit tree: %s" % ", ".join(os.path.relpath(h, kit_root) for h in hits[:4]))
+        else:
+            c.add(label, PASS)
 
 
 # ---- literals ----------------------------------------------------------------------------------

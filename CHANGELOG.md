@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+Gate tools of the stage files, all with `--help`, all printing a `RESULT` line and exiting non-zero on failure.
+
+- `rk validate FILE [--schema NAME]`: pure-Python JSON Schema 2020-12 subset (no Blender, no vendored
+  code); schema inferred from the file name; negative tests on every schema.
+- `rk check <mesh|maps|lights|images|provenance|roundtrip|literals|schemas|all> --dir DIR`: writes
+  `checks.json` (schema `realism_kit/checks.schema.json`; manual rows kept). Provenance also fails any
+  copy of a reference-only input anywhere in the kit tree, ignored or not.
+- `rk compile-recipe DIR`: validates a recipe, verifies a known builder's parameter ranges, or scaffolds
+  `projects/<name>/materials/<builder>.py` (registered; layer node code still written by the agent).
+  `materials.register` / `load_project_builders` add project builders to `builders` / `describe` / `build`.
+- `rk views --dir DIR --target object|material`: eight standard views (or the element sample) and
+  `work/renders/index.json` with a settings hash.
+- `sample`: the corner sample's wall is a neutral grey neighbour (or `--wall BUILDER`), never the sampled
+  material; the camera aims at the floor-wall junction (`junction_uv` in the manifest).
+- `photometry`: the lumens to Blender watts convention (683 lm/W, uncalibrated).
+- To build: none of the stage-file checks; `sheen` in `spec.schema.json` is outside the kit-tools paths.
+
 ## 0.1.1 (unreleased)
 
 - `units`: `metresPerUnit` may be a reference `{"file", "key"}` (path relative to the project file,

@@ -104,6 +104,35 @@ def _parser():
     k.add_argument("--fbx", default=None, help="roundtrip: FBX to re-import (default work/export/*.fbx, else export the build script)")
     k.add_argument("--files", nargs="*", default=None, help="literals: scripts to scan (default DIR/build_*.py)")
 
+    v = sub.add_parser(
+        "views",
+        help="standard review renders of an element, with an index",
+        description="Render the standard views into DIR/work/renders/ and write index.json (settings "
+        "hash included). Object target: front, back, left, right, top, two three-quarter views and a "
+        "close-up (first --count of them). Material target: the element sample (flat and corner at "
+        "three distances).",
+    )
+    v.add_argument("--dir", required=True, help="element directory")
+    v.add_argument("--target", required=True, choices=["material", "object"])
+    v.add_argument("--count", type=int, default=8, help="object: how many of the 8 views (default 8)")
+    v.add_argument("--project", default=None, help="path to realism.project.json")
+    v.add_argument("--res", type=int, default=512)
+    v.add_argument("--samples", type=int, default=64)
+    v.add_argument("--blend", default=None, help="object: a .blend instead of running build_<element>.py")
+    v.add_argument("--script", default=None, help="object: the build script (default first build_*.py)")
+    v.add_argument("--front", default=None, choices=["+Y", "-Y", "+X", "-X"], help="object: the side it faces (default: the engine profile's, else +Y)")
+    v.add_argument("--engine", default=None, help="engine profile name or path, for the front axis")
+    v.add_argument("--closeup-at", default=None, metavar="X,Y,Z", help="object: close-up target in metres (default: middle of the front/ground line)")
+    v.add_argument("--closeup-m", type=float, default=0.5, help="object: close-up distance in metres")
+    v.add_argument("--fov", type=float, default=40.0)
+    v.add_argument("--builder", default=None, help="material: builder (default: the recipe's)")
+    v.add_argument("--param", action="append", default=[], metavar="K=V")
+    v.add_argument("--wear", action="append", default=[], metavar="K=V")
+    v.add_argument("--palette", default=None)
+    v.add_argument("--tile-size-m", type=float, default=None)
+    v.add_argument("--wall", default=None, metavar="BUILDER", help="material: neighbour wall builder (default neutral grey)")
+    v.add_argument("--wall-param", action="append", default=[], metavar="K=V")
+
     r = sub.add_parser(
         "compile-recipe",
         help="recipe -> registered builder scaffold (or verification)",
@@ -172,6 +201,53 @@ def cmd_bake(args):
     return out
 
 
+def cmd_views(args):
+    from realism_kit import checks_scene as cs
+    from realism_kit import recipe, sample, validate, views
+
+    el = checks.Element(args.dir)
+    renders = os.path.join(el.work, "renders")
+    if args.target == "object":
+        objs, source = cs.load_objects(el, args.blend, args.script)
+        if not objs:
+            raise ValueError("no mesh objects: %s has no build_*.py and no --blend was given" % el.dir)
+        front = args.front or views.front_from_profile(checks.engine_profile(args.engine))
+        at = [float(v) for v in args.closeup_at.split(",")] if args.closeup_at else None
+        if at is not None and len(at) != 3:
+            raise ValueError("--closeup-at wants X,Y,Z in metres")
+        shots, settings = views.render_object_views(
+            objs, os.path.join(renders, "views"), count=args.count, front=front, fov_deg=args.fov,
+            closeup_m=args.closeup_m, closeup_at_m=at, resolution=(args.res, args.res), samples=args.samples,
+        )
+        for s in shots:
+            s["file"] = "views/" + s["file"]
+        settings["source"] = os.path.relpath(source, el.dir) if os.path.isabs(source) else source
+        doc = views.write_index(renders, el.id, "object", shots, settings)
+    else:
+        builder = args.builder
+        if not builder:
+            builder = validate.read_instance(recipe.find_recipe(el.dir))["builder"]
+        spec = {"builder": builder, "params": _kv(args.param), "wear": _kv(args.wear),
+                "palette": [c.strip() for c in args.palette.split(",")] if args.palette else None,
+                "tile_size_m": args.tile_size_m}
+        wall = {"builder": args.wall, "params": _kv(args.wall_param)} if args.wall else None
+        man = sample.sample(spec, os.path.join(renders, "sample"), resolution=(args.res, args.res),
+                            samples=args.samples, wall=wall, fov_deg=args.fov)
+        shots = []
+        for n, f in enumerate(man["files"], start=1):
+            shots.append({
+                "id": "S%02d_%s_%s" % (n, f["view"], sample._slug(f["distance_m"])), "kind": "render", "view": f["view"],
+                "file": "sample/" + f["path"], "camera_position_m": f["camera_position_m"],
+                "distance_m": f["distance_m"], "fov_deg": args.fov, "seed": man["render"].get("seed", 0),
+                **({"junction_uv": f["junction_uv"]} if "junction_uv" in f else {}),
+            })
+        settings = {"render": man["render"], "light": man["light"], "subject": man["subject"],
+                    "wall": man.get("wall"), "distances_m": man["distances_m"]}
+        doc = views.write_index(renders, el.id, "material", shots, settings)
+    return {"index": os.path.join(renders, "index.json"), "target": args.target, "count": len(shots),
+            "settingsHash": doc["settingsHash"], "files": [os.path.join(renders, s["file"]) for s in shots]}
+
+
 def cmd_compile_recipe(args):
     from realism_kit import recipe
 
@@ -212,7 +288,7 @@ def _blender_check(name, el, args, state):
     if name == "mesh":
         objs, source = objects()
         if not objs:
-            return checks.skipped("mesh", "no build_*.py, --blend or objects in the scene (%s)" % source)
+            return checks.skipped("mesh", source)
         res = cs.check_mesh(
             objs, spec, profile, args.tolerance, checks.parse_expect(args.expect),
             allow_open=args.allow_open, allow_floating=args.allow_floating,
@@ -233,7 +309,7 @@ def _blender_check(name, el, args, state):
         lj = el.path("lighting.json")
         if os.path.isfile(lj):
             sources, notes = cs.lighting_json_sources(lj)
-        if args.blend or args.script or el.build_scripts() or "objs" in state:
+        if args.blend or args.script or el.build_scripts():
             objects()
             sources += cs.scene_light_sources()
         res = cs.check_lights(spec, sources)
@@ -308,7 +384,7 @@ def main(argv=None):
     args = _parser().parse_args(argv)
     if getattr(args, "project", None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe}[args.cmd]
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)

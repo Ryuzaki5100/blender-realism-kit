@@ -94,7 +94,7 @@ Machine checks name a kit function or CLI. Status as of kit 0.2.0.
 | Material builds and compiles | `materials.build(...)`, `rk describe <builder>` | exists |
 | Recipe compiles to a registered builder | `rk compile-recipe {dir}` (verifies a known builder; else scaffolds `projects/<name>/materials/<builder>.py`) | exists |
 | Element sample (flat + corner, 3 distances, manifest) | `rk sample` / `sample.sample` | exists |
-| Eight-view render set | `rk views <obj>` | to build |
+| Eight-view render set, index with settings hash | `rk views --dir {dir} --target object` (material: `--target material`) | exists |
 | Albedo, roughness, normal, size, tiling vs spec and profile | `rk check maps --dir {dir}` | exists |
 | Tile seam error | `bake.seam_error(path)`, `bake.tile_preview` | exists |
 | Light colour / lumens vs spec | `rk check lights --dir {dir}` (`render.kelvin_to_rgb`, `photometry`) | exists |

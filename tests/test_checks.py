@@ -5,7 +5,7 @@ import json
 import os
 import subprocess
 
-from helpers import ROOT, check, element
+from helpers import ROOT, check, element, tmpdir
 
 from realism_kit import checks, validate
 
@@ -161,3 +161,23 @@ def test_cli_exit_codes_for_pure_checks():
     bad = element(spec, None)
     out = subprocess.run(["bash", rk, "check", "provenance", "--dir", bad, "--no-write"], capture_output=True, text=True)
     check(out.returncode == 1, (out.returncode, out.stdout))
+
+
+def test_provenance_reference_only_copy_anywhere_in_the_kit_fails():
+    import hashlib
+
+    spec, prov = _ex("carpet_tile.spec.json"), _ex("carpet_tile.provenance.json")
+    game = next(e for e in prov["entries"] if e["licence"]["class"] == "commercial_game_media")
+    # by path: a copy in the git-ignored work/refs/ still fails
+    game["localPath"] = "refs/frame.png"
+    d = element(spec, prov, {"work/refs/frame.png": "pixels"})
+    res = checks.check_provenance(d, kit_root=tmpdir())
+    check(_item(res, "reference-only %s" % game["id"])["status"] == checks.FAIL, res.items)
+    # by hash: the same bytes elsewhere in the kit tree
+    game["localPath"] = None
+    game["sha256"] = hashlib.sha256(b"secret frame").hexdigest()
+    root = element(None, None, {"somewhere/deep/copy.bin": "secret frame"})
+    res = checks.check_provenance(element(spec, prov), kit_root=root)
+    check(_item(res, "reference-only %s" % game["id"])["status"] == checks.FAIL, res.items)
+    res = checks.check_provenance(element(spec, prov), kit_root=tmpdir())
+    check(_item(res, "reference-only %s" % game["id"])["status"] == checks.PASS)
