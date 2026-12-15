@@ -1,0 +1,1950 @@
+{
+ "element": "cx_stair",
+ "renderSet": "v4",
+ "blind": true,
+ "note": "builder never scores; stage 7 critic reads these",
+ "renders": [
+  {
+   "camera_studs": [
+    -22.0,
+    0.0,
+    5.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_flight_b_up_from_bottom.png",
+   "fov_deg": 58,
+   "id": "l0_stair_flight_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    11.0
+   ]
+  },
+  {
+   "camera_studs": [
+    21.0,
+    0.0,
+    25.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_flight_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_flight_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -4.0,
+    0.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.873,
+    -1.333,
+    10.438
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_flight_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_flight_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.162,
+    0.0,
+    8.438
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.429,
+    -1.556,
+    8.143
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_flight_b_nosing_riser_low.png",
+   "fov_deg": 40,
+   "id": "l0_stair_flight_b_nosing_riser_low",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.429,
+    0.0,
+    8.393
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -70.0,
+    10.0
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_flight_b_side_elevation.png",
+   "fov_deg": 38,
+   "id": "l0_stair_flight_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    10.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -3.2,
+    0.0,
+    15.246
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_flight_b_mid_tread_wear.png",
+   "fov_deg": 55,
+   "id": "l0_stair_flight_b_mid_tread_wear",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    9.286
+   ]
+  },
+  {
+   "camera_studs": [
+    -15.0,
+    0.0,
+    5.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_local_b_up_from_bottom.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.2
+   ]
+  },
+  {
+   "camera_studs": [
+    13.0,
+    0.0,
+    9.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_local_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -2.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "camera_studs": [
+    1.333,
+    -1.0,
+    3.6
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_local_b_nosing_close.png",
+   "fov_deg": 40,
+   "id": "l0_stair_local_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    4.0,
+    -0.5,
+    2.667
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -50.0,
+    3.0
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_local_b_side_elevation.png",
+   "fov_deg": 30,
+   "id": "l0_stair_local_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -11.0,
+    3.2,
+    17.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_core_b_half_landing.png",
+   "fov_deg": 78,
+   "id": "l0_stair_core_b_half_landing",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    1.0,
+    12.5,
+    10.5
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -17.0,
+    5.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_core_b_flightA_up_from_bottom.png",
+   "fov_deg": 60,
+   "id": "l0_stair_core_b_flightA_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    2.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    8.0,
+    -8.0,
+    25.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_core_b_flightB_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_core_b_flightB_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    8.0,
+    6.0,
+    12.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -4.222,
+    6.152
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_core_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_core_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    -1.778,
+    4.197
+   ]
+  },
+  {
+   "camera_studs": [
+    -60.0,
+    4.0,
+    10.0
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v4/l0_stair_core_b_side_elevation.png",
+   "fov_deg": 34,
+   "id": "l0_stair_core_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    4.0,
+    10.0
+   ]
+  }
+ ],
+ "v1": [
+  {
+   "camera_studs": [
+    -22.0,
+    0.0,
+    5.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": {
+    "ev": -0.962,
+    "probe_clip": 0.0096,
+    "probe_luminance": 0.41
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_flight_b_up_from_bottom.png",
+   "fov_deg": 58,
+   "id": "l0_stair_flight_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    11.0
+   ]
+  },
+  {
+   "camera_studs": [
+    21.0,
+    0.0,
+    25.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": {
+    "ev": -0.962,
+    "probe_clip": 0.0096,
+    "probe_luminance": 0.41
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_flight_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_flight_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -4.0,
+    0.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.873,
+    -1.333,
+    10.438
+   ],
+   "ev": -0.962,
+   "exposure_calibration": {
+    "ev": -0.962,
+    "probe_clip": 0.0096,
+    "probe_luminance": 0.41
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_flight_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_flight_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.162,
+    0.0,
+    8.438
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.429,
+    -1.556,
+    8.143
+   ],
+   "ev": -0.962,
+   "exposure_calibration": {
+    "ev": -0.962,
+    "probe_clip": 0.0096,
+    "probe_luminance": 0.41
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_flight_b_nosing_riser_low.png",
+   "fov_deg": 40,
+   "id": "l0_stair_flight_b_nosing_riser_low",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.429,
+    0.0,
+    8.393
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -70.0,
+    10.0
+   ],
+   "ev": -0.962,
+   "exposure_calibration": {
+    "ev": -0.962,
+    "probe_clip": 0.0096,
+    "probe_luminance": 0.41
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_flight_b_side_elevation.png",
+   "fov_deg": 38,
+   "id": "l0_stair_flight_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    10.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -3.2,
+    0.0,
+    15.246
+   ],
+   "ev": -0.962,
+   "exposure_calibration": {
+    "ev": -0.962,
+    "probe_clip": 0.0096,
+    "probe_luminance": 0.41
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_flight_b_mid_tread_wear.png",
+   "fov_deg": 55,
+   "id": "l0_stair_flight_b_mid_tread_wear",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    9.286
+   ]
+  },
+  {
+   "camera_studs": [
+    -15.0,
+    0.0,
+    5.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": {
+    "ev": -1.666,
+    "probe_clip": 0.0055,
+    "probe_luminance": 0.424
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_local_b_up_from_bottom.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.2
+   ]
+  },
+  {
+   "camera_studs": [
+    13.0,
+    0.0,
+    9.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": {
+    "ev": -1.666,
+    "probe_clip": 0.0055,
+    "probe_luminance": 0.424
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_local_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -2.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "camera_studs": [
+    1.333,
+    -1.0,
+    3.6
+   ],
+   "ev": -1.666,
+   "exposure_calibration": {
+    "ev": -1.666,
+    "probe_clip": 0.0055,
+    "probe_luminance": 0.424
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_local_b_nosing_close.png",
+   "fov_deg": 40,
+   "id": "l0_stair_local_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    4.0,
+    -0.5,
+    2.667
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -50.0,
+    3.0
+   ],
+   "ev": -1.666,
+   "exposure_calibration": {
+    "ev": -1.666,
+    "probe_clip": 0.0055,
+    "probe_luminance": 0.424
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_local_b_side_elevation.png",
+   "fov_deg": 30,
+   "id": "l0_stair_local_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -11.0,
+    3.2,
+    17.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": {
+    "ev": -0.193,
+    "probe_clip": 0.0001,
+    "probe_luminance": 0.399
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_core_b_half_landing.png",
+   "fov_deg": 78,
+   "id": "l0_stair_core_b_half_landing",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    1.0,
+    12.5,
+    10.5
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -17.0,
+    5.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": {
+    "ev": -0.193,
+    "probe_clip": 0.0001,
+    "probe_luminance": 0.399
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_core_b_flightA_up_from_bottom.png",
+   "fov_deg": 60,
+   "id": "l0_stair_core_b_flightA_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    2.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    8.0,
+    -8.0,
+    25.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": {
+    "ev": -0.193,
+    "probe_clip": 0.0001,
+    "probe_luminance": 0.399
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_core_b_flightB_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_core_b_flightB_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    8.0,
+    6.0,
+    12.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -4.222,
+    6.152
+   ],
+   "ev": -0.193,
+   "exposure_calibration": {
+    "ev": -0.193,
+    "probe_clip": 0.0001,
+    "probe_luminance": 0.399
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_core_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_core_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    -1.778,
+    4.197
+   ]
+  },
+  {
+   "camera_studs": [
+    -60.0,
+    4.0,
+    10.0
+   ],
+   "ev": -0.193,
+   "exposure_calibration": {
+    "ev": -0.193,
+    "probe_clip": 0.0001,
+    "probe_luminance": 0.399
+   },
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v1/l0_stair_core_b_side_elevation.png",
+   "fov_deg": 34,
+   "id": "l0_stair_core_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    4.0,
+    10.0
+   ]
+  }
+ ],
+ "pairs": [
+  "work/renders/pairs/S03_before_after_nosing_close.png",
+  "work/renders/pairs/S04_before_after_nosing_riser_low.png",
+  "work/renders/pairs/S05_before_after_mid_tread_wear.png"
+ ],
+ "v2": [
+  {
+   "camera_studs": [
+    -22.0,
+    0.0,
+    5.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_flight_b_up_from_bottom.png",
+   "fov_deg": 58,
+   "id": "l0_stair_flight_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    11.0
+   ]
+  },
+  {
+   "camera_studs": [
+    21.0,
+    0.0,
+    25.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_flight_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_flight_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -4.0,
+    0.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.873,
+    -1.333,
+    10.438
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_flight_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_flight_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.162,
+    0.0,
+    8.438
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.429,
+    -1.556,
+    8.143
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_flight_b_nosing_riser_low.png",
+   "fov_deg": 40,
+   "id": "l0_stair_flight_b_nosing_riser_low",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.429,
+    0.0,
+    8.393
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -70.0,
+    10.0
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_flight_b_side_elevation.png",
+   "fov_deg": 38,
+   "id": "l0_stair_flight_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    10.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -3.2,
+    0.0,
+    15.246
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_flight_b_mid_tread_wear.png",
+   "fov_deg": 55,
+   "id": "l0_stair_flight_b_mid_tread_wear",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    9.286
+   ]
+  },
+  {
+   "camera_studs": [
+    -15.0,
+    0.0,
+    5.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_local_b_up_from_bottom.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.2
+   ]
+  },
+  {
+   "camera_studs": [
+    13.0,
+    0.0,
+    9.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_local_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -2.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "camera_studs": [
+    1.333,
+    -1.0,
+    3.6
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_local_b_nosing_close.png",
+   "fov_deg": 40,
+   "id": "l0_stair_local_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    4.0,
+    -0.5,
+    2.667
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -50.0,
+    3.0
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_local_b_side_elevation.png",
+   "fov_deg": 30,
+   "id": "l0_stair_local_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -11.0,
+    3.2,
+    17.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_core_b_half_landing.png",
+   "fov_deg": 78,
+   "id": "l0_stair_core_b_half_landing",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    1.0,
+    12.5,
+    10.5
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -17.0,
+    5.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_core_b_flightA_up_from_bottom.png",
+   "fov_deg": 60,
+   "id": "l0_stair_core_b_flightA_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    2.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    8.0,
+    -8.0,
+    25.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_core_b_flightB_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_core_b_flightB_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    8.0,
+    6.0,
+    12.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -4.222,
+    6.152
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_core_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_core_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    -1.778,
+    4.197
+   ]
+  },
+  {
+   "camera_studs": [
+    -60.0,
+    4.0,
+    10.0
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v2/l0_stair_core_b_side_elevation.png",
+   "fov_deg": 34,
+   "id": "l0_stair_core_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    4.0,
+    10.0
+   ]
+  }
+ ],
+ "pairsV2V3": [
+  "work/renders/pairs/S03_v2_v3_nosing_close.png",
+  "work/renders/pairs/S04_v2_v3_nosing_riser_low.png",
+  "work/renders/pairs/S05_v2_v3_mid_tread_wear.png"
+ ],
+ "diagnostic": "work/renders/diag/diag_tread_vs_riser.png (+ diag_checker.png, r_pair.png, c_pair.png)",
+ "v3": [
+  {
+   "camera_studs": [
+    -22.0,
+    0.0,
+    5.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_flight_b_up_from_bottom.png",
+   "fov_deg": 58,
+   "id": "l0_stair_flight_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    11.0
+   ]
+  },
+  {
+   "camera_studs": [
+    21.0,
+    0.0,
+    25.5
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_flight_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_flight_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -4.0,
+    0.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.873,
+    -1.333,
+    10.438
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_flight_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_flight_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.162,
+    0.0,
+    8.438
+   ]
+  },
+  {
+   "camera_studs": [
+    -5.429,
+    -1.556,
+    8.143
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_flight_b_nosing_riser_low.png",
+   "fov_deg": 40,
+   "id": "l0_stair_flight_b_nosing_riser_low",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -3.429,
+    0.0,
+    8.393
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -70.0,
+    10.0
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_flight_b_side_elevation.png",
+   "fov_deg": 38,
+   "id": "l0_stair_flight_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    10.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -3.2,
+    0.0,
+    15.246
+   ],
+   "ev": -0.962,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_flight_b_mid_tread_wear.png",
+   "fov_deg": 55,
+   "id": "l0_stair_flight_b_mid_tread_wear",
+   "kind": "render",
+   "module": "l0_stair_flight_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    9.286
+   ]
+  },
+  {
+   "camera_studs": [
+    -15.0,
+    0.0,
+    5.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_local_b_up_from_bottom.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.2
+   ]
+  },
+  {
+   "camera_studs": [
+    13.0,
+    0.0,
+    9.5
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_local_b_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_local_b_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -2.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "camera_studs": [
+    1.333,
+    -1.0,
+    3.6
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_local_b_nosing_close.png",
+   "fov_deg": 40,
+   "id": "l0_stair_local_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    4.0,
+    -0.5,
+    2.667
+   ]
+  },
+  {
+   "camera_studs": [
+    0.0,
+    -50.0,
+    3.0
+   ],
+   "ev": -1.666,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_local_b_side_elevation.png",
+   "fov_deg": 30,
+   "id": "l0_stair_local_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_local_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -11.0,
+    3.2,
+    17.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_core_b_half_landing.png",
+   "fov_deg": 78,
+   "id": "l0_stair_core_b_half_landing",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    1.0,
+    12.5,
+    10.5
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -17.0,
+    5.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_core_b_flightA_up_from_bottom.png",
+   "fov_deg": 60,
+   "id": "l0_stair_core_b_flightA_up_from_bottom",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    2.0,
+    7.0
+   ]
+  },
+  {
+   "camera_studs": [
+    8.0,
+    -8.0,
+    25.5
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_core_b_flightB_down_from_top.png",
+   "fov_deg": 62,
+   "id": "l0_stair_core_b_flightB_down_from_top",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    8.0,
+    6.0,
+    12.0
+   ]
+  },
+  {
+   "camera_studs": [
+    -8.0,
+    -4.222,
+    6.152
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_core_b_nosing_close.png",
+   "fov_deg": 36,
+   "id": "l0_stair_core_b_nosing_close",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    -8.0,
+    -1.778,
+    4.197
+   ]
+  },
+  {
+   "camera_studs": [
+    -60.0,
+    4.0,
+    10.0
+   ],
+   "ev": -0.193,
+   "exposure_calibration": null,
+   "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-stair/work/renders/v3/l0_stair_core_b_side_elevation.png",
+   "fov_deg": 34,
+   "id": "l0_stair_core_b_side_elevation",
+   "kind": "render",
+   "module": "l0_stair_core_b",
+   "settings": {
+    "denoise": true,
+    "device": "GPU:METAL",
+    "engine": "CYCLES",
+    "resolution": [
+     1600,
+     1000
+    ],
+    "samples": 192,
+    "seed": 7,
+    "view_transform": "Standard"
+   },
+   "target_studs": [
+    0.0,
+    4.0,
+    10.0
+   ]
+  }
+ ],
+ "pairsV3V4": [
+  "work/renders/pairs/S04_v3_v4.png",
+  "work/renders/pairs/S05_v3_v4.png",
+  "work/renders/pairs/S08_v3_v4.png"
+ ]
+}

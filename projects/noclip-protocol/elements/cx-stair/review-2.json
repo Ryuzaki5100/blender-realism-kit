@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_stair",
+ "review": 2,
+ "round": "B",
+ "critic": "fresh claude subagent (review-2, blind A then B on v4)",
+ "images": [
+  {
+   "id": "S01",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_flight_b_up_from_bottom.png"
+  },
+  {
+   "id": "S02",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_flight_b_down_from_top.png"
+  },
+  {
+   "id": "S03",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_flight_b_nosing_close.png"
+  },
+  {
+   "id": "S04",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_flight_b_nosing_riser_low.png"
+  },
+  {
+   "id": "S05",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_flight_b_mid_tread_wear.png"
+  },
+  {
+   "id": "S06",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_flight_b_side_elevation.png"
+  },
+  {
+   "id": "S07",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_core_b_half_landing.png"
+  },
+  {
+   "id": "S08",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_core_b_flightA_up_from_bottom.png"
+  },
+  {
+   "id": "S09",
+   "kind": "render",
+   "file": "work/renders/v4/l0_stair_local_b_up_from_bottom.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "S03/S04 open slot at the carpet-nosing joint."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "S04 riser loops read coarser than S05 tread loops."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "S04 bead-on-black pile; S01 carpet flat at distance."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "S05 even pile wall to wall."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "S01/S08 olive and dark on long flights."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "S08/S09 reads clean and nearly new."
+  }
+ ],
+ "items": [
+  {
+   "id": "R2-01",
+   "axis": "construction",
+   "evidence": "S03, S04: bright hairline and dark open slot where carpet meets nosing.",
+   "severity": "major",
+   "fixHint": "Tread carpet butted tight into the nosing's back flange, riser carpet tucked under the front leg (Ref 3, 5).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-02",
+   "axis": "construction",
+   "evidence": "S01, S09: no nosing end caps or cut ends at the stringer.",
+   "severity": "minor",
+   "fixHint": "Visible cut end or cap and a small gap at the stringer.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-03",
+   "axis": "construction",
+   "evidence": "S06, S09: glass posts mismatched, mid rails inside the glass, no base shoe.",
+   "severity": "major",
+   "fixHint": "One post height; glass clamped or in a channel (Ref 4).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-04",
+   "axis": "construction",
+   "evidence": "S06, S01: stringer featureless with razor edges.",
+   "severity": "minor",
+   "fixHint": "Painted surface with an arris and roller texture.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-05",
+   "axis": "scale",
+   "evidence": "S04 vs S05: riser loops read several times coarser than tread loops.",
+   "severity": "major",
+   "fixHint": "Same 5.1 mm loop pitch on both (Ref 5). Orchestrator: face-on diagnostic shows equal UV density; perception driven by the carpet's bead-on-black contrast, see R2-06.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-06",
+   "axis": "material_truth",
+   "evidence": "S04: pile reads as separate bright beads on near-black backing, too open and even.",
+   "severity": "major",
+   "fixHint": "Tight loops, almost no backing showing, soft tonal variation (Ref 5). Shared l0-carpet element.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-07",
+   "axis": "material_truth",
+   "evidence": "S01 top, S09: carpet dissolves to flat colour at mid distance.",
+   "severity": "major",
+   "fixHint": "Texture still visible on mid-distance treads (Ref 1, 2). Shared l0-carpet element (macro variation).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-08",
+   "axis": "material_truth",
+   "evidence": "S01, S08: same bright highlight on every nosing.",
+   "severity": "minor",
+   "fixHint": "Softer, duller satin anodised sheen (Ref 3).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-09",
+   "axis": "wear_cause",
+   "evidence": "S05, S03, S04: no visible walking line, rib polish, toe scuffs or corner grit.",
+   "severity": "blocker",
+   "fixHint": "Lighter flattened band at tread centres and nosings, ribs worn at the insert centre, toe scuffs, grey grit in tread-stringer corners.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-10",
+   "axis": "palette",
+   "evidence": "S01, S08, S09: carpet olive/khaki and dark on long flights; S05 near right.",
+   "severity": "major",
+   "fixHint": "Warmer, lighter mono-yellow, consistent step to step (Level 0 look loop).",
+   "disposition": "deferred"
+  }
+ ]
+}

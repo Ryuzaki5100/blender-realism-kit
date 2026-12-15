@@ -1,0 +1,13 @@
+{
+ "element": "cx_stair",
+ "stage": 5,
+ "rig": "neutral review: 2 (flight/local) or 4 (core) large soft area panels near the ceiling, 6500 K, uniform world colour 0.8 strength 0.08, Standard view transform, seed 7, denoise on, Metal GPU",
+ "exposure": "auto_exposure once per module from the first shot, then fixed for all shots of that module (see render-index.json exposure_calibration)",
+ "panelSizeM": [
+  1.2,
+  2.4
+ ],
+ "flightPanelWatts": 330,
+ "corePanelWatts": "14-28 (distinct per panel, in render_set.py)",
+ "contextSurfaces": "render-only pale grey walls and ceiling, level carpet floors; never exported"
+}

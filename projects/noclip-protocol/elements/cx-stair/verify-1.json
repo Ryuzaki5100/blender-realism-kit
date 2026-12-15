@@ -1,0 +1,37 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_stair",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs only)",
+ "items": [
+  {
+   "id": "R1-01",
+   "status": "not_applied",
+   "before": "v1 S05/S03/S04",
+   "after": "v2 S05/S03/S04",
+   "evidence": "S05 pair: only the insert centre of one nosing is lighter; no visible walking lane on the tread carpet, treads uniform wall to wall and step to step; no toe scuffs visible in S04.",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-02",
+   "status": "not_applied",
+   "before": "v1 S03/S04/S05",
+   "after": "v2 S03/S04/S05",
+   "evidence": "S04 pair: satin brushed face, mirror lines gone; S03/S05 pair: a thin hard white line remains along the nosing's top edge.",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-03",
+   "status": "not_applied",
+   "before": "v1 S04/S03",
+   "after": "v2 S04/S03",
+   "evidence": "S04 and S03 pairs: riser loops still clearly coarser than tread loops; in S03 the farther riser band shows larger loops than the nearer tread, so it is not camera distance.",
+   "decision": "redo"
+  }
+ ],
+ "newFaults": [
+  "S03 after: thin dark seam with a greenish fringe between the nosing metal top and the rubber insert",
+  "S05 after: bright patch on the second insert near mid-width reads as a hot specular spot as much as wear"
+ ],
+ "allApplied": false
+}

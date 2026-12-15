@@ -1,0 +1,712 @@
+{
+ "checks": [
+  {
+   "module": "l0_stair_flight_b",
+   "check": "part names the runtimes look up exist",
+   "pass": true,
+   "got": "all",
+   "want": [
+    "carpet",
+    "nosing_tread",
+    "nosing_insert",
+    "body_steel",
+    "skirting",
+    "rail_steel",
+    "balustrade_glass"
+   ],
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "bbox (x, height, depth) studs vs catalog dims",
+   "pass": true,
+   "got": [
+    32.0,
+    23.14,
+    16.0
+   ],
+   "want": [
+    32,
+    23.14,
+    16
+   ],
+   "note": "tolerance 0.02 stud"
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "no vertex below z = 0",
+   "pass": true,
+   "got": 0.0,
+   "want": 0.0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "carpet part keeps 'carpet' in its name and uses the level carpet material",
+   "pass": true,
+   "got": "cx_stair_carpet_l0b_carpet",
+   "want": "cx_stair_carpet_*",
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "balustrade_glass: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "body_steel: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "carpet: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "nosing_insert: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "nosing_tread: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "rail_steel: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "skirting: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "carpet UV density tread = riser (1/stud)",
+   "pass": true,
+   "got": {
+    "tread": 0.69205,
+    "riser": 0.69205
+   },
+   "want": "equal within 1 %",
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "nosing roughness range inside spec satin range 0.35-0.45",
+   "pass": true,
+   "got": [
+    0.38,
+    0.45
+   ],
+   "want": [
+    0.35,
+    0.45
+   ],
+   "note": "nosing material read back from the blend; roughness is linked, range from its formula"
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "carpet thickness (m) = spec backedThickness",
+   "pass": true,
+   "got": 0.0051,
+   "want": 0.0051,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "nosing proud of carpet (m) = spec",
+   "pass": true,
+   "got": 0.002,
+   "want": 0.002,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "nosing tread flange (m)",
+   "pass": true,
+   "got": 0.055,
+   "want": 0.055,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "nosing riser lip (m)",
+   "pass": true,
+   "got": 0.055,
+   "want": 0.055,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "wall base height (m)",
+   "pass": true,
+   "got": 0.1016,
+   "want": 0.1016,
+   "note": "measured on the flat top run"
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "wall base thickness (m)",
+   "pass": true,
+   "got": 0.0032,
+   "want": 0.0032,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "rise inside ADK general access 150-170 mm",
+   "pass": true,
+   "got": 0.1607,
+   "want": [
+    0.15,
+    0.17
+   ],
+   "note": "envelope value"
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "going inside ADK 250-400 mm",
+   "pass": true,
+   "got": 0.2571,
+   "want": [
+    0.25,
+    0.4
+   ],
+   "note": "envelope value; failure is a known envelope exception"
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "2R+G inside 550-700 mm",
+   "pass": true,
+   "got": 0.5786,
+   "want": [
+    0.55,
+    0.7
+   ],
+   "note": "envelope value; failure is a known envelope exception"
+  },
+  {
+   "module": "l0_stair_flight_b",
+   "check": "triangles under the review budget",
+   "pass": true,
+   "got": 14572,
+   "want": 60000,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "part names the runtimes look up exist",
+   "pass": true,
+   "got": "all",
+   "want": [
+    "carpet",
+    "nosing_tread",
+    "nosing_insert",
+    "body_steel",
+    "skirting",
+    "rail_steel",
+    "balustrade_glass"
+   ],
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "bbox (x, height, depth) studs vs catalog dims",
+   "pass": true,
+   "got": [
+    16.0,
+    7.14,
+    16.0
+   ],
+   "want": [
+    16,
+    7.14,
+    16
+   ],
+   "note": "tolerance 0.02 stud"
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "no vertex below z = 0",
+   "pass": true,
+   "got": 0.0,
+   "want": 0.0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "carpet part keeps 'carpet' in its name and uses the level carpet material",
+   "pass": true,
+   "got": "cx_stair_carpet_l0b_carpet",
+   "want": "cx_stair_carpet_*",
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "balustrade_glass: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "body_steel: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "carpet: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "nosing_insert: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "nosing_tread: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "rail_steel: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "skirting: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "carpet UV density tread = riser (1/stud)",
+   "pass": true,
+   "got": {
+    "tread": 0.69205,
+    "riser": 0.69205
+   },
+   "want": "equal within 1 %",
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "nosing roughness range inside spec satin range 0.35-0.45",
+   "pass": true,
+   "got": [
+    0.38,
+    0.45
+   ],
+   "want": [
+    0.35,
+    0.45
+   ],
+   "note": "nosing material read back from the blend; roughness is linked, range from its formula"
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "carpet thickness (m) = spec backedThickness",
+   "pass": true,
+   "got": 0.0051,
+   "want": 0.0051,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "nosing proud of carpet (m) = spec",
+   "pass": true,
+   "got": 0.002,
+   "want": 0.002,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "nosing tread flange (m)",
+   "pass": true,
+   "got": 0.055,
+   "want": 0.055,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "nosing riser lip (m)",
+   "pass": true,
+   "got": 0.055,
+   "want": 0.055,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "wall base height (m)",
+   "pass": true,
+   "got": 0.1016,
+   "want": 0.1016,
+   "note": "measured on the flat top run"
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "wall base thickness (m)",
+   "pass": true,
+   "got": 0.0032,
+   "want": 0.0032,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "rise inside ADK general access 150-170 mm",
+   "pass": true,
+   "got": 0.15,
+   "want": [
+    0.15,
+    0.17
+   ],
+   "note": "envelope value"
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "going inside ADK 250-400 mm",
+   "pass": false,
+   "got": 0.6,
+   "want": [
+    0.25,
+    0.4
+   ],
+   "note": "envelope value; failure is a known envelope exception"
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "2R+G inside 550-700 mm",
+   "pass": false,
+   "got": 0.9,
+   "want": [
+    0.55,
+    0.7
+   ],
+   "note": "envelope value; failure is a known envelope exception"
+  },
+  {
+   "module": "l0_stair_local_b",
+   "check": "triangles under the review budget",
+   "pass": true,
+   "got": 4388,
+   "want": 60000,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "part names the runtimes look up exist",
+   "pass": true,
+   "got": "all",
+   "want": [
+    "carpet",
+    "nosing_tread",
+    "nosing_insert",
+    "body_steel",
+    "skirting",
+    "rail_steel",
+    "spine_wallpaper"
+   ],
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "bbox (x, height, depth) studs vs catalog dims",
+   "pass": true,
+   "got": [
+    30.0,
+    23.14,
+    22.0
+   ],
+   "want": [
+    30,
+    23.14,
+    22
+   ],
+   "note": "tolerance 0.07 stud"
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "no vertex below z = 0",
+   "pass": true,
+   "got": 0.0,
+   "want": 0.0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "carpet part keeps 'carpet' in its name and uses the level carpet material",
+   "pass": true,
+   "got": "cx_stair_carpet_l0b_carpet",
+   "want": "cx_stair_carpet_*",
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "body_steel: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "carpet: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "nosing_insert: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "nosing_tread: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "rail_steel: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "skirting: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "spine_wallpaper: open edges 0, n-gons 0, degenerate 0, NaN 0, uv present",
+   "pass": true,
+   "got": {
+    "open": 0,
+    "ngon": 0,
+    "degenerate": 0,
+    "nan": 0,
+    "uv": true
+   },
+   "want": 0,
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "carpet UV density tread = riser (1/stud)",
+   "pass": true,
+   "got": {
+    "tread": 0.69205,
+    "riser": 0.69205
+   },
+   "want": "equal within 1 %",
+   "note": ""
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "nosing roughness range inside spec satin range 0.35-0.45",
+   "pass": true,
+   "got": [
+    0.38,
+    0.45
+   ],
+   "want": [
+    0.35,
+    0.45
+   ],
+   "note": "nosing material read back from the blend; roughness is linked, range from its formula"
+  },
+  {
+   "module": "l0_stair_core_b",
+   "check": "triangles under the review budget",
+   "pass": true,
+   "got": 19112,
+   "want": 60000,
+   "note": ""
+  }
+ ],
+ "pass": 58,
+ "fail": 2,
+ "method": "blender -b checks.py on the built .blend files (measured, not derived)",
+ "script": "assets/blender/connectors/cx-stair/checks.py",
+ "round": "after review-1 round 3 (v4)",
+ "knownEnvelopeExceptions": [
+  "local flight going 600 mm and 2R+G 900 mm: shallow stepped ramp kept by catalog envelope",
+  "core flights going 225 mm (ADK min 250), 2R+G 546: kept by envelope; not covered by the automated going check"
+ ]
+}

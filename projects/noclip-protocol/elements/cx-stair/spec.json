@@ -1,0 +1,491 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_stair",
+ "level": "level-0",
+ "kind": "structure",
+ "product": "Carpet-clad interior office staircase in solid steps: separate tread and riser carpet pieces (the level's own loop-pile carpet, 5.1 mm backed, glued down), satin aluminium nosing channel 55 x 55 mm with a ribbed dark insert, closed painted stringers, 101.6 x 3.2 mm no-toe wall base, optional glass balustrade and round steel handrail; straight flight, local flight and one storey of a switchback stair core",
+ "construction": "Concrete steps and a sloped soffit (hidden under carpet, visible at the soffit and strings); carpet tile or roll cut square to tread and riser, butt joint at the tread back; nosing channel carries the carpet edge and the insert (research/blender/carpeted-stairs.md section 2). Envelope: flight 32 x 20 studs 28 risers, local 16 x 4 studs 6 risers, core one storey (config/assets/catalog.json). Floor material is the hosting level's own carpet (config/levels/<level>/level.json style.kit floor.carpet).",
+ "dimensions": {
+  "riserRangeCode": {
+   "value": [
+    0.15,
+    0.17
+   ],
+   "unit": "m",
+   "source": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf Table 1.1 (general access stair)",
+   "readLevel": "datasheet"
+  },
+  "goingRangeCode": {
+   "value": [
+    0.25,
+    0.4
+   ],
+   "unit": "m",
+   "source": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf Table 1.1",
+   "readLevel": "datasheet"
+  },
+  "twoRPlusGRangeCode": {
+   "value": [
+    0.55,
+    0.7
+   ],
+   "unit": "m",
+   "source": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf Table 1.1 note",
+   "readLevel": "datasheet"
+  },
+  "nosingContrastWidthMin": {
+   "value": 0.055,
+   "unit": "m",
+   "source": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf para 1.7a (tread and riser)",
+   "readLevel": "datasheet"
+  },
+  "nosingProtrusionMax": {
+   "value": 0.025,
+   "unit": "m",
+   "source": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf para 1.7b",
+   "readLevel": "datasheet"
+  },
+  "handrailHeightRange": {
+   "value": [
+    0.9,
+    1.0
+   ],
+   "unit": "Real value. The game envelope keeps the handrail at 3.0 studs above the nosing line (avatar hand height, 0.675 m); see appearance.handrailGameHeightStuds.",
+   "source": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf para 1.34a",
+   "readLevel": "datasheet"
+  },
+  "handrailDiameterRange": {
+   "value": [
+    0.032,
+    0.051
+   ],
+   "unit": "m",
+   "source": "https://www.lapeyrestair.com/?p=87052 (IBC 1014.3.1 summary, 1 1/4 to 2 in)",
+   "readLevel": "summary"
+  },
+  "handrailDiameter": {
+   "value": 0.042,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Mid of the range, a common 42.4 mm steel tube."
+  },
+  "nosingTreadFlange": {
+   "value": 0.055,
+   "unit": "Also the ADK minimum contrast width.",
+   "source": "https://safetyflooring.uk.com/gradus_stair_nosing_adm3_square~dsf~1548407436.htm",
+   "readLevel": "datasheet"
+  },
+  "nosingRiserLip": {
+   "value": 0.055,
+   "unit": "m",
+   "source": "https://safetyflooring.uk.com/gradus_stair_nosing_adm3_square~dsf~1548407436.htm",
+   "readLevel": "datasheet"
+  },
+  "nosingGauge": {
+   "value": 0.005,
+   "unit": "m",
+   "source": "https://safetyflooring.uk.com/gradus_stair_nosing_adm3_square~dsf~1548407436.htm",
+   "readLevel": "datasheet",
+   "note": "Carpet gauge the channel takes (5 mm); the build's carpet is 5.1 mm."
+  },
+  "nosingWallThickness": {
+   "value": 0.003,
+   "unit": "m",
+   "source": "https://tredsafe.com/product/aa124/ mass 0.548 kg per metre / 2700 kg per m3 = 203 mm2 section, about 3 mm over 65 mm developed width",
+   "readLevel": "summary",
+   "note": "Derived, not stated."
+  },
+  "nosingNoseRadius": {
+   "value": 0.012,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Estimated from photos against the 53 mm insert (10-12 mm); US code allows at most 12.7 mm; Bremworth asks 18-25 mm only for WRAPPED loop pile (https://cdn.shopify.com/s/files/1/0665/9421/0082/files/Loop_Pile_Carpet_on_Stairs.pdf)."
+  },
+  "nosingInsertWidth": {
+   "value": 0.04,
+   "unit": "m",
+   "source": "https://tredsafe.com/product/aa124/ (53 mm insert in AA124); 40 mm assumed for a 55 mm flange",
+   "readLevel": "assumed",
+   "note": "Assumed: see research/blender/carpeted-stairs.md and observations.md."
+  },
+  "nosingInsertRibPitch": {
+   "value": 0.006,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Ribs read at about 6-8 per insert width in tredsafe_aa124_img."
+  },
+  "nosingInsertProud": {
+   "value": 0.0015,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Insert stands 1-2 mm above the flange (photos)."
+  },
+  "nosingProudOfCarpet": {
+   "value": 0.002,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Channel face 1-3 mm above carpet (photos)."
+  },
+  "carpetBackedThickness": {
+   "value": 0.0051,
+   "unit": "Read from the level's carpet element at build time.",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): projects/noclip-protocol/elements/l0-carpet/spec.json dimensions.backedThickness (Interface Employ Loop viewbook). Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "carpetJointGap": {
+   "value": 0.0008,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Hairline between tread piece and riser piece."
+  },
+  "wallBaseHeight": {
+   "value": 0.1016,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): research/blender/drywall-skirting-junctions.md D1 (Roppe vinyl base datasheet). Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "wallBaseThickness": {
+   "value": 0.0032,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): research/blender/drywall-skirting-junctions.md D1. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "wallBaseTopRadius": {
+   "value": 0.001,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source: research/blender/drywall-skirting-junctions.md section 3"
+  },
+  "stringerThicknessGame": {
+   "value": 0.1125,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Envelope from the existing module, 0.5 stud. Real closed string 100-125 mm of painted plate or plaster. Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py (stringer plate 0.5 stud). Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "soffitWaistGame": {
+   "value": 0.27,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Concrete waist 270 mm; typical 150-250 mm. Kept for the envelope. Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py (SOFFIT 1.2 studs). Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "glassThickness": {
+   "value": 0.0135,
+   "unit": "m",
+   "source": "https://www.bdonline.co.uk (generic 13.5 mm laminated 6+6 balustrade glass) - not opened",
+   "readLevel": "assumed",
+   "note": "Typical 2x6 mm laminated, 13.52 mm."
+  },
+  "balustradePostSize": {
+   "value": 0.05,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "50 mm square stainless/painted steel posts."
+  },
+  "flightRunGame": {
+   "value": 7.2,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py run 32 studs x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "flightRiseGame": {
+   "value": 4.5,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py rise 20 studs x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "flightWidthGame": {
+   "value": 3.6,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py stringer outer faces +-8 studs. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "localRunGame": {
+   "value": 3.6,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py run 16 studs. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "localRiseGame": {
+   "value": 0.9,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py rise 4 studs. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "coreFlightWidthGame": {
+   "value": 3.15,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py flights 14 studs wide. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "wearBandDepth": {
+   "value": [
+    0.06,
+    0.1
+   ],
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source: research/blender/carpeted-stairs.md section 3"
+  },
+  "nosingEdgeRadius": {
+   "value": 0.001,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Round-over radius of the extruded aluminium nosing's arrises (about 1 mm); review-1 R1-02 needs a real radius on the top edges. Extrusion arrises are typically eased 0.5-1.5 mm."
+  }
+ },
+ "albedo": {
+  "value": [
+   0.3,
+   0.29,
+   0.26
+  ],
+  "unit": "linear_rgb",
+  "source": null,
+  "readLevel": "assumed",
+  "note": "Body (strings, soffit, step blocks). The carpet's albedo is the l0-carpet element's. Source: config/assets/materials.json l0.fixture_metal colour (0.62,0.61,0.58 as game value) taken as painted-steel body colour"
+ },
+ "roughness": {
+  "value": [
+   0.35,
+   0.65
+  ],
+  "unit": "1",
+  "source": null,
+  "readLevel": "assumed",
+  "note": "Satin anodised nosing 0.35-0.45; painted body 0.5-0.65; carpet 0.55-0.9 (l0-carpet spec)."
+ },
+ "metalness": {
+  "value": [
+   0.0,
+   1.0
+  ],
+  "unit": "1",
+  "source": null,
+  "readLevel": "assumed",
+  "note": "Aluminium nosing 1.0 (bare metal), everything else 0."
+ },
+ "sheen": {
+  "value": [
+   0.3,
+   0.8
+  ],
+  "unit": "1",
+  "source": null,
+  "readLevel": "assumed",
+  "note": "Carpet fibre sheen follows the carpet element. Source: projects/noclip-protocol/elements/l0-carpet/spec.json sheen"
+ },
+ "modulePitch": {
+  "riseCount": {
+   "value": 28,
+   "unit": "1",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "goingFlight": {
+   "value": 0.2571,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py 32 studs / 28 x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "riseFlight": {
+   "value": 0.1607,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py 20 studs / 28 x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "goingLocal": {
+   "value": 0.6,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Outside ADK (max 400): a shallow stepped ramp. Envelope kept. Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py 16 / 6 x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "riseLocal": {
+   "value": 0.15,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py 4 / 6 x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "goingCore": {
+   "value": 0.225,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "25 mm under ADK minimum 250. Envelope kept. Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py 1.0 stud x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "riseCore": {
+   "value": 0.1607,
+   "unit": "m",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py 10 / 14 x 0.225. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  }
+ },
+ "appearance": {
+  "handrailGameHeightStuds": {
+   "value": 3.0,
+   "unit": "studs",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Above the nosing line, to the rail centre; top of rail 3.14 studs. Bbox height 23.14 in the catalog depends on it. Source (repo file, not a URL): config/assets/catalog.json l0_stair_flight_a / l0_stair_local_a / l0_stair_core_a; assets/blender/l0/*.py RAIL_H. Read level kept as assumed because the schema accepts only URL sources for measured/datasheet."
+  },
+  "nosingInsertAlbedo": {
+   "value": [
+    0.025,
+    0.025,
+    0.027
+   ],
+   "unit": "linear_rgb",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Dark grey/black PVC; contrasts with the yellow carpet. Source: refs tredsafe_aa124_img, snuk_pvc_grey_office"
+  },
+  "nosingAlbedo": {
+   "value": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "unit": "linear_rgb",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Source: anodised natural satin aluminium, AA124 page"
+  },
+  "wearLightening": {
+   "value": [
+    0.08,
+    0.17
+   ],
+   "unit": "1",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Relative value lift of the worn walking lane at its centre. Measured in v3 renders the lane reads about half the nominal top value (noise breakup, per-step amplitude), so the top is 0.17 to give the 10-15 percent the orchestrator asked for (review-1 R1-01; v2 range 0.04-0.09 measured 3-4 percent). Subtle, no stain."
+  },
+  "wearNormalFlatten": {
+   "value": [
+    0.3,
+    0.55
+   ],
+   "unit": "1",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Fraction of the carpet normal strength removed in the worn band (flattened pile)."
+  },
+  "wearRoughnessDrop": {
+   "value": [
+    0.05,
+    0.12
+   ],
+   "unit": "1",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Assumed: see research/blender/carpeted-stairs.md and observations.md."
+  },
+  "toeScuffLightening": {
+   "value": [
+    0.1,
+    0.22
+   ],
+   "unit": "1",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Value lift of the toe scuffs low on the risers along the walking line (matt, lighter, flattened pile); must show at the S04 distance (review-1 R1-01). Lighter only, never dark, never red."
+  }
+ },
+ "budget": {
+  "maxTris": {
+   "value": 60000,
+   "unit": "tris",
+   "source": null,
+   "readLevel": "assumed",
+   "note": "Realism build for review renders; the game FBX is a separate decimated pass (not made)."
+  }
+ },
+ "wear": [
+  {
+   "cause": "Foot traffic climbing and descending",
+   "effect": "Pile in the first 60-100 mm behind the nosing is flattened: slightly lighter, slightly glossier, normal relief reduced. Varies per tread.",
+   "locations": [
+    "tread carpet behind nosing, widest in the centre and near the rail side"
+   ],
+   "source": "research/blender/carpeted-stairs.md section 3 (Bremworth, satra summaries; saddleback photo for the wrap case)",
+   "readLevel": "summary"
+  },
+  {
+   "cause": "Toe and heel scuffs",
+   "effect": "Riser carpet slightly darker and flattened in its lower 50 mm",
+   "locations": [
+    "riser carpet lower edge"
+   ],
+   "source": null,
+   "readLevel": "assumed"
+  },
+  {
+   "cause": "Hands and trolleys",
+   "effect": "Scratch marks and rubbing on the nosing channel: a few fine lengthwise scratches, no dents",
+   "locations": [
+    "nosing channel face"
+   ],
+   "source": null,
+   "readLevel": "assumed"
+  },
+  {
+   "cause": "Cleaning and filtration soiling",
+   "effect": "Soft grey line at the wall base, as in the carpet element",
+   "locations": [
+    "tread edge along the string"
+   ],
+   "source": "l0-carpet spec wear",
+   "readLevel": "summary"
+  }
+ ],
+ "commonMistakes": [
+  "Carpet as one slab with no riser piece and no butt joint",
+  "Nosing without an insert, or with a carpet-coloured insert",
+  "Carpet 25 mm thick (it is 5 mm); nosing standing 10 mm proud",
+  "Sharp tread edges; no nose radius; no wall base",
+  "Uniform wear on every tread, or wear shown as stains (red or dark smears forbidden)",
+  "Handrail thicker than 50 mm; open risers; uneven treads",
+  "Judging the level's carpet by a plain colour: it must be the l0-carpet maps"
+ ],
+ "references": [
+  "adk_2013",
+  "bremworth_loop_stairs",
+  "gradus_adm3",
+  "tredsafe_aa124_page",
+  "tredsafe_aa124_img",
+  "snuk_blue_stairwell",
+  "snuk_chevron_fitted",
+  "snuk_62x33_black",
+  "snuk_pvc_grey_office",
+  "saddleback_shaw",
+  "carpetnow_stairs",
+  "bobvila_stairs",
+  "lore_note"
+ ]
+}

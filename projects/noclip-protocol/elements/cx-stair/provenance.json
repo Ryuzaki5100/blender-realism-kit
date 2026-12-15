@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "element": "cx_stair",
+  "entries": [
+    {
+      "id": "adk_2013",
+      "title": "Approved Document K (Protection from falling, collision and impact), 2013 edition, Part K1 Stairs, Table 1.1 and paras 1.5-1.8, 1.34-1.36",
+      "url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "open_attribution",
+        "name": "Open Government Licence v3.0",
+        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Read 2026-12-15 with pdftotext. Rise 150-170 mm and going 250-400 mm for a general access stair (190 mm rise utility), 2R+G 550-700 mm, nosing contrast at least 55 mm wide on tread and riser, nosing protrusion at most 25 mm, handrail 900-1000 mm above pitch line, handrails both sides of 1000 mm or wider stairs. Not downloaded as a file."
+    },
+    {
+      "id": "bremworth_loop_stairs",
+      "title": "Bremworth fact sheet: Loop Pile Carpets on Stairs",
+      "url": "https://cdn.shopify.com/s/files/1/0665/9421/0082/files/Loop_Pile_Carpet_on_Stairs.pdf",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Manufacturer fact sheet, all rights reserved",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Nosing radius 18-25 mm for loop pile carpet wrapped on stairs; grinning (backing showing) over tight curves; nosing trim or stair edging removes it. Read only."
+    },
+    {
+      "id": "gradus_adm3",
+      "title": "Gradus ADM3 Square aluminium stair nosing (safetyflooring.uk.com listing)",
+      "url": "https://safetyflooring.uk.com/gradus_stair_nosing_adm3_square~dsf~1548407436.htm",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer page of a manufacturer product",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "55 mm on tread and 55 mm on riser, aluminium channel, 5 mm gauge, insert colours black, grey, blue, yellow, green, brown, white; for carpet or resilient flooring in heavy-use areas; lengths 1.0-3.2 m. Read only."
+    },
+    {
+      "id": "tredsafe_aa124_page",
+      "title": "Tredsafe AA124 non-slip carpet stair nosing, product page",
+      "url": "https://tredsafe.com/product/aa124/",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Manufacturer page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Anodised aluminium, natural satin, 10 mm drop, one 53 mm insert, 3.66 m length, 0.548 kg per metre, for carpet."
+    },
+    {
+      "id": "tredsafe_aa124_img",
+      "title": "Tredsafe AA124 product photo: satin aluminium carpet nosing with ribbed black insert on loop-pile carpet",
+      "url": "https://tredsafe.com/wp-content/uploads/2025/06/AA124.jpg",
+      "localPath": "work/refs/tredsafe_aa124_carpet_nosing.jpg",
+      "sha256": "ce06a1cf20daf68b63994272ae92fb0f877d2e6a86be7232db8a88e449ab381f",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Manufacturer product photo, reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Shows the carpet cut square at the nosing channel, loop-pile carpet on tread and riser as separate pieces, ribbed black insert, rounded satin nose. Never committed, uploaded or given to image-to-3D."
+    },
+    {
+      "id": "snuk_blue_stairwell",
+      "title": "stairnosingsuk.co.uk heavy-duty chevron nosing 64x65, dark blue insert, office stairwell photo",
+      "url": "https://stairnosingsuk.co.uk/cdn/shop/files/heavy-duty-stair-nosing-64x65-single-insert-mill-dark-blue-office-stairwell_800x.jpg?v=1792349800",
+      "localPath": "work/refs/snuk_hd_chevron_dark_blue_office_stairwell.jpg",
+      "sha256": "752c67cbfa12559319d63afab0e69d5f81284cb0d3cc0808136a08111ffdaaec",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer product photo, reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Carpet-tile office stairwell: aluminium nosing 64 mm tread x 65 mm riser, separate riser carpet pieces, white block walls and white wall base, painted rail with vertical balusters, landing carpet in a different weave."
+    },
+    {
+      "id": "snuk_chevron_fitted",
+      "title": "stairnosingsuk.co.uk chevron nosing, double insert, bright polished, fitted on stairs (render/photo)",
+      "url": "https://stairnosingsuk.co.uk/cdn/shop/files/chevron-stair-nosing-double-insert-60mm-riser-bright-polished-premium-black-insert-fitted-stairs_800x.jpg?v=1789819611",
+      "localPath": "work/refs/snuk_chevron_double_insert_fitted.jpg",
+      "sha256": "21d18c828290a89c2e39709ca469f24b5816f42165ab4242c548f699cc69dfbe",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer product image (may be a render), reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Polished nosing with two black inserts, riser carpet, white closed stringer, round steel handrail. Possibly CG: used for form only."
+    },
+    {
+      "id": "snuk_62x33_black",
+      "title": "stairnosingsuk.co.uk aluminium stair nosing 62x33 mm, black insert, product photo",
+      "url": "http://stairnosingsuk.co.uk/cdn/shop/files/aluminium-stair-nosing-62x33mm-black-insert.jpg?v=1789160086",
+      "localPath": "work/refs/snuk_62x33_black_insert.jpg",
+      "sha256": "653014bdc9e8979003b0d314f6ddb77d4f384e6ea7d5e09c1977fd57cacf3064",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer product photo, reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Profile 62 mm tread x 33 mm riser. Downloaded for size; not opened as an image in the study."
+    },
+    {
+      "id": "snuk_pvc_grey_office",
+      "title": "stairnosingsuk.co.uk anti-slip flexible PVC nosing 70x40 mm on office stairs, photo with people",
+      "url": "https://stairnosingsuk.co.uk/cdn/shop/files/anti-slip-stair-nosing-70x40mm-flexible-pvc-grey-office-stairs_1200x.jpg?v=1789158503",
+      "localPath": "work/refs/snuk_pvc_70x40_grey_office_stairs.jpg",
+      "sha256": "112355913c5ffa574c9502744b918d7303ae932c1f1989ffdf835fb54a7fa350",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer product photo, reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Scale ruler (two standing adults and a fire extinguisher beside the stair): grey PVC nosing, riser and tread of loop-pile carpet tile, white closed string, glass balustrade on steel spigots, ribbed insert lines."
+    },
+    {
+      "id": "saddleback_shaw",
+      "title": "Saddleback Carpet and Flooring, 'Step Up Your Office with Commercial Carpet', Shaw Philadelphia Mindful Movement stairs photo",
+      "url": "https://www.saddlebackcarpet.com/wp-content/uploads/2025/06/Shaw-Philadelphia-Mindful-Movement-2.jpg",
+      "localPath": "work/refs/saddleback_shaw_commercial_stairs.jpg",
+      "sha256": "7522b9e52edbc40aff4feb085199e3cd87ef6b13bd7e61ead6aad734cd13dd58",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer photo, reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Real office fire stair: carpet wrapped over the nosing in one piece (no metal trim) with a black tape strip on the first step only, painted white walls, flat dark wall rails on blocks, a small white base at the landing, worn stair edges: the wrapped edges are slightly rounded and shiny."
+    },
+    {
+      "id": "bobvila_stairs",
+      "title": "Bob Vila, how to install carpet on stairs",
+      "url": "https://www.bobvila.com/articles/how-to-install-carpet-on-stairs/",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Article, read only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Waterfall: carpet drops from the tread edge straight to the next tread, not fixed to the riser. Hollywood: wrapped over the nosing and stapled under it. Tack strips 1/4 in from the tread back and 1/4 in up the riser. Residential method; commercial uses glue-down, tiles and nosing trim."
+    },
+    {
+      "id": "lore_note",
+      "title": "Lore note 60-lore/levels/level-0.md, revision 51 (mirror of Wikidot Level 0): carpet and architecture, no stairs described",
+      "url": "https://backrooms-wiki.wikidot.com/level-0",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC-BY-SA-3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Stairs are the owner's design choice (catalog provenance: design 2026-12-07 ADR 0050 D162/D168/D169), not lore. Carpet look comes from the kit element l0-carpet."
+    },
+    {
+      "id": "carpetnow_stairs",
+      "title": "Carpet Now, 'Best Carpet for Stairs' hero photo (converted from webp to png for viewing)",
+      "url": "https://carpetnow.com/wp-content/uploads/2024/03/Carpeted-stairs-768x511.webp",
+      "localPath": "work/refs/carpetnow_carpeted_stairs.png",
+      "sha256": "998bc57e9d0b49ef9783bb0eb735f12b87bbabafbd82b4b2a5583568aaee0861",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Retailer photo, reference only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Waterfall-wrapped short-pile carpet: carpet also lines the closed side string up to a thin metal edge strip along the wall; riser carpet is one continuous sheet over the nose. Never committed, uploaded or given to image-to-3D."
+    }
+  ]
+}

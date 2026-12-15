@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_stair",
+ "review": 1,
+ "round": "B",
+ "critic": "fresh claude subagent (blind round A then B), orchestrator session connectors-realism",
+ "images": [
+  {
+   "id": "S01",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_flight_b_up_from_bottom.png"
+  },
+  {
+   "id": "S02",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_flight_b_down_from_top.png"
+  },
+  {
+   "id": "S03",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_flight_b_nosing_close.png"
+  },
+  {
+   "id": "S04",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_flight_b_nosing_riser_low.png"
+  },
+  {
+   "id": "S05",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_flight_b_mid_tread_wear.png"
+  },
+  {
+   "id": "S06",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_flight_b_side_elevation.png"
+  },
+  {
+   "id": "S07",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_core_b_half_landing.png"
+  },
+  {
+   "id": "S08",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_core_b_flightA_up_from_bottom.png"
+  },
+  {
+   "id": "S09",
+   "kind": "render",
+   "file": "work/renders/v1/l0_stair_local_b_up_from_bottom.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "S03 carpet meets insert as a clean line; S06 stringer is a dark wedge."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "S04 riser loop pitch about twice the tread's."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "S03/S05 nosing reads mirror chrome instead of satin."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "S05 shows identical, unworn treads."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "S01/S08 carpet drifts olive and muddy."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "S01/S09 reads new and unused rather than a worn 1990s office stair."
+  }
+ ],
+ "items": [
+  {
+   "id": "R1-01",
+   "axis": "wear_cause",
+   "evidence": "S05, S03, S04: every tread identical, no walking line, insert ribs unworn, no toe scuffs.",
+   "severity": "blocker",
+   "fixHint": "A lighter, flattened walking lane down the tread centres fading toward the walls; insert ribs worn smooth and lighter at mid-width.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-02",
+   "axis": "material_truth",
+   "evidence": "S03, S05, S01: nosing is mirror-polished chrome with a hard white specular stripe.",
+   "severity": "major",
+   "fixHint": "Satin (anodised) aluminium: a soft, broad highlight, no mirror reflection, like Ref 5 and Ref 3.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-03",
+   "axis": "scale",
+   "evidence": "S04: riser carpet loops read about twice the tread loop pitch.",
+   "severity": "major",
+   "fixHint": "One loop scale on tread and riser: the same 5 mm loop product.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-04",
+   "axis": "palette",
+   "evidence": "S01, S08, S07: carpet hue drifts olive/khaki and muddy on shadowed risers.",
+   "severity": "major",
+   "fixHint": "Warm mustard-ochre; deferred: the colour is the shared Level 0 carpet (l0-carpet element, tuned by the game's look loop), check after R1-01..03 under the level light.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-05",
+   "axis": "construction",
+   "evidence": "S06: stringer is an untextured dark wedge with no step outline.",
+   "severity": "major",
+   "fixHint": "A painted stringer face with the raked base and the step profile above it.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-06",
+   "axis": "construction",
+   "evidence": "S03: tread carpet meets the insert as a clean line; no shadow line at tread/riser (S04).",
+   "severity": "minor",
+   "fixHint": "A cut carpet edge / pile lip at the nosing, a small shadow line at the tread-riser junction.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-07",
+   "axis": "wear_cause",
+   "evidence": "S04, S08: no toe scuffs on the lower risers.",
+   "severity": "minor",
+   "fixHint": "Light toe scuffing on the lower risers along the walking line.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-08",
+   "axis": "construction",
+   "evidence": "S06: glass panels offset from their posts, two staggered rail lines.",
+   "severity": "minor",
+   "fixHint": "Panels between posts on one line.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-09",
+   "axis": "construction",
+   "evidence": "S07: wall handrail ends in a bend with no return or end cap.",
+   "severity": "minor",
+   "fixHint": "Handrail returned to the wall or capped.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-10",
+   "axis": "other",
+   "evidence": "S03, S05, S01: every nosing carries the same highlight; no step differs from the next.",
+   "severity": "minor",
+   "fixHint": "Small per-step variation (fit, wear, tone).",
+   "disposition": "deferred"
+  }
+ ]
+}

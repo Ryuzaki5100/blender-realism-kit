@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_stair",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v2|v3 + diagnostic)",
+ "items": [
+  {
+   "id": "R1-01",
+   "status": "not_applied",
+   "before": "v2 S05/S04",
+   "after": "v3 S05/S04",
+   "evidence": "S05: tread centres only slightly lighter, no clear lane fading to the walls, ribs not visibly worn; S04: toe scuffs not visible; insert now matte rubber (improved).",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-02",
+   "status": "applied",
+   "before": "v2 S03",
+   "after": "v3 S03",
+   "evidence": "S03: highlight broader and softer, metal reads satin, dark greenish seam gone; a bright crown band and a thin carpet-coloured line at the insert remain (orchestrator: crown highlight and cut carpet edge are real-world, Ref 5)."
+  },
+  {
+   "id": "R1-03",
+   "status": "applied",
+   "before": "v2 S04",
+   "after": "v3 S04 + diag",
+   "evidence": "Diagnostic: tread and riser pieces show the same loop size; S04 riser loops finer than before."
+  }
+ ],
+ "newFaults": [
+  "diag: darker horizontal band on the riser piece above the seam (fold shading?) - check it does not show on stair risers",
+  "S05: insert shades lighter toward the right end of each nosing (minor, maybe lighting)"
+ ],
+ "allApplied": false
+}
