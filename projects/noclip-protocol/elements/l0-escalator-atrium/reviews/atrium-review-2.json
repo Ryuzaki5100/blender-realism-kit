@@ -1,0 +1,184 @@
+{
+  "round": 2,
+  "rubric": "prompts/07-critique.md Round B axes, 0/1/2; pass = no zero and >= 11 of 14. Extra owner categories on the same scale, reported but not part of the gate.",
+  "scores": {
+    "construction": 1,
+    "scale": 1,
+    "material_truth": 1,
+    "wear_cause": 0,
+    "light": 1,
+    "palette": 1,
+    "intent": 1,
+    "extra.architecture_logic": 2,
+    "extra.scale_cues": 0,
+    "extra.material_scale": 1,
+    "extra.light_colour_falloff": 1,
+    "extra.contrast_tone": 1,
+    "extra.edge_fascia_detail": 0,
+    "extra.glass": 1,
+    "extra.escalator_integration": 1,
+    "extra.wear": 0,
+    "extra.engine_feasibility": 1
+  },
+  "score_evidence": {
+    "construction": "Cut guards now exist (crossing, pair, balcony_back). New faults: esc_down's stepped underside hangs bare, as a black sawtooth staircase with no truss below it (crossing centre, pair left). Skirting and plenum bands float on the walls of the double-height void (column, pair, top_landing, balcony_back). Doors are still holes (eye_hall, overlook).",
+    "scale": "Unchanged. The module, troffers, guards and steps agree. There are still no doors, people or wall items to give scale.",
+    "material_truth": "Steps are now cleated aluminium treads with risers. They read real in balcony_back and the seam crops. The escalator newel glass renders as a mirror-chrome blob (top_landing foreground). The carpet still reads as vinyl.",
+    "wear_cause": "Still nothing (all renders). Queued for round 3.",
+    "light": "Unchanged. Wall scallops and the 6500 K panels are right. Pools are weak, and the slot is fairly even.",
+    "palette": "Unchanged khaki and cream. Queued for round 3.",
+    "intent": "The scene now reads as a coherent multi-storey building (balcony_back, top_landing). The floating step underside and the wall stripes still give away the model.",
+    "extra.architecture_logic": "All owner rules are now visible. Parallel units with different ranges: pair and balcony_back (esc_mid top landing beside the slot). Tall slot with soffits at crossed storeys: slot_up and balcony_back. Crossed storeys overlook the slot through glass: balcony_back. Full-height columns: column and top_landing. Top landing on the balcony slab edge: top_landing. Rail to rail 3.39 m, taken from plan.json in round 1.",
+    "extra.escalator_integration": "Better: steps, guarded cuts and the landing at the slab edge. Still wrong: no truss closure under esc_down (crossing, pair), mirror newel glass (top_landing), a handrail tone jump at every slice join and cleat moire (seams_contact), and treads near-black in the slot (riding, slot_up).",
+    "extra.glass": "The guards are good. The escalator's own balustrade glass is a chrome mirror (top_landing, riding side panels)."
+  },
+  "fix_verification_round1": {
+    "fix1_steps": "APPLIED, with one regression. Cleated treads and dark risers are present. All 5 esc_long seams and esc_down seam 1 are continuous, with no gap or doubled step (seams_contact.png). Residuals: a handrail tone and reflection jump at every slice join (vertical line in each seam crop), cleat moire rings on the landing plates (seams_contact, lower-left tiles), and treads near-black in the dark slot (riding, slot_up). REGRESSION: the stepped underside of esc_down is now exposed with no truss below it (crossing x 670-830 y 470-620, pair x 20-330 y 440-560). Removing the FBX deck_steel mesh probably also removed the truss closure.",
+    "fix2_cut_guards": "APPLIED. 1.1 m glass guards with shoes on every free cut edge (crossing foreground, pair centre, balcony_back right), and the escalator meets the guard ends properly.",
+    "fix3_top_landing": "APPLIED. The comb sits about 0.3 m from the void3 edge, the guard breaks for the exit, and the well and through-columns are in the same frame (top_landing). balcony_back looks back down esc_long through the guarded slot. Residual: the escalator newel glass in the top_landing foreground is a mirror blob, which spoils the signature shot.",
+    "seam_crops_invalid": "seam_esc_down_0 and seam_esc_down_2 are framed inside ceiling build-up (they show tile only), so those two seams are unverified."
+  },
+  "overall": "6/14 (rubric axes), fail: wear_cause = 0. Machine gate: 6 of 7 shared shots FAIL against round 1; only top_landing passes. See metrics._gate_caveat.",
+  "pass": false,
+  "metrics": {
+    "_method": "Two runs per shot (critic1/run2.sh). (a) strict: the same reference lists and whole-frame crops as round 1, --advisory lab_mean, --previous critic1/compare-<shot>.json, giving critic1/r2-compare-<shot>.json. (b) scaled: --cand-index round2/render-index.json --shot <id> --ref-mpp 0.004 (one ASSUMED ref scale for all refs, taken from the builder's ref_21 estimate), giving critic1/r2-scaled-<shot>.json. (b) is a new baseline and is not comparable with round 1.",
+    "_gate_caveat": "Round 1 combined included lab_mean. Round 2 makes lab_mean advisory, so combinedBefore and combinedAfter are not the same quantity, and rk compare gave no warning about it (tool gap: it should recompute the previous combined with the same advisory set, or warn). Also, top_landing and balcony_back changed framing, so their deltas are not like-for-like. eye_hall and overlook are almost unchanged in the picture, yet eye_hall flatness moved 0.32 to 0.64 (candidate x4 flatness 0.172 to 0.136). Treat per-metric moves under about 0.3 on unchanged shots as noise. The 0.10 tolerance is tighter than this metric's noise.",
+    "delta_strict_r1_to_r2": {
+      "eye_hall":     {"combined": [1.0609, 0.9383], "gate": "fail", "regressed": ["lab_spread 1.03->1.145", "flatness 0.322->0.644"], "improved": ["spec_slope 0.96->0.58", "band_energy 0.996->0.801", "repetition 1.046->0.828", "edges 2.118->2.004"]},
+      "slot_up":      {"combined": [0.7847, 0.8781], "gate": "fail", "regressed": ["lab_spread 1.158->1.304", "spec_slope 0.486->0.614", "repetition 0.348->0.782", "edges 1.084->1.457", "flatness 0.309->0.527"], "improved": ["lbp 1.207->0.801", "lab_mean(adv) 1.111->0.748"]},
+      "riding":       {"combined": [1.2301, 1.2263], "gate": "fail", "regressed": ["spec_slope 0.834->1.011", "orientation 0.838->1.417", "flatness 0.587->0.901"], "improved": ["repetition 1.066->0.48", "band_energy 1.873->1.724"]},
+      "crossing":     {"combined": [0.8698, 0.7724], "gate": "fail", "regressed": ["spec_slope 0.301->0.434"], "improved": ["band_energy 0.788->0.663", "flatness 0.827->0.661", "lab_spread 1.091->0.977"]},
+      "overlook":     {"combined": [1.6794, 1.7033], "gate": "fail (no gain; picture unchanged)", "regressed": [], "improved": []},
+      "top_landing":  {"combined": [1.4767, 1.3135], "gate": "pass (new framing)", "regressed": [], "improved": ["repetition 0.962->0.491", "edges 2.428->2.101", "orientation 1.739->1.327", "flatness 1.601->1.327"]},
+      "balcony_back": {"combined": [1.2219, 1.433], "gate": "fail (new framing)", "regressed": ["lab_spread 1.454->1.698", "repetition 0.49->0.918", "flatness 0.75->1.385"], "improved": ["edges 2.717->2.503"]}
+    },
+    "scaled_baseline_r2": {
+      "eye_hall": 1.0201, "slot_up": 0.8569, "riding": 1.359, "crossing": 0.6894, "overlook": 2.308, "top_landing": 1.4914, "balcony_back": 1.1533, "pair": 1.2994, "column": 1.1376,
+      "_note": "Worst: overlook (band_energy 4.37, edges 4.04). Large empty planes with no built detail. Best: crossing, where the guards and steps add the real-scale detail."
+    },
+    "_reading": "The fixes went to escalators and edges, which cover little of the frame, so whole-frame metrics hardly move. The big flat walls, floor and ceiling still dominate every metric. Wear, wall detail and the fascia reveals are what will move edges, band_energy and flatness."
+  },
+  "delta_scores_r1_to_r2": {
+    "construction": "1 -> 1 (guards fixed; floating underside and wall stripes added)",
+    "scale": "1 -> 1",
+    "material_truth": "1 -> 1 (steps real; mirror newel glass)",
+    "wear_cause": "0 -> 0",
+    "light": "1 -> 1",
+    "palette": "1 -> 1",
+    "intent": "1 -> 1",
+    "rubric_total": "6 -> 6",
+    "extra.architecture_logic": "1 -> 2",
+    "extra.escalator_integration": "0 -> 1",
+    "extra.scale_cues": "0 -> 0",
+    "extra.edge_fascia_detail": "0 -> 0",
+    "extra.glass": "1 -> 1",
+    "extra.wear": "0 -> 0",
+    "others": "unchanged"
+  },
+  "fixes": [
+    {
+      "rank": 1, "tag": "fix",
+      "issue": "Regression from fix 1: esc_down's kit-built steps hang in the air as a black open sawtooth staircase between S1 and S2, with no truss sides or clad soffit beneath them. It reads as a broken model.",
+      "render": "crossing (centre, x 670-830 y 470-620), pair (left, x 20-330 y 440-560)",
+      "reference": "ref_21.jpg, ref_20.jpg, ref_11.jpg, ref_10.jpg (every incline has a closed, clad underside)",
+      "fix": "Restore the truss closure that went with deck_steel: a clad box from the step nosing line down 1.0-1.2 m (truss depth), side panels plus a bottom soffit, painted or satin steel albedo 0.6-0.7, panel joints every 1.2 m. Steps may only be visible from above, between the skirts. Check all three units at every storey gap (render one underside view per unit).",
+      "effect": "Removes the worst new artefact in two shots, and construction can then reach 2."
+    },
+    {
+      "rank": 2, "tag": "fix",
+      "issue": "Walls of the double-height void carry floating per-storey finishes: a dark skirting line and two pale plenum bands at S3 floor level, where the floor has been voided away. They read as unexplained horizontal stripes and ledges.",
+      "render": "column (all walls), pair (back walls), top_landing (far walls), balcony_back (both side walls)",
+      "reference": "ref_57.jpg, ref_49.jpg (walls of tall voids run as one continuous finish)",
+      "fix": "Where a void removes a storey's floor along a wall, do not build that storey's skirting, plenum band or ceiling edge trim on that stretch. Run one wall finish from the lowest floor in the void to the soffit above (17.55 m case: S2 floor to S4 soffit). If a datum is wanted, use one deliberate painted band, not three.",
+      "effect": "Cleans four shots. repetition and orientation should fall in pair and column."
+    },
+    {
+      "rank": 3, "tag": "fix",
+      "issue": "The escalator balustrade and newel glass from the FBX renders as a mirror-chrome blob. Inner balustrade panels show dark reflective blobs.",
+      "render": "top_landing (left foreground, both newels), riding (side panels), eye_hall (units read black)",
+      "reference": "ref_36.jpg, ref_10.jpg, ref_44.jpg (clear balustrade glass, handrail and steps visible through it)",
+      "fix": "Map cx.glass to the plan's guard glass: transmission 1, IOR 1.52, roughness 0.02-0.05, 10-12 mm solid with correct normals (check for flipped or doubled faces in the stretched slices). Remove any metallic on it.",
+      "effect": "Fixes the signature top_landing shot and makes the units read light, as in ref_36."
+    },
+    {
+      "rank": 4, "tag": "queued",
+      "issue": "Wear: still none. This is the zero axis that blocks the rubric pass whatever else improves.",
+      "render": "all",
+      "reference": "ref_21.jpg, observations.md row 13",
+      "fix": "As in review 1, rank 5: traffic lanes at the combs (-8 to -12 percent L), damp patches at wall and column bases (roughness about 0.8), blotches 1-3 m wide, hue 40-70 deg, never red-brown.",
+      "effect": "The gate cannot pass without it. Queued for round 3 by the builder."
+    },
+    {
+      "rank": 5, "tag": "queued",
+      "issue": "Level 0 yellow is still khaki and cream, and the chevron cannot be seen at range.",
+      "render": "all",
+      "reference": "kit-space-refs/sheet_01.jpg, sheet_03.jpg (hue only)",
+      "fix": "As in review 1, rank 4.",
+      "effect": "Brings back the identity. lab_mean is advisory now."
+    },
+    {
+      "rank": 6, "tag": "deferred",
+      "issue": "Handrail tone and reflection step at every slice join, plus moire rings on the cleats of the landing and floor plates.",
+      "render": "seams_contact.png (vertical join line in every esc_long crop; ring moire in the lower-left tiles)",
+      "reference": "ref_19.jpg (continuous rubber handrail)",
+      "fix": "Make the handrail one continuous swept mesh along the stretched path, matte black rubber (albedo 0.03, roughness 0.5), not stretched FBX pieces. Give the cleat normal a mip-friendly bake, or replace cleats under about 3 px per pitch with a roughness-only stripe. Also re-shoot esc_down seams 0 and 2.",
+      "effect": "Removes a CG tell at close range. The handrail join is in every riding frame."
+    },
+    {
+      "rank": 7, "tag": "deferred",
+      "issue": "Treads read uniform near-black in the slot. Without highlights on the cleat crests, the steps read as a black band.",
+      "render": "riding, slot_up",
+      "reference": "ref_19.jpg, ref_36.jpg, ref_46.jpg",
+      "fix": "Tread roughness 0.35 to about 0.5 with anisotropy along the cleats, or a non-metal dark-grey tread (albedo 0.12-0.18). Add yellow demarcation strips 40 mm at tread sides and back.",
+      "effect": "Steps read as steps in the slot shots."
+    },
+    {
+      "rank": 8, "tag": "deferred",
+      "issue": "Slab edges and fascias are still bare boxes (round-1 rank 6).",
+      "render": "overlook, crossing, balcony_back",
+      "reference": "ref_21.jpg, ref_07.jpg",
+      "fix": "As in review 1: a 20-30 mm reveal at the soffit, a 40-60 mm step between slab and downstand, a metal edge cap, 3-5 mm bevels.",
+      "effect": "overlook is the worst metric shot (scaled edges 4.04)."
+    },
+    {
+      "rank": 9, "tag": "deferred",
+      "issue": "Doors are still black holes. Scale cues score 0.",
+      "render": "eye_hall, overlook",
+      "reference": "ref_38.jpg, ref_36.jpg",
+      "fix": "As in review 1, rank 9.",
+      "effect": "Scale cues from 0 to 1."
+    },
+    {
+      "rank": 10, "tag": "deferred",
+      "issue": "The diagonal faceted bands on the slot walls are still there (round-1 rank 7, not addressed).",
+      "render": "slot_up, riding",
+      "reference": "ref_10.jpg, ref_12.jpg",
+      "fix": "As in review 1: one plane per slot wall, wallpaper continuous.",
+      "effect": "Cleaner slot shots."
+    },
+    {
+      "rank": 11, "tag": "deferred",
+      "issue": "pair shows esc_mid's landing and the slot but not esc_long's rails beside it, so the same-direction gap is still read from the plan, not from a picture.",
+      "render": "pair",
+      "reference": "ref_20.jpg, ref_21.jpg",
+      "fix": "Lower the camera to S2 near the slot's S2 guard (or put a glass panel in the slot wall at S2) so both inclines and the wall between are seen together.",
+      "effect": "The owner can check the rule at a glance."
+    },
+    {
+      "rank": 12, "tag": "deferred",
+      "issue": "The near troffer in column is a huge white panel with no lens texture, frame depth or diffuser structure.",
+      "render": "column (top centre)",
+      "reference": "the l0-ceiling-tile element and the Level 0 lore troffer (prismatic lens)",
+      "fix": "Give the lens a prismatic normal or texture at about 5 mm pitch, a 20-30 mm white steel frame and a recess shadow, and keep emission under the clip so the lens structure shows.",
+      "effect": "Removes a flat-panel CG tell in close shots."
+    }
+  ],
+  "notes": [
+    "Gate: rubric 6/14 with wear_cause = 0, so FAIL. Machine gate: 6 of 7 shared shots fail, but the comparison is confounded (see metrics._gate_caveat). Under 07 a machine-failed round would not go to the critic. It was reviewed on request.",
+    "Fixes 1-3 from round 1 all landed. Fix 1 brought a regression (bare step underside), which is now rank 1.",
+    "Tagged for round 4, or for round 3 next to the queued wear and yellow if the builder has room: ranks 1-3 (closed truss underside, no floating storey finishes in voids, real glass on the escalator balustrade). I rank them above wear and yellow for visible realism. Wear stays the gate blocker, so round 3 cannot pass without it.",
+    "Best shot: balcony_back. It shows the slot, the crossed storeys behind glass and the second landing, and it reads like an architectural photo. Weakest: crossing, because of the floating black staircase.",
+    "Blood rule: no red in any render. The only warm accent is the yellow comb strips. Watch the queued damp and wear (hue 40-70 deg).",
+    "Engine: unchanged from review 1. Adding: kit-built cleated steps multiply triangles. For Roblox, use one step mesh with a tiled cleat normal (MaterialVariant, StudsPerTile from the step width), not modelled cleats."
+  ]
+}

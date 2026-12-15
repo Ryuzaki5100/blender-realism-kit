@@ -1,0 +1,164 @@
+{
+  "round": 5,
+  "renders": "work/renders/round5 (commit bc32e20, Standard, exposure bias +1.3 stops), 15 shots viewed at full size. Pixel boxes measured in Blender (critic1/measure.py, display values) on round5 renders and on 60-lore/_media/level-0/oglevel0.jpg.",
+  "rubric": "prompts/07-critique.md Round B axes, 0/1/2; pass = no zero and >= 11 of 14.",
+  "scores": {
+    "construction": 1,
+    "scale": 1,
+    "material_truth": 1,
+    "wear_cause": 1,
+    "light": 1,
+    "palette": 1,
+    "intent": 1,
+    "extra.architecture_logic": 2,
+    "extra.scale_cues": 0,
+    "extra.material_scale": 1,
+    "extra.light_colour_falloff": 1,
+    "extra.contrast_tone": 0,
+    "extra.edge_fascia_detail": 0,
+    "extra.glass": 2,
+    "extra.escalator_integration": 1,
+    "extra.wear": 1,
+    "extra.engine_feasibility": 1
+  },
+  "score_evidence": {
+    "construction": "Unchanged: doors are black voids, fascias bare, the esc_down ceiling cut is a hopper (under_down).",
+    "scale": "Unchanged.",
+    "material_truth": "Treads are now right: cleats run along travel and riser ribs are vertical (tread_close). The ceiling now reads as warm mineral tile (eye_hall, under_down). The chevron is legible at 5-8 m (wall_corner, eye_hall slot face). Still 1: the carpet reads as smooth pale peach vinyl or sand, not pile (eye_hall, lane_exit, overlook), and the chevron disappears into clipped highlights in the bright shots (top_landing, column, balcony_back).",
+    "wear_cause": "Unchanged from round 4. The lane reads as a soft darker column in lane_exit (it could also pass for a shadow). The scuffs are still grey splashes and the tide line is still a hairline (wall_corner).",
+    "light": "Bounce now works and the ceiling is a warm mid-value, which is right. But exposure blows the lit walls: 81 percent of a top_landing wall box and 68 percent of a column far-wall box are at or above 0.99. The scallops under the troffers merge into white bands (balcony_back, lane_exit, top_landing).",
+    "palette": "eye_hall and wall_corner now read as Level 0. Elsewhere there is a strong lime cast: slot_up wall hue 67.3 and G/R 1.05, against the photo's lit wall at hue 60.0 and G/R 1.00. Clipped walls go lime-white. The carpet is peach (hue 41.4, sat 0.32) against the photo carpet's 52.1 and 0.42.",
+    "intent": "The best Level 0 read so far in eye_hall and wall_corner. The tall shots (top_landing, column, balcony_back, slot_up) read as an overexposed lime render. The tall slot is now brighter than the halls, against the owner's standing decision that tall spaces are darker.",
+    "extra.contrast_tone": "0: blown highlights over large wall areas in 4 shots. The metrics agree (flatness and edges rose beyond noise in 12 of 15 shots).",
+    "extra.escalator_integration": "The cleat direction is fixed. The handrail join, hopper cut and comb-vs-cleat alignment remain."
+  },
+  "fix_verification_round4": {
+    "fix1_albedos_and_exposure": "Albedos APPLIED: carpet luminance about 0.16, ceiling about (0.70, 0.66, 0.55), no blue gain, and bounce now lifts the ceiling as predicted. Exposure OVERSHOT: +1.3 stops was metered on eye_hall's slot face, a side-lit surface. Frontal lit walls elsewhere clip (top_landing 81 percent, column 68 percent of box pixels at or above 0.99).",
+    "fix2_chevron": "APPLIED. The motif reads at 5-8 m in unclipped light (wall_corner, eye_hall). It is lost where the walls clip. dL* at 5 m was not measured by the builder.",
+    "fix3_cleats": "APPLIED. Cleats run along travel and riser ribs are vertical and interleaved (tread_close). The machine agrees: tread_close orientation 3.00 -> 0.82, beyond noise. Comb teeth are not yet aligned (the FBX comb)."
+  },
+  "builder_question_floor_wall_ratio": {
+    "short_answer": "Don't fix it with a narrower troffer spread: concentrating light downward makes the floor brighter, not darker. The main cause is exposure and metering, plus a carpet that is too light and too orange for an aged, damp one. Lighting distribution is a minor lever.",
+    "is_1_19_plausible": "Physically possible, but not typical. Luminance ratio floor/wall = (rho_floor x E_horizontal) / (rho_wall x E_vertical). With carpet 0.16, paper about 0.5-0.55, and E_v/E_h about 0.4-0.6 for walls within a few metres of a troffer row, the expected ratio is roughly 0.5-0.8. 1.19 implies E_v/E_h of about 0.27, which you only get on a side-lit or far wall. Your box was the eye_hall slot face, a side-lit surface. My boxes on oglevel0 give 0.96 (mid-floor against the near right wall), and the builder's give 0.76. Real troffer-room photos also usually show the floor at 0.7-1.0 of the lit wall. Target 0.75-0.95, measured on a FRONTAL lit wall.",
+    "levers_in_order": [
+      "Meter on a frontal lit wall, not a side face. Then lower exposure until no more than 2 percent of wall pixels clip. Expect about +0.6 to +0.8 stops instead of +1.3, or keep the bias and use a view transform with a highlight shoulder that keeps hue (Khronos PBR Neutral, available in Blender 4.2+, or AgX with a saturation look). Standard's hard clip is not what Roblox shows either; the stage-11 capture decides.",
+      "Carpet: an aged, soiled, damp commercial carpet is legitimately 0.08-0.14 luminance albedo. 0.16 is the clean-new end. Drop to about 0.11-0.13, and move hue from 41 to 48-52 and saturation up toward the photo's 0.42. Roughly linear (0.15, 0.125, 0.055); re-check against the plan's ALBEDO_WARN band (lower its floor for carpet to 0.08 if needed).",
+      "Only then, if the ratio is still above 0.95: put the perimeter troffer rows within half a spacing of the walls (about 1.5 m), as real layouts do. This raises E_v on the walls. A batwing or wider distribution does the same. Do not narrow the spread."
+    ]
+  },
+  "overall": "7/14, FAIL (needs 11, no zero). Real progress in eye_hall and wall_corner (ceiling, chevron, treads), but overexposure and a lime cast spoil the tall shots. The metrics say the same: the combined distance ROSE beyond 2x noise in 12 of 15 shots.",
+  "pass": false,
+  "metrics": {
+    "_method": "critic1/run5.sh: the same references and whole-frame crops as rounds 1-4, --advisory lab_mean, --repeats 5, --previous critic1/r4-compare-<shot>.json, giving critic1/r5-compare-<shot>.json. Gate tolerance = max(0.10, 2x noise).",
+    "combined_r4_to_r5": {
+      "eye_hall":     [0.712, 0.888, "+0.176 > 2sd 0.077, worse"],
+      "slot_up":      [0.673, 0.873, "+0.200 > 0.096, worse"],
+      "riding":       [1.087, 1.482, "+0.395 > 0.173, worse"],
+      "crossing":     [0.579, 0.801, "+0.222 > 0.054, worse"],
+      "overlook":     [1.148, 1.539, "+0.392 > 0.040, worse"],
+      "top_landing":  [0.797, 1.172, "+0.375 > 0.159, worse"],
+      "balcony_back": [1.093, 1.370, "+0.277 > 0.054, worse"],
+      "pair":         [0.742, 1.050, "+0.308 > 0.093, worse"],
+      "column":       [0.942, 1.439, "+0.497 > 0.190, worse"],
+      "under_long":   [1.334, 1.367, "+0.034, noise"],
+      "under_mid":    [1.250, 1.378, "+0.128 > 0.086, worse"],
+      "under_down":   [1.323, 1.505, "+0.181 < 0.194, noise"],
+      "lane_exit":    [0.823, 1.256, "+0.432 > 0.032, worse"],
+      "wall_corner":  [0.966, 0.977, "+0.011, noise"],
+      "tread_close":  [1.074, 0.868, "-0.206 > 0.037, better (cleat orientation 3.00->0.82)"]
+    },
+    "drivers": "flatness (for example eye_hall 0.20->0.72, top_landing 0.20->0.99, column 0.39->1.39), edges (column 2.16->3.12) and band_energy rose: detail lost in clipped highlights and pale flat carpet. lab_mean (advisory) fell in most shots (brighter, closer to the white malls). This time the metrics and the picture agree.",
+    "pixel_measurements_display": {
+      "top_landing_wall":  {"rgb": [1.0, 1.0, 0.812], "hue": 60.0, "clip_fraction": 0.81},
+      "column_far_wall":   {"rgb": [1.0, 1.0, 0.718], "hue": 60.0, "clip_fraction": 0.68},
+      "slot_up_left_wall": {"rgb": [0.639, 0.671, 0.412], "hue": 67.3, "G/R": 1.05},
+      "eye_hall_slot_face": {"rgb": [0.753, 0.722, 0.478], "hue": 53.1, "G/R": 0.96},
+      "eye_hall_carpet":   {"rgb": [0.902, 0.812, 0.612], "hue": 41.4, "sat": 0.32},
+      "eye_hall_ceiling":  {"rgb": [0.663, 0.584, 0.392], "hue": 42.6},
+      "oglevel0_right_wall": {"rgb": [0.592, 0.592, 0.376], "hue": 60.0, "G/R": 1.0},
+      "oglevel0_mid_carpet": {"rgb": [0.569, 0.537, 0.329], "hue": 52.1, "sat": 0.42},
+      "oglevel0_ceiling":  {"rgb": [0.422, 0.38, 0.161], "hue": 50.5, "sat": 0.62}
+    }
+  },
+  "delta_scores": {
+    "_columns": "round1 / round2 / round3 / round4 / round5",
+    "construction": [1, 1, 1, 1, 1],
+    "scale": [1, 1, 1, 1, 1],
+    "material_truth": [1, 1, 1, 1, 1],
+    "wear_cause": [0, 0, 1, 1, 1],
+    "light": [1, 1, 1, 1, 1],
+    "palette": [1, 1, 1, 1, 1],
+    "intent": [1, 1, 1, 1, 1],
+    "rubric_total": [6, 6, 7, 7, 7],
+    "extra.architecture_logic": [1, 2, 2, 2, 2],
+    "extra.glass": [1, 1, 1, 2, 2],
+    "extra.escalator_integration": [0, 1, 1, 1, 1],
+    "extra.contrast_tone": [1, 1, 1, 1, 0],
+    "extra.wear": [0, 0, 1, 1, 1],
+    "_note": "Within-axis movement round 5: material_truth and light have their right causes now (treads, bounce, ceiling). Each is held at 1 by one remaining fault: carpet read and clipping. Fix 1 and fix 3 below are each worth a point."
+  },
+  "fixes": [
+    {
+      "rank": 1, "tag": "fix",
+      "issue": "Overexposure. Frontal lit walls clip (81 and 68 percent of box pixels at or above 0.99 in top_landing and column). Scallops merge into white, the chevron vanishes, and clipped walls go lime-white. The exposure was metered on a side-lit face.",
+      "render": "top_landing, column, balcony_back, lane_exit, riding (walls), eye_hall (right-hand columns)",
+      "reference": "oglevel0.jpg (lit wall display about 0.59-0.75, the pattern legible on the brightest wall; only the lamps clip), ref_07.jpg, ref_38.jpg",
+      "fix": "Meter on a frontal lit wall box in a hall shot and target its median at 0.70-0.75, with no more than 2 percent of wall pixels at or above 0.99 in every shot. Expect a bias of about +0.6 to +0.8 stops. Better still, render with a hue-preserving highlight shoulder (Khronos PBR Neutral, or AgX plus a saturation look) instead of Standard's hard clip, and compare both against oglevel0. Keep one exposure for all shots.",
+      "effect": "contrast_tone 0 to 1-2 and light 1 to 2. flatness and edges should fall back to round-4 levels. The chevron shows in every wall shot."
+    },
+    {
+      "rank": 2, "tag": "fix",
+      "issue": "Lime-green cast on the walls, worst in the slot (hue 67, G/R 1.05). The tall slot is now brighter than the halls, against the owner's 'tall spaces darker' decision.",
+      "render": "slot_up, riding, balcony_back, top_landing, column",
+      "reference": "oglevel0.jpg (lit wall hue 60, G/R 1.00, B/R 0.64; never greener)",
+      "fix": "Wall grade G from 1.15 back to about 1.05, targeting lit-wall hue 55-60 and G/R 0.96-1.00 in every shot, not just eye_hall. In the slot, drop the extra light (fewer or no troffers in the slot soffits), or meter the slot shots at the hall exposure so the slot reads about 0.5-1 stop darker than the halls.",
+      "effect": "palette 1 to 2. The tall shots read as Level 0, not lime."
+    },
+    {
+      "rank": 3, "tag": "fix",
+      "issue": "Carpet is too light, too orange and too smooth: display about 0.90 at hue 41, against oglevel0's carpet at 0.57 and hue 52. It reads as pale peach vinyl or sand.",
+      "render": "eye_hall, lane_exit, overlook, top_landing (floor)",
+      "reference": "oglevel0.jpg (tan-olive carpet with visible blotching), the l0-carpet element's mz159 reference",
+      "fix": "Aged and damp carpet albedo about 0.11-0.13 luminance, hue 48-52, more saturated: roughly linear (0.15, 0.125, 0.055), checked against the warn band (lower its carpet floor to 0.08). Raise the macro overlay so blotches 1-3 m wide show dL 5-8 percent at 5-15 m, and check the pile normal reads at 2-4 m. Measure the floor/wall ratio on a frontal wall afterwards; target 0.75-0.95.",
+      "effect": "material_truth 1 to 2 (carpet reads as carpet). The comb lane and damp patches gain contrast. Resolves the builder's 1.19 question."
+    },
+    {
+      "rank": 4, "tag": "deferred",
+      "issue": "Wear appearance: grey splashes and a hairline tide line (unchanged from review 4).",
+      "render": "wall_corner, under_down",
+      "reference": "observations.md row 13",
+      "fix": "As in review 4, rank 4: near-black thin strokes, plus a darker band under the tide line.",
+      "effect": "wear_cause 1 to 2."
+    },
+    {
+      "rank": 5, "tag": "deferred",
+      "issue": "Doors open on black voids.",
+      "render": "wall_corner, eye_hall, overlook",
+      "reference": "oglevel0.jpg",
+      "fix": "Light the space behind the opening or hang a leaf. Add an outlet at 0.3 m (oglevel0 right wall).",
+      "effect": "Scale cues 0 to 1."
+    },
+    {
+      "rank": 6, "tag": "deferred",
+      "issue": "Bare fascias and the hopper cut (unchanged).",
+      "render": "overlook, crossing, under_down",
+      "reference": "ref_21.jpg, ref_07.jpg",
+      "fix": "As in review 3, ranks 4 and 6.",
+      "effect": "Construction toward 2."
+    },
+    {
+      "rank": 7, "tag": "deferred",
+      "issue": "Comb teeth not aligned with the new cleats. Handrail join at slices. esc_down seam 0 and seam 2 crops still missing.",
+      "render": "tread_close, riding",
+      "reference": "ref_36.jpg",
+      "fix": "A kit comb plate whose teeth match the cleat pitch. One continuous swept handrail. Re-shoot the two seams.",
+      "effect": "Close-range escalator realism."
+    }
+  ],
+  "notes": [
+    "Gate: 7/14 and no zero, so FAIL. Fixes 1-3 are worth about +3 (light, palette, material_truth) and the wear appearance +1, which gives 11. Construction and scale need the deferred doors and fascias for 12+.",
+    "Best shot: wall_corner and eye_hall, the closest yet to oglevel0. Weakest: top_landing (blown lime walls).",
+    "Blood rule: no red anywhere. The carpet at hue 41 reads peach. Moving it to 48-52 takes it further from red.",
+    "Engine: Roblox has no AgX or Standard. Its tone curve has a shoulder, so the round-5 clipping is a Blender artefact as much as a scene fault. Still, meter as fix 1 says, so the albedos and light stay true when the stage-11 capture is taken."
+  ]
+}

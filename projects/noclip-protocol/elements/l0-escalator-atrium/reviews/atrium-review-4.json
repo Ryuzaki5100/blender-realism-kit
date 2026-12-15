@@ -1,0 +1,170 @@
+{
+  "round": 4,
+  "renders": "work/renders/round4b (commit 09d8c81, Standard view transform), 15 shots, all viewed at full size. Zoom crops: critic1/c4_tread.png, c4_scuff.png, c4_lane.png. Real Level 0 photo checked: 60-lore/_media/level-0/oglevel0.jpg.",
+  "rubric": "prompts/07-critique.md Round B axes, 0/1/2; pass = no zero and >= 11 of 14.",
+  "scores": {
+    "construction": 1,
+    "scale": 1,
+    "material_truth": 1,
+    "wear_cause": 1,
+    "light": 1,
+    "palette": 1,
+    "intent": 1,
+    "extra.architecture_logic": 2,
+    "extra.scale_cues": 0,
+    "extra.material_scale": 1,
+    "extra.light_colour_falloff": 1,
+    "extra.contrast_tone": 1,
+    "extra.edge_fascia_detail": 0,
+    "extra.glass": 2,
+    "extra.escalator_integration": 1,
+    "extra.wear": 1,
+    "extra.engine_feasibility": 1
+  },
+  "score_evidence": {
+    "construction": "Unchanged. Doors now have an architrave (wall_corner) but are still black voids. Fascias are bare boxes. The esc_down ceiling cut is still a hopper (under_down, under_mid).",
+    "scale": "Unchanged. No objects of known size.",
+    "material_truth": "Treads are cleated with yellow demarcation, but the cleats run ACROSS the step (c4_tread). Real tread cleats run front to back in the direction of travel, to mesh with the comb, and riser cleats are vertical. The carpet reads as dark brown mud or vinyl, not pile (eye_hall, overlook, lane_exit). The hall ceiling is dark olive and the void ceiling blue-grey (riding, column). Neither reads as a mineral-fibre tile. The wallpaper chevron is still invisible beyond about 3 m, where the real photo oglevel0 shows it strongly at 5-10 m.",
+    "wear_cause": "Placement is now right: clusters at door jambs and corners (wall_corner), a lane off the comb (lane_exit, c4_lane), a tide line at the wall foot. Appearance holds it at 1. The scuffs are ragged grey-green splashes close to the wall's value, which read like dirty water or paint (c4_scuff), not dark rubber streaks. The tide line is a hairline with no damp band under it, so it reads as a crack. The lane shows only as a faint soft column on an already dark carpet.",
+    "light": "Troffers clip to white against a near-black ceiling (under_down, under_mid, eye_hall), so the frame reads as night with lamps on. In real fluorescent rooms (oglevel0, ref_06, ref_07) the ceiling is a mid-value warm surface lit by floor bounce and lens spill.",
+    "palette": "Wall hue and ratios now match oglevel0: pale yellow with a slight green cast. This is a real improvement. The carpet is too dark and too saturated (brown-olive), and the ceiling hue swings from olive (near) to blue-grey (void ceiling, riding, column).",
+    "intent": "Level 0 identity is stronger (wall colour). But the frame reads as a dim, high-contrast game render, not a photo.",
+    "extra.glass": "Guard glass with 12 mm edges and clear escalator glass now read right at every distance (overlook, top_landing, pair, crossing).",
+    "extra.escalator_integration": "Steps, demarcation, clear glass and clad truss are good. The cleat direction is wrong. The handrail join, the hopper cut and black treads at range (riding, slot_up) remain."
+  },
+  "fix_verification_round3": {
+    "fix1_wear_reads_as_cause": "PARTLY APPLIED. Placement and crispness are done and the lane bug is fixed. Read: lane yes (faint, lane_exit); scuffs no (they read as splashes, c4_scuff); tide line no (it reads as a crack).",
+    "fix2_level0_yellow": "APPLIED for the wall: hue, G/R and B/R match oglevel0 and mz159 by measurement, and by eye against oglevel0. REGRESSED for carpet and ceiling (see the builder answer): carpet albedo is about (0.07, 0.05, 0.007), which is not a physical carpet. The ceiling grade's blue gain of 1.35 makes the void ceiling blue-grey.",
+    "fix3_lighter_treads_yellow_edges": "APPLIED: tread albedo 0.19, 40 mm yellow on the sides and back (back and sides follow the ASME A17.1 pattern; EN 115 marks the front instead, either is real). Cleats are oriented wrong (see material_truth). At range in the slot the treads still read as a black band (riding, slot_up).",
+    "glass_edge": "APPLIED, good. Edges show as thin green-grey lines at panel ends (overlook, pair). The escalator glass now reads clear once the treads are lighter, confirming the round-3 diagnosis."
+  },
+  "builder_question_gloom": {
+    "answer": "Keep albedos physically plausible and raise the light and exposure. Do not darken albedos to hit display ratios. Do not raise lights while keeping the graded albedos either.",
+    "why": [
+      "A photo's display ratios (carpet/wall, ceiling/wall) mix albedo, irradiance and the camera's exposure and tone curve. Folding them all into albedo double-counts the lighting that Cycles already simulates. The result here is a carpet albedo of about (0.07, 0.05, 0.007). Real beige or tan commercial carpet measures roughly 0.15-0.35 linear, and its blue channel is never near zero.",
+      "The dark carpet is also what makes the ceiling dark. In a troffer room the ceiling's light is mainly floor bounce plus a little lens spill. With 5-7 percent floor albedo there is almost no bounce, so the tiles go near-black and the T-bars read as bright lines. This shows in under_down, under_mid and eye_hall. In oglevel0 (a real photo) the ceiling is a warm mid-value close to the wall, and the grid barely shows.",
+      "The real references agree: in oglevel0 the carpet is a mid tan (clearly lighter than our render, darker than the walls), and the frame is bright overall. In every fluorescent mall ref (ref_06, ref_07, ref_38) ceilings and floors sit in the mid to upper tones, never near-black.",
+      "Roblox gets albedo from MaterialVariant colour maps and gets light and exposure from Lighting. Physical albedos stay valid across Roblox's lighting modes and exposure, while baked darkness does not."
+    ],
+    "recipe": "Carpet colour back into the spec band, about (0.25-0.30, 0.20-0.24, 0.10-0.14) linear, specular at 0.1. Ceiling tile about (0.70, 0.66, 0.55) linear, warm, and remove the blue gain. Keep the wall grade (it matched). Re-render at the same EV and measure: the photo ratios should come mostly from the bounce. Then set exposure so the median wall display is about 0.75-0.80, as in oglevel0's lit wall. Trim carpet albedo only within 0.15-0.30 if carpet/wall is still above the photo range. Also check troffer clipping: Standard hard-clips at 1.0. Roblox's own tone curve is neither Standard nor AgX, so the stage-11 Studio capture decides the final exposure."
+  },
+  "repetition_orientation_regressions": {
+    "verdict": "Mostly metric artefacts of the contrast jump from AgX to Standard, plus one real defect underneath. Note: per-shot movements beyond 2x noise in my strict run: repetition column 0.18->0.64 (sd 0.13), orientation slot_up 1.44->1.53, overlook 1.71->1.87, pair 1.33->1.62. Repetition FELL in balcony_back 0.78->0.33.",
+    "artefact_part": "The references are malls with no regular ceiling grid in frame, so any honest regular lattice (T-bar grid, step edges, glass panel joints, cleats) scores as repetition and orientation. Standard raised the contrast of every straight edge, so these metrics rose even where nothing new was built. The repetition peaks are the grid and step periods: column peak 0.53 at lag 185 px is the near 0.6 m tile grid; riding 0.54 at lag 256 px is the step pitch; overlook 0.87 at lag 76 px is the glass panel and clamp rhythm. All of these are real building features, not defects.",
+    "real_part": "The ceiling grid is over-contrasted: light T-bars on near-black tiles (eye_hall, under_down, column). In oglevel0 and real offices the grid is a faint line on a similar-value tile. Fixing the carpet and ceiling albedo (builder answer) will lower this, and it is the only part worth acting on. Do not add randomness to the grid, steps or panels to please the metric."
+  },
+  "overall": "7/14, FAIL (needs 11, no zero). The picture regressed in light and material read while the wall colour improved. The machine metrics improved far beyond noise (combined fell 0.1-0.57 in 11 of 12 shared shots), mostly from tonal spread. This is a case where the metrics improved and the picture reads worse in parts: trust the picture (07).",
+  "pass": false,
+  "metrics": {
+    "_method": "critic1/run4.sh: the same refs and whole-frame crops as rounds 1-3, --advisory lab_mean, --repeats 5, --previous critic1/r3-compare-<shot>.json, giving critic1/r4-compare-<shot>.json. The view transform changed (AgX to Standard), so the round deltas measure the transform as much as the scene.",
+    "combined_r3_to_r4": {
+      "eye_hall":     [0.9711, 0.7121, "fail [lbp 0.77->0.89]", "tol 0.10, sd 0.017"],
+      "slot_up":      [0.8546, 0.6734, "pass", "tol 0.10, sd 0.017"],
+      "riding":       [1.2516, 1.0875, "fail [lbp]", "tol 0.157, sd 0.079"],
+      "crossing":     [0.7975, 0.5789, "pass", "tol 0.10, sd 0.016"],
+      "overlook":     [1.714, 1.1476, "fail [orientation 1.71->1.87]", "tol 0.10, sd 0.033"],
+      "top_landing":  [1.2447, 0.797, "pass", "tol 0.104, sd 0.052"],
+      "balcony_back": [1.4485, 1.0932, "pass", "tol 0.10, sd 0.045"],
+      "pair":         [1.2094, 0.7421, "fail [orientation 1.33->1.62]", "tol 0.10, sd 0.046"],
+      "column":       [1.2348, 0.9418, "fail [repetition 0.18->0.64]", "tol 0.197, sd 0.098"],
+      "under_long":   [1.439, 1.3336, "pass", "tol 0.191, sd 0.096"],
+      "under_mid":    [1.3605, 1.2504, "fail [lbp]", "tol 0.10, sd 0.024"],
+      "under_down":   [1.5345, 1.3234, "pass", "tol 0.281, sd 0.141"],
+      "lane_exit":    [null, 0.8233, "baseline", "sd 0.019"],
+      "wall_corner":  [null, 0.966, "baseline", "sd 0.032"],
+      "tread_close":  [null, 1.0736, "baseline", "sd 0.070"]
+    },
+    "beyond_2x_noise": "Combined: every shared shot except under_long (-0.105 against 2sd 0.19) and under_down (-0.21 against 0.28) fell by more than 2x noise. Main drivers: lab_spread (for example eye_hall 1.15->0.52, overlook 1.48->0.52), flatness (eye_hall 0.65->0.20, top_landing 1.02->0.20) and edges. That is tonal contrast from Standard plus darker floors. lab_mean (advisory) rose to 1.8-2.4 in eye_hall, overlook and top_landing: the frame moved further from the white malls, as intended for hue but also from the darkness.",
+    "agreement_with_builder": "My strict numbers match the builder's within 0.001 to 0.01 (same pass and fail split)."
+  },
+  "delta_scores": {
+    "_columns": "round1 / round2 / round3 / round4",
+    "construction": [1, 1, 1, 1],
+    "scale": [1, 1, 1, 1],
+    "material_truth": [1, 1, 1, 1],
+    "wear_cause": [0, 0, 1, 1],
+    "light": [1, 1, 1, 1],
+    "palette": [1, 1, 1, 1],
+    "intent": [1, 1, 1, 1],
+    "rubric_total": [6, 6, 7, 7],
+    "extra.architecture_logic": [1, 2, 2, 2],
+    "extra.glass": [1, 1, 1, 2],
+    "extra.escalator_integration": [0, 1, 1, 1],
+    "extra.wear": [0, 0, 1, 1],
+    "extra.scale_cues": [0, 0, 0, 0],
+    "extra.edge_fascia_detail": [0, 0, 0, 0],
+    "_note": "Within axes: palette improved for walls and regressed for carpet and ceiling (net 1). Light regressed in read (clipped troffers on a black ceiling) but stays at 1."
+  },
+  "fixes": [
+    {
+      "rank": 1, "tag": "fix",
+      "issue": "Carpet and ceiling are graded to unphysical albedos (carpet about 0.07, 0.05, 0.007; ceiling with a 1.35 blue gain). The carpet reads as mud, the ceiling near-black or blue-grey, the troffers clip against it, and the grid over-contrasts. This is the gloom.",
+      "render": "eye_hall, under_down, under_mid, riding, column (void ceiling blue-grey against the olive near ceiling), overlook, lane_exit",
+      "reference": "oglevel0.jpg (real Level 0 photo: tan carpet, warm mid-value ceiling, faint grid), ref_06.jpg, ref_07.jpg, ref_38.jpg",
+      "fix": "See builder_question_gloom.recipe: carpet about (0.25-0.30, 0.20-0.24, 0.10-0.14) linear, ceiling about (0.70, 0.66, 0.55) with no blue gain, wall grade kept, re-render, then set exposure for a wall display of about 0.75-0.80. Re-measure the ratios afterwards.",
+      "effect": "light 1 to 2 (pools and bounce read), palette 1 to 2, material_truth gains (carpet reads as pile, ceiling as tile). It also lowers the grid-driven repetition and orientation metrics, and makes the comb lane readable."
+    },
+    {
+      "rank": 2, "tag": "fix",
+      "issue": "The wallpaper chevron is invisible beyond about 3 m. In the real Level 0 photo it is the dominant texture at 5-10 m.",
+      "render": "eye_hall, wall_corner (visible only close), balcony_back, pair, column",
+      "reference": "oglevel0.jpg (right-hand wall: strong grey-on-yellow chevron at 2-6 m; left: dotted paper)",
+      "fix": "Raise the motif contrast in the wallpaper map until dL* is 8-12 at 5 m under the new exposure: about 1.6x the current print contrast, motif colour toward a grey-green of about (0.55, 0.55, 0.45) display against the yellow ground. Check the 1.06 m repeat stays legible but not tiled at 15 m.",
+      "effect": "The most recognisable Level 0 cue appears in every wall shot. material_truth and intent move toward 2."
+    },
+    {
+      "rank": 3, "tag": "fix",
+      "issue": "Escalator tread cleats run across the step width, and the riser grooves are horizontal. Real treads have cleats running front to back (the direction of travel), which mesh with the comb plate teeth and the next step's riser; riser cleats are vertical.",
+      "render": "tread_close (all treads, crop c4_tread), riding (near steps)",
+      "reference": "ref_36.jpg, ref_46.jpg, ref_19.jpg (step treads with longitudinal grooves; comb teeth at the landings in the cx model already run longitudinally)",
+      "fix": "Rotate the tread cleat profile 90 degrees so ridges run along the travel axis: pitch about 8 mm, depth 6 mm, as now. Make riser cleats vertical ribs at the same pitch, aligned to interleave with the tread ridges. For Roblox, keep one tiled normal oriented along travel.",
+      "effect": "Fixes a factual error that shows in every riding view, the most common close view in play."
+    },
+    {
+      "rank": 4, "tag": "deferred",
+      "issue": "The wear is placed by cause but does not look like its causes: grey-green ragged splashes, a tide line that reads as a crack, a lane too faint on dark carpet.",
+      "render": "wall_corner (c4_scuff), lane_exit (c4_lane), under_down (left wall base)",
+      "reference": "observations.md row 13; real heel and trolley marks are near-black, thin and directional",
+      "fix": "Scuffs: near-neutral black-grey (L 20-35 percent below the wall), mostly straight or slightly arced strokes 1-8 mm thick in tight horizontal clusters, not blobs. Tide line: keep the wavy edge, but add a 30-80 mm darker, slightly browner band beneath, fading down, so it reads as a damp front. Lane: re-check after fix 1. On a physical carpet albedo the 22 percent darkening should read on its own.",
+      "effect": "wear_cause 1 to 2."
+    },
+    {
+      "rank": 5, "tag": "deferred",
+      "issue": "Doors have an architrave but open on a black void with no leaf and no light.",
+      "render": "wall_corner, eye_hall, overlook",
+      "reference": "oglevel0.jpg (openings show lit space beyond), ref_38.jpg",
+      "fix": "Light the space behind (a short lit room or corridor stub) or hang a leaf ajar. Add an outlet at 0.3 m, as on oglevel0's right wall.",
+      "effect": "Scale cues 0 to 1."
+    },
+    {
+      "rank": 6, "tag": "deferred",
+      "issue": "Bare fascias, plus the hopper-shaped esc_down ceiling cut.",
+      "render": "overlook, crossing, under_down, under_mid",
+      "reference": "ref_21.jpg, ref_07.jpg, ref_20.jpg",
+      "fix": "As in review 3, ranks 4 and 6.",
+      "effect": "Construction toward 2."
+    },
+    {
+      "rank": 7, "tag": "deferred",
+      "issue": "Handrail join at the slice seams. The esc_down seam 0 and seam 2 crops are still not re-shot.",
+      "render": "riding",
+      "reference": "ref_19.jpg",
+      "fix": "As in review 3, rank 7.",
+      "effect": "Removes a close-range tell."
+    },
+    {
+      "rank": 8, "tag": "deferred",
+      "issue": "Troffer lenses are flat white and clip hard under Standard.",
+      "render": "column (near troffer), under_down",
+      "reference": "oglevel0.jpg (lens bright but structured), the l0-ceiling-tile element",
+      "fix": "Prismatic lens texture and frame depth. Keep lens emission so it peaks just at the clip after the fix-1 exposure.",
+      "effect": "Removes a CG tell."
+    }
+  ],
+  "notes": [
+    "Gate: 7/14 and no zero, so FAIL. Path to 11: fix 1 (light +1, palette +1), fix 2 (material_truth +1, intent +1), and wear appearance (+1) gives 12 if all land.",
+    "Best shot: balcony_back (unchanged). Best new shot: tread_close shows the steps well apart from the cleat direction. Weakest: under_down, black ceiling with clipped lamps.",
+    "Blood rule: no red anywhere. The carpet sits at hue 42 and reads olive-brown, not red-brown. When it is lightened, keep the hue at 40-50 deg. The scuff and tide tints are neutral or dark yellow.",
+    "Engine: Standard is closer to Roblox than AgX for saturation but not for highlights. Decide the troffer clip and exposure in the stage-11 Studio capture. Roblox Decals carry colour only, so the lane roughness and tide roughness cues are lost (accepted, already logged)."
+  ]
+}

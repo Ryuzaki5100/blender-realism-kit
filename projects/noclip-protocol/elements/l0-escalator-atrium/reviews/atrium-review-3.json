@@ -1,0 +1,174 @@
+{
+  "round": 3,
+  "renders": "work/renders/round3c (commit 7bd0d80), 12 shots, all viewed at full size. Zoom crops: critic1/c3_column_wallbase.png, c3_top_comb.png, c3_under_down_wall.png",
+  "rubric": "prompts/07-critique.md Round B axes, 0/1/2; pass = no zero and >= 11 of 14. Extra owner categories on the same scale, reported but not part of the gate.",
+  "scores": {
+    "construction": 1,
+    "scale": 1,
+    "material_truth": 1,
+    "wear_cause": 1,
+    "light": 1,
+    "palette": 1,
+    "intent": 1,
+    "extra.architecture_logic": 2,
+    "extra.scale_cues": 0,
+    "extra.material_scale": 1,
+    "extra.light_colour_falloff": 1,
+    "extra.contrast_tone": 1,
+    "extra.edge_fascia_detail": 0,
+    "extra.glass": 1,
+    "extra.escalator_integration": 1,
+    "extra.wear": 1,
+    "extra.engine_feasibility": 1
+  },
+  "score_evidence": {
+    "construction": "Trusses are now closed and clad with panel joints (crossing, under_long, under_mid, under_down), and the void walls run as one finish with no floating ledges (column, pair, balcony_back, top_landing). Still not 2: doors are holes (eye_hall, overlook), fascias are bare boxes, and where esc_down meets the S0 ceiling the cut has a flared, funnel-like fascia (under_down centre top, under_mid centre top).",
+    "scale": "Unchanged. The parts agree with each other, but there are no doors, signs or people to give scale.",
+    "material_truth": "Steps are real. The escalator glass is no longer a mirror, but it reads as black smoked panels because the treads and decking behind it are near-black (riding, top_landing, eye_hall). The carpet still reads as vinyl.",
+    "wear_cause": "Honest score: 1, not 2. Marks exist and sit where their causes are. In the image they do not read as those causes. Wall scuffs are soft grey rectangles with visible straight boundaries and slat-like interiors that read as air grilles or decal blur (c3_column_wallbase, c3_under_down_wall, under_long lower left). The comb lanes are not visible at the top landing (c3_top_comb). The damp tide marks cannot be told apart. You can point to a mark but not to its source.",
+    "light": "Unchanged. The fixture and colour are right, but floor pools are weak.",
+    "palette": "Unchanged khaki and cream. Queued for round 4.",
+    "intent": "Reads as a real building from balcony_back, pair and under_mid. The grey rectangles on the walls, the khaki colour and the bare edges still give away a render.",
+    "extra.architecture_logic": "All owner rules visible, as in round 2.",
+    "extra.escalator_integration": "The clad trusses now read like ref_21 and ref_20 (crossing, under_mid). Still wrong: dark glass and black treads (riding, top_landing), a handrail join at the slices, and the flared ceiling cut at esc_down (under_down).",
+    "extra.glass": "Guard glass is good. The escalator glass is clean (no blob) but too dark (see the material_truth evidence)."
+  },
+  "fix_verification_round2": {
+    "fix1_truss_underside": "APPLIED. Side panels and bottom soffit, 1.2 m joints, painted. Visible in crossing, under_long, under_mid and under_down. The black sawtooth in crossing is now the steps seen from above through clear glass at eye level, which is plausible (compare ref_07). Residual: at the S0 ceiling, the esc_down cut forms a flared hopper (under_down) instead of a square-cut opening with a vertical fascia.",
+    "fix2_void_walls": "APPLIED. No skirting, plenum bands or ledges remain on the double-height walls (column, pair, balcony_back, top_landing).",
+    "fix3_balustrade_glass": "APPLIED for the blob. The mirror chrome is gone in every shot. NEW issue: the panels read dark or black (riding side panels, top_landing newels), mostly because what lies behind them (treads, inner decking) is near-black, not because of the glass shader.",
+    "wear_with_causes": "BUILT, NOT YET LEGIBLE. 224 marks with causes in scene.info, but at render distance they read as soft grey rectangles (scuffs) or not at all (lanes, tide marks). The axis moves from 0 to 1, not to 2.",
+    "not_reshot": "The esc_down seam 0 and seam 2 crops are still missing."
+  },
+  "builder_question_glass_thickness": {
+    "answer": "A modelled 10-12 mm solid with transmission is not needed for the panel faces at these distances (2-20 m). Through flat 12 mm glass the lateral refraction offset is a few millimetres, below a pixel at 2 m in a 1600 px frame at 60-70 deg FOV. The thin-sheet shader reads right for the faces. What thickness does give, and what the references show (ref_44, ref_07, ref_45, observations row 4), is the exposed EDGE: a pale green-grey line 10-12 mm wide along free panel ends and any top edge not covered by a rail. A thin sheet has none. So keep the thin sheet and add a 12 mm edge face only where an edge is exposed: newel ends, guard panel ends at breaks and at the top landing. The edge face is a dielectric of about (0.45, 0.55, 0.50) linear, roughness 0.1, about 90 percent opaque. This is also engine-honest: Roblox glass is a transparent Part with real thickness (0.053 stud = 12 mm) and no refraction, so it gets the edge for free and never refracts. A refractive solid in Blender would show something the engine cannot.",
+    "caveat": "The dark look of the escalator glass now comes from the black treads and decking seen through it (fix rank 3), not from the shader. Thickness will not fix it."
+  },
+  "overall": "7/14 (rubric axes). No zero any more, but under the 11 needed, so FAIL. Machine gate: FAIL on all 7 shared strict shots, but no combined change exceeds 2x its noise (see metrics).",
+  "pass": false,
+  "metrics": {
+    "_method": "critic1/run3.sh. (a) strict: the same refs and whole-frame crops as rounds 1-2, --advisory lab_mean, --repeats 5, --previous critic1/r2-compare-<shot>.json, giving critic1/r3-compare-<shot>.json. (b) scaled: --cand-index round3c/render-index.json, --ref-mpp 0.004 assumed, --repeats 5, --previous r2-scaled, giving critic1/r3-scaled-<shot>.json. The compare now reports combinedBeforeAsReported, and for strict both equal the r2 values, which already used the same advisory set.",
+    "noise_verdict": "No combined distance moved by more than 2x its noise in any shot, strict or scaled. Strict: eye_hall +0.033 (2sd 0.106), slot_up -0.024 (0.101), riding +0.025 (0.109), crossing +0.025 (0.028, the closest call), overlook +0.011 (0.119), top_landing -0.069 (0.134), balcony_back +0.016 (0.041). Scaled-mode noise is large (combined sd 0.07-0.46), so with one assumed ref mpp it cannot settle anything. The 0.10 gate tolerance is under 2x noise for every shot (the tool warns). Pass or fail by the machine gate is not informative this round.",
+    "per_metric_moves_beyond_2sd_strict": {
+      "eye_hall": ["spec_slope 0.58->0.81 (sd 0.03) worse"],
+      "slot_up": ["repetition 0.78->0.26 (sd 0.12) better", "spec_slope 0.61->0.70 worse", "edges 1.46->1.55 worse", "lab_mean(adv) 0.75->0.65"],
+      "riding": ["lab_mean(adv) 1.61->1.49"],
+      "crossing": ["spec_slope 0.43->0.60 worse", "lbp 0.82->0.91 worse", "lab_mean(adv) 1.13->0.95"],
+      "overlook": [],
+      "top_landing": ["flatness 1.33->1.02 (sd 0.11) better", "lab_spread 1.42->1.33 better", "spec_slope 0.74->0.92 worse", "edges 2.10->2.19 worse"],
+      "balcony_back": ["spec_slope 0.97->1.04 worse"]
+    },
+    "_reading": "The one consistent signal is spec_slope getting worse in 5 of 7 shots, beyond noise: the spectrum got smoother. That fits the wear decals being soft, heavily blurred alpha: they add low-frequency tone and no fine detail. Crisp scuffs and pile-crush texture should reverse it.",
+    "combined": {
+      "strict":  {"eye_hall": [0.9383, 0.9711], "slot_up": [0.8781, 0.8546], "riding": [1.2263, 1.2516], "crossing": [0.7724, 0.7975], "overlook": [1.7033, 1.714], "top_landing": [1.3135, 1.2447], "balcony_back": [1.433, 1.4485], "pair": [null, 1.2094], "column": [null, 1.2348], "under_long": [null, 1.439], "under_mid": [null, 1.3605], "under_down": [null, 1.5345]},
+      "scaled":  {"eye_hall": [1.0201, 1.0216], "slot_up": [0.8569, 0.8313], "riding": [1.359, 1.3781], "crossing": [0.6894, 0.6748], "overlook": [2.308, 2.2791], "top_landing": [1.4914, 1.4381], "balcony_back": [1.1533, 1.2067], "pair": [1.2994, 1.1164], "column": [1.1376, 1.1517], "under_long": [null, 1.8232], "under_mid": [null, 1.4541], "under_down": [null, 1.6725]}
+    }
+  },
+  "delta_scores": {
+    "_columns": "round1 / round2 / round3",
+    "construction": [1, 1, 1],
+    "scale": [1, 1, 1],
+    "material_truth": [1, 1, 1],
+    "wear_cause": [0, 0, 1],
+    "light": [1, 1, 1],
+    "palette": [1, 1, 1],
+    "intent": [1, 1, 1],
+    "rubric_total": [6, 6, 7],
+    "extra.architecture_logic": [1, 2, 2],
+    "extra.scale_cues": [0, 0, 0],
+    "extra.edge_fascia_detail": [0, 0, 0],
+    "extra.glass": [1, 1, 1],
+    "extra.escalator_integration": [0, 1, 1],
+    "extra.wear": [0, 0, 1],
+    "extra.others": "unchanged at 1"
+  },
+  "fixes": [
+    {
+      "rank": 1, "tag": "fix",
+      "issue": "Wear does not read as its causes. Wall scuffs are soft grey rectangles with straight alpha boundaries and slat-like interiors, so they look like air grilles or decal blur. Comb lanes and damp tide marks are invisible at render distance.",
+      "render": "column (wall bases x 540-1240 y 760-800), under_down (left wall x 60-460 y 820-960), under_long (left wall x 430-650 y 700-830), top_landing (far wall x 460-500 y 380; comb lane not visible, crop c3_top_comb), balcony_back and overlook (far walls)",
+      "reference": "ref_21.jpg (soiling at the truss foot), observations.md row 13. Common real cues: black rubber heel and trolley streaks, thin and horizontal",
+      "fix": "Scuffs: clusters of 5-30 mm tall, 50-400 mm long, slightly curved streaks at 0.05-0.35 m height, edge blur at most 3 mm, alpha feathered with noise so no rectangle shows, darker and more neutral (L about -15 to -25 percent, chroma low). Concentrate them at corners, column arrises and beside the comb newels, not evenly along walls. Comb lanes: as wide as the comb (about 1.0 m), 15-20 percent darker for the first 1.5 m, with crushed-pile roughness and a directional sheen, fading over 3-4 m. Damp: a wavy tide line 2-5 mm wide and darker at 0.2-0.5 m, paler inside, with blotchy carpet below. Keep hue 40-60 deg (no red-brown).",
+      "effect": "wear_cause 1 to 2. spec_slope should reverse its rise (crisp detail adds high frequencies). Without this the rubric cannot reach 11."
+    },
+    {
+      "rank": 2, "tag": "fix",
+      "issue": "Not Level 0 yellow. Every surface is khaki and cream, and the wallpaper chevron is invisible beyond about 3 m. This is now the largest gap between the scene and a Level 0 identity.",
+      "render": "all, most visibly eye_hall, column, top_landing",
+      "reference": "kit-space-refs/sheet_01.jpg and sheet_03.jpg (hue only, fiction), the l0-wallpaper element. Mall refs cannot judge hue (lab_mean advisory).",
+      "fix": "As queued: test the view transform (Standard, or AgX Punchy) at the same EV, move wall albedo chroma to the saturated end of the spec band at unchanged value, and raise chevron contrast to dL* 5-8 at 5 m. The ceiling tile stays slightly less saturated than the wallpaper. Make the call in the look loop with measured ratios, not by eye.",
+      "effect": "palette 1 to 2 and intent 1 to 2. Needed to reach 11/14."
+    },
+    {
+      "rank": 3, "tag": "fix",
+      "issue": "Treads and the inner escalator decking are near-black, so the steps read as a black band and the clear balustrade glass reads as smoked black panels.",
+      "render": "riding (whole step band and side panels), slot_up, top_landing (newel glass), eye_hall (units)",
+      "reference": "ref_36.jpg, ref_19.jpg, ref_46.jpg (mid-grey treads with bright cleat crests and yellow edge lines, glass reads clear)",
+      "fix": "Tread: metallic 1 with roughness 0.35 to 0.5 and anisotropy along the cleats, or dielectric dark-grey with albedo 0.15-0.20. Add 40 mm yellow demarcation at the tread sides and back edge (albedo about 0.6, 0.5, 0.1). Inner decking and skirt: satin stainless (roughness 0.4), not black. Then judge the glass again before changing it.",
+      "effect": "Steps read as steps in the slot shots, the escalator glass reads clear, and the riding shot loses its black hole."
+    },
+    {
+      "rank": 4, "tag": "deferred",
+      "issue": "Slab edges and fascias are still bare boxes. Edge and fascia detail scores 0.",
+      "render": "overlook, crossing, balcony_back, pair",
+      "reference": "ref_21.jpg, ref_07.jpg, ref_20.jpg",
+      "fix": "A 20-30 mm reveal at the soffit, a 40-60 mm step between slab and downstand, a 50-80 mm metal cap under the glass shoe, 3-5 mm bevels, and light grime on the lower fascia edge.",
+      "effect": "Construction toward 2. overlook is still the worst metric shot."
+    },
+    {
+      "rank": 5, "tag": "deferred",
+      "issue": "Doors are black holes. Scale cues score 0.",
+      "render": "eye_hall (left), overlook (upper left)",
+      "reference": "ref_38.jpg, ref_36.jpg",
+      "fix": "Architrave, a 1.0 x 2.1 m leaf, a lever at 1.0 m, or a lit room behind. Add outlets, a call point and the existing grilles where Level 0 allows them.",
+      "effect": "Scale cues 0 to 1, and scale toward 2."
+    },
+    {
+      "rank": 6, "tag": "deferred",
+      "issue": "The esc_down cut in the S0 ceiling has a flared, hopper-shaped fascia round the truss, far wider than the truss and slanted, so it reads as a funnel or a column capital.",
+      "render": "under_down (centre top), under_mid (centre top)",
+      "reference": "ref_21.jpg, ref_20.jpg (square-cut opening, vertical fascia, small gap round the truss)",
+      "fix": "Size the cut to the truss width plus 0.2 m each side, with a vertical 0.36 m fascia following the cut edge, not the slope. Close any remaining gap with a soffit board.",
+      "effect": "Removes a CAD-looking shape from the underside shots."
+    },
+    {
+      "rank": 7, "tag": "deferred",
+      "issue": "The handrail tone and reflection jumps at each slice join (from round 2, not addressed).",
+      "render": "riding, round-2 seams_contact",
+      "reference": "ref_19.jpg",
+      "fix": "One continuous swept handrail along the stretched path. Re-shoot the esc_down seam 0 and seam 2 crops.",
+      "effect": "Removes a close-range tell."
+    },
+    {
+      "rank": 8, "tag": "deferred",
+      "issue": "The diagonal faceted bands on the slot walls are still present.",
+      "render": "slot_up, riding, under_long",
+      "reference": "ref_10.jpg, ref_12.jpg",
+      "fix": "Inspect and merge into one plane per wall, or confirm in Blender that they are crossed-storey soffit returns and give them a fascia so they read as built.",
+      "effect": "Cleaner slot shots."
+    },
+    {
+      "rank": 9, "tag": "deferred",
+      "issue": "Troffer lenses are flat white panels, most visible close up.",
+      "render": "column (top centre), under_down",
+      "reference": "the l0-ceiling-tile element and the Level 0 lore (prismatic lens)",
+      "fix": "Prismatic lens texture at about 5 mm pitch, a 20-30 mm frame, a recess shadow, and emission under the clip.",
+      "effect": "Removes a flat-panel tell."
+    },
+    {
+      "rank": 10, "tag": "deferred",
+      "issue": "Light falloff is even. Floor pools under the troffers and brighter tiles next to the fixtures barely show.",
+      "render": "eye_hall, top_landing, column",
+      "reference": "observations.md row 10, ref_06.jpg, ref_07.jpg",
+      "fix": "Check troffer spread and lumens against the photometry. Narrower than 150 deg or a small uplight share should give visible pools. Confirm in the look loop.",
+      "effect": "Light 1 to 2."
+    }
+  ],
+  "notes": [
+    "Gate: 7/14 and no zero, so FAIL (needs 11). Realistic path to 11: wear 2 (fix 1), palette 2 and intent 2 (fix 2), construction 2 (fixes 4-6), material_truth 2 (fix 3 plus a carpet macro that reads as pile). That makes 12 if all land. light and scale stay at 1 unless doors and falloff are done.",
+    "Tagged for the next round: ranks 1-3. I rank Level 0 yellow at 2: with the structure now sound, it is the biggest gap to Level 0. Wear stays at 1 because it was built but does not read, and it is the cheapest point back.",
+    "Best shot: balcony_back (unchanged). Most improved: crossing and under_mid, where the clad trusses read like ref_20 and ref_21. Weakest: column. The wall decals there read as grilles, and the oversized near troffer is a flat white panel.",
+    "Blood rule: no red anywhere. The wear hues stay at 40-47 deg with low saturation. The scuffs read grey, not brown. Keep it so when they are made crisper and darker.",
+    "Engine: wear decals as Roblox Decals are fine. The damp roughness change is lost (accepted, already logged). Crisp scuffs at 5-30 mm need decal texel density of about 2 mm per px. Pack them in a 1024 atlas per wall type rather than one big strip. Glass: see builder_question_glass_thickness."
+  ]
+}

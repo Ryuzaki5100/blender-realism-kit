@@ -1,0 +1,156 @@
+{
+  "round": 1,
+  "rubric": "prompts/07-critique.md Round B axes, 0/1/2 each; pass = no zero and >= 11 of 14. Extra owner categories scored on the same 0/1/2 scale, reported but not part of the gate.",
+  "scores": {
+    "construction": 1,
+    "scale": 1,
+    "material_truth": 1,
+    "wear_cause": 0,
+    "light": 1,
+    "palette": 1,
+    "intent": 1,
+    "extra.architecture_logic": 1,
+    "extra.scale_cues": 0,
+    "extra.material_scale": 1,
+    "extra.light_colour_falloff": 1,
+    "extra.contrast_tone": 1,
+    "extra.edge_fascia_detail": 0,
+    "extra.glass": 1,
+    "extra.escalator_integration": 0,
+    "extra.wear": 0,
+    "extra.engine_feasibility": 1
+  },
+  "score_evidence": {
+    "construction": "Main parts are right (slabs, fascias, guards, columns, grid ceiling). Missing: no guard round the floor cut for esc_down in crossing (bottom centre), doors are black holes with no frame (eye_hall, overlook), fascias are bare boxes, the top landing comes out of a walled trench (balcony_back).",
+    "scale": "Ceiling module, troffers and the 1.1 m guard agree with each other (overlook). The S3 trench round the escalator (balcony_back) reads as a ditch. With no doors, people or signs you cannot tell how large the hall is.",
+    "material_truth": "Ceiling tile reads right. Carpet reads as smooth sand-coloured vinyl in eye_hall, top_landing and crossing. The wallpaper chevron cannot be seen from 5 m. The escalator steps render as a smooth grey ramp (riding, slot_up).",
+    "wear_cause": "No marks at all: no traffic wear at the comb plates, no damp, no dirt at the foot of walls or fascias (every render).",
+    "light": "6500 K troffers and wall scallops are right (top_landing, balcony_back). Pools on the floor are weak and the tiles next to the fixtures are no brighter. The light is fairly even.",
+    "palette": "The hue is in the right yellow family, but the image reads as desaturated khaki and cream (eye_hall, top_landing). It is not the saturated Level 0 yellow of the hue reference (logic sheet_01, sheet_03).",
+    "intent": "It reads as an empty liminal hall. It does not read as a photo, because the escalators, the bare edges and the missing cues give away a 3D model.",
+    "extra.architecture_logic": "The plan meets the owner rules (long S0-S3 against mid S1-S2, rail to rail 3.39 m with the slot wall between, measured from plan.json origins). The renders do not show the pair together, and the top landing is about 11 m from the void3 balcony edge, not on it.",
+    "extra.edge_fascia_detail": "Fascias, slab edges and the cut edges are plain extrusions with no reveal, cap trim or step (overlook, crossing, balcony_back) against ref_21 and ref_07.",
+    "extra.glass": "The best part of the scene. Panels, joints, clamps and a top rail read in overlook and balcony_back. The square clamp blocks look oversized and the edge tint is weak.",
+    "extra.escalator_integration": "Steps have no cleats or risers (riding). There is no guard at the floor cut (crossing). Truss sides are bare (crossing). Dark blobs repeat inside the balustrade glass in riding, maybe from the stretch slices. Seams were not inspected.",
+    "extra.engine_feasibility": "Roblox can show all of this in principle. Risks: hundreds of troffer SurfaceLights, sorting of stacked transparent glass, the edge tint of the glass, and AgX against Roblox tone mapping (see notes)."
+  },
+  "overall": "6/14 (rubric axes), fail: wear_cause = 0",
+  "pass": false,
+  "metrics": {
+    "_method": "bin/rk compare, round 1 = baseline, no --previous. Scale was NOT matched (no mpp), whole frame, centre square of 512 px, exposure normalised. Caveat: every reference is a busy, white, people-filled mall, so lab_mean (toward white) and edges/band_energy (toward clutter) partly punish the Level 0 intent. Read the direction of each number, not its size. JSON files are in /private/tmp/claude-501/s/905589569560/scratchpad/critic1/compare-<render>.json",
+    "eye_hall": {"refs": ["ref_07","ref_38","ref_36","ref_49","ref_57","ref_21"], "combined": 1.0609, "norm": {"lab_mean": 1.706, "lab_spread": 1.03, "spec_slope": 0.96, "band_energy": 0.996, "lbp": 0.798, "orientation": 0.89, "repetition": 1.046, "edges": 2.118, "flatness": 0.322}, "edge_p90_cand_vs_ref": [0.0116, 0.146], "spec_slope_cand_vs_ref": [-3.0, -2.04], "lab_std_ratio_L_a_b": [0.73, 0.25, 0.97]},
+    "slot_up": {"refs": ["ref_11","ref_10","ref_12","ref_20","ref_21"], "combined": 0.7847, "norm": {"lab_mean": 1.111, "lab_spread": 1.158, "spec_slope": 0.486, "band_energy": 0.566, "lbp": 1.207, "orientation": 1.497, "repetition": 0.348, "edges": 1.084, "flatness": 0.309}, "edge_p90_cand_vs_ref": [0.0289, 0.121], "spec_slope_cand_vs_ref": [-2.54, -2.06], "lab_std_ratio_L_a_b": [0.86, 0.19, 0.62]},
+    "riding": {"refs": ["ref_10","ref_11","ref_12","ref_46","ref_36"], "combined": 1.2301, "norm": {"lab_mean": 1.483, "lab_spread": 1.513, "spec_slope": 0.834, "band_energy": 1.873, "lbp": 0.695, "orientation": 0.838, "repetition": 1.066, "edges": 1.985, "flatness": 0.587}, "edge_p90_cand_vs_ref": [0.018, 0.133], "spec_slope_cand_vs_ref": [-2.74, -1.90], "lab_std_ratio_L_a_b": [0.6, 0.15, 0.56]},
+    "crossing": {"refs": ["ref_07","ref_21","ref_20","ref_45","ref_36","ref_38"], "combined": 0.8698, "norm": {"lab_mean": 1.172, "lab_spread": 1.091, "spec_slope": 0.301, "band_energy": 0.788, "lbp": 0.847, "orientation": 1.691, "repetition": 0.305, "edges": 1.279, "flatness": 0.827}, "edge_p90_cand_vs_ref": [0.0484, 0.135], "spec_slope_cand_vs_ref": [-2.45, -2.15], "lab_std_ratio_L_a_b": [0.56, 0.23, 0.9]},
+    "overlook": {"refs": ["ref_23","ref_44","ref_57","ref_38","ref_29"], "combined": 1.6794, "norm": {"lab_mean": 1.059, "lab_spread": 1.51, "spec_slope": 1.118, "band_energy": 2.787, "lbp": 0.963, "orientation": 1.703, "repetition": 1.97, "edges": 2.536, "flatness": 1.177}, "edge_p90_cand_vs_ref": [0.0115, 0.157], "spec_slope_cand_vs_ref": [-3.14, -2.02], "lab_std_ratio_L_a_b": [0.41, 0.25, 0.5]},
+    "top_landing": {"refs": ["ref_07","ref_49","ref_57","ref_36","ref_38"], "combined": 1.4767, "norm": {"lab_mean": 1.295, "lab_spread": 1.62, "spec_slope": 0.745, "band_energy": 1.858, "lbp": 0.921, "orientation": 1.739, "repetition": 0.962, "edges": 2.428, "flatness": 1.601}, "edge_p90_cand_vs_ref": [0.0089, 0.159], "spec_slope_cand_vs_ref": [-2.71, -1.97], "lab_std_ratio_L_a_b": [0.32, 0.19, 0.78]},
+    "balcony_back": {"refs": ["ref_46","ref_23","ref_45","ref_29","ref_44"], "combined": 1.2219, "norm": {"lab_mean": 0.723, "lab_spread": 1.454, "spec_slope": 1.088, "band_energy": 1.768, "lbp": 0.879, "orientation": 0.962, "repetition": 0.49, "edges": 2.717, "flatness": 0.75}, "edge_p90_cand_vs_ref": [0.0099, 0.157], "spec_slope_cand_vs_ref": [-3.11, -2.02], "lab_std_ratio_L_a_b": [0.54, 0.22, 0.42]},
+    "_reading": "Every shot is too smooth: spectral slope is 0.3 to 1.1 steeper than the references, edge p90 is 3 to 18 times lower, and band_energy in the fine bands is 0.16 to 0.5 of the references. Tonal spread is compressed: L std is 0.32 to 0.86 of the references and the a* std is about 0.2. The worst shots are overlook (1.68) and top_landing (1.48), the large empty planes. The edge deficit is partly by design because Level 0 has no clutter, so fix it with built detail (cleats, trims, wear), not props."
+  },
+  "fixes": [
+    {
+      "rank": 1,
+      "issue": "Escalator steps render as a smooth grey ramp: no cleats, no dark risers, no step edges. This is the strongest 3D-render tell in the set.",
+      "render": "riding (whole step band), slot_up (centre), balcony_back (bottom)",
+      "reference": "ref_36.jpg, ref_46.jpg, ref_19.jpg, ref_23.jpg",
+      "fix": "Check the stretched 12-step slice still carries the step geometry and the 'cx.alu_extrusion' to 'escalator_steps' mapping. Tread: cleats at about 8 mm pitch and 6 mm deep, by geometry or a normal map, albedo 0.35-0.45, roughness 0.35, metallic 1. Riser: cleated and dark, albedo 0.05-0.08. Optional yellow demarcation at the tread edges. Inspect a 2 m crop at each stretch seam for gaps or doubled steps.",
+      "effect": "The units read as real escalators. riding band_energy (1.87) and edges (1.99) should fall the most of any fix."
+    },
+    {
+      "rank": 2,
+      "issue": "The floor cut where esc_down passes S1 has no guard. It is an open hole with a bare cut edge next to a walkway: no real building has this, and it looks unfinished.",
+      "render": "crossing (lower centre to right, the trapezoid hole round the descending unit)",
+      "reference": "ref_44.jpg, ref_23.jpg, ref_20.jpg, ref_29.jpg",
+      "fix": "Give every free edge of an autoCut a 1.1 m glass-in-shoe guard, as the atrium well has. Keep a 0.1-0.3 m gap to the truss, end the guard at the escalator newel, and add a 0.36 m fascia and a soffit below. Do the same for the S2 cut of esc_down and the S2 cut of esc_mid.",
+      "effect": "Removes the main construction fault. The crossing shot then reads like ref_20 and ref_21."
+    },
+    {
+      "rank": 3,
+      "issue": "Owner rule not met: esc_long tops out at about x=25 m in a walled trench in the middle of the S3 floor, about 11 m from the void3 glass balcony edge at x=14. top_landing shows only an empty hall, with no escalator, no slab edge and no balcony.",
+      "render": "top_landing (whole frame), balcony_back (centre trench, far balcony)",
+      "reference": "ref_07.jpg, ref_21.jpg, ref_45.jpg",
+      "fix": "Move the void3 free edge to the comb plate (polygon x max 14 to about 24) or move the landing, so the comb sits 0-1.5 m from the slab edge. Run the glass guard down both sides of the incline opening in place of the solid trench upstands. Reframe top_landing 3-4 m past the comb at yaw about 160-200 deg (or half-turned), so the newels, the guard line, the well and the wider hall are all in one frame.",
+      "effect": "Meets the owner's top-landing rule and gives the signature shot. top_landing flatness (1.60) and edges (2.43) should fall."
+    },
+    {
+      "rank": 4,
+      "issue": "This is not Level 0 yellow. Walls and columns read cream to khaki, the carpet reads sand, and the wallpaper chevron cannot be seen beyond about 3 m. AgX desaturates mid-chroma, and Roblox does not tone-map with AgX.",
+      "render": "eye_hall, top_landing, balcony_back (walls), crossing",
+      "reference": "Hue only: kit-space-refs/sheet_01.jpg and sheet_03.jpg (fiction). Realism of wallpaper: the l0-wallpaper element. The mall refs are white and cannot judge hue.",
+      "fix": "Render a round-2 variant under Standard (or AgX with the Punchy look) at the same EV to see how much the transform takes. Move wall albedo toward the saturated end of the spec band, keeping it inside spec: chroma up, value unchanged. Raise chevron contrast so the motif shows dL* of 5-8 at 5 m. Keep the ceiling tile a little less saturated than the walls.",
+      "effect": "Brings back the Level 0 identity. Expect lab_mean against the white mall refs to get worse: this is a known metric conflict. Trust the picture and log it in progress.md."
+    },
+    {
+      "rank": 5,
+      "issue": "Carpet reads as smooth vinyl with no damp or wear. Nothing has a cause: no traffic lanes at the comb plates, no damp at the foot of walls or columns.",
+      "render": "eye_hall and top_landing (foreground to far floor), crossing (foreground)",
+      "reference": "ref_21.jpg (floor wear at the truss foot), observations.md row 13. Lore: damp carpet, 60-lore/levels/level-0.md",
+      "fix": "Raise the l0-carpet-macro overlay until it shows at 5-20 m: blotches 1-3 m across with dL of 4-8 percent. Darken a traffic lane 8-12 percent within 2 m of each comb and along the lines walked to it. Put damp patches at wall and column bases with roughness 0.95 to about 0.8 and slightly darker. Keep stains yellow-brown to grey, hue 40-70 deg. Never red-brown (blood rule).",
+      "effect": "wear_cause goes from 0 to 1 or 2, which lifts the gate. top_landing flatness (1.60) and spec_slope (about -2.7 against -1.97) move toward the references."
+    },
+    {
+      "rank": 6,
+      "issue": "Slab edges, fascias and cut edges are bare extruded boxes: no reveal, no cap trim, no step between slab and downstand, and the corners are razor sharp.",
+      "render": "overlook (all three balcony fascias), crossing (ceiling cut), balcony_back (trench edges)",
+      "reference": "ref_21.jpg, ref_07.jpg, ref_20.jpg, ref_38.jpg",
+      "fix": "Add a 20-30 mm shadow reveal where the fascia meets the soffit, and a 40-60 mm step between the 0.45 m slab band and the 0.6 m downstand. Add a 50-80 mm satin metal edge cap under the glass shoe, a 3-5 mm bevel on fascia corners, and slight grime along the lower fascia edge (dL -3 percent).",
+      "effect": "overlook edges (2.54) and band_energy (2.79) should fall. The balconies stop reading as CAD."
+    },
+    {
+      "rank": 7,
+      "issue": "Unexplained diagonal faceted bands run along both slot walls, parallel to the incline. Real slot walls are single flat papered planes. The wallpaper also shows almost no pattern here.",
+      "render": "slot_up (left and right walls), riding (left and right walls)",
+      "reference": "ref_10.jpg, ref_12.jpg, ref_11.jpg (diagonals only on truss soffits, walls plain)",
+      "fix": "Inspect the slot wall geometry: sloped cutEdge fascias, overlapping wall pieces or a z-offset are likely. Merge each slot wall into one plane with continuous wallpaper UVs and skirting at the floor only. Keep the slot darker than the halls, which is an owner decision for tall spaces, but give it a pool of light at each crossed soffit.",
+      "effect": "Removes a CG artefact from the two most dramatic shots. slot_up orientation (1.50) should fall."
+    },
+    {
+      "rank": 8,
+      "issue": "Escalator trusses are bare: grey or black sides with no cladding joints, fixings or skirt line. Units read black in eye_hall and grey in crossing, which suggests the material mapping differs per unit or per stretch.",
+      "render": "crossing (right unit side), eye_hall (left unit and slot unit)",
+      "reference": "ref_21.jpg, ref_20.jpg, ref_38.jpg, ref_36.jpg",
+      "fix": "Clad the truss sides and underside: satin steel or painted panels about 1.2 x 0.6 m, joints 3-5 mm, albedo 0.6-0.7, and a clad soffit about 0.9 m deep where a truss crosses a void. Check that all three units bind the same materialMap after stretching.",
+      "effect": "Escalators sit in the building like ref_21 instead of floating. Improves construction and escalator integration."
+    },
+    {
+      "rank": 9,
+      "issue": "Doors are black rectangles with no frame, leaf, handle or light behind them. With no other cues the hall has no scale.",
+      "render": "eye_hall (left wall), overlook (upper left)",
+      "reference": "ref_38.jpg, ref_36.jpg (doors and shopfronts give scale), observations.md row 12",
+      "fix": "Add a 50-70 mm architrave, a 1.0 x 2.1 m leaf (painted or ajar) and a lever at 1.0 m, or keep the opening but light the room behind at 30-50 percent of the hall. Add a few wall items that Level 0 allows: outlets at 0.3 m, an air grille, a fire-alarm call point.",
+      "effect": "Scale cues go from 0 to 1. Removes the model-kit read."
+    },
+    {
+      "rank": 10,
+      "issue": "No render shows a full-height column passing a storey. In overlook, columns stop at the S1 fascia, so the rule cannot be checked from the images.",
+      "render": "overlook (two well columns), crossing",
+      "reference": "ref_57.jpg, ref_19.jpg, ref_49.jpg, ref_36.jpg",
+      "fix": "Put 2 to 4 columns on the well edge line running continuously S0 to S3, with the fascia notched round them (or the column passing in front of it). Reframe overlook (or add a shot) so at least one column climbs past two balcony edges.",
+      "effect": "Meets the owner rule visibly and adds the strong verticals the references all have."
+    },
+    {
+      "rank": 11,
+      "issue": "The key owner rule (same-direction neighbours, different ranges at both ends, at least 2.8 m apart with wall or void between) holds in plan.json (3.39 m, slot wall at y=2.05) but appears in no render.",
+      "render": "all (missing shot)",
+      "reference": "ref_20.jpg, ref_21.jpg, ref_15.jpg (stacked or parallel units seen together)",
+      "fix": "Add a shot from S1 near (x -2, y 11, z eye) looking +x and slightly up, or from the S2 edge, that frames esc_long's slot opening and esc_mid side by side with the wall between, plus esc_down. Also consider opening part of the slot wall at a crossed storey with a glass guard so the long unit can be seen from a floor (the owner's overlook rule).",
+      "effect": "The owner can check the rule from a picture. Also gives the scene its staggered-escalator image."
+    },
+    {
+      "rank": 12,
+      "issue": "In the slot, the top face of a crossing soffit band shows the ceiling-tile grid from above, which is the plenum side and should not be visible. Headroom over the steps at each crossed soffit and at the top lintel looks tight.",
+      "render": "balcony_back (horizontal grid band inside the trench), riding (top opening lintel above the newels)",
+      "reference": "ref_10.jpg (clean slab underside over the incline)",
+      "fix": "Give the top faces of soffit bands the slab or plenum material, or hide them. Builder: measure in Blender the vertical clearance from the step nosing line to every soffit, band and lintel over esc_long. It must be at least 2.3 m (EN 115-1). Raise or cut back any that fall short.",
+      "effect": "Removes a texture leak, and ensures nothing is built that the real code would reject or that a Roblox character would clip on."
+    }
+  ],
+  "notes": [
+    "Gate: rubric total 6/14 with wear_cause = 0, so FAIL. Per 07, items tagged 'fix' for round 2 are ranks 1-3 (escalator steps, guards at cuts, top landing on the balcony edge). Ranks 4-5 are the next pair because they carry the Level 0 identity and the zero axis. Everything else is deferred.",
+    "Best shot: overlook. The glass guards, joints, clamps and well depth read believably. Weakest shot: top_landing, an empty hall with no escalator, no edge and no cue. The single change that would improve it most is fix 3.",
+    "Metric caveat: all 59 references are populated, white, signage-heavy malls. Fixes 4-5 will push lab_mean away from them and that is intended. Do not tune toward white. Mark rk compare's lab_mean as 'conflicts with intent' in progress.md and compare later rounds with the same reference lists and crops (critic1/run.sh).",
+    "Blood rule: no red appears in any render. The only warm accent is the yellow comb strip. Risks to watch: damp or traffic stains on the carpet and fascia grime must stay yellow-brown or grey (hue 40-70 deg, low chroma), and rust on galvanised parts is to be avoided. Nothing in round 1 needs an upload.",
+    "Engine check (stage 11; not yet possible, no Studio capture): (a) about 100 troffers per storey times 5 storeys is too many shadowed SurfaceLights for Future lighting. Plan shadowed lights only near the escalators and the well, with Neon panels and unshadowed lights elsewhere. (b) Several stacked transparent glass layers seen across the well (overlook) can sort wrongly in Roblox, and the green edge tint will be lost. Use a thin opaque edge strip as a cheap stand-in. (c) The cleated step normal must survive the 1024 px cap: a tread is about 1 m, so 8 mm cleats need a tiled normal with StudsPerTile set from the step width, not one baked map. (d) Judge the hue under a transform close to Roblox's, not AgX alone (fix 4). (e) The 17 m slot is within light range (60 studs, 13.5 m) only per storey. Plan for one row of lights per storey band.",
+    "Not inspected by this critic: stretch-seam close-ups (none rendered), the underside of the trusses, and the S2 cut of esc_down. Ask the builder for a 2 m crop at each seam on esc_long."
+  ]
+}
