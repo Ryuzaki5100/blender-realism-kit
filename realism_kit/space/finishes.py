@@ -20,7 +20,7 @@ Every kind accepts ``macro`` so a big surface does not show its tile:
     {"noise": {"scaleM": 3.0, "amount": 0.10, "detailM": 0.4}}
         procedural tonal blotch from world position, no map needed.
 
-Every kind also accepts ``"contrast": {"k": 1.6, "pivot": [r, g, b]}`` (raises a printed pattern's contrast about
+Every kind also accepts ``"normalStrength": 2.0`` (the Normal Map node strength of a maps finish), ``"contrast": {"k": 1.6, "pivot": [r, g, b]}`` (raises a printed pattern's contrast about
 its mean, before macro and grade), ``"specular": 0..1`` (Principled specular level; dead matt pile is about 0.1, the
 Blender default 0.5), and ``"grade": [r, g, b]``, a per-channel linear gain on the base colour (after the
 macro), used to move a surface to a hue measured on references; the gains are recorded in the spec.
@@ -291,6 +291,11 @@ def make(fid, f, base_dir="."):
         add_macro(mat, f["macro"], base_dir)
     if f.get("grade"):
         add_grade(mat, f["grade"])
+    if "normalStrength" in f:
+        for n in mat.node_tree.nodes:
+            if n.type == "NORMAL_MAP":
+                n.inputs["Strength"].default_value = float(f["normalStrength"])
+        mat["normalStrength"] = float(f["normalStrength"])
     if "specular" in f:
         _principled(mat).inputs["Specular IOR Level"].default_value = float(f["specular"])
         mat["specular"] = float(f["specular"])

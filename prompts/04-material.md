@@ -94,6 +94,6 @@ stop.
 ## Rule: photo ratios are not albedo
 Ratios measured on a photo (carpet over wall, ceiling over wall, hue, display value) already contain the photo's
 light and exposure. Never fold them into albedo: that counts the light twice (a 6 percent floor gives no bounce, the
-ceiling above it goes black). Set plausible albedos from the spec ranges (floor and ceiling luminance 0.15 to 0.85), build
+ceiling above it goes black). Set plausible albedos from the spec ranges (floor and ceiling luminance 0.08 to 0.85), build
 the lighting, then match the ratios by lighting and exposure (a recorded exposure bias), trimming albedo only inside the
-spec range. `rk space validate` warns about a floor or ceiling albedo outside 0.15-0.85.
+spec range. `rk space validate` warns about a floor or ceiling albedo outside 0.08-0.85.

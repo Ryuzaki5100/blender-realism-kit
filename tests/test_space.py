@@ -534,9 +534,43 @@ def test_cleats_run_front_to_back_and_albedo_warning():
     p2["finishes"]["paper"]["albedo"] = [0.05, 0.05, 0.05]
     p2["finishes"]["ceil"]["grade"] = [1.5, 1.5, 1.5]
     err, warn = P.validate(p2)
-    check(sum("outside 0.15-0.85" in w for w in warn) == 2, warn)
+    check(sum("outside 0.08-0.85" in w for w in warn) == 2, warn)
     err, warn = P.validate(_plan())
-    check(not any("outside 0.15" in w for w in warn), warn)
+    check(not any("outside 0.08" in w for w in warn), warn)
+
+
+def test_check_exposure_fails_on_clipped_walls():
+    import json
+
+    import bpy
+    import numpy as np
+
+    from realism_kit.space import run as R
+
+    d = tmpdir()
+
+    def png(name, left, right):
+        im = bpy.data.images.new(name, 40, 20, alpha=False)
+        a = np.ones((20, 40, 4), dtype=np.float32)
+        a[:, :20, :3] = left
+        a[:, 20:, :3] = right
+        im.pixels.foreach_set(a.ravel())
+        im.filepath_raw = os.path.join(d, name + ".png")
+        im.file_format = "PNG"
+        im.save()
+
+    png("good", 0.72, 0.72)
+    png("blown", 0.72, 1.0)
+    json.dump({"images": [{"id": "good", "file": "good.png"}, {"id": "blown", "file": "blown.png"}, {"id": "other", "file": "good.png"}]},
+              open(os.path.join(d, "render-index.json"), "w"))
+    json.dump({"shots": [{"id": "good", "wallBox": [0, 0, 1, 1], "wallRange": [0.68, 0.77]}, {"id": "blown", "wallBox": [0, 0, 1, 1]}, {"id": "other"}]},
+              open(os.path.join(d, "shots.json"), "w"))
+    res = R.check_exposure(os.path.join(d, "render-index.json"), os.path.join(d, "shots.json"))
+    check(res["failed"] == ["blown"] and not res["ok"] and res["unmetered"] == ["other"], res)
+    good = [r for r in res["rows"] if r["id"] == "good"][0]
+    check(abs(good["median"] - 0.72) < 0.02 and good["clipped"] == 0.0, good)
+    res2 = R.check_exposure(os.path.join(d, "render-index.json"), os.path.join(d, "shots.json"), max_clip=0.6)
+    check(res2["ok"], res2)
 
 
 def test_render_index_has_scale_and_compare_reads_it():

@@ -399,7 +399,7 @@
   "wallpaperGrade": {
    "value": [
     1.0,
-    1.15,
+    1.08,
     0.86
    ],
    "unit": "1",
@@ -409,9 +409,9 @@
   },
   "carpetGrade": {
    "value": [
-    0.55,
-    0.5,
-    0.62
+    0.417,
+    0.418,
+    0.37
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -612,12 +612,33 @@
    "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
    "note": "achieved: ceiling / lit wall box"
   },
-  "exposureBiasStops": {
-   "value": 1.3,
-   "unit": "stops",
+  "exposureMeterTarget": {
+   "value": 0.72,
+   "unit": "1",
    "readLevel": "summary",
-   "source": "round 5 look loop (progress.md): added to the grey-card exposure so the median lit wall reads display value 0.75-0.80 (critic 4); photo ratios are matched by light and exposure, not albedo",
-   "note": "Recorded in lighting.json as biasStops."
+   "source": "round 6 critic 5: meter on a FRONTAL lit wall (shot wall_corner), median display value 0.70-0.75, one exposure for all shots; oglevel0.jpg lit wall 0.59-0.75",
+   "note": "The exposure is metered by run.py (exposure.meter) and recorded in lighting.json."
+  },
+  "voidLightShare": {
+   "value": 0.5,
+   "unit": "1",
+   "readLevel": "assumed",
+   "source": "owner standing decision: tall spaces darker; critic 5 asks the slot 0.5-1 stop below the halls",
+   "note": "Troffer lumens of the tall void ceiling relative to the halls."
+  },
+  "carpetNormalStrength": {
+   "value": 3.0,
+   "unit": "1",
+   "readLevel": "assumed",
+   "source": "round 6 critic 5: pile normal must read at 2-4 m",
+   "note": "Normal map strength on the carpet finish."
+  },
+  "carpetMacroStrength": {
+   "value": 1.7,
+   "unit": "1",
+   "readLevel": "assumed",
+   "source": "round 6 critic 5: macro blotches 1-3 m show dL 5-8 percent at 5-15 m",
+   "note": "Macro overlay strength (1 = as baked)."
   },
   "wallpaperContrast": {
    "value": 1.6,

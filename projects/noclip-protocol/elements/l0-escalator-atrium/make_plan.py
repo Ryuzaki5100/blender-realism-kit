@@ -126,6 +126,11 @@ tr_h = {"pitch": [mod * 5, mod * 6], "offset": [mod * 2.5, mod * 3], "deadShare"
 rooms = []
 for sid in S[:4]:
     poly = outlines[sid] if sid != "S2" else [[balc_x, -16], [40, -16], [40, 16], [balc_x, 16]]  # S2 has no ceiling in the void
+    if sid == "S3":  # the tall void west of the balcony edge is darker than the halls (owner: tall spaces darker): half the lumens
+        tr_v = dict(tr_h, lumens=tr_h["lumens"] * D_APP["voidLightShare"]["value"])
+        rooms.append({"id": "void_" + sid, "storey": sid, "polygon": [[-6, -16], [balc_x, -16], [balc_x, 16], [-6, 16]],
+                      "ceiling": {"type": "grid", "module": mod, "troffers": tr_v}})
+        poly = [[balc_x, -16], [52, -16], [52, 16], [balc_x, 16]]
     rooms.append({"id": "hall_" + sid, "storey": sid, "polygon": poly,
                   "ceiling": {"type": "grid", "module": mod, "troffers": dict(tr_h)}})
 
@@ -166,8 +171,8 @@ plan = {
         "wallpaper": {"kind": "maps", "dir": "work/finishes/wallpaper", "tileM": v("wallpaperTile"), "grade": G("wallpaper"),
                       "contrast": {"k": D_APP["wallpaperContrast"]["value"], "pivot": json.load(open(os.path.join(HERE, "work/finishes/wallpaper/colour.json")))["meanLinear"]},
                       "macro": {"dir": "work/finishes/macro-wall", "stem": "l0_space_macro_wall", "sizeM": 14.6304}},
-        "carpet": {"kind": "maps", "dir": "work/finishes/carpet", "tileM": v("carpetTile"), "sheen": 0.0, "grade": G("carpet"), "specular": 0.1,
-                   "macro": {"dir": "work/finishes/macro", "stem": "l0_carpet_macro", "sizeM": 14.6304}},
+        "carpet": {"kind": "maps", "dir": "work/finishes/carpet", "tileM": v("carpetTile"), "sheen": 0.0, "grade": G("carpet"), "specular": 0.1, "normalStrength": D_APP["carpetNormalStrength"]["value"],
+                   "macro": {"dir": "work/finishes/macro", "stem": "l0_carpet_macro", "sizeM": 14.6304, "strength": D_APP["carpetMacroStrength"]["value"]}},
         "ceiling_tile": {"kind": "maps", "dir": "work/finishes/ceiling", "tileM": mod, "grade": G("ceiling")},
         "soffit_paint": {"kind": "plain", "albedo": A("soffit"), "grade": G("wallpaper"), "roughness": 0.92,
                          "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304}},
@@ -205,7 +210,7 @@ plan = {
     "lighting": {"spreadDeg": v("troffer.spreadDeg"), "uplightShare": v("troffer.uplightShare"),
                  "haze": {"densityPerM": v("hazeDensity"), "color": [0.9, 0.86, 0.7]}},
     "wear": {"seed": 11, "tints": wear_tints},
-    "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18, "biasStops": D_APP["exposureBiasStops"]["value"]},
+    "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18, "meter": {"shot": "wall_corner", "box": [0.0625, 0.3, 0.5625, 0.5], "target": D_APP["exposureMeterTarget"]["value"]}},
 }
 json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), indent=1)
 print("plan.json written:", len(walls), "walls", len(columns), "columns")

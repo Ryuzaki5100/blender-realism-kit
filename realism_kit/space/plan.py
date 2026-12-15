@@ -361,7 +361,7 @@ def slab_openings(plan, sid):
 
 
 # ---- validation ------------------------------------------------------------------------------------
-ALBEDO_WARN = (0.15, 0.85)  # floor and ceiling luminance albedo outside this is not a real surface
+ALBEDO_WARN = (0.08, 0.85)  # floor and ceiling luminance albedo outside this is not a real surface (aged, damp carpet is about 0.1)
 
 
 def finish_luminance(plan, fid, base_dir=None):

@@ -259,10 +259,18 @@ def _parser():
     spr.add_argument("--seed", type=int, default=7)
     spr.add_argument("--ev", type=float, default=None, help="fixed exposure (skips the grey-card probe)")
     spr.add_argument("--standard", action="store_true", help="Standard view transform instead of AgX")
+    spr.add_argument("--view-transform", default=None, help="Blender view transform name, e.g. 'Khronos PBR Neutral' (overrides --standard)")
     spr.add_argument("--save-blend", default=None)
     spr.add_argument("--lighting", default=None)
     spr.add_argument("--project", default=None)
     spr.add_argument("--level", default=None, help=LEVEL_HELP)
+
+    spe = sps.add_parser("check-exposure", help="frontal-wall median and clipped share per shot of a render index")
+    spe.add_argument("index")
+    spe.add_argument("--shots", required=True)
+    spe.add_argument("--max-clip", type=float, default=0.02)
+    spe.add_argument("--project", default=None)
+    spe.add_argument("--level", default=None, help=LEVEL_HELP)
 
     k = sub.add_parser(
         "check",
@@ -587,6 +595,17 @@ def cmd_space(args):
 
     if args.sp_cmd == "describe":
         return SP.describe()
+    if args.sp_cmd == "check-exposure":
+        from realism_kit.space import run as _run
+
+        res = _run.check_exposure(args.index, args.shots, args.max_clip)
+        for r in res["rows"]:
+            print("%-14s median %.3f  clipped %4.1f%%  %s" % (r["id"], r["median"], 100 * r["clipped"], "FAIL " + "; ".join(r["fail"]) if r["fail"] else "ok"))
+        if res["unmetered"]:
+            print("no wallBox (not metered): " + ", ".join(res["unmetered"]))
+        if not res["ok"]:
+            print("check-exposure FAILED: " + ", ".join(res["failed"]))
+        return res
     plan_path = os.path.abspath(args.plan)
     if args.sp_cmd == "validate":
         plan = SP.load(plan_path)
@@ -615,7 +634,7 @@ def cmd_space(args):
     if args.sp_cmd == "render":
         idx, sc, path = run.render_shots(plan_path, os.path.abspath(args.shots), args.out, only=args.only.split(",") if args.only else None,
                                          samples=args.samples, width=args.width, device=args.device, seed=args.seed,
-                                         view_transform=("Standard",) if args.standard else ("AgX", "Standard"),
+                                         view_transform=(args.view_transform,) if args.view_transform else (("Standard",) if args.standard else ("AgX", "Standard")),
                                          lighting_path=args.lighting, exposure_ev=args.ev, save_blend=args.save_blend)
         return {"ok": True, "index": path, "exposure": idx["exposure"], "images": [{k: i[k] for k in ("id", "file", "stats")} for i in idx["images"]]}
     raise SystemExit("unknown space command")

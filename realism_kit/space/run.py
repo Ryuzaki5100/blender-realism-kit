@@ -41,6 +41,68 @@ def _stats(path):
             "dark": round(float((lum < 0.02).mean()), 4)}
 
 
+def box_stats(path, box):
+    """Median display luminance and clipped share (any channel >= 0.99) of a box of fractions (x0, y0, x1, y1)."""
+    img = bpy.data.images.load(path, check_existing=False)
+    w, h = img.size
+    a = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(a)
+    bpy.data.images.remove(img)
+    a = a.reshape(h, w, 4)[::-1, :, :3]  # top row first
+    x0, y0, x1, y1 = box
+    c = a[int(y0 * h) : max(int(y1 * h), int(y0 * h) + 1), int(x0 * w) : max(int(x1 * w), int(x0 * w) + 1)].reshape(-1, 3)
+    lum = 0.2126 * c[:, 0] + 0.7152 * c[:, 1] + 0.0722 * c[:, 2]
+    return {"median": round(float(np.median(lum)), 4), "clipped": round(float((c.max(axis=1) >= 0.99).mean()), 4),
+            "medianRGB": [round(float(v), 4) for v in np.median(c, axis=0)]}
+
+
+def _meter(scene, cam, box, target, ev0, out_dir, iters=4):
+    """Set the exposure so the median display luminance of ``box`` (a frontal lit wall) is ``target``."""
+    pct, spp = scene.render.resolution_percentage, scene.cycles.samples
+    scene.render.resolution_percentage = 25
+    scene.cycles.samples = 24
+    ev, tmp, m = ev0, os.path.join(out_dir, "_meter.png"), None
+    for _ in range(iters):
+        scene.view_settings.exposure = ev
+        render.render_still(cam, tmp)
+        m = box_stats(tmp, box)["median"]
+        if abs(m - target) < 0.004:
+            break
+        lin = lambda v: ((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92  # noqa: E731
+        ev += math.log2(lin(target) / max(lin(m), 1e-5))
+    scene.render.resolution_percentage, scene.cycles.samples = pct, spp
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    return round(ev, 3), m
+
+
+def check_exposure(index_path, shots_path, max_clip=0.02):
+    """Frontal-wall median and clipped share per shot from a render index; fails when a shot clips more than
+    ``max_clip`` of its wall box or a box with a ``range`` has its median outside it. Boxes are in the shots file
+    (``wallBox`` fractions, optional ``wallRange``)."""
+    base = os.path.dirname(os.path.abspath(index_path))
+    idx = json.load(open(index_path))
+    boxes = {s["id"]: s for s in json.load(open(shots_path))["shots"]}
+    rows, failed, skipped = [], [], []
+    for im in idx["images"]:
+        sh = boxes.get(im["id"], {})
+        if "wallBox" not in sh:
+            skipped.append(im["id"])
+            continue
+        st = box_stats(os.path.join(base, im["file"].split("/")[-1]), sh["wallBox"])
+        row = {"id": im["id"], **st}
+        bad = []
+        if st["clipped"] > max_clip:
+            bad.append("clipped %.1f%% > %.0f%%" % (100 * st["clipped"], 100 * max_clip))
+        if "wallRange" in sh and not (sh["wallRange"][0] <= st["median"] <= sh["wallRange"][1]):
+            bad.append("median %.3f outside %s" % (st["median"], sh["wallRange"]))
+        row["fail"] = bad
+        if bad:
+            failed.append(im["id"])
+        rows.append(row)
+    return {"ok": not failed, "maxClip": max_clip, "rows": rows, "failed": failed, "unmetered": skipped}
+
+
 def render_shots(plan_path, shots_path, out_dir, only=None, samples=128, width=1600, device="auto", seed=7,
                  view_transform=("AgX", "Standard"), lighting_path=None, exposure_ev=None, save_blend=None):
     contract.require_background("space.render_shots")
@@ -78,6 +140,12 @@ def render_shots(plan_path, shots_path, out_dir, only=None, samples=128, width=1
             ev_rec["ev"] = round(ev_rec["ev"] + expo["biasStops"], 3)
             ev_rec["method"] += " + biasStops"
     scene.view_settings.exposure = ev_rec["ev"]
+    meter = expo.get("meter")
+    if meter and exposure_ev is None:  # one exposure for every shot, metered on a frontal lit wall
+        ev_m, got = _meter(scene, cams[meter["shot"]], meter["box"], meter["target"], ev_rec["ev"], out_dir)
+        ev_rec.update({"probedEv": ev_rec.get("probedEv", ev_rec["ev"]), "ev": ev_m, "meter": meter, "meterMedian": got})
+        ev_rec["method"] += " + metered on a frontal wall (shot %s) to median %.2f" % (meter["shot"], meter["target"])
+        scene.view_settings.exposure = ev_m
     index = {"element": plan["name"], "kit": kit_info(), "render": settings, "exposure": ev_rec, "images": []}
     for i in infos:
         if only and i["id"] not in only:
