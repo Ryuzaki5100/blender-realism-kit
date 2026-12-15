@@ -12,8 +12,8 @@
       -7.0,
       1.4
     ],
-    "cardLinearAtEv0": 0.011185,
-    "ev": 4.008,
+    "cardLinearAtEv0": 0.011234,
+    "ev": 4.002,
     "method": "grey card, 18 percent, probed in Standard",
     "target": 0.18,
     "tiltDeg": 45.0
@@ -31,7 +31,7 @@
   "sources": [
     {
       "areaLightWatts": 5.1245,
-      "count": 148,
+      "count": 147,
       "kelvin": 6500.0,
       "lensRadiance": 2.5603,
       "lensSizeM": [

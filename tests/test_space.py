@@ -489,3 +489,33 @@ def test_render_index_has_scale_and_compare_reads_it():
     norm = {"lab_mean": 5.0, "edges": 1.0}
     check(abs(compare.combine(norm, ["lab_mean"]) - 1.0) < 1e-9, "advisory metric counted")
     check(compare.combine(norm) > 1.0)
+
+
+def test_wear_marks_have_causes_and_allowed_colours():
+    import numpy as np
+
+    from realism_kit.space import build as B
+    from realism_kit.space import wear as W
+
+    for name, rgb in W.TINTS.items():
+        check(W.tint_ok(rgb), "%s tint is neither yellow-brown nor grey: hue %s" % (name, W.hue_deg(rgb)))
+    check(not W.tint_ok((0.1, 0.03, 0.02)), "a red-brown stain must be refused")
+    a1 = W.shape_alpha("lane", np.random.RandomState(3))
+    a2 = W.shape_alpha("lane", np.random.RandomState(3))
+    check(np.array_equal(a1, a2) and 0.0 <= a1.min() and a1.max() <= 1.0, "textures are seeded")
+    check(a1[:, 0].max() > a1[:, -1].max(), "a lane is strongest at the comb end")
+    project(0.225)
+    p = _plan()
+    c = _esc("a", "S0", "S2", "up", -6.0, x=-2.0)
+    c["autoCut"] = True
+    p["connectors"] = [c]
+    p["finishes"]["escalator_steps"] = {"kind": "plain", "albedo": [0.4, 0.4, 0.4]}
+    p["wear"] = {"seed": 2}
+    sc = B.build(p, tmpdir())
+    w = sc.info["wear"]
+    check(w["marks"] > 4 and all(w["causes"]) and all(t["ok"] for t in w["tints"].values()), w)
+    check(any("comb" in k for k in w["causes"]) and any("guard" in k for k in w["causes"]), list(w["causes"]))
+    check(any(n.startswith("wear_") for n in sc.objects), "decal objects present")
+    p2 = dict(p)
+    p2.pop("wear")
+    check("wear" not in B.build(p2, tmpdir()).info, "no wear block, no decals")

@@ -455,18 +455,48 @@ def compare_rounds(prev, cur):
         rows[k] = {"before": a, "after": b, "change": round(ch, 4), "moved": moved}
         if ch > GATE_TOLERANCE and not cur["metrics"][k].get("advisory"):
             regressed.append(k)
-    gain = prev["combined"] - cur["combined"]
+    prev_combined = prev["combined"]
+    adv_cur, adv_prev = sorted(cur.get("advisory") or []), sorted(prev.get("advisory") or [])
+    if adv_cur != adv_prev:
+        # the totals were made with different metric sets: recompute the old one with the current set
+        norms = {k: m.get("norm") for k, m in prev["metrics"].items()}
+        prev_combined = combine(norms, adv_cur)
+        warnings.append("previous round used advisory set %s, this one %s: its combined distance was recomputed with the current set (%.4f -> %.4f)" % (adv_prev, adv_cur, prev["combined"], prev_combined))
+    gain = prev_combined - cur["combined"]
     ok = gain >= GATE_MIN_GAIN and not regressed
     reasons = []
     if gain < GATE_MIN_GAIN:
-        reasons.append("combined distance did not fall (%.4f -> %.4f, need a gain of at least %.2f)" % (prev["combined"], cur["combined"], GATE_MIN_GAIN))
+        reasons.append("combined distance did not fall (%.4f -> %.4f, need a gain of at least %.2f)" % (prev_combined, cur["combined"], GATE_MIN_GAIN))
     if regressed:
         reasons.append("regressed beyond tolerance %.2f: %s" % (GATE_TOLERANCE, ", ".join(regressed)))
-    gate = {"tolerance": GATE_TOLERANCE, "minGain": GATE_MIN_GAIN, "status": "pass" if ok else "fail", "reason": "; ".join(reasons) or "combined distance fell and no metric regressed beyond tolerance", "combinedBefore": prev["combined"], "combinedAfter": cur["combined"], "regressed": regressed, "warnings": warnings}
+    gate = {"tolerance": GATE_TOLERANCE, "minGain": GATE_MIN_GAIN, "status": "pass" if ok else "fail", "reason": "; ".join(reasons) or "combined distance fell and no metric regressed beyond tolerance", "combinedBefore": round(prev_combined, 4), "combinedBeforeAsReported": prev["combined"], "combinedAfter": cur["combined"], "regressed": regressed, "warnings": warnings}
     return {"metrics": rows}, gate
 
 
 # ---------------------------------------------------------------- CLI side
+
+
+def noise_estimate(cand_img, ref_items, box, cand_mpp, size, advisory, repeats, seed=7):
+    """Metric noise from the crop alone: the same comparison on ``repeats`` crops of 90 percent of the
+    area, jittered (seeded) inside the candidate crop. Std of each normalised metric and of the combined
+    distance. (A re-render with another seed would add sampler noise on top; pass renders as --candidate
+    one by one for that.)"""
+    rs = np.random.RandomState(seed)
+    H, W = cand_img.shape[:2]
+    x0, y0, w0, h0 = box if box else (0, 0, W, H)
+    cw, ch = max(8, int(w0 * 0.9)), max(8, int(h0 * 0.9))
+    norms, combs = [], []
+    for _ in range(repeats):
+        x = x0 + int(rs.rand() * (w0 - cw))
+        y = y0 + int(rs.rand() * (h0 - ch))
+        d = compare(cand_img, ref_items, (x, y, cw, ch), cand_mpp, size, None, None, advisory)
+        norms.append({k: v["norm"] for k, v in d["metrics"].items()})
+        combs.append(d["combined"])
+    std = {}
+    for k in norms[0]:
+        vals = [n[k] for n in norms if n[k] is not None]
+        std[k] = round(float(np.std(vals)), 4) if vals else None
+    return {"repeats": repeats, "method": "crop jitter, 90 percent area, seed %d" % seed, "combinedStd": round(float(np.std(combs)), 4), "combinedMean": round(float(np.mean(combs)), 4), "metricStd": std}
 
 
 def _box(text):
@@ -492,7 +522,7 @@ def _sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
-def run(candidate, refs, cand_crop=None, cand_mpp=None, ref_crops=(), ref_mpps=(), previous=None, out=None, size=MAX_SIZE, advisory=()):
+def run(candidate, refs, cand_crop=None, cand_mpp=None, ref_crops=(), ref_mpps=(), previous=None, out=None, size=MAX_SIZE, advisory=(), repeats=1):
     if not refs:
         raise ValueError("give at least one --ref")
     boxes = _align([_box(b) for b in ref_crops], len(refs), "--ref-crop")
@@ -505,7 +535,14 @@ def run(candidate, refs, cand_crop=None, cand_mpp=None, ref_crops=(), ref_mpps=(
         "size": size,
         "previous": previous,
     }
-    doc = compare(load_image(candidate), ref_items, _box(cand_crop), cand_mpp, size, prev_doc, meta, advisory)
+    cand_img = load_image(candidate)
+    doc = compare(cand_img, ref_items, _box(cand_crop), cand_mpp, size, prev_doc, meta, advisory)
+    if repeats and repeats > 1:
+        doc["noise"] = noise_estimate(cand_img, ref_items, _box(cand_crop), cand_mpp, size, advisory, repeats)
+        if doc["noise"]["combinedStd"] * 2.0 > GATE_TOLERANCE:
+            doc["gate"].setdefault("warnings", []).append(
+                "gate tolerance %.2f is below twice the measured noise (combined std %.3f over %d jittered crops): treat a pass or fail near it as uncertain"
+                % (GATE_TOLERANCE, doc["noise"]["combinedStd"], repeats))
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w") as fh:
@@ -532,6 +569,8 @@ def summary(doc):
     for k, v in doc["learned"].items():
         lines.append("%-12s %s" % (k, "%.4f" % v["distance"] if v["available"] else v["reason"]))
     lines.append("")
+    if doc.get("noise"):
+        lines.append("noise over %d jittered crops: combined std %.4f; largest metric std %.3f" % (doc["noise"]["repeats"], doc["noise"]["combinedStd"], max([v for v in doc["noise"]["metricStd"].values() if v is not None] or [0.0])))
     if doc.get("advisory"):
         lines.append("* advisory (%s): shown, left out of the combined distance and the gate" % ", ".join(doc["advisory"]))
     lines.append("combined distance %.4f (0 = same; weighted mean of the norm column)" % doc["combined"])

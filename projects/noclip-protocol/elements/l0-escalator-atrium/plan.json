@@ -89,7 +89,7 @@
    "slab": {
     "polygon": [
      [
-      -6,
+      25.19,
       -16
      ],
      [
@@ -101,10 +101,47 @@
       16
      ],
      [
-      -6,
+      25.19,
       16
+     ],
+     [
+      25.19,
+      1.55
+     ],
+     [
+      25.19,
+      -1.55
      ]
-    ]
+    ],
+    "edge": {
+     "fasciaDepth": 0.6,
+     "fasciaThickness": 0.25
+    },
+    "edges": {
+     "0": {
+      "fasciaDepth": 0.0
+     },
+     "2": {
+      "fasciaDepth": 0.0
+     },
+     "3": {
+      "parapet": {
+       "type": "glass",
+       "height": 1.1
+      }
+     },
+     "4": {
+      "parapet": {
+       "type": "none"
+      }
+     },
+     "5": {
+      "parapet": {
+       "type": "glass",
+       "height": 1.1
+      }
+     }
+    }
    }
   },
   {
@@ -265,6 +302,37 @@
    "roughness": 0.02,
    "ior": 1.5,
    "dirt": 0.0
+  },
+  "escalator_glass": {
+   "kind": "glass",
+   "thin": true,
+   "tint": [
+    0.88,
+    0.95,
+    0.92
+   ],
+   "roughness": 0.03,
+   "ior": 1.52
+  },
+  "escalator_guide": {
+   "kind": "plain",
+   "albedo": [
+    0.6,
+    0.61,
+    0.63
+   ],
+   "roughness": 0.6,
+   "metallic": 0.6
+  },
+  "escalator_truss": {
+   "kind": "plain",
+   "albedo": [
+    0.65,
+    0.65,
+    0.66
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0
   },
   "steel": {
    "kind": "plain",
@@ -452,7 +520,7 @@
    "storey": "S2",
    "polygon": [
     [
-     -6,
+     25.19,
      -16
     ],
     [
@@ -464,7 +532,7 @@
      16
     ],
     [
-     -6,
+     25.19,
      16
     ]
    ],
@@ -698,19 +766,6 @@
    "thickness": 0.3
   },
   {
-   "id": "S2_perim0",
-   "storey": "S2",
-   "a": [
-    -6,
-    -16
-   ],
-   "b": [
-    40,
-    -16
-   ],
-   "thickness": 0.3
-  },
-  {
    "id": "S2_perim1",
    "storey": "S2",
    "a": [
@@ -724,20 +779,61 @@
    "thickness": 0.3
   },
   {
-   "id": "S2_perim2",
+   "id": "S2_void_s",
+   "storey": "S2",
+   "a": [
+    -6,
+    -16
+   ],
+   "b": [
+    25.19,
+    -16
+   ],
+   "thickness": 0.3,
+   "height": 8.55
+  },
+  {
+   "id": "S2_rest_s",
+   "storey": "S2",
+   "a": [
+    25.19,
+    -16
+   ],
+   "b": [
+    40,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S2_rest_n",
    "storey": "S2",
    "a": [
     40,
     16
    ],
    "b": [
-    -6,
+    25.19,
     16
    ],
    "thickness": 0.3
   },
   {
-   "id": "S2_perim3",
+   "id": "S2_void_n",
+   "storey": "S2",
+   "a": [
+    25.19,
+    16
+   ],
+   "b": [
+    -6,
+    16
+   ],
+   "thickness": 0.3,
+   "height": 8.55
+  },
+  {
+   "id": "S2_void_w",
    "storey": "S2",
    "a": [
     -6,
@@ -747,13 +843,14 @@
     -6,
     -16
    ],
-   "thickness": 0.3
+   "thickness": 0.3,
+   "height": 8.55
   },
   {
    "id": "S3_south",
    "storey": "S3",
    "a": [
-    -6,
+    25.19,
     -16
    ],
    "b": [
@@ -770,7 +867,7 @@
     16
    ],
    "b": [
-    -6,
+    25.19,
     16
    ],
    "thickness": 0.3
@@ -785,19 +882,6 @@
    "b": [
     52,
     16
-   ],
-   "thickness": 0.3
-  },
-  {
-   "id": "S3_west",
-   "storey": "S3",
-   "a": [
-    -6,
-    16
-   ],
-   "b": [
-    -6,
-    -16
    ],
    "thickness": 0.3
   },
@@ -833,56 +917,6 @@
   }
  ],
  "wells": [
-  {
-   "id": "void3",
-   "storeys": [
-    "S3"
-   ],
-   "polygon": [
-    [
-     -5.7,
-     -15.7
-    ],
-    [
-     25.19,
-     -15.7
-    ],
-    [
-     25.19,
-     -1.55
-    ],
-    [
-     25.19,
-     1.55
-    ],
-    [
-     25.19,
-     15.7
-    ],
-    [
-     -5.7,
-     15.7
-    ]
-   ],
-   "edge": {
-    "fasciaDepth": 0.6,
-    "fasciaThickness": 0.25
-   },
-   "edges": {
-    "1": {
-     "parapet": {
-      "type": "glass",
-      "height": 1.1
-     }
-    },
-    "3": {
-     "parapet": {
-      "type": "glass",
-      "height": 1.1
-     }
-    }
-   }
-  },
   {
    "id": "slot",
    "storeys": [
@@ -1225,7 +1259,7 @@
     "modelLengthM": 10.8,
     "materialMap": {
      "cx.stainless_satin": "escalator_steel",
-     "cx.stainless_guide": "steel",
+     "cx.stainless_guide": "escalator_guide",
      "cx.alu_extrusion": "escalator_steps",
      "cx.black_abs": "rubber",
      "cx.rubber_guard": "rubber",
@@ -1233,7 +1267,7 @@
      "cx.comb_yellow": "escalator_yellow",
      "cx.floor_plate": "escalator_steel",
      "cx.galvanised": "galvanised",
-     "cx.glass": "glass",
+     "cx.glass": "escalator_glass",
      "cx.screw_steel": "steel"
     }
    }
@@ -1261,7 +1295,7 @@
     "modelLengthM": 10.8,
     "materialMap": {
      "cx.stainless_satin": "escalator_steel",
-     "cx.stainless_guide": "steel",
+     "cx.stainless_guide": "escalator_guide",
      "cx.alu_extrusion": "escalator_steps",
      "cx.black_abs": "rubber",
      "cx.rubber_guard": "rubber",
@@ -1269,7 +1303,7 @@
      "cx.comb_yellow": "escalator_yellow",
      "cx.floor_plate": "escalator_steel",
      "cx.galvanised": "galvanised",
-     "cx.glass": "glass",
+     "cx.glass": "escalator_glass",
      "cx.screw_steel": "steel"
     }
    }
@@ -1298,7 +1332,7 @@
     "modelLengthM": 10.8,
     "materialMap": {
      "cx.stainless_satin": "escalator_steel",
-     "cx.stainless_guide": "steel",
+     "cx.stainless_guide": "escalator_guide",
      "cx.alu_extrusion": "escalator_steps",
      "cx.black_abs": "rubber",
      "cx.rubber_guard": "rubber",
@@ -1306,7 +1340,7 @@
      "cx.comb_yellow": "escalator_yellow",
      "cx.floor_plate": "escalator_steel",
      "cx.galvanised": "galvanised",
-     "cx.glass": "glass",
+     "cx.glass": "escalator_glass",
      "cx.screw_steel": "steel"
     }
    }
@@ -1323,6 +1357,9 @@
     0.7
    ]
   }
+ },
+ "wear": {
+  "seed": 11
  },
  "exposure": {
   "cardAt": [

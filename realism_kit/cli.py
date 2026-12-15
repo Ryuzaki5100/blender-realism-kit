@@ -184,6 +184,7 @@ def _parser():
     cm.add_argument("--cand-index", default=None, metavar="render-index.json", help="a space render index: with --shot, takes metresPerPixelAtFocus as --cand-mpp")
     cm.add_argument("--shot", default=None, help="the shot id in --cand-index (default: the candidate file's stem)")
     cm.add_argument("--advisory", action="append", default=[], metavar="METRIC", help="tag a metric advisory (repeat or comma list): shown, but not in the combined distance or the gate (e.g. lab_mean when the references are white and the target is yellow)")
+    cm.add_argument("--repeats", type=int, default=1, metavar="N", help="noise estimate: repeat the comparison on N jittered crops (90 percent area) and report each metric's std; warns when the gate tolerance is under twice the noise")
     cm.add_argument("--ref", action="append", default=[], required=True, help="reference image (repeat); PNG, or any format through Blender")
     cm.add_argument("--ref-crop", action="append", default=[], metavar="x,y,w,h", help="once, or once per --ref")
     cm.add_argument("--ref-mpp", action="append", default=[], help="metres per pixel; once, or once per --ref")
@@ -529,7 +530,7 @@ def cmd_compare(args):
             raise SystemExit("rk compare: no metresPerPixelAtFocus for shot %r in %s" % (sid, args.cand_index))
         cand_mpp = hit["metresPerPixelAtFocus"]
     advisory = [m for a in args.advisory for m in a.split(",") if m]
-    doc = compare.run(args.candidate, args.ref, cand_crop=args.cand_crop, cand_mpp=cand_mpp, advisory=advisory, ref_crops=args.ref_crop,
+    doc = compare.run(args.candidate, args.ref, cand_crop=args.cand_crop, cand_mpp=cand_mpp, advisory=advisory, repeats=args.repeats, ref_crops=args.ref_crop,
                       ref_mpps=args.ref_mpp, previous=args.previous, out=args.out, size=args.size)
     print(compare.summary(doc))
     gate = doc["gate"]["status"]

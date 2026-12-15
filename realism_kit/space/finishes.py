@@ -7,7 +7,9 @@ A finish is a dict in ``plan["finishes"]``:
     {"kind": "registry", "builder": "concrete", "params": {}, "palette": ["#..", "#.."], "tileM": 2.0}
         a procedural builder of ``realism_kit.materials``
     {"kind": "plain", "albedo": "#c8c4b8" | [r, g, b], "roughness": 0.5, "metallic": 0.0, "tileM": 1.0}
-    {"kind": "glass", "tint": [r, g, b], "roughness": 0.02, "ior": 1.5, "dirt": 0.35}
+    {"kind": "glass", "tint": [r, g, b], "roughness": 0.02, "ior": 1.5, "dirt": 0.35, "thin": false}
+        thin: true builds a sheet of glass as Fresnel(IOR) mixing a clear transparent shader with a glossy
+        one: no refraction, so a thin or doubled-faced mesh (an imported balustrade) stays clear
     {"kind": "emissive", "kelvin": 4000, "strength": 2.0}   (strength: Blender emission value)
 
 Every kind accepts ``macro`` so a big surface does not show its tile:
@@ -149,6 +151,22 @@ def _glass(name, f):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
+    if f.get("thin"):
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        fr = nt.nodes.new("ShaderNodeFresnel")
+        fr.inputs["IOR"].default_value = float(f.get("ior", 1.52))
+        clear = nt.nodes.new("ShaderNodeBsdfTransparent")
+        clear.inputs["Color"].default_value = (*f.get("tint", [0.86, 0.95, 0.92]), 1.0)
+        gl = nt.nodes.new("ShaderNodeBsdfGlossy")
+        gl.inputs["Roughness"].default_value = float(f.get("roughness", 0.03))
+        gl.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(fr.outputs["Fac"], mx.inputs["Fac"])
+        nt.links.new(clear.outputs["BSDF"], mx.inputs[1])
+        nt.links.new(gl.outputs["BSDF"], mx.inputs[2])
+        nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
+        return mat
     b = _principled(mat)
     tint = f.get("tint", [0.86, 0.95, 0.92])
     b.inputs["Base Color"].default_value = (*tint, 1.0)

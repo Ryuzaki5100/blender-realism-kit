@@ -60,3 +60,43 @@ columns passing S2 and S3). `pair` shows esc_long only partly: it is inside the 
 
 Known issues for critic 2: treads read near-black in the dark slot (metal albedo 0.4 reflects dark surroundings); handrail
 join at slice seams; model newel glass reads as a mirrored blob (FBX); no wear (zero axis); colour still khaki.
+
+## Round 3 (after critique 2: 6/14 FAIL, wear_cause 0; round 2 fixes landed)
+Fixes, in the coordinator's order. Level 0 yellow is round 4 and not started.
+
+1. Clad truss. `connectors._truss_clad`: for every model escalator (stretched or not) side panels and a bottom soffit run from
+   the step nose line down 1.0 m (`ESCALATOR_DEFAULTS.truss` 0.95 to 1.0; the floor cuts use the same number), panel joints
+   every 1.2 m along the slope (4 mm gaps), finish `escalator_truss` (painted, albedo 0.65, roughness 0.45). One underside view
+   per unit: `under_long` (S0, slot), `under_mid` (S1), `under_down` (S0 hall). crossing now shows esc_down closed underneath.
+2. Glass. The model's `cx.glass` maps to `escalator_glass`: a thin-sheet shader (Fresnel IOR 1.52 mixing clear and glossy 0.03; no
+   refraction, no metal). The mirror blob came from the FBX's imported custom normals on the thin sheet, so glass meshes now
+   get flat shading and the custom-normal attribute is dropped; stretched slices are welded and doubled faces deleted
+   (`_drop_duplicate_faces`). `cx.stainless_guide` maps to a satin finish (roughness 0.6, metallic 0.6) instead of chrome.
+   Deviation: the glass is a thin-sheet shader, not a 10-12 mm solid with transmission; the guard glass of the floors keeps
+   the transmission material.
+3. Wear with a cause (`space.wear`, plan block `wear: {seed: 11}`), 224 marks, every one carries its cause in `scene.info`:
+   - shoe traffic off each comb plate wears and soils the pile: a lane 2.6 m long, 1.3 m wide, alpha 0.30 at the comb falling
+     to 0 (about 8-12 percent darker inside 2 m); 6 lanes;
+   - grit and rubber dragged off each comb collect on the plate: a dark band 0.4 m deep, 6 bands;
+   - soil carried along the walking lines between a storey's escalator exits and the hall centre: 1 to 3 m blotches, 12;
+   - capillary damp at the foot of perimeter walls (darker, roughness 0.8 in Blender) with the matching tide mark up the wallpaper:
+     48 + 48; condensation running down 5 column shafts soaks the carpet at their bases;
+   - trolley wheels and shoes scuff the wall above the skirting: 71;
+   - feet kick grit against the glass shoe along every glass guard: 28.
+   Stains: soil hue 40, damp 47, scuff 40 (low saturation), grime 42 degrees; `wear.tint_ok` refuses red-brown. All marks are
+   alpha PNG decals (`work/wear/lane|blob|strip.png`, seeded); Roblox can show them as Decals. The damp roughness change is a
+   Blender-only cue. Not built: grime at handrail returns.
+Also (critic round 2 fix 2, cheap): the void's walls now run as one finish from the S2 floor to the S4 soffit (the S2 perimeter
+walls in the void are tall, the per-storey S3 walls start at the balcony edge); the S3 slab now begins at the balcony edge instead
+of leaving a 0.3 m ledge along the walls; ceiling edge trim is skipped where a void removed the ceiling; the S2 ceiling stops at the
+balcony line.
+
+Toolkit: `rk compare` recomputes a previous round's combined with the current advisory set (warning, both numbers in the gate) and
+has `--repeats N` (crop-jitter noise estimate, warns when the gate tolerance is under twice the noise). Tests: 23 in test_space,
+2 new in test_compare.
+
+Renders: `work/renders/round3c/` (1600x1000, 160 spp, AgX), 12 shots: the 9 named + `under_long`, `under_mid`, `under_down`.
+Earlier passes in `round3` / `round3b` are superseded.
+
+Known issues for critic 3: wear is subtle (floors read nearly clean outside the comb lanes; strips look soft on walls); treads still
+dark in the slot; handrail join at slice seams; esc_down seams 0 and 2 not re-shot; troffer lens; doors; fascia detail; Level 0 yellow.

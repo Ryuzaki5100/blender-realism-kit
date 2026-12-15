@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `space` round 3: `space.wear` (decals with a named cause: comb lanes, soil blotches, damp, scuffs, guard-base grit; hue guard);
+  clad truss under every model escalator; thin-glass finish; ceiling edge trim skipped where a void removes the ceiling.
+- `compare`: a previous round made with a different advisory set is recomputed with the current set (warning, both numbers kept);
+  `--repeats N` estimates metric noise from jittered crops and warns when the gate tolerance is under twice the noise.
+
 - `space` round 2: cleated escalator steps (`connectors._steps`, also over an imported truss that has none); auto-guard on every
   free floor-cut edge (`plan.cut_edge_config`, validate error when off); `close` shot kind and `plan.model_seams` for seam
   crops; `render-index.json` carries `focusDistanceM` and `metresPerPixelAtFocus` per shot.

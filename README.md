@@ -127,11 +127,20 @@ index), `columns[]` (rect or round, from / to storey), `connectors[]`, `fixtures
 soffit (`plan.cut_edge_config`, override with `cutEdge`); only the edge across the top landing, where passengers step off, is
 open. `validate` errors when a plan switches the guard off or sets it lower than 1.1 m. Wells use their own `edge`.
 
+**Wear with a cause.** A plan `wear` block (`{"seed": 11, ...}`) lays alpha decals (`space.wear`): a darker traffic lane off each comb
+plate, grime on the comb plates, soil blotches 1 to 3 m along the walking lines between a storey's escalator exits, damp (darker,
+glossier, 0.8 roughness) at wall and column feet with a tide mark up the wall, scuffs above the skirting, kicked grit at the foot
+of glass guards. Every mark records its cause in `scene.info["wear"]`. Stains are yellow-brown (hue 40 to 70) or grey, never
+red-brown (`wear.tint_ok`). Textures are seeded numpy PNGs in `work/wear`, so an engine can show them as Decals; the roughness
+change of damp is a Blender-only cue (a Roblox Decal carries colour only). Not built yet: grime at handrail returns.
+
 **Connectors.** `escalator` (any span: rise / tan(incline) of run plus a landing at each end; `autoCut` opens the slabs it
 crosses with head clearance), `stair` with `form` `straight` | `spiral` (round a newel post) | `helical` (round an open void),
 `box`, and `model` / `model: {fbx, modelLengthM, materialMap, steps}` for an imported FBX (a one-storey truss stretched by
 repeating a 12-step slice; `steps` (default on) replaces the model's smooth deck with the kit's cleated steps: 8 mm pitch, 6 mm
-deep, cleated dark risers; `plan.model_seams` lists where slices join, and the `close` shot inspects them). Escalator group rules, enforced by `validate`
+deep, cleated dark risers; `plan.model_seams` lists where slices join, and the `close` shot inspects them). Every model unit also gets a clad truss
+(`escalator_truss`: side panels and a bottom soffit 1.0 m below the nose line, joints every 1.2 m). A glass finish with
+`"thin": true` (Fresnel mix of clear and glossy, no refraction) keeps an imported balustrade clear. Escalator group rules, enforced by `validate`
 (owner, 2026-12-15, escalators only): parallel escalators serve different floor ranges; two running the same direction
 differ at BOTH ends; their outer rails are at least 2.8 m (12.5 studs) apart, so nobody can hop across; there is no maximum
 span. Stairs are not subject to this (they go both ways); they vary in form.

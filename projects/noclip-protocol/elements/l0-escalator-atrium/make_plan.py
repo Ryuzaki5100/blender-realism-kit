@@ -40,18 +40,26 @@ outlines = {
     "S3": [[-6, -16], [52, -16], [52, 16], [-6, 16]],
     "S4": [[-6, -16], [52, -16], [52, 16], [-6, 16]],
 }
+comb_x = esc_len(3) - landing  # x of esc_long's high comb (origin 0, heading 0)
+balc_x = round(comb_x + 0.3, 2)  # the balcony slab edge: 0.3 m past the comb; west of it the hall is open down to S2
+gate_hw = 1.55  # the guard breaks for the escalator's exit (outer width 2.6 m + 0.1 m each side)
 for i, sid in enumerate(S):
     st = {"id": sid, "elevation": elev[i], "slabThickness": slab, "ceilingHeight": ceil_h if sid not in ("S3", "S4") else top_ceil,
           "slab": {"polygon": outlines[sid]}}
+    if sid == "S3":  # the S3 floor starts at the balcony edge; the void west of it is open from S2 up to the S4 soffit
+        gl = {"parapet": {"type": "glass", "height": v("balustradeHeight")}}
+        st["slab"] = {"polygon": [[balc_x, -16], [52, -16], [52, 16], [balc_x, 16], [balc_x, gate_hw], [balc_x, -gate_hw]],
+                      "edge": {"fasciaDepth": v("fasciaDepth"), "fasciaThickness": v("fasciaThickness")},
+                      "edges": {"0": {"fasciaDepth": 0.0}, "2": {"fasciaDepth": 0.0}, "3": gl, "4": {"parapet": {"type": "none"}}, "5": gl}}
     storeys.append(st)
 
 esc_b = {"id": "esc_long", "kind": "escalator", "from": "S0", "to": "S3", "direction": "up", "origin": [0.0, 0.0], "heading": 0.0,
          "autoCut": [], "cutEdge": {"fasciaDepth": v("fasciaDepth") * 0.6, "fasciaThickness": v("fasciaThickness")}}
 gap = v("sameDirectionLaneGap") + 2 * v("balustradeWidth") + v("stepWidth")  # centre pitch for the rail gap
 MODEL = {"fbx": "work/models/cx_escalator.fbx", "modelLengthM": 10.8,
-         "materialMap": {"cx.stainless_satin": "escalator_steel", "cx.stainless_guide": "steel", "cx.alu_extrusion": "escalator_steps",
+         "materialMap": {"cx.stainless_satin": "escalator_steel", "cx.stainless_guide": "escalator_guide", "cx.alu_extrusion": "escalator_steps",
                          "cx.black_abs": "rubber", "cx.rubber_guard": "rubber", "cx.bristle": "rubber", "cx.comb_yellow": "escalator_yellow",
-                         "cx.floor_plate": "escalator_steel", "cx.galvanised": "galvanised", "cx.glass": "glass", "cx.screw_steel": "steel"}}
+                         "cx.floor_plate": "escalator_steel", "cx.galvanised": "galvanised", "cx.glass": "escalator_glass", "cx.screw_steel": "steel"}}
 esc_b["model"] = dict(MODEL)
 esc_a = {"id": "esc_mid", "kind": "escalator", "from": "S1", "to": "S2", "direction": "up", "origin": [6.0, round(gap, 3)], "heading": 0.0,
          "autoCut": ["S2"], "cutEdge": esc_b["cutEdge"]}
@@ -65,15 +73,7 @@ glass_edge = {"fasciaDepth": v("fasciaDepth"), "fasciaThickness": v("fasciaThick
 slot_x0, slot_x1, slot_x2 = -3.0, 14.0, 23.0  # x2: past it the truss is over 2.3 m above the S2 floor
 slot_poly = [[slot_x0, -slot_hw], [slot_x1, -slot_hw], [slot_x2, -slot_hw], [slot_x2, slot_hw], [slot_x1, slot_hw], [slot_x0, slot_hw]]
 slot_guard = {"parapet": {"type": "glass", "height": v("balustradeHeight")}}
-comb_x = esc_len(3) - landing  # x of esc_long's high comb (origin 0, heading 0)
-balc_x = round(comb_x + 0.3, 2)  # the balcony slab edge: 0.3 m past the comb; west of it the hall is open down to S2
-gate_hw = 1.55  # the guard breaks for the escalator's exit (outer width 2.6 m + 0.1 m each side)
 wells = [
-    {"id": "void3", "storeys": ["S3"],
-     "polygon": [[-5.7, -15.7], [balc_x, -15.7], [balc_x, -gate_hw], [balc_x, gate_hw], [balc_x, 15.7], [-5.7, 15.7]],
-     "edge": {"fasciaDepth": v("fasciaDepth"), "fasciaThickness": v("fasciaThickness")},
-     "edges": {"1": {"parapet": {"type": "glass", "height": v("balustradeHeight")}},
-               "3": {"parapet": {"type": "glass", "height": v("balustradeHeight")}}}},
     {"id": "slot", "storeys": ["S1", "S2"], "polygon": slot_poly, "edge": {"fasciaDepth": v("fasciaDepth") * 0.6, "fasciaThickness": v("fasciaThickness")},
      "edges": {"1": slot_guard, "2": slot_guard, "3": slot_guard, "5": slot_guard}},
     {"id": "atrium", "storeys": ["S1", "S2"], "polygon": [[24, 5], [38, 5], [38, 15], [24, 15]], "edge": glass_edge},
@@ -98,11 +98,18 @@ for w in walls:  # doors: scale cues in the long perimeter walls of S0 and S1
     if w["id"] == "S1_perim2":
         w["openings"] = [{"offset": off, "width": v("doorWidth"), "height": v("doorHeight")} for off in (8.0, 30.0)]
 # S3: the hall walls run on over the void west of the balcony edge, up to the roof slab
+# in the void (x < balc_x) the S2 perimeter walls run on as one finish from the S2 floor to the S4 soffit
 w3, e3 = outlines["S4"][0][0], outlines["S3"][1][0]
-wall("S3_south", "S3", [w3, -16], [e3, -16], thickness=0.3)
-wall("S3_north", "S3", [e3, 16], [w3, 16], thickness=0.3)
+tall_h = elev[4] - slab - elev[2]
+walls = [w for w in walls if w["id"] not in ("S2_perim0", "S2_perim2", "S2_perim3")]
+wall("S2_void_s", "S2", [w3, -16], [balc_x, -16], thickness=0.3, height=tall_h)
+wall("S2_rest_s", "S2", [balc_x, -16], [40, -16], thickness=0.3)
+wall("S2_rest_n", "S2", [40, 16], [balc_x, 16], thickness=0.3)
+wall("S2_void_n", "S2", [balc_x, 16], [w3, 16], thickness=0.3, height=tall_h)
+wall("S2_void_w", "S2", [w3, 16], [w3, -16], thickness=0.3, height=tall_h)
+wall("S3_south", "S3", [balc_x, -16], [e3, -16], thickness=0.3)
+wall("S3_north", "S3", [e3, 16], [balc_x, 16], thickness=0.3)
 wall("S3_east", "S3", [e3, -16], [e3, 16], thickness=0.3)
-wall("S3_west", "S3", [w3, 16], [w3, -16], thickness=0.3)
 # the tall slot: two long walls, full height at the lower part, to the S3 soffit where S3 covers it
 for sgn, nm in ((-1, "s"), (1, "n")):
     wall("slot_%s_a" % nm, "S0", [slot_x0, sgn * (slot_hw + wall_t / 2)], [slot_x1, sgn * (slot_hw + wall_t / 2)], thickness=wall_t,
@@ -114,7 +121,8 @@ tr_h = {"pitch": [mod * 5, mod * 6], "offset": [mod * 2.5, mod * 3], "deadShare"
         "size": [v("troffer.width"), v("troffer.length")], "clearance": 0.3}
 rooms = []
 for sid in S[:4]:
-    rooms.append({"id": "hall_" + sid, "storey": sid, "polygon": outlines[sid],
+    poly = outlines[sid] if sid != "S2" else [[balc_x, -16], [40, -16], [40, 16], [balc_x, 16]]  # S2 has no ceiling in the void
+    rooms.append({"id": "hall_" + sid, "storey": sid, "polygon": poly,
                   "ceiling": {"type": "grid", "module": mod, "troffers": dict(tr_h)}})
 
 columns = []
@@ -162,6 +170,9 @@ plan = {
         "lens_off": {"kind": "plain", "albedo": [0.55, 0.55, 0.52], "roughness": 0.3},
         "lens": {"kind": "emissive", "kelvin": v("troffer.kelvin"), "strength": 1.0},
         "glass": {"kind": "glass", "tint": A("glassTint"), "roughness": 0.02, "ior": 1.5, "dirt": 0.0},
+        "escalator_glass": {"kind": "glass", "thin": True, "tint": A("glassTint"), "roughness": 0.03, "ior": 1.52},
+        "escalator_guide": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.6, "metallic": 0.6},
+        "escalator_truss": {"kind": "plain", "albedo": A("truss"), "roughness": 0.45, "metallic": 0.0},
         "steel": {"kind": "plain", "albedo": A("steel"), "roughness": 0.32, "metallic": 1.0},
         "escalator_steel": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.34, "metallic": 1.0},
         "escalator_steps": {"kind": "plain", "albedo": A("steps"), "roughness": 0.35, "metallic": 1.0},
@@ -181,6 +192,7 @@ plan = {
     "connectors": [esc_b, esc_a, esc_c],
     "lighting": {"spreadDeg": v("troffer.spreadDeg"), "uplightShare": v("troffer.uplightShare"),
                  "haze": {"densityPerM": v("hazeDensity"), "color": [0.9, 0.86, 0.7]}},
+    "wear": {"seed": 11},
     "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18},
 }
 json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), indent=1)

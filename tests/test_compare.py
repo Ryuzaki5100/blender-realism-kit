@@ -189,3 +189,28 @@ def test_output_validates_against_schema_and_cli_roundtrip():
         check("outside" in str(exc), exc)
     else:
         raise AssertionError("an out-of-image crop must raise")
+
+
+def test_previous_round_is_recomputed_with_the_current_advisory_set():
+    rs = _rng(3)
+    cand = _grey(rs.random((S, S)) * 0.5 + 0.25)
+    ref = _grey(_blur(rs.random((S, S)), 2))
+    refs = [{"img": ref, "box": None, "mpp": None, "name": "r"}]
+    prev = compare.compare(cand, refs, advisory=())
+    cur = compare.compare(cand, refs, previous=prev, advisory=("lab_mean",))
+    gate = cur["gate"]
+    check(any("recomputed" in w for w in gate["warnings"]), gate["warnings"])
+    expect = compare.combine({k: m["norm"] for k, m in prev["metrics"].items()}, ["lab_mean"])
+    check(abs(gate["combinedBefore"] - round(expect, 4)) < 1e-9, (gate["combinedBefore"], expect))
+    same = compare.compare(cand, refs, previous=cur, advisory=("lab_mean",))
+    check(not any("recomputed" in w for w in same["gate"].get("warnings", [])))
+
+
+def test_repeats_estimate_noise():
+    rs = _rng(5)
+    cand = _grey(rs.random((S, S)))
+    ref = _grey(_blur(rs.random((S, S)), 2))
+    refs = [{"img": ref, "box": None, "mpp": None, "name": "r"}]
+    n = compare.noise_estimate(cand, refs, None, None, 64, (), 4)
+    check(n["repeats"] == 4 and n["combinedStd"] >= 0.0 and set(n["metricStd"]) == set(compare.METRICS), n)
+    check(n == compare.noise_estimate(cand, refs, None, None, 64, (), 4), "noise estimate is deterministic")

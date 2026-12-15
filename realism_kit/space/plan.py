@@ -44,7 +44,7 @@ STAIR_FORMS = ("straight", "spiral", "helical")
 FINISH_KINDS = ("maps", "registry", "plain", "glass", "emissive")
 MIN_RAIL_GAP_M = 2.8  # 12.5 studs at 0.225 m
 ESCALATOR_DEFAULTS = {"inclineDeg": 30.0, "stepWidth": 1.0125, "balustrade": 0.29, "landing": 1.503,
-                      "truss": 0.95}
+                      "truss": 1.0}
 
 
 class PlanError(ValueError):
@@ -562,6 +562,9 @@ def validate(plan, base_dir=None, check_files=False):
             opens = [p for _i, p in slab_openings(plan, sid)]
             # on the storey the connector lands on, only the low end of the cut must be open (the high end is the landing)
             probe = [cut[0], cut[3]] if (cut and k == storey_index(plan, c["to"])) else cut
+            slab_poly = (plan["storeys"][k].get("slab") or {}).get("polygon")
+            if cut and slab_poly and not any(point_in_polygon(q, slab_poly) for q in probe):
+                continue  # the slab itself stops short of the connector: nothing to cut
             if cut and not any(all(point_in_polygon(q, o) or _near_edge(q, o) for q in probe) for o in opens):
                 warn.append("connector %s crosses slab %s outside any opening (set autoCut or add a well)" % (c["id"], sid))
     # every free edge of a floor cut is guarded: a connector's own cut (autoCut) gets a glass guard

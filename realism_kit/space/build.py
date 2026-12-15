@@ -16,7 +16,7 @@ import os
 import bpy
 
 from .. import units
-from . import connectors, finishes, plan as P
+from . import connectors, finishes, plan as P, wear
 from .mesh import Mesh
 
 DEFAULTS = {
@@ -41,6 +41,7 @@ class Scene:
         self.troffers = []  # {"room","x","y","z","size":[sx,sy],"kelvin","lumens","rotateDeg"}
         self.stats = {}
         self.info = {}
+        self.guard_runs = []  # (a, b, z, t, n) of every glass parapet run, for wear
 
     def finish_id(self, role_or_id):
         if role_or_id in self.plan["finishes"]:
@@ -121,6 +122,7 @@ def _parapet(sc, m, lp, i, par, z):
         m.obox(a, t, n, (-0.01, L + 0.01), (-th / 2 - 0.02, th / 2 + 0.02), (z + h, z + h + 0.04), cap)
         return
     if kind == "glass":
+        sc.guard_runs.append((a, b, z, t, n))
         shoe_w, shoe_h = par["shoe"]
         steel = sc.finish_id(par.get("shoeFinish", "handrail"))
         gl = sc.finish_id(par.get("finish", "glass"))
@@ -278,6 +280,7 @@ def _ceilings(sc):
         z = P.ceiling_z(p, r)
         fin = sc.finish_id(c.get("finish", "ceiling"))
         holes = [list(h) for h in P.ceiling_holes(p, r)]
+        floor_holes = [list(h) for h in holes]  # where an upper floor's opening removes this ceiling
         tr = c.get("troffers")
         lamps = P.troffer_grid(p, r) if tr else []
         sx, sy = (tr or {}).get("size", [0.6096, 1.2192])
@@ -331,7 +334,13 @@ def _ceilings(sc):
             for i in range(len(poly)):
                 ux, uy, L = P.edge_unit(poly, i)
                 a = poly[i]
-                tm.obox((a[0], a[1]), (ux, uy), (-uy, ux), (0, L), (0, 0.025), (z - 0.012, z + 0.002), sc.finish_id("trim"))
+                k = max(1, int(L / 0.5))
+                for q in range(k):  # no edge trim where a void has removed the ceiling along the wall
+                    q0, q1 = L * q / k, L * (q + 1) / k
+                    mid = (a[0] + ux * (q0 + q1) / 2, a[1] + uy * (q0 + q1) / 2)
+                    if floor_holes and wear._in_any(mid, floor_holes, 0.5):
+                        continue
+                    tm.obox((a[0] + ux * q0, a[1] + uy * q0), (ux, uy), (-uy, ux), (0, q1 - q0 + 0.001), (0, 0.025), (z - 0.012, z + 0.002), sc.finish_id("trim"))
             sc.add(tm)
 
 
@@ -354,6 +363,7 @@ def build(plan_, base_dir=".", fresh=True):
     _columns(sc)
     _ceilings(sc)
     connectors.build_all(sc)
+    wear.build(sc)
     sc.stats = {
         "objects": len(sc.objects),
         "tris": sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"),

@@ -106,6 +106,34 @@ def _steps(sc, c, g, name=None):
     sc.add(m)
 
 
+def _truss_clad(sc, c, g):
+    """Clad truss under the steps: side panels and a bottom soffit from the step nose line down
+    ``g['truss']`` metres, panel joints every 1.2 m along the slope (4 mm gaps), one finish
+    (``escalator_truss``) so every unit, stretched or not, is closed underneath."""
+    z0 = P.storey(sc.plan, c["from"])["elevation"]
+    o = c["origin"]
+    t, n = g["t"], g["n"]
+    fin = _fin(sc, "escalator_truss", "escalator_steel")
+    L0, run, w = g["landing"], g["run"], g["width"]
+    tn = math.tan(math.radians(g["incline"]))
+    depth = g["truss"]
+
+    def z_at(sv):
+        return z0 + (min(max(sv, L0), L0 + run) - L0) * tn
+
+    m = sc.mesh("truss_" + c["id"])
+    seg = 1.2 * math.cos(math.radians(g["incline"]))
+    k = max(1, math.ceil(run / seg - 1e-9))
+    top = RISER - 0.01  # just under the tread surface
+    for i in range(k):
+        s0 = L0 + i * run / k + 0.002
+        s1 = L0 + (i + 1) * run / k - 0.002
+        for side in (-1, 1):
+            _inclined_panel(m, o, t, n, s0, s1, side * (w / 2 - 0.03), side * (w / 2 - 0.03), z_at, top - depth, top, fin, thickness=0.025)
+        _inclined_deck(m, o, t, n, s0, s1, -w / 2 + 0.03, w / 2 - 0.03, z_at, top - depth - 0.03, top - depth, fin)
+    sc.add(m)
+
+
 def escalator(sc, c):
     p = sc.plan
     g = P.escalator_geometry(p, c)
@@ -212,6 +240,23 @@ def _bisect_copy(obj_mesh_name, bm_src, axis_co, keep):
     return bm
 
 
+def _drop_duplicate_faces(bm):
+    """Weld coincident vertices and delete faces that share all their vertices with another (doubled
+    faces where slices overlap)."""
+    import bmesh
+
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-6)
+    bm.verts.index_update()
+    seen, dead = set(), []
+    for f in bm.faces:
+        key = tuple(sorted(v.index for v in f.verts))
+        if key in seen:
+            dead.append(f)
+        seen.add(key)
+    if dead:
+        bmesh.ops.delete(bm, geom=dead, context="FACES")
+
+
 def _stretch_into(sc, meshes, root, c, mod, scale_m, size_x, lo_x, extra):
     """Rebuild the imported meshes as low part + repeated middle + high part. Model space: the long
     axis is x, the incline rises at ``inclineDeg``; the middle repeats every ``periodSteps`` steps so the
@@ -256,6 +301,7 @@ def _stretch_into(sc, meshes, root, c, mod, scale_m, size_x, lo_x, extra):
         add(high, (reps * dx, 0, reps * dx * incl))
         for b_ in (bm, low, high, midbm2):
             b_.free()
+        _drop_duplicate_faces(out)
         me = bpy.data.meshes.new(o.name + "_st")
         out.to_mesh(me)
         out.free()
@@ -329,6 +375,12 @@ def _model(sc, c):
         for i, slot in enumerate(o.material_slots):
             if slot.material is not None and slot.material.name.split(".0")[0] in mmap:
                 slot.material = sc.material(sc.finish_id(mmap[slot.material.name.split(".0")[0]]))
+    for o in meshes:  # clear glass: flat shading, no imported custom normals (they make a thin sheet mirror like chrome)
+        if any(sl.material is not None and sl.material.get("finish_kind") == "glass" for sl in o.material_slots):
+            me = o.data
+            for a in [a for a in me.attributes if a.name in ("custom_normal", ".custom_normal")]:
+                me.attributes.remove(a)
+            me.shade_flat()
     root.scale = (scale,) * 3
     h = math.radians(mod.get("rotateDeg", c.get("heading", 0.0)))
     root.rotation_euler = (0, 0, h)
@@ -339,7 +391,9 @@ def _model(sc, c):
     shift = -lo.x * scale  # put the low end of the model at the origin
     root.location = (units.m(o_[0] + off[0]) + ax[0] * shift, units.m(o_[1] + off[1]) + ax[1] * shift, units.m(z0 + off[2]))
     if own_steps:
-        _steps(sc, c, P.escalator_geometry(sc.plan, c))
+        gg = P.escalator_geometry(sc.plan, c)
+        _steps(sc, c, gg)
+        _truss_clad(sc, c, gg)
         span_info["seamsS"] = P.model_seams(sc.plan, c, mod)
     sc.objects["model_" + c["id"]] = root
     sc.info.setdefault("models", {})[c["id"]] = {"fbx": path, "bboxModel": [round(v, 4) for v in size], "scale": scale, **span_info}
