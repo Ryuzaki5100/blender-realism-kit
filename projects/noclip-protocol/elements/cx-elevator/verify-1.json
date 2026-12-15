@@ -1,0 +1,37 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v1|v2 V01, V04, V06 + v2 cx_car_ceiling)",
+ "items": [
+  {
+   "id": "R1-02",
+   "status": "applied",
+   "before": "v1 V01",
+   "after": "v2 V01 + cx_car_ceiling",
+   "evidence": "Coffered ceiling with a backlit diffuser lights the car; neutral white light falling off down the walls; orange hotspots gone; stainless near neutral grey. New: the diffuser clips to pure white."
+  },
+  {
+   "id": "R1-01",
+   "status": "applied",
+   "before": "v1 V06",
+   "after": "v2 V06",
+   "evidence": "Rails bracketed at intervals, crosshead with hoist ropes, car-top balustrade, slatted counterweight on its own rails, normal block courses. Guide shoes and inspection box not readable at this angle. New: shaft lamps blown out; about 60% of the frame is black (framing)."
+  },
+  {
+   "id": "R1-03",
+   "status": "not_applied",
+   "before": "v1 V04",
+   "after": "v2 V04",
+   "evidence": "Up/down, open/close glyphs, position display and corner screws present; tactile tabs show no Braille dots or legend; alarm glyph reads as a diamond, not a bell; layout still reads as a diamond arrangement.",
+   "decision": "redo"
+  }
+ ],
+ "newFaults": [
+  "V01/ceiling: car doorway is a solid black void (landing no longer lit)",
+  "ceiling diffuser and shaft lamps clip to pure white",
+  "V06: shaft fills a narrow column, most of the frame black",
+  "V04: dark vertical band on the left edge"
+ ],
+ "allApplied": false
+}

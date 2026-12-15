@@ -1,0 +1,109 @@
+{
+  "element": "cx-escalator",
+  "rig": "lighting.json",
+  "images": [
+    {
+      "id": "low_landing",
+      "file": "work/renders/final/low_landing.png",
+      "camera": {
+        "loc_studs": [
+          -32.0,
+          0.6,
+          7.2
+        ],
+        "look_at_studs": [
+          -6.0,
+          0.0,
+          12.5
+        ],
+        "fov_deg": 66
+      },
+      "what": "bottom landing at eye height (1.6 m) looking up the escalator: comb, steps, balustrade, handrails"
+    },
+    {
+      "id": "comb",
+      "file": "work/renders/final/comb.png",
+      "camera": {
+        "loc_studs": [
+          -25.6,
+          -1.4,
+          2.6
+        ],
+        "look_at_studs": [
+          -20.8,
+          0.2,
+          0.2
+        ],
+        "fov_deg": 46
+      },
+      "what": "comb plate teeth meeting the step ribs, floor plate, skirt brush"
+    },
+    {
+      "id": "newel",
+      "file": "work/renders/final/newel.png",
+      "camera": {
+        "loc_studs": [
+          -28.5,
+          5.2,
+          3.4
+        ],
+        "look_at_studs": [
+          -23.6,
+          2.9,
+          1.9
+        ],
+        "fov_deg": 44
+      },
+      "what": "handrail entering the newel housing, inlet guard, glass end"
+    },
+    {
+      "id": "side",
+      "file": "work/renders/final/side.png",
+      "camera": {
+        "loc_studs": [
+          0.0,
+          -88.0,
+          10.5
+        ],
+        "look_at_studs": [
+          0.0,
+          0.0,
+          10.5
+        ],
+        "fov_deg": 37
+      },
+      "what": "whole unit from the side: proportions, transitions, cladding, balustrade"
+    },
+    {
+      "id": "step",
+      "file": "work/renders/final/step.png",
+      "camera": {
+        "loc_studs": [
+          -2.5,
+          -2.4,
+          9.6
+        ],
+        "look_at_studs": [
+          -0.3,
+          0.0,
+          8.0
+        ],
+        "fov_deg": 42
+      },
+      "what": "step tread ribs, yellow demarcation, riser fins, skirt brush"
+    }
+  ],
+  "cycles": {
+    "engine": "CYCLES",
+    "device": "GPU:METAL",
+    "view_transform": "Standard",
+    "samples": 160,
+    "resolution": [
+      1600,
+      900
+    ],
+    "denoise": true,
+    "seed": 7
+  },
+  "note": "Renders are in the git-ignored work/ folder; round1 holds the first pass (heavier comb wear)."
+}

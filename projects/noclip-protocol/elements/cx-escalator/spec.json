@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "element": "cx_escalator",
+  "level": "level-0",
+  "kind": "fixture",
+  "product": "Commercial inclined escalator, 1000 mm step, 30 degree, glass balustrade, satin steel cladding, aluminium cleated steps, yellow demarcation, one unit (1980s-90s office or mall)",
+  "construction": "Steel truss, die-cast aluminium steps on a chain (ribbed tread, vertically finned riser, side cheeks), floor plates and yellow-coated comb plates at the landings, stainless skirts with brush strips, inclined inner deck and flat outer deck, 10 mm tempered glass between a stainless guide profile, black rubber C-section handrail looping round black newels with an inlet guard. All numbers in metres, game-frame constants in studs (modulePitch).",
+  "dimensions": {
+    "stepWidth": {
+      "value": 1.0125,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+      "note": "Envelope 4.5 studs x 0.225 = 1.0125 m; nominal 1000 mm step (KONE: 600/800/1000 mm)."
+    },
+    "stepPathPitch": {
+      "value": 0.375,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://patents.google.com/patent/US4483432A/enExample",
+      "note": "Game pitch 40/24 studs = 1.6667 studs = 0.375 m along the slope; patent: step pitch about 400 mm. Tread physical depth = this pitch (+ meshing)."
+    },
+    "stepRise": {
+      "value": 0.1875,
+      "unit": "m",
+      "readLevel": "summary",
+      "source": "repo file (worktree connectors-realism): src/shared/procgen/connectors/units/EscalatorPath.luau",
+      "note": "20 studs / 24 steps = 0.8333 studs = 0.1875 m (EN 115-1 maximum riser 0.24 m, recalled)."
+    },
+    "inclinationDeg": {
+      "value": 30.0,
+      "unit": "deg",
+      "readLevel": "summary",
+      "source": "https://pdf.archiexpo.com/pdf/schindler/schindler-9300-escalator/3425-374993.html",
+      "note": "Schindler 9300 offers 27.3/30/35; game uses 30. Unit deg."
+    },
+    "cleatThickness": {
+      "value": 0.003,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://patents.google.com/patent/US4483432A/enExample",
+      "note": "Rib top width about 3 mm."
+    },
+    "cleatPitch": {
+      "value": 0.009,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://patents.google.com/patent/US4483432A/enExample",
+      "note": "Rib pitch about 9 mm."
+    },
+    "cleatProjection": {
+      "value": 0.006,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://patents.google.com/patent/US4483432A/enExample",
+      "note": "Tread cleat ends extend about 6 mm beyond the grooves (meshing depth into the next riser)."
+    },
+    "cleatHeight": {
+      "value": 0.008,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Groove depth; patent gives only the 6 mm projection. Typical die-cast tread rib height 6 to 10 mm."
+    },
+    "cleatBaseWidth": {
+      "value": 0.0036,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Rib base is slightly wider than the top (draft): 3.6 mm, so the groove at the base is 5.4 mm."
+    },
+    "treadSlabThickness": {
+      "value": 0.012,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Plate under the ribs of a die-cast aluminium step."
+    },
+    "riserPlateThickness": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Thin cast web carrying the riser fins."
+    },
+    "riserFinProjection": {
+      "value": 0.008,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Fins project as far as the tread ribs are tall, so the two sets mesh."
+    },
+    "stepCheekThickness": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Side plate of the step frame."
+    },
+    "stepCheekDrop": {
+      "value": 0.19,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Side plate hangs about as low as the riser."
+    },
+    "demarcationWidth": {
+      "value": 0.03,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "EN 115-1 yellow line width recalled as 30 mm; standard not opened. KONE confirms yellow painting on three sides."
+    },
+    "combToothLength": {
+      "value": 0.055,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Tooth length from carrier lip to tip, raised from 45 mm so the engagement reads (EN 115-1 gives no figure, assumed)."
+    },
+    "combToothWidth": {
+      "value": 0.0038,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Finger width at the root: leaves about 1 mm of dark gap each side in the 5.4-6 mm groove."
+    },
+    "combToothTipWidth": {
+      "value": 0.0012,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Pointed tip."
+    },
+    "combToothBelowTread": {
+      "value": 0.003,
+      "unit": "m",
+      "readLevel": "summary",
+      "source": "https://dir.ca.gov/title8/3089.html",
+      "note": "Regulation: tooth points below the tread upper surface; 3 mm assumed depth."
+    },
+    "combCarrierRamp": {
+      "value": 0.012,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Carrier surface drops this much over the last 15 mm toward the teeth."
+    },
+    "combSegmentGap": {
+      "value": 0.002,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Seam between comb segments."
+    },
+    "combScrewDiameter": {
+      "value": 0.006,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Countersunk screw heads, ref_05/clip_grooves."
+    },
+    "floorBarPitch": {
+      "value": 0.011,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Estimated from ref_05 (cast waffle grid): crossed bars about 11 mm apart, plate 1 m wide = about 90 bars."
+    },
+    "floorBarWidth": {
+      "value": 0.0032,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Bar width in the grid."
+    },
+    "floorBarHeight": {
+      "value": 0.0025,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Raised bar height."
+    },
+    "floorEdgeStripWidth": {
+      "value": 0.045,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Extruded aluminium edge strip beside the plate (ref_05)."
+    },
+    "floorPlateSeam": {
+      "value": 0.0015,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Gap between plate and strips."
+    },
+    "skirtGap": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "EN 115-1 limits the step to skirt gap to 4 mm per side (recalled, text not opened)."
+    },
+    "skirtThickness": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Stainless sheet 2 to 3 mm."
+    },
+    "brushStripHeight": {
+      "value": 0.035,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Bristle block height."
+    },
+    "brushStripThickness": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Bristle block depth."
+    },
+    "brushChannelWidth": {
+      "value": 0.012,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Aluminium holder channel."
+    },
+    "glassThickness": {
+      "value": 0.01,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+      "note": "10 mm clear tempered glass panels."
+    },
+    "glassGap": {
+      "value": 0.006,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Butt joint between panels: KONE says panels butt up without cover strips."
+    },
+    "glassCornerRadius": {
+      "value": 0.03,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Rounded top corner of the glass at the ends (ref_07)."
+    },
+    "glassEdgeBevel": {
+      "value": 0.0008,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Arrissed (ground) edge."
+    },
+    "railHeightReal": {
+      "value": 0.9,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+      "note": "Standard balustrade height 900 mm to handrail top (1000/1100 options). The game envelope is lower, see railHeightCatalog."
+    },
+    "railHeightCatalog": {
+      "value": 3.45,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): src/shared/procgen/connectors/units/EscalatorPath.luau (HANDRAIL_RISE 3.275 centre + half profile 0.175)",
+      "readLevel": "summary",
+      "note": "Handrail top above the tread line in the game = 0.776 m. CONFLICT with railHeightReal: kept, flagged. Authority is the game config; read from the file, not a web page."
+    },
+    "handrailWidth": {
+      "value": 0.5,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): config/assets/catalog.json l0_escalator_handrail_a (dims 47.9 x 23.1 x 0.5)",
+      "readLevel": "summary",
+      "note": "= 0.1125 m (real handrails are 80 to 100 mm; envelope kept). Authority is the game config; read from the file, not a web page."
+    },
+    "handrailHeight": {
+      "value": 0.35,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): assets/blender/l0/l0_escalator_handrail_a.py PROFILE",
+      "readLevel": "summary",
+      "note": "= 0.079 m. Authority is the game config; read from the file, not a web page."
+    },
+    "handrailLipThickness": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Rubber lip of the C section."
+    },
+    "handrailSlotWidth": {
+      "value": 0.062,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Slot that rides on the guide; wider than the guide lip."
+    },
+    "guideProfileWidth": {
+      "value": 0.052,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Stainless guide: the rail's lips hold it."
+    },
+    "claddingSheetThickness": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Satin steel outer cladding sheet."
+    },
+    "claddingPanelLength": {
+      "value": 1.2,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Panel module read from ref_09 proportions (unit about 4 to 5 panels per incline)."
+    },
+    "claddingPanelGap": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Visible joint."
+    },
+    "newelHouseHeight": {
+      "value": 0.3,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Low black housing at hip height, ref_03/ref_08; below the 0.9 m handrail."
+    },
+    "newelEdgeRadius": {
+      "value": 0.03,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Moulded corner radius."
+    },
+    "inletGuardThickness": {
+      "value": 0.006,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Black rubber lip round the slot."
+    },
+    "transitionRadius": {
+      "value": 1.5,
+      "unit": "m",
+      "readLevel": "datasheet",
+      "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+      "note": "Recommended transition radius 1.5 at nominal speeds above 0.5 m/s."
+    },
+    "edgeBevel": {
+      "value": 0.0008,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Visible bevel on exposed metal edges (breaks the razor edge, catches a highlight)."
+    },
+    "nosingBevel": {
+      "value": 0.002,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Rounded nose edge of the tread."
+    },
+    "deckThickness": {
+      "value": 0.003,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Deck sheet."
+    },
+    "combCarrierLength": {
+      "value": 0.2,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Carrier behind the teeth; real combs are 150 to 250 mm deep in total."
+    },
+    "riserSetback": {
+      "value": null,
+      "unit": "m",
+      "readLevel": "assumed",
+      "nullReason": "Derived, not chosen: the riser plate sits pitch*(1-cos30) behind the nose so the tread of the step below slides under the next nosing (0.0502 m here). Computed in cx_common from stepPathPitch and inclinationDeg."
+    },
+    "stepSeam": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Gap between the tread end and the next step's nose on the flat. EN 115-1 limits step-to-step gaps (about 6 mm max, recalled, not read); 4 mm taken, same as the skirt gap. Raised from 2 mm in v2."
+    },
+    "pitClearance": {
+      "value": 0.05,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Clear space between the lowest step cheek and the truss underside inside the landing pit (real pits are deeper; this is the minimum that keeps the steps from clipping the underside)."
+    },
+    "newelNoseClearance": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Air gap between the handrail inner surface and the newel nose it wraps (handrail rides on the nose)."
+    },
+    "newelNoseHalfWidth": {
+      "value": 0.09,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Half width of the black nose housing across the escalator (wider than the 0.1125 m handrail on both sides; ref_03/06/08 show a housing wider than the rail)."
+    },
+    "newelSlotClearance": {
+      "value": 0.011,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Side clearance each side of the handrail in the inlet slot."
+    },
+    "newelFlapThickness": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Rubber inlet flap thickness (strips hung across the inlet mouth, ref_03/08)."
+    },
+    "combToothThicknessRoot": {
+      "value": 0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Comb finger thickness at the root; fingers drop into the step grooves (the groove is about 5.4-6 mm wide)."
+    },
+    "combToothThicknessTip": {
+      "value": 0.0012,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Comb finger thickness at the tip (tapered, EN 115-1 gives no figure; sharp tips seen in ref_05/clip_grooves)."
+    },
+    "combToothTipBelowTread": {
+      "value": 0.006,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Tip top 6 mm below the rib tops; rib height is 8 mm so the finger bottom (7.2 mm down) stays above the groove floor."
+    },
+    "riserCurveSagitta": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Forward bulge of the curved cleated riser over its height (the clip shows a curved riser face; value assumed)."
+    },
+    "paintCapDepth": {
+      "value": 0.0015,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Depth of the yellow paint cap on a rib top (paint only on the tops, grooves stay bare)."
+    },
+    "paintOffset": {
+      "value": 0.0003,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Paint cap stands this far proud of the rib to avoid coplanar faces."
+    },
+    "handrailNewelRadius": {
+      "value": 0.27,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Radius of the handrail half-turn around the newel nose in the travel plane. 0.27 m puts the inlet centre 0.20 m above the landing at the game rail height (0.29 m gave 0.16 m); review asked 0.2-0.35 m for the inlet height. Return run stays under the deck."
+    },
+    "combRampLength": {
+      "value": 0.03,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Length of the carrier lip that slopes down toward the steps before the fingers start."
+    },
+    "newelInletDepth": {
+      "value": 0.056,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Depth of the black inlet housing out of the newel end face; shallow so the rail, which curves up past the inlet, stays inside the slot (rise over this depth is about 6 mm)."
+    }
+  },
+  "albedo": {
+    "value": [
+      [
+        0.55,
+        0.56,
+        0.57
+      ],
+      [
+        0.91,
+        0.92,
+        0.92
+      ]
+    ],
+    "unit": "linear RGB",
+    "source": "assumed",
+    "readLevel": "assumed",
+    "note": "Range from worn satin steel to clean aluminium (metal base colour = specular colour F0). Per-material values are in appearance."
+  },
+  "roughness": {
+    "value": [
+      0.28,
+      0.75
+    ],
+    "unit": "none",
+    "source": "assumed",
+    "readLevel": "assumed",
+    "note": "Union of the per-material ranges in appearance."
+  },
+  "metalness": {
+    "value": [
+      0.0,
+      1.0
+    ],
+    "unit": "none",
+    "source": "assumed",
+    "readLevel": "assumed",
+    "note": "Metals (aluminium, stainless, galvanised) 1.0; rubber, glass, paint, ABS 0.0. Per material in the build."
+  },
+  "ior": {
+    "value": 1.52,
+    "unit": "none",
+    "source": "assumed",
+    "readLevel": "assumed",
+    "note": "Float glass."
+  },
+  "light": {
+    "kelvin": {
+      "value": 4100,
+      "unit": "K",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Level 0 fluorescent office light for setting shots; neutral review shots use 6500 K (kit sample key)."
+    },
+    "lumens": {
+      "value": 3000,
+      "unit": "lm",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Two-tube troffer, 2x4 ft, 80-90 lm/W order."
+    }
+  },
+  "modulePitch": {
+    "gameRise": {
+      "value": 20.0,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): src/shared/procgen/connectors/units/EscalatorPath.luau",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameHalfLength": {
+      "value": 24.0,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau HALF_LENGTH",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameLandingPlate": {
+      "value": 0.2,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): assets/blender/l0/l0_escalator_truss_a.py PL",
+      "readLevel": "summary",
+      "note": "Landing plate thickness; walking surface 0.2 above the datum. Authority is the game config; read from the file, not a web page."
+    },
+    "gameStepsOnIncline": {
+      "value": 24,
+      "unit": "count",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau STEPS_ON_INCLINE",
+      "readLevel": "summary"
+    },
+    "gameStepCount": {
+      "value": 68,
+      "unit": "count",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau STEP_COUNT",
+      "readLevel": "summary"
+    },
+    "gameTrussWidth": {
+      "value": 7.0,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau WIDTH",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameTreadWidth": {
+      "value": 4.5,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau TREAD_WIDTH",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameCombLength": {
+      "value": 1.4,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau COMB",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameDeckHeight": {
+      "value": 1.0,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): assets/blender/l0/l0_escalator_truss_a.py DECK",
+      "readLevel": "summary",
+      "note": "Deck top above the tread line. Authority is the game config; read from the file, not a web page."
+    },
+    "gameGlassHeight": {
+      "value": 2.1,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_truss_a.py BAL",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameNewelInnerX": {
+      "value": 22.0,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_truss_a.py X_NEWEL",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameHandrailZ": {
+      "value": 2.875,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): EscalatorPath.luau HANDRAIL_Z",
+      "readLevel": "summary",
+      "note": "|y| of the handrail centre. Authority is the game config; read from the file, not a web page."
+    },
+    "gameHandrailTopOffset": {
+      "value": 3.28,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_handrail_a.py TOP_OFF",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameHandrailTurnRadius": {
+      "value": 1.375,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_handrail_a.py R",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameHandrailTurnCentreX": {
+      "value": 22.4,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_handrail_a.py XC",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameOuterHalfWidth": {
+      "value": 3.5,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_truss_a.py (outer cladding face)",
+      "readLevel": "summary",
+      "note": " Authority is the game config; read from the file, not a web page."
+    },
+    "gameSkirtInnerY": {
+      "value": 2.37,
+      "unit": "stud",
+      "source": "repo file (worktree connectors-realism): l0_escalator_truss_a.py",
+      "readLevel": "summary",
+      "note": "Skirt inner face y = tread half width 2.25 + 0.12 gap (the game gap is 27 mm, real 4 mm; the assembler closes it). Authority is the game config; read from the file, not a web page."
+    },
+    "gameFlatSteps": {
+      "value": 2,
+      "unit": "count",
+      "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+      "readLevel": "datasheet",
+      "note": "EN 115-1 minimum 2 horizontal steps (3 above 0.5 m/s, KONE planning guide). The game flat of 6.68 studs (1.5 m) holds 2 steps of 1.667 studs before the incline kink plus a 0.55 m floor plate and a 0.245 m comb; 3 do not fit. The game speed (1.1 m/s) would need 4: not met, flagged."
+    }
+  },
+  "budget": {
+    "maxTris": {
+      "value": 20000,
+      "unit": "tris",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Per shipped asset as uploaded (one step mesh cloned 28 to 68 times by the runtime, one truss, one handrail loop), checked on build/realism/cx-escalator/asset-*.blend. 20000 is the Roblox per-mesh import cap named in the earlier spec; the whole-scene count (about 190k with 28 step clones) is info only."
+    },
+    "textureSize": {
+      "value": 1024,
+      "unit": "px",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "If baked later."
+    }
+  },
+  "wear": [
+    {
+      "cause": "Feet scuff the tread and rub the yellow paint",
+      "effect": "Yellow worn to bare aluminium on rib tops, more at the nose",
+      "locations": [
+        "step nose band",
+        "step side bands"
+      ],
+      "source": "clip_brushes frame 3, ref_03",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Brush and shoe edges rub the skirt",
+      "effect": "Fine horizontal scuffs on the satin skirt at brush height",
+      "locations": [
+        "skirt panel above the brush"
+      ],
+      "source": null,
+      "readLevel": "assumed"
+    },
+    {
+      "cause": "Hands polish the handrail",
+      "effect": "Back of the rubber stays glossy, sides matte, one faint splice line",
+      "locations": [
+        "handrail top run"
+      ],
+      "source": "ref_07",
+      "readLevel": "summary"
+    },
+    {
+      "cause": "Dust and grease fall into the tread grooves",
+      "effect": "Grooves darker than rib tops",
+      "locations": [
+        "tread grooves",
+        "comb teeth"
+      ],
+      "source": null,
+      "readLevel": "assumed"
+    },
+    {
+      "cause": "Cleaning and traffic on the landing",
+      "effect": "Floor plate bar tops bright, dust in the grid",
+      "locations": [
+        "floor plates"
+      ],
+      "source": "ref_05",
+      "readLevel": "summary"
+    }
+  ],
+  "commonMistakes": [
+    "Steps as plain boxes with no cleats",
+    "No comb teeth, or a comb with the teeth not meshing the grooves",
+    "Handrail as a flat strip with no C profile or newel turn",
+    "Red demarcation lines (the lines are yellow)",
+    "Glass with zero thickness",
+    "Skirt gap of 27 mm where the real one is 4 mm",
+    "No bevels on steel edges",
+    "Steps floating with no riser meshing"
+  ],
+  "references": [
+    "ref_01",
+    "ref_02",
+    "ref_03",
+    "ref_04",
+    "ref_05",
+    "ref_06",
+    "ref_07",
+    "ref_08",
+    "ref_09",
+    "ref_10",
+    "kone_planning",
+    "kone_overview",
+    "patent_us4483432"
+  ],
+  "appearance": {
+    "aluminiumTreadRoughness": {
+      "value": [
+        0.35,
+        0.55
+      ],
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Brushed/ground aluminium rib tops, wear raises roughness"
+    },
+    "stainlessSatinRoughness": {
+      "value": [
+        0.28,
+        0.4
+      ],
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Satin stainless, Gerritsen-like brushing; anisotropic"
+    },
+    "rubberRoughness": {
+      "value": [
+        0.5,
+        0.75
+      ],
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Aged black rubber handrail; semi-gloss on the back"
+    },
+    "glassRoughness": {
+      "value": [
+        0.0,
+        0.03
+      ],
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Float glass"
+    },
+    "yellowPaintAlbedo": {
+      "value": [
+        0.74,
+        0.52,
+        0.02
+      ],
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Safety yellow (RAL 1018 like); linear RGB estimate, never red"
+    },
+    "brushBristleAlbedo": {
+      "value": 0.03,
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Black nylon bristle"
+    },
+    "newelBlackAlbedo": {
+      "value": 0.035,
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Black ABS/paint"
+    },
+    "glassTintGreenAbsorption": {
+      "value": [
+        0.5,
+        0.92,
+        0.78
+      ],
+      "unit": "none",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Edge colour of clear float glass (iron oxide), per-metre transmittance estimate"
+    },
+    "walkPathHalfWidth": {
+      "value": 0.3,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Half width of the polished walking path on cleat tips and floor plate (a single file of shoes, about 0.6 m wide)."
+    },
+    "scuffHeight": {
+      "value": 0.1,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Rubber shoe scuff marks on the skirt reach this high above the step tread line (toe height)."
+    },
+    "treadAlbedo": {
+      "value": [
+        0.58,
+        0.59,
+        0.6
+      ],
+      "unit": "linear RGB",
+      "source": "Polished aluminium F0 0.91-0.92 (spec albedo range upper end, Hoffman physically based specular colour tables); a cast die-cast tread carries an oxide film and clear coat, so the working value is reduced to the lower bound of this spec's own range (0.55-0.57) plus a little; assumed.",
+      "readLevel": "assumed",
+      "note": "Mid-grey, per orchestrator note: real step aluminium is mid-grey; grooves and body go darker through ambient occlusion soot (dirt), tips brighten where walked."
+    },
+    "floorPlateAlbedo": {
+      "value": [
+        0.5,
+        0.51,
+        0.52
+      ],
+      "unit": "linear RGB",
+      "source": "assumed: cast aluminium plate, duller than the treads (dust and oxide), same reasoning as treadAlbedo.",
+      "readLevel": "assumed",
+      "note": "Floor plate is darker than the step cleat tips."
+    }
+  }
+}

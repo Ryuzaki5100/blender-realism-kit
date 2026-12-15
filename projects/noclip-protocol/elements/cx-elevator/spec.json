@@ -1,0 +1,1319 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "level": "level-0",
+ "kind": "structure",
+ "product": "Passenger traction elevator car with a landing entrance and a one-storey guide-rail/counterweight shaft unit, late 1980s to 1990s office type",
+ "construction": "Car: painted steel platform pan with a recessed carpet insert in an aluminium edge, wall panels (stainless #4 on the sides and front, laminate on the back) with dark reveals over a painted backing, stainless base, round stainless handrail on wall brackets, suspended ceiling with luminous lay-in panels, flush stainless car operating panel. Doors: centre-opening, stainless leaves in extruded sill grooves. Landing: formed stainless entrance frame in a wallpapered wall, hall station and lantern. Shaft: T89 guide rails on bracket clips, counterweight frame with cast filler blocks.",
+ "dimensions": {
+  "width": {
+   "value": 2.475,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "11 studs x 0.225 m. Game design envelope, not a real product: the car is 2.475 x 2.1375 x 2.475 m outside. Real 1600 kg cars are about 1.4 x 2.4 m inside (EN 81-20 max area 3.56 m2), so this is a large hospital/office car; inside floor area 2.25 x 1.89 = 4.3 m2.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "depth": {
+   "value": 2.1375,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "9.5 studs x 0.225 m. Front (door) side at Blender +Y.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "height": {
+   "value": 2.475,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "11 studs x 0.225 m, pivot = underside of the car platform. Clear height inside 2.25 m, cross-check TK cabin height 2200 mm.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "clearCeilingHeight": {
+   "value": 2.25,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "TK 1150 kg cabin height 2200 mm; ours 10 studs = 2.25 m above the floor top.",
+   "source": "https://digital.brochure.tkelevator.com/brochure/eox1b/shaft-dimensions-1000-kg-at-1-0-m-s/"
+  },
+  "platformHeight": {
+   "value": 0.1125,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "CAR_FLOOR_TOP 0.5 stud: the car platform (pan + underlay + carpet) is 112.5 mm thick.",
+   "source": "repo src/server/connectors/ElevatorRuntime.luau constants (CAR_FLOOR_TOP, CAR_LEAF_Z, LEAF_WIDTH, FRAME_Z, LANDING_LEAF_Z)"
+  },
+  "wallBuildUp": {
+   "value": 0.1125,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "0.5 stud: skin, board, stiffener and air; catalog shell wall thickness.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "openingWidth": {
+   "value": 1.35,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "6 studs. Real centre-opening doors are 0.9 to 1.2 m (TK 1000 and 1100 mm C2); exaggerated by the level scale.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "openingHeight": {
+   "value": 1.9125,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "8.5 studs; TK door height 2000 mm for 2200 mm cabins (1990s ASME doors 2134 mm per VA SD142100-04 at 7 ft).",
+   "source": "https://digital.brochure.tkelevator.com/brochure/eox1b/shaft-dimensions-1000-kg-at-1-0-m-s/"
+  },
+  "doorLeafWidth": {
+   "value": 0.68625,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "LEAF_WIDTH 3.05 studs, runtime constant; two leaves overlap the opening by 0.1 stud each at the middle.",
+   "source": "repo src/server/connectors/ElevatorRuntime.luau constants (CAR_FLOOR_TOP, CAR_LEAF_Z, LEAF_WIDTH, FRAME_Z, LANDING_LEAF_Z)"
+  },
+  "doorLeafHeight": {
+   "value": 1.935,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "8.6 studs: opening 8.5 plus a 0.1 stud overlap into the header.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "doorPanelThickness": {
+   "value": 0.05625,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "0.25 stud (catalog). VA SD142100-04 shows door panels about 1-1/4 in (32 mm) to 2 in (51 mm) over a 3/4 in sight guard; ours reads as a fire-rated 56 mm panel.",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "doorSealWidth": {
+   "value": 0.01575,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "0.07 stud rubber meeting-edge seal (existing module).",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "doorFaceSheet": {
+   "value": 0.0015,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "1.5 mm stainless face sheet (cab finish guides give 1.2 to 2 mm; 14 GA fascia 1.9 mm per VA drawing).",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "doorShoeWidth": {
+   "value": 0.016,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Door-shoe tongue running in the sill groove (typical 16 mm; no manufacturer number read).",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "doorLeafGap": {
+   "value": 0.0034,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Clear gap between leaf face and car return or landing frame; VA shows 1/4 in (6 mm) clearances, we use 3.4 mm so it reads at 1 m.",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "panelThickness": {
+   "value": 0.01,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "10 mm board-backed laminate or stainless-clad panel standing proud of the black backing.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "panelReveal": {
+   "value": 0.012,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "12 mm dark reveal between panels (cab designs use 6 to 12 mm reveals; Delta spec: black enamel base and reveals).",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "panelsBack": {
+   "value": 3,
+   "unit": "count",
+   "readLevel": "assumed",
+   "note": "Three panels across the back wall.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "panelsSide": {
+   "value": 3,
+   "unit": "count",
+   "readLevel": "assumed",
+   "note": "Three panels along each side wall.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "kickPlateHeight": {
+   "value": 0.11,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Stainless base: 0.5 stud. Cab finish guides show a stainless base; no height read, 100 to 150 mm typical.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "kickPlateThickness": {
+   "value": 0.003,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "3 mm (1/8 in) stainless face plate (UFGS car panel spec); used for the base too.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "sheetEdgeRadius": {
+   "value": 0.0015,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Bevel radius of sheet metal edges: a formed 1.5 mm edge.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "extrusionEdgeRadius": {
+   "value": 0.001,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Bevel radius of extruded aluminium arrises.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "carpetThickness": {
+   "value": 0.008,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Carpet insert: 5 mm pile on 2 to 3 mm backing, recessed in the pan (level carpet element has pile 3.8 to 5.1 mm).",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "floorEdgeWidth": {
+   "value": 0.028,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Aluminium angle edge around the carpet insert, face width.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "floorEdgeLip": {
+   "value": 0.002,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "The edge lip stands 2 mm above the carpet so the carpet cannot fray at the edge.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "sillDepth": {
+   "value": 0.13,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "A car sill is a few inches wide and about an inch thick, extruded, with grooves for the door shoes (Elevator World). 130 mm used.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillThickness": {
+   "value": 0.04,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "About an inch (25 mm); 40 mm used so it hides the pan edge.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillGrooveWidth": {
+   "value": 0.022,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Door-shoe groove, shoe 16 mm.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillGrooveDepth": {
+   "value": 0.014,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Groove depth.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillRibHeight": {
+   "value": 0.0025,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Non-slip ribs on the top of the sill (grooved extruded aluminium).",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillRibWidth": {
+   "value": 0.004,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Rib width.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillRibPitch": {
+   "value": 0.011,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Rib pitch.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "sillOverrun": {
+   "value": 0.05,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "The sill is longer than the opening by this at each end and tucks under the returns.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "carToLandingGap": {
+   "value": 0.045,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 407.4.2: gap car to landing sill 1-1/4 in (32 mm) max; runtime places the car 0.2 stud (45 mm) from the frame back; the gap between sills is set by the assembler.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "handrailDiameter": {
+   "value": 0.038,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "1-1/2 in tube is the usual stainless cab handrail; code range 1 to 2 in round (Chicago summary).",
+   "source": "https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/htm/WAC%20296%20-%2096%20%20CHAPTER/WAC%20296%20-%2096%20-02530.htm"
+  },
+  "handrailHeight": {
+   "value": 0.83,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "Top of rail above floor: CA 31 to 33 in, Chicago 32 to 36 in, WA 32 to 38 in; the overlap is 32 to 33 in (0.813 to 0.838 m).",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "handrailWallClearance": {
+   "value": 0.038,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "1-1/2 in (38 mm) clear to the wall (CA and ADA 1991).",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "handrailBendRadius": {
+   "value": 0.08,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Centre-line bend radius at the corners.",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "handrailEndReturn": {
+   "value": 0.057,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Ends return to the wall (rail centre 57 mm from the wall).",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "handrailBracketSpacing": {
+   "value": 0.85,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Wall brackets about every 0.85 m.",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "handrailStandoffDiameter": {
+   "value": 0.028,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Bracket stand-off tube about 28 mm; rosette about 2.4 times that.",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "handrailStopFromFront": {
+   "value": 0.6,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Side rails stop this far short of the front return so the rail is interrupted at the control panel (EN 81-70 asks for it).",
+   "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
+  },
+  "copWidth": {
+   "value": 0.3,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "KONE flush COP widths 229, 305, 381 mm; 305 mm used.",
+   "source": "https://www.kone.us/Images/KONE%20Signalization_SF2968_tcm25-115256.pdf"
+  },
+  "copBottom": {
+   "value": 0.72,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Faceplate bottom above floor.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "copTop": {
+   "value": 1.46,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Faceplate top above floor.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "copFaceplateThickness": {
+   "value": 0.003,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "3 mm stainless faceplate.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "buttonDiameter": {
+   "value": 0.028,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 407.4.6: 3/4 in (19 mm) minimum; 28 mm chosen (a typical flush stainless button is 25 to 30 mm).",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonRingOuter": {
+   "value": 0.04,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Lit ring (halo) around the button, outer diameter.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonProtrusion": {
+   "value": 0.004,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Button face stands 4 mm above the faceplate.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonCentreMax": {
+   "value": 1.22,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 407.4.6: highest control 48 in (1.22 m) to the centreline.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonCentreMinEmergency": {
+   "value": 0.89,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 407.4.6: emergency group bottom 35 in (0.89 m) to the centreline.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonUpCentre": {
+   "value": 1.17,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Up button height above the floor.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonDownCentre": {
+   "value": 1.07,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Down button height above the floor.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonDoorCentre": {
+   "value": 0.98,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Door open and door close buttons.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonAlarmCentre": {
+   "value": 0.91,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Alarm button (bell), above the 0.89 m emergency minimum.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "buttonPitchX": {
+   "value": 0.075,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Horizontal pitch of the paired buttons.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copDisplayCentre": {
+   "value": 1.38,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Floor display window height; character at least 1/2 in (12.7 mm) per ADA 407.4.8.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copDisplayHeight": {
+   "value": 0.05,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Display window height.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copDisplayWidth": {
+   "value": 0.09,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Display window width.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "speakerCentre": {
+   "value": 0.82,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Intercom grille.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "speakerDiameter": {
+   "value": 0.07,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Intercom grille diameter, perforated.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "indicatorHeight": {
+   "value": 0.09,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 407.4.8: car position indicator characters 1/2 in minimum.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "indicatorWidth": {
+   "value": 0.22,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Display window above the car door.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "eyeHeight": {
+   "value": 1.6,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Standing adult eye height for the render cameras; adult range about 1.5-1.7 m.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "hallFixtureLumens": {
+   "value": 1600,
+   "unit": "lm",
+   "readLevel": "assumed",
+   "note": "Landing troffers use the car fixture class (spec.light lumens) so the whole scene has one fixture spec; render set only.",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf"
+  },
+  "hallFixtureWidth": {
+   "value": 0.6,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Landing troffer lens width, one 600 mm tile.",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf"
+  },
+  "hallFixtureLength": {
+   "value": 1.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Landing troffer lens length, two 600 mm tiles.",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf"
+  },
+  "shaftLampLumens": {
+   "value": 1600,
+   "unit": "lm",
+   "readLevel": "assumed",
+   "note": "Caged shaft lamp, same fixture class and lumens as spec.light; render set only.",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf"
+  },
+  "shaftWallClear": {
+   "value": 0.3,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Shaft block wall behind the counterweight rear face.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "copTabWidth": {
+   "value": 0.05,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Tactile tab beside each COP button: 50 mm wide.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copTabHeight": {
+   "value": 0.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Tactile tab height 30 mm (one Braille cell and a raised legend).",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copTabOffsetX": {
+   "value": 0.105,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Tab centre offset from the faceplate centre line (tab column left, or right for the close button).",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "brailleDotDiameter": {
+   "value": 0.0015,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 703.3.1 Braille dome base diameter 1.5 mm (0.059 in) minimum.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "brailleDotHeight": {
+   "value": 0.0008,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 703.3.1 Braille dot height 0.6 to 0.9 mm.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "brailleDotPitch": {
+   "value": 0.0025,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 703.3.1 dot centre spacing within a cell 2.3 to 2.5 mm.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copScrewDiameter": {
+   "value": 0.007,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Tamper-resistant button-head security screw, 7 mm head.",
+   "source": "ew_cab"
+  },
+  "copScrewInset": {
+   "value": 0.014,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Screw centre 14 mm in from each faceplate corner.",
+   "source": "ew_cab"
+  },
+  "copScrewHeight": {
+   "value": 0.002,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Screw head height 2 mm.",
+   "source": "ew_cab"
+  },
+  "copLegendHeight": {
+   "value": 0.0008,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "Raised legend 0.8 mm (ADA 703.2.4 raised characters at least 0.8 mm).",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "slingStileDepth": {
+   "value": 0.1,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Car sling stile: 100 mm deep steel channel on each car side.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "slingStileWidth": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Sling stile width along the car depth.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "slingMetal": {
+   "value": 0.008,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Sling channel web and flange thickness.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "slingTopAboveRoof": {
+   "value": 1.9,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Crosshead top above the car roof (refuge space clear of the beam).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "slingBelowPlatform": {
+   "value": 0.25,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Safety plank channel below the platform pan.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "crossheadHeight": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Crosshead channel height.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "crossheadDepth": {
+   "value": 0.3,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Crosshead channel depth along the car depth.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "guideShoeLength": {
+   "value": 0.25,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Sliding guide shoe length along the rail.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "guideShoeCheek": {
+   "value": 0.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Guide shoe cheek (liner) thickness each side of the rail blade.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "guideShoeGap": {
+   "value": 0.002,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Shoe-to-blade running clearance.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "balustradeHeight": {
+   "value": 1.07,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Car-top balustrade top rail 1.07 m (42 in).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "balustradeInset": {
+   "value": 0.15,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Balustrade posts inset from the roof edge.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "balustradePostDiameter": {
+   "value": 0.033,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Balustrade tube 33 mm.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "balustradeMidRail": {
+   "value": 0.53,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Intermediate rail at mid height.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "balustradeToe": {
+   "value": 0.1,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Toe plate height.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "inspectionBoxWidth": {
+   "value": 0.3,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Car-top inspection station box width.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "inspectionBoxHeight": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Inspection station box height.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "inspectionBoxDepth": {
+   "value": 0.1,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Inspection station box depth.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "ropeDiameter": {
+   "value": 0.01,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Hoist rope 10 mm steel wire rope.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "ropeSpacing": {
+   "value": 0.09,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Hoist rope spacing across the crosshead.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "driveSheaveDiameter": {
+   "value": 0.45,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Drive sheave: 45 times the rope diameter.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "deflectorSheaveDiameter": {
+   "value": 0.45,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Deflector sheave over the counterweight, same as the drive sheave so the rope runs level.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "sheaveWidth": {
+   "value": 0.32,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Sheave face width with the rope grooves.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "railBracketSpacing": {
+   "value": 1.35,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Rail bracket spacing 1.35 m, under railBracketSpacingMax 2.5 m.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "copColumnX": {
+   "value": -0.02,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 2: the button column (UP, DOWN, open, alarm) sits 20 mm left of the faceplate centre so each control has room for its tab on its left.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copTabColumnX": {
+   "value": -0.095,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 2: tab column, tactile characters immediately left of each control (ADA 407.4.7 / EN 81-70).",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copCloseX": {
+   "value": 0.115,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 2: the door-close button, right of the open button on the same row.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "copCloseTabX": {
+   "value": 0.045,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 2: the close button's tab, immediately left of it, between the two door buttons.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "wearFingerprintRadius": {
+   "value": 0.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "R1-04: fingerprint haze radius round a button (30 mm, about a thumb pad plus drift).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "wearThresholdWidth": {
+   "value": 0.3,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "R1-04: width of the flattened carpet strip behind the sill (300 mm, one stride of foot traffic).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "railBracketReach": {
+   "value": 0.15,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Bracket reach from the rail base to the shaft wall face.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "machineSheaveAboveCrosshead": {
+   "value": 3.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Drive sheave centre above the crosshead top with the car at its landing (overhead plus travel allowance shown in the cut-away).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "machineCeilingClear": {
+   "value": 0.9,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Drive sheave centre to the underside of the machine room slab.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "machineBeamHeight": {
+   "value": 0.22,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Machine support I-beam depth, 220 mm.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "machineBeamFlange": {
+   "value": 0.11,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Machine support I-beam flange 110 mm.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "counterweightTopBelowSheave": {
+   "value": 1.0,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Counterweight frame top (hitch) below the deflector sheave centre in the cut-away.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "shaftLampSpacing": {
+   "value": 1.0,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Cut-away render lamp spacing up the shaft (a renderer aid, close to the 7.6 m code spacing divided by the cut-away view).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "blockCourse": {
+   "value": 0.19,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Concrete block course 190 mm (review-1 R1-01 brief; 8 inch block less joint).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "blockLength": {
+   "value": 0.39,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Concrete block length 390 mm.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "blockJoint": {
+   "value": 0.01,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Mortar joint 10 mm.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "wallEdgeRadius": {
+   "value": 0.02,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Plastered arris on the shaft wall slabs.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "doorPlaneInset": {
+   "value": 0.09,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "CAR_LEAF_Z: the door leaf plane sits 0.4 stud behind the car front face (runtime constant).",
+   "source": "repo src/server/connectors/ElevatorRuntime.luau constants (CAR_FLOOR_TOP, CAR_LEAF_Z, LEAF_WIDTH, FRAME_Z, LANDING_LEAF_Z)"
+  },
+  "doorEdgeRadius": {
+   "value": 0.003,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Wrapped door edge radius (formed 1.5 mm sheet, about 3 mm).",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "doorHangerHeight": {
+   "value": 0.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Hanger and gib block at the top of the leaf.",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "landingSillHeight": {
+   "value": 0.012,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "Landing threshold proud of the floor by 12 mm with sloped edges; ADA keeps thresholds under 1/2 in (13 mm). Module floor datum z = 0 so the sill cannot go below it.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "landingSillGrooveDepth": {
+   "value": 0.005,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Shallow door-shoe groove in the landing threshold.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "ceilingTbarFace": {
+   "value": 0.0238,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "15/16 in T-bar face (Prelude XL), same as the Level 0 ceiling.",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/prelude-xl-data-sheet.pdf"
+  },
+  "ceilingTbarHeight": {
+   "value": 0.038,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "1-1/2 in main tee height.",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/prelude-xl-data-sheet.pdf"
+  },
+  "ceilingTileThickness": {
+   "value": 0.0159,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "5/8 in tile (Cortega).",
+   "source": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/data-sheet-cortega.pdf"
+  },
+  "diffuserThickness": {
+   "value": 0.003,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "3 mm opal acrylic diffuser panel.",
+   "source": "https://api.physicallybased.info/v2/lightsources"
+  },
+  "ceilingColumns": {
+   "value": 4,
+   "unit": "count",
+   "readLevel": "assumed",
+   "note": "Ceiling panel grid across the width.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "ceilingRows": {
+   "value": 3,
+   "unit": "count",
+   "readLevel": "assumed",
+   "note": "Ceiling panel grid along the depth.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "ventSlotWidth": {
+   "value": 0.006,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Ventilation slot width in the rear ceiling row (EN 81-20 needs permanent vent openings in the car).",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "ventSlotPitch": {
+   "value": 0.014,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Slot pitch.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "frameWallThickness": {
+   "value": 0.225,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "1 stud landing wall (frame module).",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "frameFaceWidth": {
+   "value": 0.0675,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Visible face width of the stainless entrance frame (0.3 stud; VA drawing shows about 2 in / 51 mm).",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "frameMetal": {
+   "value": 0.0027,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "12 GA (2.7 mm) formed frame, VA SD142100-04 note.",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "hallPlateWidth": {
+   "value": 0.091,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "TK Series 50 landing panel 91 x 171 x 19 mm.",
+   "source": "https://digital.brochure.tkelevator.com/brochure/eox1b/series-50-landing-fixtures/"
+  },
+  "hallPlateHeight": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "Two-button plate.",
+   "source": "https://digital.brochure.tkelevator.com/brochure/eox1b/series-50-landing-fixtures/"
+  },
+  "hallPlateBottom": {
+   "value": 0.98,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Hall station plate bottom above landing floor.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "hallUpCentre": {
+   "value": 1.12,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Hall up button height (ADA: within reach, 1.22 m max).",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "hallDownCentre": {
+   "value": 1.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Hall down button height.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "hallLanternCentre": {
+   "value": 2.2,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "ADA 407.2.2: hall lantern centreline 72 in (1.83 m) minimum; 2.2 m used.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "hallLanternWidth": {
+   "value": 0.62,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Housing width: position indicator in the middle, an arrow lamp each side.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "hallLanternHeight": {
+   "value": 0.15,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "Lamp visible height 2-1/2 in (63 mm) minimum (ADA 407.2.2); housing 150 mm.",
+   "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
+  },
+  "landingSillDepth": {
+   "value": 0.225,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Landing sill spans the wall thickness.",
+   "source": "https://elevatorworld.com/?p=14827"
+  },
+  "railBase": {
+   "value": 0.089,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "T89/B: 89 mm base width.",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
+  },
+  "railHeight": {
+   "value": 0.062,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "T89/B: 62 mm overall height.",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
+  },
+  "railBlade": {
+   "value": 0.016,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "T89/B: 16 mm blade.",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
+  },
+  "railBladeFace": {
+   "value": 0.034,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "T89/B: machined blade n = 33.5 mm; here the blade depth measured from the base.",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
+  },
+  "railFlange": {
+   "value": 0.01,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Base flange thickness (not read).",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
+  },
+  "railBracketSpacingMax": {
+   "value": 2.5,
+   "unit": "m",
+   "readLevel": "summary",
+   "note": "Vendor guidance 2 to 2.5 m between brackets; the module uses two per storey (1.35 m).",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
+  },
+  "railSideOffset": {
+   "value": 0.14,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Car rail centre beyond the car side face.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "railBracketWidth": {
+   "value": 0.14,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Rail bracket plate across the wall.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "railBracketThickness": {
+   "value": 0.008,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Rail bracket plate thickness.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "counterweightWidth": {
+   "value": 0.92,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Counterweight frame width between the two stiles.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "counterweightDepth": {
+   "value": 0.24,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Frame depth (filler blocks stacked).",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "counterweightHeight": {
+   "value": 2.3,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Frame height in a one-storey unit.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "counterweightFillerHeight": {
+   "value": 0.11,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Height of each cast filler block.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "counterweightGap": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Gap between car back and the counterweight.",
+   "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  }
+ },
+ "albedo": {
+  "value": [
+   0.669,
+   0.639,
+   0.598
+  ],
+  "unit": "linear rgb",
+  "source": "https://api.physicallybased.info/v2/materials",
+  "readLevel": "datasheet",
+  "note": "Stainless steel base colour (CC0 PhysicallyBased). Aluminium 0.916/0.923/0.924. The satin finish lowers it by grain scatter; matte plastics and laminate are set in the recipe."
+ },
+ "roughness": {
+  "value": [
+   0.28,
+   0.5
+  ],
+  "unit": "0..1",
+  "source": "stainless #4 satin: about 0.3 to 0.5 with directional grain (Blender brushed-metal guides, KeyShot brushed-metal notes)",
+  "readLevel": "summary",
+  "note": "Brushed #4 is anisotropic; the range is across and along the grain."
+ },
+ "metalness": {
+  "value": 1.0,
+  "unit": "0..1",
+  "source": "https://api.physicallybased.info/v2/materials",
+  "readLevel": "datasheet",
+  "note": "Metal parts; laminate, paint, rubber and plastic are 0."
+ },
+ "ior": {
+  "value": 1.49,
+  "unit": "ior",
+  "source": "https://api.physicallybased.info/v2/materials",
+  "readLevel": "datasheet",
+  "note": "Acrylic diffuser (1.4905); laminate 1.5 assumed."
+ },
+ "light": {
+  "kelvin": {
+   "value": 4000,
+   "unit": "K",
+   "source": "https://api.physicallybased.info/v2/lightsources",
+   "readLevel": "datasheet",
+   "note": "FL11 (TL84 triband), 4000 K, the common office tube of the era; kit playbook fluorescent-troffer.md."
+  },
+  "lumens": {
+   "value": 1600,
+   "unit": "lm",
+   "source": "ADA 407.4.2 needs 5 foot-candles (54 lux) at the floor and controls; a luminous-ceiling car is typically 100 to 200 lux, so 150 lux x 4.3 m2 / 0.4 utilisation",
+   "readLevel": "assumed",
+   "note": "Total flux of the luminous ceiling; assumed, not read from a car datasheet."
+  },
+  "emitterSizeM": {
+   "value": [
+    1.125,
+    1.894
+   ],
+   "unit": "m",
+   "source": "layout of the module",
+   "readLevel": "assumed",
+   "note": "Two central columns by three rows of lay-in panels."
+  }
+ },
+ "modulePitch": {
+  "wallPanel": {
+   "value": 0.62,
+   "unit": "m",
+   "source": "layout: 3 panels per 1.89 m side wall less reveals",
+   "readLevel": "assumed",
+   "note": "Side wall panels."
+  },
+  "ceilingPanel": {
+   "value": [
+    0.5625,
+    0.631
+   ],
+   "unit": "m",
+   "source": "layout: 4 x 3 grid in 2.25 x 1.894 m",
+   "readLevel": "assumed",
+   "note": "Not a standard 600 mm module because the car is not modular."
+  },
+  "railBracketPitch": {
+   "value": 1.35,
+   "unit": "m",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/",
+   "readLevel": "summary",
+   "note": "Two clips per 2.7 m storey."
+  }
+ },
+ "budget": {
+  "maxTris": {
+   "value": 150000,
+   "unit": "tris",
+   "source": "Roblox MeshPart limit 20,000 triangles per mesh; the whole unit is split into parts, none over 20,000",
+   "readLevel": "assumed",
+   "note": "Total across all parts of the car; the shaft, doors and frame are separate FBX."
+  }
+ },
+ "wear": [
+  {
+   "cause": "hands on the faceplate and the handrail",
+   "effect": "brighter polished patches and fingerprints on stainless, dull film elsewhere",
+   "locations": [
+    "COP buttons and faceplate",
+    "handrail centre spans",
+    "door edges at hand height"
+   ],
+   "readLevel": "assumed"
+  },
+  {
+   "cause": "feet and luggage kicking the base",
+   "effect": "scuffs and light scratches",
+   "locations": [
+    "kick plates",
+    "lower 0.3 m of the door leaves"
+   ],
+   "readLevel": "assumed"
+  },
+  {
+   "cause": "dust and carpet fibres falling into grooves",
+   "effect": "dark packed dirt in the sill grooves and ribs",
+   "locations": [
+    "car sill groove",
+    "landing sill groove",
+    "floor edge angle"
+   ],
+   "readLevel": "assumed"
+  },
+  {
+   "cause": "walking line from the door to the control panel",
+   "effect": "flattened darker carpet (the level carpet material decides)",
+   "locations": [
+    "carpet insert between door and COP"
+   ],
+   "readLevel": "assumed"
+  },
+  {
+   "cause": "grease on the guide rails and dust settling in the shaft",
+   "effect": "black oily streaks on the rail blade, grey dust on brackets and the counterweight",
+   "locations": [
+    "guide rail blades",
+    "rail brackets",
+    "counterweight frame"
+   ],
+   "readLevel": "assumed"
+  }
+ ],
+ "commonMistakes": [
+  "Mirror-bright chrome where the real wall is brushed #4 stainless or laminate.",
+  "Sharp, zero-thickness edges on every panel; real panels have a 1.5 mm formed edge and a dark reveal gap.",
+  "A flat floor with no edge: the carpet insert sits in an aluminium frame and meets the sill with a metal threshold.",
+  "A door with no sill groove, no shoe, no meeting-edge seal and a gap that is not constant.",
+  "Buttons as flat decals; real ones are round stainless buttons that stand a few mm proud with a lit ring.",
+  "Handrail as a thin box on the wall; it is a 38 mm tube 38 mm from the wall on brackets, ends returned to the wall.",
+  "An evenly lit ceiling: real cars show the panel grid, tee bars, a dark vent row, and the light falls off at the corners.",
+  "Guide rails as plain square bars; they are T-sections on bracket clips with fishplate joints."
+ ],
+ "references": [
+  "ref01_car_interior_budapest",
+  "ref02_car_interior_elte",
+  "ref03_car_interior_mercedes",
+  "ref04_car_interior_helsinki",
+  "ref05_car_interior_emporium",
+  "ref06_cop_otis",
+  "ref07_cop_schindler",
+  "ref08_hall_buttons_cc0",
+  "ref09_landing_doors_4thave",
+  "ref10_landing_ji_chung",
+  "ref11_counterweight",
+  "ref12_shaft_hydraulic",
+  "clip01_short",
+  "clip01_still_02",
+  "clip01_still_09",
+  "clip01_still_16",
+  "clip01_still_23",
+  "clip01_still_30",
+  "clip01_still_36",
+  "src_ada",
+  "src_tk_dims",
+  "src_rail",
+  "src_va",
+  "src_handrail",
+  "src_ufgs",
+  "src_kone_cop",
+  "src_tk_panel",
+  "src_ew_sill",
+  "src_armstrong",
+  "src_pb",
+  "src_blender_brushed",
+  "src_ew_cab"
+ ]
+}

@@ -1,0 +1,410 @@
+{
+  "element": "cx_escalator",
+  "kit": {
+    "commit": "14baa856fa670ac6970b45b5867bc61c0b3711eb",
+    "version": "0.3.0"
+  },
+  "ok": false,
+  "results": [
+    {
+      "check": "schemas",
+      "command": "rk check schemas --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "name": "spec.json",
+          "status": "pass",
+          "value": "spec"
+        },
+        {
+          "name": "provenance.json",
+          "status": "pass",
+          "value": "provenance"
+        },
+        {
+          "name": "recipe.md",
+          "status": "pass",
+          "value": "recipe"
+        },
+        {
+          "name": "checks.json",
+          "status": "pass",
+          "value": "checks"
+        }
+      ],
+      "method": "rk",
+      "status": "pass",
+      "summary": "4 pass, 0 fail, 0 warn, 0 skip"
+    },
+    {
+      "check": "mesh",
+      "command": "rk check mesh --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "message": "../../../../../roblox/backrooms/.claude/worktrees/connectors-realism-a7b567/build/realism/cx-escalator/asset-truss.blend",
+          "name": "source",
+          "status": "pass"
+        },
+        {
+          "message": "no spec dimension names an axis (brushChannelWidth, brushStripHeight, brushStripThickness, claddingPanelGap, claddingPanelLength, claddingSheetThickness, cleatBaseWidth, cleatHeight, cleatPitch, cleatProjection, cleatThickness, combCarrierLength, combCarrierRamp, combScrewDiameter, combSegmentGap, combToothBelowTread, combToothLength, combToothTipWidth, combToothWidth, deckThickness, demarcationWidth, edgeBevel, floorBarHeight, floorBarPitch, floorBarWidth, floorEdgeStripWidth, floorPlateSeam, glassCornerRadius, glassEdgeBevel, glassGap, glassThickness, guideProfileWidth, handrailHeight, handrailLipThickness, handrailSlotWidth, handrailWidth, inclinationDeg, inletGuardThickness, newelEdgeRadius, newelHouseHeight, nosingBevel, pitClearance, railHeightCatalog, railHeightReal, riserFinProjection, riserPlateThickness, riserSetback, skirtGap, skirtThickness, stepCheekDrop, stepCheekThickness, stepPathPitch, stepRise, stepSeam, stepWidth, transitionRadius, treadSlabThickness); pass --expect",
+          "name": "size",
+          "status": "skip"
+        },
+        {
+          "message": "all scales are 1",
+          "name": "scale applied",
+          "status": "pass"
+        },
+        {
+          "message": "all edges have two faces",
+          "name": "manifold",
+          "status": "pass"
+        },
+        {
+          "message": "closed shells point outward",
+          "name": "normals",
+          "status": "pass"
+        },
+        {
+          "message": "no loose vertices or edges",
+          "name": "loose geometry",
+          "status": "pass"
+        },
+        {
+          "message": "17 groups that do not touch (within 0.001 m): {l0_escalator_truss_a_balustrade,l0_escalator_truss_a_body,l0_escalator_truss_a_cladding_steel,l0_escalator_truss_a_comb_high} {l0_escalator_truss_a_cladding_steel} {l0_escalator_truss_a_cladding_steel} {l0_escalator_truss_a_balustrade} {l0_escalator_truss_a_balustrade} {l0_escalator_truss_a_balustrade}",
+          "name": "floating parts",
+          "status": "warn",
+          "value": 17
+        },
+        {
+          "message": "25 unique names",
+          "name": "names",
+          "status": "pass"
+        },
+        {
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_escalator_truss_a_floor_high with 1936",
+          "name": "triangles per mesh",
+          "status": "warn",
+          "value": 1936
+        },
+        {
+          "limit": 20000.0,
+          "message": "18344 tris in total",
+          "name": "triangle budget",
+          "status": "pass",
+          "value": 18344
+        },
+        {
+          "message": "60 faces with more than 4 vertices",
+          "name": "n-gons",
+          "status": "warn"
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "7 pass, 0 fail, 3 warn, 1 skip"
+    },
+    {
+      "check": "maps",
+      "command": "rk check maps --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "message": "no map folder /Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-escalator/work/bake",
+          "name": "inputs",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
+    },
+    {
+      "check": "lights",
+      "command": "rk check lights --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "message": "no light sources found (lighting.json or scene lights)",
+          "name": "sources",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
+    },
+    {
+      "check": "images",
+      "command": "rk check images --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "message": "no images found",
+          "name": "images",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
+    },
+    {
+      "check": "provenance",
+      "command": "rk check provenance --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "name": "schema",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_01",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_02",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_03",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_04",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_05",
+          "status": "pass"
+        },
+        {
+          "message": "licence unknown: reference and measured values only",
+          "name": "entry ref_06",
+          "status": "warn"
+        },
+        {
+          "message": "licence unknown: reference and measured values only",
+          "name": "entry ref_07",
+          "status": "warn"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_08",
+          "status": "pass"
+        },
+        {
+          "message": "licence unknown: reference and measured values only",
+          "name": "entry ref_09",
+          "status": "warn"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_10",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_11",
+          "status": "pass"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry clip_grooves",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry clip_brushes",
+          "status": "warn"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry kone_planning",
+          "status": "pass"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry kone_overview",
+          "status": "pass"
+        },
+        {
+          "message": "permissive, uses reference,measured_values",
+          "name": "entry patent_us4483432",
+          "status": "pass"
+        },
+        {
+          "message": "manufacturer_datasheet, uses reference,measured_values",
+          "name": "entry schindler_9300",
+          "status": "pass"
+        },
+        {
+          "message": "permissive, uses reference,measured_values",
+          "name": "entry us6283270",
+          "status": "pass"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry designingbuildings",
+          "status": "warn"
+        },
+        {
+          "message": "licence proprietary_other: reference and measured values only",
+          "name": "entry dir_ca_3089",
+          "status": "warn"
+        },
+        {
+          "name": "listed kone_overview",
+          "status": "pass"
+        },
+        {
+          "name": "listed kone_planning",
+          "status": "pass"
+        },
+        {
+          "name": "listed patent_us4483432",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_01",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_02",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_03",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_04",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_05",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_06",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_07",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_08",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_09",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_10",
+          "status": "pass"
+        },
+        {
+          "name": "reference-only clip_grooves has no copy in the kit",
+          "status": "pass"
+        },
+        {
+          "name": "reference-only clip_brushes has no copy in the kit",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_01.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_02.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_03.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_04.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_05.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_06.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_07.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_08.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_09.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_10.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref_11.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "no refs/ committed",
+          "status": "pass"
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "41 pass, 0 fail, 7 warn, 0 skip"
+    },
+    {
+      "check": "roundtrip",
+      "command": "rk check roundtrip --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "message": "no spec dimension names an axis (brushChannelWidth, brushStripHeight, brushStripThickness, claddingPanelGap, claddingPanelLength, claddingSheetThickness, cleatBaseWidth, cleatHeight, cleatPitch, cleatProjection, cleatThickness, combCarrierLength, combCarrierRamp, combScrewDiameter, combSegmentGap, combToothBelowTread, combToothLength, combToothTipWidth, combToothWidth, deckThickness, demarcationWidth, edgeBevel, floorBarHeight, floorBarPitch, floorBarWidth, floorEdgeStripWidth, floorPlateSeam, glassCornerRadius, glassEdgeBevel, glassGap, glassThickness, guideProfileWidth, handrailHeight, handrailLipThickness, handrailSlotWidth, handrailWidth, inclinationDeg, inletGuardThickness, newelEdgeRadius, newelHouseHeight, nosingBevel, pitClearance, railHeightCatalog, railHeightReal, riserFinProjection, riserPlateThickness, riserSetback, skirtGap, skirtThickness, stepCheekDrop, stepCheekThickness, stepPathPitch, stepRise, stepSeam, stepWidth, transitionRadius, treadSlabThickness); pass --expect",
+          "name": "size",
+          "status": "skip"
+        },
+        {
+          "message": "lowest point -0.1950 m, footprint centre (0.0000, 0.0000) m; profile: floor centre (origin at the centre of the footprint, z = 0 is the floor)",
+          "name": "pivot",
+          "status": "fail"
+        },
+        {
+          "message": "18344 triangles after re-import",
+          "name": "triangles",
+          "status": "pass",
+          "value": 18344
+        }
+      ],
+      "method": "rk",
+      "status": "fail",
+      "summary": "1 pass, 1 fail, 0 warn, 1 skip"
+    },
+    {
+      "check": "literals",
+      "command": "rk check literals --dir projects/noclip-protocol/elements/cx-escalator",
+      "items": [
+        {
+          "message": "no numeric literal that looks like a dimension, albedo or light value",
+          "name": "build_assemble.py",
+          "status": "pass"
+        }
+      ],
+      "method": "rk",
+      "status": "pass",
+      "summary": "1 pass, 0 fail, 0 warn, 0 skip"
+    }
+  ],
+  "schemaVersion": 1
+}

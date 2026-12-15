@@ -1,0 +1,31 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v2|v3 V01, V04, V06, V07)",
+ "items": [
+  {
+   "id": "R1-03",
+   "status": "applied",
+   "before": "v2 V04",
+   "after": "v3 V04",
+   "evidence": "One column UP/DOWN/open+close/alarm, tabs with Braille dots and glyphs, alarm reads as a bell; dots small and low contrast."
+  },
+  {
+   "id": "R1-02",
+   "status": "not_applied",
+   "before": "v2 V07/V06",
+   "after": "v3 V07/V06",
+   "evidence": "Exposure follow-up: diffuser no longer clips but is flat pale lavender with no grid or texture; shaft lamps read as dead grey panels, two still near white. Doorway in V01 now shows the lit landing (fixed). V06 and V04 framing fixed.",
+   "decision": "redo"
+  }
+ ],
+ "newFaults": [
+  "V06: pale plane down the left edge with faint diagonal grid lines (moire or stray surface)",
+  "V06: lamps look like dead grey boxes",
+  "V07: diffuser flat lavender, cool tint clashes with warm steel",
+  "V01: landing beyond the door evenly lit with no visible source",
+  "V07: doorway still black (out of scope this round)"
+ ],
+ "allApplied": false
+}

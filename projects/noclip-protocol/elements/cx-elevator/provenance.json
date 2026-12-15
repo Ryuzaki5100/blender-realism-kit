@@ -1,0 +1,774 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "entries": [
+  {
+   "id": "ref01_car_interior_budapest",
+   "title": "Budapest, Tátra utca 12a, 9 (heritage wooden car, looking up at the ceiling light)",
+   "url": "https://commons.wikimedia.org/wiki/File:Budapest,_T%C3%A1tra_utca_12a,_9.jpg",
+   "localPath": "work/refs/ref01_car_interior_budapest.jpg",
+   "sha256": "14c178141f11b4bd791bcf4dd6b23ca382d4bc056ac63328fd234e666d1782ec",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "WEAK MATCH: a wooden Art Nouveau cab, not our era. Used only for how a ceiling lens reads from inside a small car (opal prismatic dome, dark ceiling). Reference only."
+  },
+  {
+   "id": "ref02_car_interior_elte",
+   "title": "Budapest, ELTE Könyvtár, 36 (wooden car, narrow)",
+   "url": "https://commons.wikimedia.org/wiki/File:Budapest,_ELTE_K%C3%B6nyvt%C3%A1r,_36.jpg",
+   "localPath": "work/refs/ref02_car_interior_elte.jpg",
+   "sha256": "5ea25710e9cb94ea4a43ab360d8575e0ab7e62be2857dd6a9fe7829d152db737",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "WEAK MATCH: heritage wooden cab with blue light cast; used only to see the skylight panel in a ceiling and the floor insert (red-brown mat in a frame at the bottom of the frame). Reference only."
+  },
+  {
+   "id": "ref03_car_interior_mercedes",
+   "title": "Mercedes-Benz Museum Stuttgart, elevator interior",
+   "url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz-Museum_in_Stuttgart,_Aufzug_innen.jpg",
+   "localPath": "work/refs/ref03_car_interior_mercedes.jpg",
+   "sha256": "ba2ec5e21641bfb04ead877e25503c8b5a4177c873d1bfa92b973dcc18b233aa",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "WEAK MATCH: designer oval cab. Used for the luminous perforated-sheet ceiling panels with a central bar. Reference only."
+  },
+  {
+   "id": "ref04_car_interior_helsinki",
+   "title": "New Children's Hospital Helsinki, elevator interior 01",
+   "url": "https://commons.wikimedia.org/wiki/File:New_childrens_hospital_helsinki_elevator_interior_01.jpg",
+   "localPath": "work/refs/ref04_car_interior_helsinki.jpg",
+   "sha256": "ea844984219ef032b351d3536a9e3b04696313181dff812e98658c937e8265b6",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "GOOD MATCH for construction (not the glass art): stainless #4 flat wall panels with fine reveals, a tube handrail with a returned end on standoffs, flush stainless COP column with round buttons, kick/base panel, floor edge, flush ceiling light cove. Reference only."
+  },
+  {
+   "id": "ref05_car_interior_emporium",
+   "title": "Lift car interior at The Terrace, Emporium Hotel South Bank 01",
+   "url": "https://commons.wikimedia.org/wiki/File:Lift_car_interior_at_The_Terrace,_Emporium_Hotel_South_Bank_01.jpg",
+   "localPath": "work/refs/ref05_car_interior_emporium.jpg",
+   "sha256": "b10a9aec12cdd91fa42c1727f954fe007e0c395392f7203119909d221a10acc4",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "WEAK MATCH: mirrored hotel car with LED screens. Used only for the handrail bracket stand-offs and the door entrance frame and reveals. Reference only."
+  },
+  {
+   "id": "ref06_cop_otis",
+   "title": "Otis Elevator selector panel",
+   "url": "https://commons.wikimedia.org/wiki/File:Otis_Elevator_selector_panel.jpg",
+   "localPath": "work/refs/ref06_cop_otis.jpg",
+   "sha256": "00db9faa8534da65ba653ec69fd33b50e070a67d3158df81d2802aa4597eed35",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Car/selector panel photograph (large; view copy at 1600 px). Reference only; not opened in detail beyond the layout."
+  },
+  {
+   "id": "ref07_cop_schindler",
+   "title": "Schindler elevator panel 2 (hall indicator plate)",
+   "url": "https://commons.wikimedia.org/wiki/File:Schindler_elevator_panel_2.jpg",
+   "localPath": "work/refs/ref07_cop_schindler.jpg",
+   "sha256": "b201eb865a583f34b7bfc5a89f2c581b47b5bca555178f6b8ef801d4b37c6509",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "GOOD: hall station plate: brushed stainless plate with arched top edge, black dot-matrix window, one round stainless button with an arrow, flush in a painted wall; fingerprints on the grain. Reference only."
+  },
+  {
+   "id": "ref08_hall_buttons_cc0",
+   "title": "Dual elevator door buttons - cropped",
+   "url": "https://commons.wikimedia.org/wiki/File:Dual_elevator_door_buttons_-_cropped.jpg",
+   "localPath": "work/refs/ref08_hall_buttons_cc0.jpg",
+   "sha256": "7df8c6350f218f7e0bc3783c0491cb85efe61c965bb80bf530c2efd4044a5702",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": null
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Hall up/down button pair (CC0). Not opened in detail."
+  },
+  {
+   "id": "ref09_landing_doors_4thave",
+   "title": "1411 Fourth Avenue Building (Art Deco lobby)",
+   "url": "https://commons.wikimedia.org/wiki/File:1411_Fourth_Avenue_Building-4.jpg",
+   "localPath": "work/refs/ref09_landing_doors_4thave.jpg",
+   "sha256": "f74fe9a36ad7fd24f3139f3e210303142c071c64ca7f61e238622f81f0c6ca1c",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "WEAK MATCH: ornate brass doors. Used only for the door-frame proportions and the lantern above the door. Reference only."
+  },
+  {
+   "id": "ref10_landing_ji_chung",
+   "title": "Accessible elevator and Ji-chung Non-profit Preschool 20230416",
+   "url": "https://commons.wikimedia.org/wiki/File:Accessible_elevator_and_Ji-chung_Non-profit_Preschool_20230416.jpg",
+   "localPath": "work/refs/ref10_landing_ji_chung.jpg",
+   "sha256": "68de23404539814d217994e7934f3077544904f0d7fb59e8201813256242e28c",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": null
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "GOOD: a plain real landing: stainless doors with no ornament, a thin dark gap at the jamb, a small call column on the right, a metal sill line, tile floor. Reference only."
+  },
+  {
+   "id": "ref11_counterweight",
+   "title": "ElevatorCounterweight (looking up a shaft with counterweight and rails)",
+   "url": "https://commons.wikimedia.org/wiki/File:ElevatorCounterweight.jpg",
+   "localPath": "work/refs/ref11_counterweight.jpg",
+   "sha256": "2da6fe98fbf1ebadfbe7b5b0e045de9bd8c9e494c89311614711fb3cf4e3c2d3",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "GOOD for the shaft: black-painted counterweight frame with a sheet cover, T rails with clips, ropes, painted steel. Reference only."
+  },
+  {
+   "id": "ref12_shaft_hydraulic",
+   "title": "Lift shaft of a hydraulic elevator (looking down)",
+   "url": "https://commons.wikimedia.org/wiki/File:Lift_shaft_of_a_hydraulic_elevator.jpg",
+   "localPath": "work/refs/ref12_shaft_hydraulic.jpg",
+   "sha256": "0bc2b1af9b11a6a036a318fc4e03a098e7a1eb4048e8c2e7a8fa0fdba6204a3d",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "EXCELLENT: dark T rails fixed on blue bracket angles to a block wall, mortar joints, dust, cable duct, door operator on the car top. Reference only."
+  },
+  {
+   "id": "clip01_short",
+   "title": "Going down in an elevator shaft (clip, 25 s of 39 s, re-encoded to 540 px)",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_short.webm",
+   "sha256": "0123fa8f48cb398f88f251322b748d0b63d889c0dcb96bea367a1a01cd1232df",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (owner approved reference downloads, analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Stills clip01_f02..f36 extracted with ffmpeg (original deleted, only the short copy kept). Shows rails and cable runs; teal cast from a glass shaft. Reference only."
+  },
+  {
+   "id": "clip01_still_02",
+   "title": "Still from clip01 at 02 s",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_f02.jpg",
+   "sha256": "9c7df0f88d8ff0ac192a0b4deee5456b9026f12df6a6827678c550647f0dfdbb",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (ffmpeg still)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Derived still: rail and cable proportions read from it (CC BY-SA, so a copy in the git-ignored work folder is allowed); never committed."
+  },
+  {
+   "id": "clip01_still_09",
+   "title": "Still from clip01 at 09 s",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_f09.jpg",
+   "sha256": "e2f7e1cef75a87a0d8e283ab9c50da84f15471d6d7dc62776fa3a68b521533e0",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (ffmpeg still)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Derived still: rail and cable proportions read from it (CC BY-SA, so a copy in the git-ignored work folder is allowed); never committed."
+  },
+  {
+   "id": "clip01_still_16",
+   "title": "Still from clip01 at 16 s",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_f16.jpg",
+   "sha256": "d5a4e26d0b89bc9dd8b93400b8931833dfe70c76faf2db6c8814acf602140155",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (ffmpeg still)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Derived still: rail and cable proportions read from it (CC BY-SA, so a copy in the git-ignored work folder is allowed); never committed."
+  },
+  {
+   "id": "clip01_still_23",
+   "title": "Still from clip01 at 23 s",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_f23.jpg",
+   "sha256": "718eec32545023073366c75efa7d0791ddc0915538afc95b8b68270e346e4c10",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (ffmpeg still)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Derived still: rail and cable proportions read from it (CC BY-SA, so a copy in the git-ignored work folder is allowed); never committed."
+  },
+  {
+   "id": "clip01_still_30",
+   "title": "Still from clip01 at 30 s",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_f30.jpg",
+   "sha256": "643fb80fff41f010b4f0084d6b9a3657bf1e25b4af746184d3b5ae5bf37bb9db",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (ffmpeg still)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Derived still: rail and cable proportions read from it (CC BY-SA, so a copy in the git-ignored work folder is allowed); never committed."
+  },
+  {
+   "id": "clip01_still_36",
+   "title": "Still from clip01 at 36 s",
+   "url": "https://commons.wikimedia.org/wiki/File:Going_down_in_an_elevator_shaft_.webm",
+   "localPath": "work/refs/clip01_f36.jpg",
+   "sha256": "7040b18e30df763df29183698989f25de399e27fd27457b3109c6b6f6330a824",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "Wikimedia Commons file page"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (ffmpeg still)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Derived still: rail and cable proportions read from it (CC BY-SA, so a copy in the git-ignored work folder is allowed); never committed."
+  },
+  {
+   "id": "src_ada",
+   "title": "ADA Standards guide, Chapter 4 Elevators and Platform Lifts (US Access Board)",
+   "url": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "unknown",
+    "name": "US federal government publication",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Read via a summarising fetch; numbers (car 80x51 in, door 42 in, button 3/4 in, 48 in max, 35 in emergency, gap 1-1/4 in, lantern 72 in) used as ranges."
+  },
+  {
+   "id": "src_tk_dims",
+   "title": "TK Elevator EOX shaft dimensions 1000 kg at 1.0 m/s",
+   "url": "https://digital.brochure.tkelevator.com/brochure/eox1b/shaft-dimensions-1000-kg-at-1-0-m-s/",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "manufacturer_datasheet",
+    "name": "manufacturer brochure",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "1150 kg: cabin 1200 x 2100 mm, doors 1000 to 1100 mm, 2000 mm high, cabin height 2200 mm, pit 1000 mm."
+  },
+  {
+   "id": "src_rail",
+   "title": "Yuanqi elevator guide rail table (T70 to T127)",
+   "url": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "manufacturer_datasheet",
+    "name": "manufacturer page",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "T89/B: base 89 mm, height 62 mm, blade 16 mm, 12.3 kg/m, 5 m lengths, hole 13 mm."
+  },
+  {
+   "id": "src_va",
+   "title": "VA standard detail SD142100-04 (passenger elevator entrance, centre-opening)",
+   "url": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "unknown",
+    "name": "US federal government drawing",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Text extracted from the drawing: 12 GA frame, 14 GA fascia plate, 3/16 in bent plate header, strut angle, sound deadening, door 7 ft high, 4 ft clear opening, 3/4 in sight guard, rubber bumpers, grouted frame."
+  },
+  {
+   "id": "src_handrail",
+   "title": "Handrail height and clearance: WAC 296-96-02530, CA CBC 11B-407.4.10, Chicago code, 1991 ADA",
+   "url": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "unknown",
+    "name": "codes",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Heights 32 to 38 in (WA), 31 to 33 in (CA), 32 to 36 in (Chicago); 1-1/2 in wall clearance; Chicago allows 1 to 2 in round or a 1-1/4 to 1-1/2 in x 3/8 in bar."
+  },
+  {
+   "id": "src_ufgs",
+   "title": "UFGS elevator spec (car controls 900 to 1200 mm)",
+   "url": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "unknown",
+    "name": "US federal specification",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Top button centre max 1200 mm, bottom 900 mm; 3 mm face plate."
+  },
+  {
+   "id": "src_kone_cop",
+   "title": "KONE signalization (COP 229, 305, 381 mm widths)",
+   "url": "https://www.kone.us/Images/KONE%20Signalization_SF2968_tcm25-115256.pdf",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "manufacturer_datasheet",
+    "name": "manufacturer brochure",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Search-result summary only (the PDF link now 404s)."
+  },
+  {
+   "id": "src_tk_panel",
+   "title": "TK Series 50 landing operating panels",
+   "url": "https://digital.brochure.tkelevator.com/brochure/eox1b/series-50-landing-fixtures/",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "manufacturer_datasheet",
+    "name": "manufacturer brochure",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Landing panel 91 x 171 x 19 mm, indicator panel 91 x 101 x 19 mm (search summary)."
+  },
+  {
+   "id": "src_ew_sill",
+   "title": "Elevator World, All Sills, All the Time",
+   "url": "https://elevatorworld.com/?p=14827",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "proprietary_other",
+    "name": "magazine",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Sill: extruded metal, a few inches wide and about 1 in thick, grooved for the door shoes."
+  },
+  {
+   "id": "src_armstrong",
+   "title": "Armstrong Cortega and Prelude XL data sheets (ceiling)",
+   "url": "https://www.armstrongceilings.com/content/dam/armstrongceilings/commercial/north-america/data-sheets/prelude-xl-data-sheet.pdf",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "manufacturer_datasheet",
+    "name": "manufacturer datasheets",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "15/16 in face, 1-1/2 in tee, 5/8 in tile; reused from the l0-ceiling-tile element."
+  },
+  {
+   "id": "src_pb",
+   "title": "PhysicallyBased materials and light sources (CC0)",
+   "url": "https://api.physicallybased.info/v2/materials",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Stainless steel (0.669, 0.639, 0.598), aluminium (0.916, 0.923, 0.924), concrete 0.51, cast iron 0.027; FL11 4000 K."
+  },
+  {
+   "id": "src_blender_brushed",
+   "title": "Blender brushed metal notes (Blendernation anisotropic, Blender Artists thread, KeyShot guide)",
+   "url": "https://www.blendernation.com/2025/10/08/how-to-create-anisotropic-material-in-blender/",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "unknown",
+    "name": "web articles",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Anisotropy needs Cycles; highlights run perpendicular to the brush; mix some isotropic reflection; stretched noise for streaks."
+  },
+  {
+   "id": "src_ew_cab",
+   "title": "Elevator World cab finish articles; TK cab finishes; Delta/Vantage cab specs",
+   "url": "https://elevatorworld.com/?p=22582",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "proprietary_other",
+    "name": "trade publications",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Cab finishes: #4 satin stainless, laminate panels with black enamel reveals, stainless base, drop ceilings; Otis 2000 early 1990s had vertical side-wall lighting."
+  }
+ ]
+}

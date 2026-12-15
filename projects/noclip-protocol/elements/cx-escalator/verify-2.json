@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v3|v4 E02, E03, E05 + v4 newel_side, comb_macro)",
+ "items": [
+  {
+   "id": "R1-01",
+   "status": "not_applied",
+   "before": "v3 E03",
+   "after": "v4 E03 + newel_side",
+   "evidence": "Balustrade ends in a clean D end and the rail wraps it; but in E03 the rail drops into a black ribbed box resting on the floor plate, not a raised flapped inlet; handrail faceted with a kink and gap at the top; stray chrome cap block.",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-04",
+   "status": "not_applied",
+   "before": "v3 E05",
+   "after": "v4 E05 + comb_macro",
+   "evidence": "Riser fins now straight and even; comb fingers ride on top of the ribs instead of dropping into the grooves.",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-06",
+   "status": "not_applied",
+   "before": "v3 E02",
+   "after": "v4 E02 + comb_macro",
+   "evidence": "Grime on comb and landing plates visible (brown, cloudy); no skirt scuffs or handrail polish band visible in any view.",
+   "decision": "redo"
+  }
+ ],
+ "newFaults": [
+  "yellow demarcation lines gone from step edges and comb plate (regression)",
+  "handrail faceted, low-poly in newel_side",
+  "inlet box sits on the floor plate, looks pasted on",
+  "plain untextured beige slanted slab fills the left of E03",
+  "comb grime brown blotches: keep grey and low contrast (stain risk)"
+ ],
+ "allApplied": false
+}

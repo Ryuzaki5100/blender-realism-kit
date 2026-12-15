@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 1,
+ "round": "B",
+ "critic": "fresh claude subagent (blind round A then B), orchestrator session connectors-realism",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v2/low_landing.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v2/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v2/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v2/side.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v2/step.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E03 newel: handrail drops into a square cup on the deck."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E05: comb teeth oversized next to the cleats."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E03 cladding bronze, E05 skirt grainy stucco."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "E02, E03, E05 factory-new."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E02 steps tan; E04 glass green; steel bronze."
+  },
+  {
+   "axis": "intent",
+   "score": 0,
+   "evidence": "Every image reads as a new showroom unit, not an aged 1980s-90s escalator."
+  }
+ ],
+ "items": [
+  {
+   "id": "R1-01",
+   "axis": "construction",
+   "evidence": "E03 newel crop: the handrail drops vertically into a square cup on the deck; a pale metal sleeve sits on the rail (R1-02 merged here).",
+   "severity": "blocker",
+   "fixHint": "The black rubber rail wraps a semicircular newel nose and returns under it into a rubber-flapped inlet low on the skirt near the floor, one continuous C-section with no sleeve (Ref 5, 6, 11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-04",
+   "axis": "scale",
+   "evidence": "E05 top, E02: comb fingers are thick square blocks with black gaps sitting on the cleat tops; the riser is flat ribs joined by a plain bar (R1-09 merged here).",
+   "severity": "major",
+   "fixHint": "Thin tapered comb fingers dropping into the cleat grooves; a curved cleated riser that meshes with the next tread.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-06",
+   "axis": "wear_cause",
+   "evidence": "E02, E03, E05: no wear at all.",
+   "severity": "major",
+   "fixHint": "Grime packed into the comb roots, a polished walking path across floor plate and cleat tips, faint black rubber marks on the skirt at shoe height, handrail top polished. Never stains.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-03",
+   "axis": "material_truth",
+   "evidence": "E05 right: the skirt reads as sandy plaster.",
+   "severity": "major",
+   "fixHint": "Smooth satin stainless with lengthwise grain.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-05",
+   "axis": "palette",
+   "evidence": "E02, E05: steps read tan with light cleat tops.",
+   "severity": "major",
+   "fixHint": "Dark grey step bodies with brighter worn cleat tips; check first under a neutral light (the rig is very warm).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-07",
+   "axis": "construction",
+   "evidence": "E03, E04: cladding and caps are bulbous rounded boxes in bronze.",
+   "severity": "major",
+   "fixHint": "Folded satin stainless sheet, tight radii, visible panel joints.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-08",
+   "axis": "palette",
+   "evidence": "E04: the balustrade glass is a solid green band.",
+   "severity": "minor",
+   "fixHint": "Nearly clear glass, green only at the edges.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-10",
+   "axis": "construction",
+   "evidence": "No image shows the skirt deflector brushes.",
+   "severity": "minor",
+   "fixHint": "A brush line along the skirt above the steps (Ref 2).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-11",
+   "axis": "wear_cause",
+   "evidence": "E02: the floor-plate grid is crisp and uniform.",
+   "severity": "minor",
+   "fixHint": "Cast plate with lettering and dark fill in the pattern recesses (Ref 5).",
+   "disposition": "deferred"
+  }
+ ]
+}

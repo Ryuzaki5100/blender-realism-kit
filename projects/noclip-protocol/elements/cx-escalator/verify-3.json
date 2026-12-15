@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v4|v5 E02, E03, E05, E06 newel_side, E07 comb_macro)",
+ "items": [
+  {
+   "id": "R1-01",
+   "status": "not_applied",
+   "before": "v4 E03/E06",
+   "after": "v5 E03/E06",
+   "evidence": "Handrail half circle smooth, no kink or gap (fixed part); slim flapped inlet on the end face, but a brushed-steel box below it runs to the floor so the unit still reads floor-standing; rail enters near floor-plate height in E06; small chrome piece still beside the rail base.",
+   "decision": "carry"
+  },
+  {
+   "id": "R1-04",
+   "status": "applied",
+   "before": "v4 E07",
+   "after": "v5 E07",
+   "evidence": "Fingers sit between the ribs with a dark gap each side and tips below the rib tops."
+  },
+  {
+   "id": "R1-06",
+   "status": "not_applied",
+   "before": "v4 E03/E07",
+   "after": "v5 E03/E06/E07",
+   "evidence": "Handrail gloss band visible; comb grime now faint grey streaks; no skirt scuff streaks visible in E02 or E03.",
+   "decision": "carry"
+  }
+ ],
+ "newFaults": [
+  "E07: yellow haze bleeds onto the groove floor past the finger tips",
+  "E03: stray dark angled shard where the comb meets the skirt, right of the newel base",
+  "E03: steel block under the inlet is a boxy floor-standing mass",
+  "E02: comb plate yellow uniform and very saturated, slightly toy-like"
+ ],
+ "allApplied": false
+}

@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v3|v4 V01, V04, V06, V07)",
+ "items": [
+  {
+   "id": "R1-02",
+   "status": "not_applied",
+   "before": "v3 V07/V06",
+   "after": "v4 V07/V06",
+   "evidence": "Car diffuser fixed (cell grid, neutral white, slight falloff, not clipped; grid reads a little like a printed lattice). Shaft lamps overshoot to flat white squares with no lens, frame or falloff. V06 left-plane artefact gone.",
+   "decision": "carry"
+  },
+  {
+   "id": "R1-04",
+   "status": "not_applied",
+   "before": "v3 V04",
+   "after": "v4 V04",
+   "evidence": "Faceplate haze and a halo round a button visible, low contrast, no stains; scratches not readable; kick band and threshold carpet not in any pair. Wear is render-scene decals, not in the FBX modules.",
+   "decision": "carry"
+  }
+ ],
+ "newFaults": [
+  "V04: Braille/glyph tabs now carry a dense crosshatch texture (reads as fabric or grille), glyph contrast lower than v3 (regression)",
+  "V06: shaft lamps blown white",
+  "V07: diffuser grid regular, may read artificial"
+ ],
+ "allApplied": false
+}

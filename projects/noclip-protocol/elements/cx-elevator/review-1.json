@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 1,
+ "round": "B",
+ "critic": "fresh claude subagent (blind round A then B), orchestrator session connectors-realism",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/cx_sill_close.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/cx_shaft.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V06 shaft is a box car with loose rail stubs."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "V06 blockwork about twice real size."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V01/V04 identical brushing on every panel."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "V04/V02/V05 show no wear."
+  },
+  {
+   "axis": "light",
+   "score": 0,
+   "evidence": "V01/V04 no fixture, amber cast, orange hotspots."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "V02 stainless tinted copper."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "V04 controls cannot read as UP/DOWN; reads as a new hotel lift."
+  }
+ ],
+ "items": [
+  {
+   "id": "R1-02",
+   "axis": "light",
+   "evidence": "V01, V02, V04: no car ceiling or fixture visible; amber cast with orange hotspots on the side walls from no source.",
+   "severity": "blocker",
+   "fixHint": "A real car ceiling (stainless or white panels) with downlights or a diffuser per spec, 4000 K-ish white, pools on the floor, falloff down the walls; remove any hidden fill. Expected to also clear R1-05 (orange stainless).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-01",
+   "axis": "construction",
+   "evidence": "V06: shaft is grey-box: box car, loose T-rail stubs, no brackets, guide shoes, ropes, crosshead or counterweight frame.",
+   "severity": "blocker",
+   "fixHint": "Rails bracketed to the wall at intervals, guide shoes on the car sling, crosshead with hoist ropes, counterweight frame on its own rails, car-top balustrade and inspection box (Ref 11, Ref 12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-03",
+   "axis": "intent",
+   "evidence": "V04: five unlabelled buttons in a layout no real COP uses; controls cannot be read as UP/DOWN.",
+   "severity": "major",
+   "fixHint": "Owner design: this car goes UP or DOWN only. COP with UP and DOWN buttons (arrow legends), door open/close, alarm bell, Braille/tactile tabs, faceplate corner screws (R1-09), and the position display; landing indicator to match (R1-08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R1-04",
+   "axis": "wear_cause",
+   "evidence": "V04, V02, V05: no wear.",
+   "severity": "major",
+   "fixHint": "Fingerprint haze round buttons, faceplate scratches, kick-band scuffs at shoe height, flattened threshold carpet. Never stains.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-05",
+   "axis": "palette",
+   "evidence": "V01, V02: stainless tinted orange.",
+   "severity": "major",
+   "fixHint": "Neutral grey steel reflecting the yellow surroundings; re-judge after R1-02.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-06",
+   "axis": "material_truth",
+   "evidence": "V01, V02, V04: identical roughness and brushing on every panel.",
+   "severity": "major",
+   "fixHint": "Panel-to-panel sheen and grain variation, smudged zones.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-07",
+   "axis": "material_truth",
+   "evidence": "V05: carpet reads as noise.",
+   "severity": "minor",
+   "fixHint": "Visible loop rows; aluminium edge strip at the sill.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-08",
+   "axis": "intent",
+   "evidence": "V03: landing indicator does not match the car display.",
+   "severity": "minor",
+   "fixHint": "Matching position digit and lit direction arrow (folded into R1-03).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-09",
+   "axis": "construction",
+   "evidence": "V04: no fixings on the COP faceplate.",
+   "severity": "minor",
+   "fixHint": "Corner security screws (folded into R1-03).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-10",
+   "axis": "scale",
+   "evidence": "V06: oversized shaft blockwork, razor-sharp slab edges.",
+   "severity": "minor",
+   "fixHint": "Standard block courses, bevelled/plastered edges.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R1-11",
+   "axis": "light",
+   "evidence": "V05: pure-black gap between car sill and landing sill.",
+   "severity": "minor",
+   "fixHint": "A dark gap that still shows sill edges and the shaft wall.",
+   "disposition": "deferred"
+  }
+ ]
+}

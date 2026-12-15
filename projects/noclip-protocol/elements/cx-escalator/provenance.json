@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "element": "cx_escalator",
+  "entries": [
+    {
+      "id": "ref_01",
+      "title": "LIRR terminal escalator being installed: glass balustrade, stainless handrail guide, steps with yellow demarcation on front and side edges, galvanised truss framing below",
+      "url": "https://commons.wikimedia.org/wiki/File:Handrail_installation_on_an_escalator_in_the_future_LIRR_terminal._11-27-2019_(49179826816).jpg",
+      "localPath": "work/refs/ref_01.jpg",
+      "sha256": "2c9bddbdda3504d7f05d1dfd281bce1e3a0e3ac465b1ab538fed209faf05b452",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY 2.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_02",
+      "title": "Escalator drive/skirt hardware at Geneve Cornavin: skirt brush strip and handrail on its guide, newel turn, galvanised truss interior",
+      "url": "https://commons.wikimedia.org/wiki/File:Escalator_maintenance-Cornavin_Geneva-13.jpg",
+      "localPath": "work/refs/ref_02.jpg",
+      "sha256": "7d1dc11bfc13638eea995eaf4a19425615e56afcc4e74723ee4c8d51eb337f31",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY-SA 4.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_03",
+      "title": "Westfield Montgomery KONE escalators from the lower landing: black newel housings with handrail loop, clear glass, brushed floor plate with fine ribs, orange/yellow step edge lines",
+      "url": "https://commons.wikimedia.org/wiki/File:2010_KONE_Escalators_at_Westfield_Montgomery.jpg",
+      "localPath": "work/refs/ref_03.jpg",
+      "sha256": "f154b554e159b92aff69d594b2af6b7f8341d3e86592aa8d51b210e9a181340d",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY 4.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_04",
+      "title": "Handrail guide and newel turn on a LIRR escalator under installation: stainless guide profile, glass clamp, handrail inlet",
+      "url": "https://commons.wikimedia.org/wiki/File:Installing_the_escalator_hand_rail_in_the_future_LIRR_Terminal._This_escalator_will_carry_passengers_between_the_mezzanine_and_the_upper_track_level._07-02-2019_(48266288347).jpg",
+      "localPath": "work/refs/ref_04.jpg",
+      "sha256": "fac75dd0bc9a41e3f255ca292681f9e845b0e8e760f33d3062eb15e13d47a169",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY 2.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_05",
+      "title": "1960s Otis escalator at La Promenade: cast waffle-grid floor plate, aluminium ribbed edge strips, yellow comb segment, bronze acrylic balustrade, black newel and handrail",
+      "url": "https://commons.wikimedia.org/wiki/File:1960%27s_Otis_Escalator_at_La_Promenade.jpg",
+      "localPath": "work/refs/ref_05.jpg",
+      "sha256": "e35e8b49a3c11eb99f7ad258b13a5c8718b395e42f0ba2778db01ef4087236a5",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY 4.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_06",
+      "title": "Shenzhen mall escalator, top landing: ribbed treads with yellow edge lines, yellow comb, black handrail on newel, floor plate with raised pill pattern, satin steel skirt and deck",
+      "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3%E5%B8%82_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E4%B8%AD%E5%BA%B7%E8%B7%AF_Zhongkang_Road_%E5%8D%93%E6%82%85%E5%8C%AF%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83_Injoy_Shopping_Mall_escalators_gap_November_2024_R12S_01.jpg",
+      "localPath": "work/refs/ref_06.jpg",
+      "sha256": "6ae0390f2717328edb3d5a8165754aa772c049dda5fe612c74c73a3131bc3293",
+      "licence": {
+        "class": "unknown",
+        "name": "see Commons file page (CC BY-SA or public domain, to verify)",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_07",
+      "title": "Shenzhen mall escalator newel and handrail close-up: C-section rubber handrail, steel guide, glass, steps with yellow lines",
+      "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3%E5%B8%82_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E4%B8%AD%E5%BA%B7%E8%B7%AF_Zhongkang_Road_%E5%8D%93%E6%82%85%E5%8C%AF%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83_Injoy_Shopping_Mall_escalators_gap_November_2024_R12S_03.jpg",
+      "localPath": "work/refs/ref_07.jpg",
+      "sha256": "9836437ada832b83fd7ce9f2833c9f0ec78e57b1acf424bbca84f0adc9d611d7",
+      "licence": {
+        "class": "unknown",
+        "name": "see Commons file page (to verify)",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_08",
+      "title": "Sainsbury's travelator/escalator newels: black housings, handrail ring around glass, rubber inlet",
+      "url": "https://commons.wikimedia.org/wiki/File:Escalator_by_Sainsburys.jpg",
+      "localPath": "work/refs/ref_08.jpg",
+      "sha256": "4c433861bb953f8d340f3103543e89e9e46e953e3273dbd444b794c295598eb5",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY-SA 3.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_09",
+      "title": "Cabot Circus Bristol: whole escalator side view in use, satin steel cladding and glass, scale against people",
+      "url": "https://commons.wikimedia.org/wiki/File:Escalators_at_cabot_circus_in_bristol_arp.jpg",
+      "localPath": "work/refs/ref_09.jpg",
+      "sha256": "61d442023c583e94d17e057fbb36c2df8204063898714e9905704805607b01c0",
+      "licence": {
+        "class": "unknown",
+        "name": "public domain or CC (see Commons page)",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_10",
+      "title": "LIRR escalator base installation: comb plate and landing, truss interior, steps with yellow edge lines",
+      "url": "https://commons.wikimedia.org/wiki/File:Installation_of_escalator_bases_in_the_future_LIRR_Terminal._08-29-2019_(48688959208).jpg",
+      "localPath": "work/refs/ref_10.jpg",
+      "sha256": "9a63f2eb28b06614ffc581572bc7064fb2ec39c51a5bf6f22f620dbcc492f244",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY 2.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "ref_11",
+      "title": "Escalator emergency stop button, South Korea (newel detail)",
+      "url": "https://commons.wikimedia.org/wiki/File:Escalator_emergency_stop_button_(South_Korea)_(-60wiki).jpg",
+      "localPath": "work/refs/ref_11.jpg",
+      "sha256": "4893e04cb2572ed6e790852481ed0e9d3f174a8230899419d09f29ce8d8b9f73",
+      "licence": {
+        "class": "open_attribution",
+        "name": "CC BY-SA 4.0",
+        "url": null,
+        "attribution": "Wikimedia Commons contributor, see file page"
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Wikimedia Commons file, 1600 px width thumbnail via Special:FilePath. Owner approved analysis-only reference downloads 2026-12-15. Not committed, not uploaded, not given to image-to-3D."
+    },
+    {
+      "id": "clip_grooves",
+      "title": "Why escalator steps have grooves (3D animation explainer, The Everyday Engine), 640x360 video-only",
+      "url": "https://www.youtube.com/watch?v=BsVXbH4HYMg",
+      "localPath": "/private/tmp/claude-501/s/837453440759/scratchpad/refs-outside/clip_grooves.mp4",
+      "sha256": "1d97f231a40d09d11f01b96e18a1d2f55d6655a3419254a5a47a00306d2d43fe",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "YouTube standard licence",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference"
+      ],
+      "committed": false,
+      "notes": "Animation of tread ribs, sawtooth comb teeth meshing in grooves, step chain. An animation, so geometry-diagram only. Stills extracted with ffmpeg into work/refs/stills_*/ and sheet_*.jpg. Analysis only. Stored outside the kit tree (reference-only files must not sit in the kit)."
+    },
+    {
+      "id": "clip_brushes",
+      "title": "What the black brushes on escalators are for (Aethel Science), 640x360 video-only",
+      "url": "https://www.youtube.com/watch?v=8zJCU2gNnFc",
+      "localPath": "/private/tmp/claude-501/s/837453440759/scratchpad/refs-outside/clip_brushes.mp4",
+      "sha256": "d44acc3e81c9f02caf616615f5c02cf1ddea2c6bcff6e0f4b522ef3c6025d7fa",
+      "licence": {
+        "class": "proprietary_other",
+        "name": "YouTube standard licence",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "manual_download",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference"
+      ],
+      "committed": false,
+      "notes": "Most footage looks AI-generated; used only for the idea (brush strip on the skirt over the step edge, yellow edge line, ribbed tread), never for dimensions. 22 MB, above the 'few MB' guidance. Stills extracted with ffmpeg into work/refs/stills_*/ and sheet_*.jpg. Analysis only. Stored outside the kit tree (reference-only files must not sit in the kit)."
+    },
+    {
+      "id": "kone_planning",
+      "title": "KONE Planning Guide for Escalators & Autowalks (read as text via pdftotext)",
+      "url": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "manufacturer_datasheet",
+        "name": "see page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Step widths 600/800/1000 mm, EN 115-1 limits 580-1100 mm, 2-3 horizontal steps at landings, balustrade 900 mm standard (1000/1100 options), 10 mm tempered glass panels, transition radius recommendations."
+    },
+    {
+      "id": "kone_overview",
+      "title": "KONE escalator planning presentation (pdftotext)",
+      "url": "https://www.kone.fi/Images/KONE-Escalator-Planning-Guide_tcm36-100695.pdf",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "manufacturer_datasheet",
+        "name": "see page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Yellow painting at three sides on aluminium step; aluminium comb with yellow powder coating; skirt brush as standard safety feature; stainless handrail guide profile; EN 115 requires 50 lux on the comb section."
+    },
+    {
+      "id": "patent_us4483432",
+      "title": "US4483432A Steps in an escalator",
+      "url": "https://patents.google.com/patent/US4483432A/enExample",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "permissive",
+        "name": "see page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Conventional tread: cleats about 3 mm thick on about 9 mm pitch, cleat ends 6 mm beyond grooves, riser with cleats of the same pitch engaging the next step, step pitch about 400 mm, tread width 600-1000 mm."
+    },
+    {
+      "id": "schindler_9300",
+      "title": "Schindler 9300 catalogue excerpts (search summary)",
+      "url": "https://pdf.archiexpo.com/pdf/schindler/schindler-9300-escalator/3425-374993.html",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "manufacturer_datasheet",
+        "name": "see page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "1000 mm step: width between handrails 1158, handrail centre distance 1238, escalator width 1540 mm; inclination 27.3/30/35 deg; balustrade height 1000 mm standard, 900 optional. Summary only (not opened)."
+    },
+    {
+      "id": "us6283270",
+      "title": "US6283270B1 Escalator step with removable demarcation inserts",
+      "url": "https://patents.google.com/patent/US6283270",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "permissive",
+        "name": "see page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Demarcation on lateral sides of tread and riser, contrasting colour, raised edge riding against skirt. No width stated."
+    },
+    {
+      "id": "designingbuildings",
+      "title": "Designing Buildings: Escalator components",
+      "url": "https://www.designingbuildings.co.uk/wiki/Escalator_components",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "Designing Buildings Ltd, read only",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Steps die-cast aluminium or steel, comb plate cleats mesh with step cleats, balustrade glass/metal, handrail synthetic polymer and rubber, truss steel."
+    },
+    {
+      "id": "dir_ca_3089",
+      "title": "California Code of Regulations Title 8 section 3089 (search summary)",
+      "url": "https://dir.ca.gov/title8/3089.html",
+      "localPath": null,
+      "sha256": null,
+      "licence": {
+        "class": "proprietary_other",
+        "name": "see page",
+        "url": null,
+        "attribution": null
+      },
+      "obtained": {
+        "method": "read_only_no_copy",
+        "date": "2026-12-15",
+        "by": "builder"
+      },
+      "allowedUses": [
+        "reference",
+        "measured_values"
+      ],
+      "committed": false,
+      "notes": "Comb teeth meshed and set into tread slots, tooth points below tread upper surface; handrail clearance 102 mm horizontal 25 mm vertical. Summary only."
+    }
+  ]
+}

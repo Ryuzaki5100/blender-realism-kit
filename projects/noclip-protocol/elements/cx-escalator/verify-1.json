@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 1,
+ "verifier": "fresh claude subagent (pairs v2|v3)",
+ "items": [
+  {
+   "id": "R1-01",
+   "status": "regressed",
+   "before": "v2 E03",
+   "after": "v3 E03",
+   "evidence": "E03: sleeve and cup gone, but the rail reads as a vertical loop down to the floor, flaring into a melted blob at the floor, with an unexplained tall dark slab beside it; no newel end at handrail height.",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-04",
+   "status": "not_applied",
+   "before": "v2 E05/E02",
+   "after": "v3 E05/E02",
+   "evidence": "E05: riser fixed (curved, ribbed); comb fingers thinner but still lie on top of the step instead of dropping into the grooves (E02).",
+   "decision": "redo"
+  },
+  {
+   "id": "R1-06",
+   "status": "not_applied",
+   "before": "v2 E02/E03/E05",
+   "after": "v3",
+   "evidence": "E02: faint polished path on floor plate and step centres; no visible comb-root grime, skirt rubber marks or polished handrail; yellow plate mottling a little blotchy.",
+   "decision": "redo"
+  }
+ ],
+ "newFaults": [
+  "E03 melted flare where rail meets floor",
+  "E03 tall unexplained dark slab beside the rail",
+  "E03 pure-black void lower left beside the skirt",
+  "E05 cleat ribs slightly wavy",
+  "orchestrator: step_neutral (4000 K, EV 0) still shows brown steps: the step albedo is brown, not the rig"
+ ],
+ "allApplied": false
+}

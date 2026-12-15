@@ -1,0 +1,4 @@
+{"rig":"neutral review","kelvin":6500,"key":{"type":"area","power_w":3200,"size_studs":40,"pos_studs":[-8,-22,40],"aim_studs":[0,0,10]},
+ "key2":{"type":"area","power_w":1000,"size_studs":30,"pos_studs":[14,22,30],"aim_studs":[0,0,8]},
+ "world":{"colour":[0.8,0.8,0.8],"strength":0.35},"view_transform":"Standard","exposure":0.0,"engine":"CYCLES","samples":160,"denoise":true,"seed":7,
+ "note":"Exposure set once and not changed per shot. Power in watts as add_area_light (scaled by 1/mpu^2)."}

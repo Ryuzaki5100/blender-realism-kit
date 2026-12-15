@@ -1,0 +1,48 @@
+{
+  "element": "cx_elevator",
+  "note": "Only physical fixtures, no fill, world black. Emission strength of a Lambertian panel: L = lumens / 683 / (pi * area_m2) in W m-2 sr-1; scale-invariant (cxlib.lens_strength; the kit uses 683 lm/W, realism_kit.photometry). Exposure is set once for the scene.",
+  "formula": "strength = (lumens / 683) / (pi * area_m2)",
+  "sources": [
+    {
+      "id": "car_diffuser",
+      "object": "l0_elevator_car_a_ceiling_lens",
+      "kelvin": 4000,
+      "lumens": 1600,
+      "areaM2": 2.131,
+      "state": "on",
+      "why": "One opal diffuser over the two middle T-bar columns by three rows: the car's only light, visible in V01 and the ceiling shot. 4000 K cool white (FL11/TL84). Lumens assumed (spec light.lumens). Indicator lamps and button rings (a few mW) are camera-visible only (visible_diffuse and visible_glossy off): they are not scene lights. Round 3: prismatic row texture (12 mm), 150 mm eggcrate line, edge falloff to 0.66, strength x1.28 so the mean emission is unchanged (spec lumens kept); tint (1.0, 1.0, 0.9) corrects the cool cast."
+    },
+    {
+      "id": "hall_troffers",
+      "object": "scene_hall_troffers",
+      "kelvin": 4000,
+      "lumens": 1600,
+      "areaM2": 0.72,
+      "count": 4,
+      "state": "landing_open and car_cop (V01, through the doorway) only",
+      "why": "Render set only, on for the landing shot and V01 only: four 2x4 troffers, same lumens as the car light (spec hallFixtureLumens). Off for every other car interior shot."
+    },
+    {
+      "id": "shaft_lamps",
+      "object": "shaft_lamp_r / shaft_lamp_b (area lights, 0.30 m square)",
+      "kelvin": 4000,
+      "lumens": 1600,
+      "areaM2": 0.09,
+      "count": "one per shaftLampSpacing (1 m) on the right and back walls",
+      "state": "shaft shot only",
+      "why": "Render set only, on for the shaft shot only: work lights as camera-invisible area lights of the spec lumens (1600 lm, 4000 K) in front of white luminaire plates, so the plates do not glare. Replaces the glowing emitter boxes of v2. Round 3 helper: the luminaire plates (cx_shaft_lamp_plate) are camera-only emitters (diffuse, glossy, transmission visibility off, they light nothing) with a radial falloff, strength set from the exposure so the brightest plate pixel is about 0.85. The scene light is still the area light."
+    }
+  ],
+  "viewTransform": "Standard (material truth); no look, no grain, no vignette, world black strength 0",
+  "neutral": true,
+  "exposureEV": 3.004,
+  "exposureNote": "Round 2: auto_exposure on car_cop (car only), then lowered in 0.25 EV steps until the 99.5th percentile pixel of every shot is under 0.95 (the diffuser no longer clips). Lights are unchanged. Camera white balance 4000 K for all shots.",
+  "helpers": [
+    {
+      "id": "shaft_lamp_plates",
+      "object": "scene_shaft_lamps",
+      "kind": "camera-only emitter",
+      "note": "no light contribution"
+    }
+  ]
+}
