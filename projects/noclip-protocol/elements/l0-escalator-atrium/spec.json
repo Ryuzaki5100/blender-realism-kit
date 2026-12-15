@@ -1,0 +1,428 @@
+{
+ "schemaVersion": 1,
+ "element": "l0_escalator_atrium",
+ "level": "level-0",
+ "kind": "structure",
+ "product": "Level 0 escalator atrium: a three-storey hall with a group of three escalators of different spans (1, 3 up; 2 down), a tall wallpaper-lined slot for the long unit with slab soffits at the crossed storeys, a mezzanine overlooking a well behind a glass balustrade, full-height columns, a top landing on a balcony slab edge into a wider hall. Architecture for realism renders; stand-in connectors.",
+ "construction": "Concrete flat slabs 0.45 m with painted soffits and deeper fascia downstands at free edges, framed glass-in-shoe balustrades with steel handrail at atrium edges, painted 0.6 m columns on an 8 m grid, wallpaper-lined partitions, suspended 0.6096 m grid ceiling with 0.6 x 1.2 m troffers on an 4.9 m lattice, carpet floors. The logic (staggered spans, crossing units, tall slot) comes from the owner's video reference (fiction); the realism comes from real atria (observations.md).",
+ "dimensions": {
+  "storeyPitch": {
+   "value": 4.5,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "repo file config/levels/level-0/level.json (game worktree connectors-realism-a7b567) world.storeys.pitch = 20 studs x metresPerStud 0.225 (config/scale.json)",
+   "note": "Floor to floor."
+  },
+  "slabThickness": {
+   "value": 0.45,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "game world.storeys.void = 4 studs (0.9 m) holds slab plus ceiling plenum",
+   "note": "Half of the 0.9 m void; real flat slabs 0.25-0.4 m plus a screed and finishes, deepened for a long-span mall slab. See observations: slab edge depth."
+  },
+  "ceilingHeight": {
+   "value": 2.7,
+   "unit": "m",
+   "readLevel": "measured",
+   "source": "https://backrooms-wiki.wikidot.com/level-0",
+   "note": "Suspended ceiling of S0-S2 halls (12 studs)."
+  },
+  "topHallCeilingHeight": {
+   "value": 3.6,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "game ceilingHeights band top is pitch - void = 16 studs = 3.6 m",
+   "note": "The wider top hall is given the tallest ceiling the storey allows."
+  },
+  "inclineDeg": {
+   "value": 30.0,
+   "unit": "deg",
+   "readLevel": "summary",
+   "source": "repo file src/shared/procgen/connectors/kinds/Escalator.luau (30 degrees, rises 20 studs per 34.64 stud run)",
+   "note": ""
+  },
+  "stepWidth": {
+   "value": 1.0125,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "projects/noclip-protocol/elements/cx-escalator/spec.json dimensions.stepWidth (KONE planning guide)",
+   "note": ""
+  },
+  "escalatorLanding": {
+   "value": 1.503,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "repo file Escalator.luau LANDING = 6.68 studs x 0.225",
+   "note": "Flat run at each end."
+  },
+  "balustradeWidth": {
+   "value": 0.29,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "cx-escalator spec: 1.658 m bbox width less the 1.0125 m step, per side 0.32 m; 0.29 used for the placeholder deck",
+   "note": "Used by the placeholder only; the real unit's own width wins if a model is used."
+  },
+  "sameDirectionLaneGap": {
+   "value": 3.4,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "owner rule 2026-12-15: outer rail to outer rail >= 12.5 studs = 2.8 m between same-direction escalators, void or wall between",
+   "note": "0.6 m of margin over the minimum so the gap reads as a deliberate void."
+  },
+  "oppositeLanePitch": {
+   "value": 2.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "owner rule 2026-12-15 applies to same-direction units only; an up/down pair may sit side by side",
+   "note": "Centre pitch of the opposite-direction unit from the nearest unit."
+  },
+  "slotInnerWidth": {
+   "value": 4.1,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "video R6EKpXzTifI 6:57-9:30 (fiction, logic only): the long escalator climbs a slot barely wider than itself; 1.59 m unit plus walkway either side",
+   "note": "Real-world check: observations section 'slot width'."
+  },
+  "wallThickness": {
+   "value": 0.3375,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "repo file config/levels/level-0/level.json (game worktree connectors-realism-a7b567) style.wallThickness bands 0.5-3.5 studs, 1.5 stud band chosen (0.3375 m)",
+   "note": "Slot walls."
+  },
+  "fasciaDepth": {
+   "value": 0.6,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "observations.md row 1 (refs 07, 21, 44, 23, 38): free slab edges carry a deep fascia, about 0.6-1.0 m overall, estimated against a 1.1 m balustrade; 0.6 m below the soffit chosen",
+   "note": "Downstand below the soffit; the slab itself adds its 0.45 m above."
+  },
+  "fasciaThickness": {
+   "value": 0.25,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "observations.md row 1-2 (refs 07, 21): fascia band about a quarter metre thick",
+   "note": ""
+  },
+  "balustradeHeight": {
+   "value": 1.1,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "observations.md row 3 (refs 44, 07, 21): glass guard about 1.0-1.1 m; regulation guard heights are 1.1 m (UK Approved Document K, IBC 42 in)",
+   "note": ""
+  },
+  "doorWidth": {
+   "value": 1.0,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "commercial single leaf door 1.0 m clear (typical 3 ft), refs: observations.md",
+   "note": ""
+  },
+  "doorHeight": {
+   "value": 2.1,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "commercial door 2.1 m (typical 7 ft), refs: observations.md",
+   "note": ""
+  },
+  "ceilingModule": {
+   "value": 0.6096,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "projects/noclip-protocol/elements/l0-ceiling-tile/spec.json moduleWidth (24 in)",
+   "note": ""
+  },
+  "wallpaperTile": {
+   "value": 1.06,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "projects/noclip-protocol/elements/l0-wallpaper/spec.json: 2-roll chevron tile 1.06 m",
+   "note": ""
+  },
+  "carpetTile": {
+   "value": 0.32512,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "projects/noclip-protocol/elements/l0-carpet/work/bake/v6/2048/manifest.json patchSizeM",
+   "note": ""
+  },
+  "hazeDensity": {
+   "value": 0.0,
+   "unit": "1/m",
+   "readLevel": "assumed",
+   "source": "none: the haze slot exists (lighting.haze) but round 1 renders it off so the first look judges geometry and light only",
+   "note": ""
+  },
+  "columnSection": {
+   "value": 0.6,
+   "unit": "m",
+   "readLevel": "assumed",
+   "source": "observations.md column rhythm; game pillar 5 studs = 1.125 m is the maze pillar, not a structural column; 0.6 m square suits a 8 m bay",
+   "note": ""
+  },
+  "troffer.width": {
+   "value": 0.6096,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "source": "https://backrooms-wiki.wikidot.com/level-0",
+   "note": ""
+  },
+  "troffer.length": {
+   "value": 1.2192,
+   "unit": "m",
+   "readLevel": "summary",
+   "source": "l0-ceiling-tile spec (2 x 4 ft)",
+   "note": ""
+  },
+  "troffer.kelvin": {
+   "value": 6500.0,
+   "unit": "K",
+   "readLevel": "summary",
+   "source": "60-lore/levels/level-0.md revision 51 (Wikidot https://backrooms-wiki.wikidot.com/level-0): 'The lights are cool white sources; the yellow comes from the surfaces bouncing it'",
+   "note": ""
+  },
+  "troffer.lumens": {
+   "value": 3500.0,
+   "unit": "lm",
+   "readLevel": "assumed",
+   "source": "2 x 4 ft two-lamp T8 troffer, fixture output about 3000-4000 lm (manufacturer sheets, typical)",
+   "note": ""
+  },
+  "troffer.spreadDeg": {
+   "value": 150.0,
+   "unit": "deg",
+   "readLevel": "assumed",
+   "source": "prismatic lens: a little narrower than Lambertian",
+   "note": ""
+  },
+  "troffer.uplightShare": {
+   "value": 0.06,
+   "unit": "1",
+   "readLevel": "assumed",
+   "source": "small share of a troffer's output leaks to the ceiling around the lens",
+   "note": ""
+  }
+ },
+ "albedo": {
+  "value": [
+   [
+    0.5,
+    0.45,
+    0.3
+   ],
+   [
+    0.76,
+    0.72,
+    0.58
+   ]
+  ],
+  "unit": "linear_rgb",
+  "readLevel": "summary",
+  "source": "projects/noclip-protocol/elements/l0-wallpaper/spec.json and l0-ceiling-tile/spec.json albedo bands (aged cream wallpaper, aged ceiling tile)",
+  "note": "Range over the large painted and papered surfaces of the hall."
+ },
+ "roughness": {
+  "value": [
+   0.3,
+   0.95
+  ],
+  "unit": "1",
+  "readLevel": "summary",
+  "source": "observations.md: painted plaster 0.7-0.9, satin steel 0.3-0.4, carpet 0.95 (l0-carpet spec)",
+  "note": ""
+ },
+ "metalness": {
+  "value": [
+   0.0,
+   1.0
+  ],
+  "unit": "1",
+  "readLevel": "assumed",
+  "source": "steel trim and escalator cladding are metals; everything else dielectric",
+  "note": ""
+ },
+ "appearance": {
+  "soffitAlbedo": {
+   "value": [
+    0.62,
+    0.58,
+    0.42
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "fasciaAlbedo": {
+   "value": [
+    0.64,
+    0.6,
+    0.45
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "columnAlbedo": {
+   "value": [
+    0.62,
+    0.58,
+    0.43
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "skirtingAlbedo": {
+   "value": [
+    0.1,
+    0.085,
+    0.06
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "trimAlbedo": {
+   "value": [
+    0.72,
+    0.7,
+    0.62
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "fixtureAlbedo": {
+   "value": [
+    0.7,
+    0.7,
+    0.68
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "glassTintAlbedo": {
+   "value": [
+    0.88,
+    0.95,
+    0.92
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "steelAlbedo": {
+   "value": [
+    0.62,
+    0.63,
+    0.65
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "claddingAlbedo": {
+   "value": [
+    0.6,
+    0.61,
+    0.63
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "stepsAlbedo": {
+   "value": [
+    0.55,
+    0.56,
+    0.58
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "combAlbedo": {
+   "value": [
+    0.75,
+    0.62,
+    0.04
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  }
+ },
+ "references": [
+  "ref_01",
+  "ref_02",
+  "ref_03",
+  "ref_04",
+  "ref_05",
+  "ref_06",
+  "ref_07",
+  "ref_08",
+  "ref_09",
+  "ref_10",
+  "ref_11",
+  "ref_12",
+  "ref_13",
+  "ref_14",
+  "ref_15",
+  "ref_16",
+  "ref_17",
+  "ref_18",
+  "ref_19",
+  "ref_20",
+  "ref_21",
+  "ref_22",
+  "ref_23",
+  "ref_24",
+  "ref_25",
+  "ref_26",
+  "ref_27",
+  "ref_28",
+  "ref_29",
+  "ref_30",
+  "ref_31",
+  "ref_32",
+  "ref_33",
+  "ref_34",
+  "ref_35",
+  "ref_36",
+  "ref_37",
+  "ref_38",
+  "ref_39",
+  "ref_40",
+  "ref_41",
+  "ref_42",
+  "ref_43",
+  "ref_44",
+  "ref_45",
+  "ref_46",
+  "ref_47",
+  "ref_48",
+  "ref_49",
+  "ref_50",
+  "ref_51",
+  "ref_53",
+  "ref_54",
+  "ref_55",
+  "ref_56",
+  "ref_57",
+  "ref_58",
+  "ref_59",
+  "ref_60"
+ ]
+}

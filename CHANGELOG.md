@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `space` (new): whole architectural spaces. `rk space describe | validate | shots | build | render`. `realism_kit/space/`:
+  `plan` (JSON plan, validation incl. the owner's escalator group rules: different ranges, same-direction units differ at
+  both ends, outer rails at least 2.8 m apart, no span cap; stair forms straight / spiral / helical), `build` (slabs with soffit
+  and fascia, wells with glass / solid / railing parapets, walls with openings and skirting, columns, suspended ceilings with
+  troffer cut-outs and recessed fixtures), `connectors` (parametric escalator and stairs, FBX models), `finishes` (maps /
+  registry / plain / glass / emissive, macro overlay from world position), `shots` (level cameras with lens shift), `lighting`
+  (troffer array, lens radiance P / pi A, grey-card exposure, `lighting.json`). Tests: `tests/test_space.py`.
+  To build: a connector FBX stretch (repeat the incline middle of an imported unit), curved newels, comb teeth, truss internals.
 - `compare` (new): `rk compare` measures a candidate crop against reference crops at matched metres per pixel and
   exposure (numpy only, no models): Lab mean and spread, radial power-spectrum slope and band energy, LBP and
   gradient-orientation histograms, autocorrelation repetition, edge-sharpness percentiles, flatness after 4x / 8x

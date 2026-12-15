@@ -1,0 +1,106 @@
+{
+  "conversion": {
+    "formula": "watts = lumens / 683.0 (realism_kit.photometry), area light of the lens size, aimed down, spread 150.0 deg",
+    "lensEmission": "strength = watts / (pi * lens area m2); lens visible to camera only",
+    "unitScale": "light power divided by metresPerUnit squared (render.add_area_light)",
+    "uplightShare": 0.06
+  },
+  "exposure": {
+    "azimuthDeg": 200.0,
+    "cardAtM": [
+      3.0,
+      -7.0,
+      1.4
+    ],
+    "cardLinearAtEv0": 0.011174,
+    "ev": 4.01,
+    "method": "grey card, 18 percent, probed in Standard",
+    "target": 0.18,
+    "tiltDeg": 45.0
+  },
+  "fill": "none",
+  "haze": {
+    "color": [
+      0.9,
+      0.86,
+      0.7
+    ],
+    "densityPerM": 0.0
+  },
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "areaLightWatts": 5.1245,
+      "count": 150,
+      "kelvin": 6500.0,
+      "lensRadiance": 2.5603,
+      "lensSizeM": [
+        0.5496,
+        1.1592
+      ],
+      "lumens": 3500.0,
+      "room": "hall_S0",
+      "state": "on"
+    },
+    {
+      "areaLightWatts": 5.1245,
+      "count": 85,
+      "kelvin": 6500.0,
+      "lensRadiance": 2.5603,
+      "lensSizeM": [
+        0.5496,
+        1.1592
+      ],
+      "lumens": 3500.0,
+      "room": "hall_S1",
+      "state": "on"
+    },
+    {
+      "areaLightWatts": 5.1245,
+      "count": 58,
+      "kelvin": 6500.0,
+      "lensRadiance": 2.5603,
+      "lensSizeM": [
+        0.5496,
+        1.1592
+      ],
+      "lumens": 3500.0,
+      "room": "hall_S2",
+      "state": "on"
+    },
+    {
+      "areaLightWatts": 5.1245,
+      "count": 152,
+      "kelvin": 6500.0,
+      "lensRadiance": 2.5603,
+      "lensSizeM": [
+        0.5496,
+        1.1592
+      ],
+      "lumens": 3500.0,
+      "room": "hall_S3",
+      "state": "on"
+    },
+    {
+      "areaLightWatts": 5.1245,
+      "count": 5,
+      "kelvin": 6500.0,
+      "lensRadiance": 2.5603,
+      "lensSizeM": [
+        0.5496,
+        1.1592
+      ],
+      "lumens": 3500.0,
+      "room": "slot_top",
+      "state": "on"
+    }
+  ],
+  "world": {
+    "color": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "strength": 0.0
+  }
+}

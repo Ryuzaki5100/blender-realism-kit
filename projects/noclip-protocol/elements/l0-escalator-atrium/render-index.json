@@ -1,0 +1,266 @@
+{
+  "element": "l0_escalator_atrium",
+  "kit": {
+    "version": "0.3.0",
+    "commit": "d94b82a0cd452af7690024dc34b07219db8b8a3e",
+    "dirty": true
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "GPU:METAL",
+    "view_transform": "AgX",
+    "samples": 160,
+    "resolution": [
+      1600,
+      1000
+    ],
+    "denoise": true,
+    "seed": 7
+  },
+  "exposure": {
+    "ev": 4.01,
+    "cardLinearAtEv0": 0.011174,
+    "target": 0.18,
+    "cardAtM": [
+      3.0,
+      -7.0,
+      1.4
+    ],
+    "azimuthDeg": 200.0,
+    "tiltDeg": 45.0,
+    "method": "grey card, 18 percent, probed in Standard"
+  },
+  "images": [
+    {
+      "id": "eye_hall",
+      "kind": "eye",
+      "file": "eye_hall.png",
+      "camera": {
+        "location": [
+          -13.0,
+          -5.0,
+          1.6
+        ],
+        "yawDeg": 14.6764,
+        "shiftX": 0.0,
+        "shiftY": 0.02049,
+        "fovDeg": 68,
+        "aim": [
+          8.0,
+          0.5,
+          2.2
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.5493,
+        "clipped": 0.0083,
+        "dark": 0.0019
+      },
+      "sha256": "5567bb793b78cfa587768b886fb6b4ae382b7dc3c5a759b1adbe0b6b1946f12d"
+    },
+    {
+      "id": "slot_up",
+      "kind": "look_up",
+      "file": "slot_up.png",
+      "camera": {
+        "location": [
+          -4.5,
+          0.0,
+          1.6
+        ],
+        "yawDeg": 0.0,
+        "shiftX": 0.0,
+        "shiftY": 0.36394,
+        "fovDeg": 60,
+        "aim": [
+          21.3783,
+          0.0,
+          12.475
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.2911,
+        "clipped": 0.0023,
+        "dark": 0.0009
+      },
+      "sha256": "022588e5175ad19c39ed6a0aa876bad65af63400d8bdb4c51960cfd6a7c6c580"
+    },
+    {
+      "id": "riding",
+      "kind": "riding",
+      "file": "riding.png",
+      "camera": {
+        "location": [
+          8.5178,
+          0.0,
+          5.65
+        ],
+        "yawDeg": 0.0,
+        "shiftX": 0.0,
+        "shiftY": 0.53007,
+        "fovDeg": 66,
+        "aim": [
+          17.5178,
+          0.0,
+          11.8462
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.3584,
+        "clipped": 0.0083,
+        "dark": 0.0012
+      },
+      "sha256": "5fb612b09b014b6e6db941b5f9e8f8d67698906d7933d705d93a5066749c6a06"
+    },
+    {
+      "id": "crossing",
+      "kind": "eye",
+      "file": "crossing.png",
+      "camera": {
+        "location": [
+          0.0,
+          12.0,
+          6.1
+        ],
+        "yawDeg": -21.4477,
+        "shiftX": 0.0,
+        "shiftY": 0.04273,
+        "fovDeg": 70,
+        "aim": [
+          14.0,
+          6.5,
+          7.0
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.5327,
+        "clipped": 0.0131,
+        "dark": 0.0001
+      },
+      "sha256": "fa16f980aa67a17a48d13b7f0d314f869da894470eb1432e37b4146059265483"
+    },
+    {
+      "id": "overlook",
+      "kind": "overlook",
+      "file": "overlook.png",
+      "camera": {
+        "location": [
+          20.4,
+          10.0,
+          6.1
+        ],
+        "yawDeg": -4.2054,
+        "shiftX": -0.0,
+        "shiftY": -0.20828,
+        "fovDeg": 78,
+        "aim": [
+          34.0,
+          9.0,
+          1.5
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.5577,
+        "clipped": 0.0002,
+        "dark": 0.0012
+      },
+      "sha256": "d66a872256db7a93abdbfe4b23d2575aec75c072f60015aba80d8b82d5b9dfa1"
+    },
+    {
+      "id": "top_landing",
+      "kind": "top_landing",
+      "file": "top_landing.png",
+      "camera": {
+        "location": [
+          25.5887,
+          0.0,
+          15.1
+        ],
+        "yawDeg": 0.0,
+        "shiftX": 0.0,
+        "shiftY": 0.0,
+        "fovDeg": 72,
+        "aim": [
+          37.5887,
+          0.0,
+          15.1
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.5937,
+        "clipped": 0.0089,
+        "dark": 0.0
+      },
+      "sha256": "f46ec6232b3f284534521dba2ab3094d1ee66aa35abe8b203dd4055c915fe712"
+    },
+    {
+      "id": "balcony_back",
+      "kind": "top_landing",
+      "file": "balcony_back.png",
+      "camera": {
+        "location": [
+          25.1887,
+          0.0,
+          15.1
+        ],
+        "yawDeg": 180.0,
+        "shiftX": -0.0,
+        "shiftY": -0.20655,
+        "fovDeg": 72,
+        "aim": [
+          13.1943,
+          0.0,
+          11.5
+        ]
+      },
+      "seed": 7,
+      "resolution": [
+        1600,
+        1000
+      ],
+      "samples": 160,
+      "stats": {
+        "meanLuma": 0.5684,
+        "clipped": 0.0017,
+        "dark": 0.0002
+      },
+      "sha256": "c4d5bb894afbd2795814bb2fdca84236415214da1d29b75bda75fba84ab1d725"
+    }
+  ]
+}

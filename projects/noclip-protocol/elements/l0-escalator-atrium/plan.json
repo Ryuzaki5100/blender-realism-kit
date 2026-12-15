@@ -1,0 +1,1358 @@
+{
+ "schemaVersion": 1,
+ "name": "l0_escalator_atrium",
+ "level": "level-0",
+ "storeys": [
+  {
+   "id": "S0",
+   "elevation": 0.0,
+   "slabThickness": 0.45,
+   "ceilingHeight": 2.7,
+   "slab": {
+    "polygon": [
+     [
+      -16,
+      -16
+     ],
+     [
+      56,
+      -16
+     ],
+     [
+      56,
+      16
+     ],
+     [
+      -16,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S1",
+   "elevation": 4.5,
+   "slabThickness": 0.45,
+   "ceilingHeight": 2.7,
+   "slab": {
+    "polygon": [
+     [
+      -6,
+      -16
+     ],
+     [
+      40,
+      -16
+     ],
+     [
+      40,
+      16
+     ],
+     [
+      -6,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "elevation": 9.0,
+   "slabThickness": 0.45,
+   "ceilingHeight": 2.7,
+   "slab": {
+    "polygon": [
+     [
+      -6,
+      -16
+     ],
+     [
+      40,
+      -16
+     ],
+     [
+      40,
+      16
+     ],
+     [
+      -6,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "elevation": 13.5,
+   "slabThickness": 0.45,
+   "ceilingHeight": 3.6,
+   "slab": {
+    "polygon": [
+     [
+      -6,
+      -16
+     ],
+     [
+      52,
+      -16
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      -6,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "elevation": 18.0,
+   "slabThickness": 0.45,
+   "ceilingHeight": 3.6,
+   "slab": {
+    "polygon": [
+     [
+      -6,
+      -16
+     ],
+     [
+      52,
+      -16
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      -6,
+      16
+     ]
+    ]
+   }
+  }
+ ],
+ "finishes": {
+  "wallpaper": {
+   "kind": "maps",
+   "dir": "work/finishes/wallpaper",
+   "tileM": 1.06,
+   "macro": {
+    "dir": "work/finishes/macro-wall",
+    "stem": "l0_space_macro_wall",
+    "sizeM": 14.6304
+   }
+  },
+  "carpet": {
+   "kind": "maps",
+   "dir": "work/finishes/carpet",
+   "tileM": 0.32512,
+   "sheen": 0.0,
+   "macro": {
+    "dir": "work/finishes/macro",
+    "stem": "l0_carpet_macro",
+    "sizeM": 14.6304
+   }
+  },
+  "ceiling_tile": {
+   "kind": "maps",
+   "dir": "work/finishes/ceiling",
+   "tileM": 0.6096
+  },
+  "soffit_paint": {
+   "kind": "plain",
+   "albedo": [
+    0.62,
+    0.58,
+    0.42
+   ],
+   "roughness": 0.92,
+   "macro": {
+    "dir": "work/finishes/macro-paint",
+    "stem": "l0_space_macro_paint",
+    "sizeM": 14.6304
+   }
+  },
+  "fascia_paint": {
+   "kind": "plain",
+   "albedo": [
+    0.64,
+    0.6,
+    0.45
+   ],
+   "roughness": 0.78,
+   "macro": {
+    "dir": "work/finishes/macro-paint",
+    "stem": "l0_space_macro_paint",
+    "sizeM": 14.6304,
+    "offsetM": [
+     3.1,
+     1.7,
+     0.4
+    ]
+   }
+  },
+  "column_paint": {
+   "kind": "plain",
+   "albedo": [
+    0.62,
+    0.58,
+    0.43
+   ],
+   "roughness": 0.7,
+   "macro": {
+    "dir": "work/finishes/macro-paint",
+    "stem": "l0_space_macro_paint",
+    "sizeM": 14.6304,
+    "offsetM": [
+     7.3,
+     4.2,
+     2.0
+    ]
+   }
+  },
+  "skirting": {
+   "kind": "plain",
+   "albedo": [
+    0.1,
+    0.085,
+    0.06
+   ],
+   "roughness": 0.55
+  },
+  "trim": {
+   "kind": "plain",
+   "albedo": [
+    0.72,
+    0.7,
+    0.62
+   ],
+   "roughness": 0.45
+  },
+  "fixture": {
+   "kind": "plain",
+   "albedo": [
+    0.7,
+    0.7,
+    0.68
+   ],
+   "roughness": 0.4,
+   "metallic": 0.0
+  },
+  "lens_off": {
+   "kind": "plain",
+   "albedo": [
+    0.55,
+    0.55,
+    0.52
+   ],
+   "roughness": 0.3
+  },
+  "lens": {
+   "kind": "emissive",
+   "kelvin": 6500.0,
+   "strength": 1.0
+  },
+  "glass": {
+   "kind": "glass",
+   "tint": [
+    0.88,
+    0.95,
+    0.92
+   ],
+   "roughness": 0.02,
+   "ior": 1.5,
+   "dirt": 0.0
+  },
+  "steel": {
+   "kind": "plain",
+   "albedo": [
+    0.62,
+    0.63,
+    0.65
+   ],
+   "roughness": 0.32,
+   "metallic": 1.0
+  },
+  "escalator_steel": {
+   "kind": "plain",
+   "albedo": [
+    0.6,
+    0.61,
+    0.63
+   ],
+   "roughness": 0.34,
+   "metallic": 1.0
+  },
+  "escalator_steps": {
+   "kind": "plain",
+   "albedo": [
+    0.55,
+    0.56,
+    0.58
+   ],
+   "roughness": 0.4,
+   "metallic": 1.0
+  },
+  "escalator_skirt": {
+   "kind": "plain",
+   "albedo": [
+    0.6,
+    0.61,
+    0.63
+   ],
+   "roughness": 0.3,
+   "metallic": 1.0
+  },
+  "escalator_yellow": {
+   "kind": "plain",
+   "albedo": [
+    0.75,
+    0.62,
+    0.04
+   ],
+   "roughness": 0.55
+  },
+  "galvanised": {
+   "kind": "plain",
+   "albedo": [
+    0.5,
+    0.51,
+    0.52
+   ],
+   "roughness": 0.5,
+   "metallic": 1.0
+  },
+  "rubber": {
+   "kind": "plain",
+   "albedo": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "roughness": 0.6
+  }
+ },
+ "roles": {
+  "floor": "carpet",
+  "wall": "wallpaper",
+  "ceiling": "ceiling_tile",
+  "soffit": "soffit_paint",
+  "fascia": "fascia_paint",
+  "column": "column_paint",
+  "skirting": "skirting",
+  "parapet": "fascia_paint",
+  "handrail": "steel",
+  "glass": "glass",
+  "trim": "trim",
+  "connector": "escalator_steel"
+ },
+ "rooms": [
+  {
+   "id": "hall_S0",
+   "storey": "S0",
+   "polygon": [
+    [
+     -16,
+     -16
+    ],
+    [
+     56,
+     -16
+    ],
+    [
+     56,
+     16
+    ],
+    [
+     -16,
+     16
+    ]
+   ],
+   "ceiling": {
+    "type": "grid",
+    "module": 0.6096,
+    "troffers": {
+     "pitch": [
+      3.048,
+      3.6576000000000004
+     ],
+     "offset": [
+      1.524,
+      1.8288000000000002
+     ],
+     "deadShare": 0.1,
+     "kelvin": 6500.0,
+     "lumens": 3500.0,
+     "size": [
+      0.6096,
+      1.2192
+     ],
+     "clearance": 0.3
+    }
+   }
+  },
+  {
+   "id": "hall_S1",
+   "storey": "S1",
+   "polygon": [
+    [
+     -6,
+     -16
+    ],
+    [
+     40,
+     -16
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     -6,
+     16
+    ]
+   ],
+   "ceiling": {
+    "type": "grid",
+    "module": 0.6096,
+    "troffers": {
+     "pitch": [
+      3.048,
+      3.6576000000000004
+     ],
+     "offset": [
+      1.524,
+      1.8288000000000002
+     ],
+     "deadShare": 0.1,
+     "kelvin": 6500.0,
+     "lumens": 3500.0,
+     "size": [
+      0.6096,
+      1.2192
+     ],
+     "clearance": 0.3
+    }
+   }
+  },
+  {
+   "id": "hall_S2",
+   "storey": "S2",
+   "polygon": [
+    [
+     -6,
+     -16
+    ],
+    [
+     40,
+     -16
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     -6,
+     16
+    ]
+   ],
+   "ceiling": {
+    "type": "grid",
+    "module": 0.6096,
+    "troffers": {
+     "pitch": [
+      3.048,
+      3.6576000000000004
+     ],
+     "offset": [
+      1.524,
+      1.8288000000000002
+     ],
+     "deadShare": 0.1,
+     "kelvin": 6500.0,
+     "lumens": 3500.0,
+     "size": [
+      0.6096,
+      1.2192
+     ],
+     "clearance": 0.3
+    }
+   }
+  },
+  {
+   "id": "hall_S3",
+   "storey": "S3",
+   "polygon": [
+    [
+     -6,
+     -16
+    ],
+    [
+     52,
+     -16
+    ],
+    [
+     52,
+     16
+    ],
+    [
+     -6,
+     16
+    ]
+   ],
+   "ceiling": {
+    "type": "grid",
+    "module": 0.6096,
+    "troffers": {
+     "pitch": [
+      3.048,
+      3.6576000000000004
+     ],
+     "offset": [
+      1.524,
+      1.8288000000000002
+     ],
+     "deadShare": 0.1,
+     "kelvin": 6500.0,
+     "lumens": 3500.0,
+     "size": [
+      0.6096,
+      1.2192
+     ],
+     "clearance": 0.3
+    }
+   }
+  },
+  {
+   "id": "slot_top",
+   "storey": "S0",
+   "polygon": [
+    [
+     -3.0,
+     -2.05
+    ],
+    [
+     14.0,
+     -2.05
+    ],
+    [
+     14.0,
+     2.05
+    ],
+    [
+     -3.0,
+     2.05
+    ]
+   ],
+   "ceiling": {
+    "type": "grid",
+    "module": 0.6096,
+    "height": 17.1,
+    "troffers": {
+     "pitch": [
+      3.6576000000000004,
+      12.192
+     ],
+     "offset": [
+      1.8288000000000002,
+      0.0
+     ],
+     "deadShare": 0.1,
+     "kelvin": 6500.0,
+     "lumens": 3500.0,
+     "size": [
+      0.6096,
+      1.2192
+     ],
+     "clearance": 0.2
+    }
+   }
+  }
+ ],
+ "walls": [
+  {
+   "id": "S0_perim0",
+   "storey": "S0",
+   "a": [
+    -16,
+    -16
+   ],
+   "b": [
+    56,
+    -16
+   ],
+   "thickness": 0.3,
+   "openings": [
+    {
+     "offset": 9.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 27.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 47.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 63.0,
+     "width": 1.0,
+     "height": 2.1
+    }
+   ]
+  },
+  {
+   "id": "S0_perim1",
+   "storey": "S0",
+   "a": [
+    56,
+    -16
+   ],
+   "b": [
+    56,
+    16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S0_perim2",
+   "storey": "S0",
+   "a": [
+    56,
+    16
+   ],
+   "b": [
+    -16,
+    16
+   ],
+   "thickness": 0.3,
+   "openings": [
+    {
+     "offset": 9.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 27.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 47.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 63.0,
+     "width": 1.0,
+     "height": 2.1
+    }
+   ]
+  },
+  {
+   "id": "S0_perim3",
+   "storey": "S0",
+   "a": [
+    -16,
+    16
+   ],
+   "b": [
+    -16,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S1_perim0",
+   "storey": "S1",
+   "a": [
+    -6,
+    -16
+   ],
+   "b": [
+    40,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S1_perim1",
+   "storey": "S1",
+   "a": [
+    40,
+    -16
+   ],
+   "b": [
+    40,
+    16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S1_perim2",
+   "storey": "S1",
+   "a": [
+    40,
+    16
+   ],
+   "b": [
+    -6,
+    16
+   ],
+   "thickness": 0.3,
+   "openings": [
+    {
+     "offset": 8.0,
+     "width": 1.0,
+     "height": 2.1
+    },
+    {
+     "offset": 30.0,
+     "width": 1.0,
+     "height": 2.1
+    }
+   ]
+  },
+  {
+   "id": "S1_perim3",
+   "storey": "S1",
+   "a": [
+    -6,
+    16
+   ],
+   "b": [
+    -6,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S2_perim0",
+   "storey": "S2",
+   "a": [
+    -6,
+    -16
+   ],
+   "b": [
+    40,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S2_perim1",
+   "storey": "S2",
+   "a": [
+    40,
+    -16
+   ],
+   "b": [
+    40,
+    16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S2_perim2",
+   "storey": "S2",
+   "a": [
+    40,
+    16
+   ],
+   "b": [
+    -6,
+    16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S2_perim3",
+   "storey": "S2",
+   "a": [
+    -6,
+    16
+   ],
+   "b": [
+    -6,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S3_south",
+   "storey": "S3",
+   "a": [
+    -6,
+    -16
+   ],
+   "b": [
+    52,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S3_north",
+   "storey": "S3",
+   "a": [
+    52,
+    16
+   ],
+   "b": [
+    -6,
+    16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S3_east",
+   "storey": "S3",
+   "a": [
+    52,
+    -16
+   ],
+   "b": [
+    52,
+    16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "S3_west",
+   "storey": "S3",
+   "a": [
+    -6,
+    16
+   ],
+   "b": [
+    -6,
+    -16
+   ],
+   "thickness": 0.3
+  },
+  {
+   "id": "slot_s_a",
+   "storey": "S0",
+   "a": [
+    -3.0,
+    -2.21875
+   ],
+   "b": [
+    14.0,
+    -2.21875
+   ],
+   "thickness": 0.3375,
+   "height": 17.55,
+   "extend": 0.0
+  },
+  {
+   "id": "slot_s_b",
+   "storey": "S0",
+   "a": [
+    14.0,
+    -2.21875
+   ],
+   "b": [
+    20.3,
+    -2.21875
+   ],
+   "thickness": 0.3375,
+   "spanStoreys": 3,
+   "extend": 0.0
+  },
+  {
+   "id": "slot_n_a",
+   "storey": "S0",
+   "a": [
+    -3.0,
+    2.21875
+   ],
+   "b": [
+    14.0,
+    2.21875
+   ],
+   "thickness": 0.3375,
+   "height": 17.55,
+   "extend": 0.0
+  },
+  {
+   "id": "slot_n_b",
+   "storey": "S0",
+   "a": [
+    14.0,
+    2.21875
+   ],
+   "b": [
+    20.3,
+    2.21875
+   ],
+   "thickness": 0.3375,
+   "spanStoreys": 3,
+   "extend": 0.0
+  }
+ ],
+ "wells": [
+  {
+   "id": "void3",
+   "storeys": [
+    "S3"
+   ],
+   "polygon": [
+    [
+     -5.7,
+     -15.7
+    ],
+    [
+     14.0,
+     -15.7
+    ],
+    [
+     14.0,
+     15.7
+    ],
+    [
+     -5.7,
+     15.7
+    ]
+   ],
+   "edge": {
+    "fasciaDepth": 0.6,
+    "fasciaThickness": 0.25
+   },
+   "edges": {
+    "1": {
+     "parapet": {
+      "type": "glass",
+      "height": 1.1
+     }
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "storeys": [
+    "S1",
+    "S2"
+   ],
+   "polygon": [
+    [
+     -3.0,
+     -2.05
+    ],
+    [
+     20.3,
+     -2.05
+    ],
+    [
+     20.3,
+     2.05
+    ],
+    [
+     -3.0,
+     2.05
+    ]
+   ],
+   "edge": {
+    "fasciaDepth": 0.36,
+    "fasciaThickness": 0.25
+   }
+  },
+  {
+   "id": "atrium",
+   "storeys": [
+    "S1",
+    "S2"
+   ],
+   "polygon": [
+    [
+     24,
+     5
+    ],
+    [
+     38,
+     5
+    ],
+    [
+     38,
+     15
+    ],
+    [
+     24,
+     15
+    ]
+   ],
+   "edge": {
+    "fasciaDepth": 0.6,
+    "fasciaThickness": 0.25,
+    "parapet": {
+     "type": "glass",
+     "height": 1.1
+    }
+   }
+  }
+ ],
+ "columns": [
+  {
+   "id": "c0",
+   "at": [
+    6,
+    -9.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c1",
+   "at": [
+    14,
+    -9.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c2",
+   "at": [
+    22,
+    -9.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c3",
+   "at": [
+    30,
+    -9.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c4",
+   "at": [
+    38,
+    -9.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c5",
+   "at": [
+    6,
+    11.5
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c6",
+   "at": [
+    14,
+    11.5
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c7",
+   "at": [
+    22.0,
+    4.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c8",
+   "at": [
+    22.0,
+    15.2
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c9",
+   "at": [
+    39.2,
+    4.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c10",
+   "at": [
+    39.2,
+    15.2
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S0",
+   "to": "S2",
+   "chamfer": 0.03,
+   "top": 13.05
+  },
+  {
+   "id": "c11",
+   "at": [
+    30,
+    8.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S3",
+   "to": "S3",
+   "chamfer": 0.03
+  },
+  {
+   "id": "c12",
+   "at": [
+    38,
+    8.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S3",
+   "to": "S3",
+   "chamfer": 0.03
+  },
+  {
+   "id": "c13",
+   "at": [
+    46,
+    8.0
+   ],
+   "shape": "rect",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "from": "S3",
+   "to": "S3",
+   "chamfer": 0.03
+  }
+ ],
+ "connectors": [
+  {
+   "id": "esc_long",
+   "kind": "escalator",
+   "from": "S0",
+   "to": "S3",
+   "direction": "up",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "heading": 0.0,
+   "autoCut": [
+    "S3"
+   ],
+   "cutEdge": {
+    "fasciaDepth": 0.36,
+    "fasciaThickness": 0.25
+   },
+   "model": {
+    "fbx": "work/models/cx_escalator.fbx",
+    "modelLengthM": 10.8,
+    "materialMap": {
+     "cx.stainless_satin": "escalator_steel",
+     "cx.stainless_guide": "steel",
+     "cx.alu_extrusion": "escalator_steps",
+     "cx.black_abs": "rubber",
+     "cx.rubber_guard": "rubber",
+     "cx.bristle": "rubber",
+     "cx.comb_yellow": "escalator_yellow",
+     "cx.floor_plate": "escalator_steel",
+     "cx.galvanised": "galvanised",
+     "cx.glass": "glass",
+     "cx.screw_steel": "steel"
+    }
+   }
+  },
+  {
+   "id": "esc_mid",
+   "kind": "escalator",
+   "from": "S1",
+   "to": "S2",
+   "direction": "up",
+   "origin": [
+    6.0,
+    4.992
+   ],
+   "heading": 0.0,
+   "autoCut": [
+    "S2"
+   ],
+   "cutEdge": {
+    "fasciaDepth": 0.36,
+    "fasciaThickness": 0.25
+   },
+   "model": {
+    "fbx": "work/models/cx_escalator.fbx",
+    "modelLengthM": 10.8,
+    "materialMap": {
+     "cx.stainless_satin": "escalator_steel",
+     "cx.stainless_guide": "steel",
+     "cx.alu_extrusion": "escalator_steps",
+     "cx.black_abs": "rubber",
+     "cx.rubber_guard": "rubber",
+     "cx.bristle": "rubber",
+     "cx.comb_yellow": "escalator_yellow",
+     "cx.floor_plate": "escalator_steel",
+     "cx.galvanised": "galvanised",
+     "cx.glass": "glass",
+     "cx.screw_steel": "steel"
+    }
+   }
+  },
+  {
+   "id": "esc_down",
+   "kind": "escalator",
+   "from": "S0",
+   "to": "S2",
+   "direction": "down",
+   "origin": [
+    2.0,
+    7.192
+   ],
+   "heading": 0.0,
+   "autoCut": [
+    "S1",
+    "S2"
+   ],
+   "cutEdge": {
+    "fasciaDepth": 0.36,
+    "fasciaThickness": 0.25
+   },
+   "model": {
+    "fbx": "work/models/cx_escalator.fbx",
+    "modelLengthM": 10.8,
+    "materialMap": {
+     "cx.stainless_satin": "escalator_steel",
+     "cx.stainless_guide": "steel",
+     "cx.alu_extrusion": "escalator_steps",
+     "cx.black_abs": "rubber",
+     "cx.rubber_guard": "rubber",
+     "cx.bristle": "rubber",
+     "cx.comb_yellow": "escalator_yellow",
+     "cx.floor_plate": "escalator_steel",
+     "cx.galvanised": "galvanised",
+     "cx.glass": "glass",
+     "cx.screw_steel": "steel"
+    }
+   }
+  }
+ ],
+ "lighting": {
+  "spreadDeg": 150.0,
+  "uplightShare": 0.06,
+  "haze": {
+   "densityPerM": 0.0,
+   "color": [
+    0.9,
+    0.86,
+    0.7
+   ]
+  }
+ },
+ "exposure": {
+  "cardAt": [
+   3.0,
+   -7.0,
+   1.4
+  ],
+  "azimuthDeg": 200.0,
+  "tiltDeg": 45.0,
+  "distanceM": 1.5,
+  "target": 0.18
+ }
+}

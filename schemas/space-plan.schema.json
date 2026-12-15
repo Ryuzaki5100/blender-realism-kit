@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blender-realism-kit.local/schemas/space-plan.schema.json",
+  "title": "Architectural space plan (realism_kit.space); semantics are checked by `rk space validate`",
+  "type": "object",
+  "required": ["schemaVersion", "name", "storeys", "finishes", "roles"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "name": {"type": "string", "minLength": 1},
+    "level": {"type": "string"},
+    "storeys": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "elevation", "slabThickness", "ceilingHeight"],
+        "properties": {
+          "id": {"type": "string"},
+          "elevation": {"type": "number"},
+          "slabThickness": {"type": "number", "exclusiveMinimum": 0},
+          "ceilingHeight": {"type": "number", "exclusiveMinimum": 0},
+          "floor": {"type": "string"},
+          "slab": {"type": "object", "required": ["polygon"], "properties": {"polygon": {"$ref": "#/$defs/polygon"}, "edge": {"$ref": "#/$defs/edge"}, "edges": {"$ref": "#/$defs/edges"}}}
+        }
+      }
+    },
+    "finishes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["kind"],
+        "properties": {"kind": {"enum": ["maps", "registry", "plain", "glass", "emissive"]}, "tileM": {"type": "number", "exclusiveMinimum": 0}}
+      }
+    },
+    "roles": {"type": "object", "additionalProperties": {"type": "string"}},
+    "rooms": {"type": "array", "items": {"type": "object", "required": ["id", "storey", "polygon"], "properties": {"polygon": {"$ref": "#/$defs/polygon"}, "ceiling": {"type": "object", "properties": {"type": {"enum": ["grid", "plain", "none"]}}}}}},
+    "walls": {"type": "array", "items": {"type": "object", "required": ["id", "storey", "a", "b", "thickness"], "properties": {"a": {"$ref": "#/$defs/point"}, "b": {"$ref": "#/$defs/point"}, "thickness": {"type": "number", "exclusiveMinimum": 0}}}},
+    "wells": {"type": "array", "items": {"type": "object", "required": ["id", "storeys", "polygon"], "properties": {"storeys": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "polygon": {"$ref": "#/$defs/polygon"}, "edge": {"$ref": "#/$defs/edge"}, "edges": {"$ref": "#/$defs/edges"}}}},
+    "columns": {"type": "array", "items": {"type": "object", "required": ["id", "at", "from", "to"], "properties": {"at": {"$ref": "#/$defs/point"}, "shape": {"enum": ["rect", "round"]}}}},
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "kind", "from", "to"],
+        "properties": {
+          "kind": {"enum": ["escalator", "stair", "box", "model"]},
+          "direction": {"enum": ["up", "down"]},
+          "form": {"enum": ["straight", "spiral", "helical"]}
+        }
+      }
+    },
+    "fixtures": {"type": "array"}
+  },
+  "$defs": {
+    "point": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "polygon": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point"}},
+    "parapet": {"type": "object", "properties": {"type": {"enum": ["none", "solid", "glass", "railing"]}, "height": {"type": "number", "exclusiveMinimum": 0}}},
+    "edge": {"type": "object", "properties": {"fasciaDepth": {"type": "number", "minimum": 0}, "fasciaThickness": {"type": "number", "exclusiveMinimum": 0}, "parapet": {"$ref": "#/$defs/parapet"}}},
+    "edges": {"type": "object", "patternProperties": {"^[0-9]+$": {"$ref": "#/$defs/edge"}}, "additionalProperties": false}
+  }
+}

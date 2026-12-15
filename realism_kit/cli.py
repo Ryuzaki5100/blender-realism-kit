@@ -22,6 +22,7 @@
                [--cand-mpp M] [--ref-mpp M] [--previous PREV.json] [--out ROUND.json]   metrics vs reference crops, gate
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
+    rk space describe | validate PLAN | shots PLAN SHOTS | build PLAN --out F.blend | render PLAN SHOTS --out DIR   whole-space toolkit
     rk compile-recipe DIR        recipe -> registered builder scaffold or verification
     rk validate FILE [--schema]  (realism_kit/validate.py, no Blender)
     rk test                      (handled by bin/rk: runs tests/run.py)
@@ -226,6 +227,38 @@ def _parser():
     pv.add_argument("--power-w", type=float, default=None, help="skip the calibration and use this light power")
     pv.add_argument("--project", default=None)
     pv.add_argument("--level", default=None, help=LEVEL_HELP)
+
+    sp = sub.add_parser("space", help="architectural spaces: plan, build, shots, render")
+    sps = sp.add_subparsers(dest="sp_cmd", required=True)
+    sps.add_parser("describe")
+    spv = sps.add_parser("validate")
+    spv.add_argument("plan")
+    spv.add_argument("--files", action="store_true", help="also check that map folders exist")
+    sph = sps.add_parser("shots")
+    sph.add_argument("plan")
+    sph.add_argument("shots")
+    sph.add_argument("--out", default=None)
+    spb = sps.add_parser("build")
+    spb.add_argument("plan")
+    spb.add_argument("--out", required=True, help="a .blend to write")
+    spb.add_argument("--no-lights", action="store_true")
+    spb.add_argument("--project", default=None)
+    spb.add_argument("--level", default=None, help=LEVEL_HELP)
+    spr = sps.add_parser("render")
+    spr.add_argument("plan")
+    spr.add_argument("shots")
+    spr.add_argument("--out", required=True)
+    spr.add_argument("--only", default=None, help="comma-separated shot ids")
+    spr.add_argument("--samples", type=int, default=128)
+    spr.add_argument("--width", type=int, default=1600)
+    spr.add_argument("--device", default="auto")
+    spr.add_argument("--seed", type=int, default=7)
+    spr.add_argument("--ev", type=float, default=None, help="fixed exposure (skips the grey-card probe)")
+    spr.add_argument("--standard", action="store_true", help="Standard view transform instead of AgX")
+    spr.add_argument("--save-blend", default=None)
+    spr.add_argument("--lighting", default=None)
+    spr.add_argument("--project", default=None)
+    spr.add_argument("--level", default=None, help=LEVEL_HELP)
 
     k = sub.add_parser(
         "check",
@@ -535,6 +568,45 @@ def cmd_printed(args):
     raise SystemExit("unknown printed command")
 
 
+def cmd_space(args):
+    from realism_kit.space import plan as SP
+
+    if args.sp_cmd == "describe":
+        return SP.describe()
+    plan_path = os.path.abspath(args.plan)
+    if args.sp_cmd == "validate":
+        plan = SP.load(plan_path)
+        errs, warns = SP.validate(plan, base_dir=os.path.dirname(plan_path), check_files=args.files)
+        return {"ok": not errs, "errors": errs, "warnings": warns, "storeys": len(plan.get("storeys", [])),
+                "connectors": len(plan.get("connectors", []))}
+    if args.sp_cmd == "shots":
+        from realism_kit.space import shots as SS
+
+        plan = SP.load(plan_path)
+        with open(args.shots) as fh:
+            doc = json.load(fh)
+        infos = SS.plan_all(plan, doc)
+        if args.out:
+            with open(args.out, "w") as fh:
+                json.dump({"shots": infos}, fh, indent=2)
+        return {"ok": True, "shots": infos}
+    from realism_kit.space import run
+
+    if args.sp_cmd == "build":
+        import bpy
+
+        plan, sc, rig = run.build_scene(plan_path, with_lights=not args.no_lights)
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args.out))
+        return {"ok": True, "blend": os.path.abspath(args.out), "stats": sc.stats, "lights": rig and rig["count"], "info": sc.info.get("models")}
+    if args.sp_cmd == "render":
+        idx, sc, path = run.render_shots(plan_path, os.path.abspath(args.shots), args.out, only=args.only.split(",") if args.only else None,
+                                         samples=args.samples, width=args.width, device=args.device, seed=args.seed,
+                                         view_transform=("Standard",) if args.standard else ("AgX", "Standard"),
+                                         lighting_path=args.lighting, exposure_ev=args.ev, save_blend=args.save_blend)
+        return {"ok": True, "index": path, "exposure": idx["exposure"], "images": [{k: i[k] for k in ("id", "file", "stats")} for i in idx["images"]]}
+    raise SystemExit("unknown space command")
+
+
 def cmd_compile_recipe(args):
     from realism_kit import recipe
 
@@ -674,7 +746,7 @@ def main(argv=None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
     if getattr(args, "level", None):
         os.environ["REALISM_LEVEL"] = args.level
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro, "compare": cmd_compare, "printed": cmd_printed}[args.cmd]
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro, "compare": cmd_compare, "printed": cmd_printed, "space": cmd_space}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)

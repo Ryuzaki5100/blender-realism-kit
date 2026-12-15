@@ -1,0 +1,829 @@
+{
+  "element": "l0_escalator_atrium",
+  "kit": {
+    "commit": "d94b82a0cd452af7690024dc34b07219db8b8a3e",
+    "version": "0.3.0"
+  },
+  "ok": true,
+  "results": [
+    {
+      "check": "provenance",
+      "command": "rk check provenance --dir projects/noclip-protocol/elements/l0-escalator-atrium",
+      "items": [
+        {
+          "name": "schema",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_01",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_02",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_03",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_04",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_05",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_06",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_07",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_08",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_09",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_10",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_11",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_12",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_13",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_14",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_15",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_16",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_17",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_18",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_19",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_20",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_21",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_22",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_23",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_24",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_25",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_26",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_27",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_28",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_29",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_30",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_31",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_32",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_33",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_34",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_35",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_36",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_37",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_38",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_39",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_40",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_41",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_42",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_43",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_44",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_45",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_46",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_47",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_48",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_49",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_50",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_51",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_53",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref_54",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_55",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_56",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_57",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_58",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_59",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref_60",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,texture_source",
+          "name": "entry model_cx_escalator",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,texture_source",
+          "name": "entry map_l0_wallpaper",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,texture_source",
+          "name": "entry map_l0_ceiling_tile",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,texture_source",
+          "name": "entry map_l0_carpet",
+          "status": "pass"
+        },
+        {
+          "message": "own_work, uses reference,texture_source",
+          "name": "entry map_l0_carpet_macro",
+          "status": "pass"
+        },
+        {
+          "message": "licence unknown: reference and measured values only",
+          "name": "entry ref_52_missing",
+          "status": "warn"
+        },
+        {
+          "name": "listed ref_01",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_02",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_03",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_04",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_05",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_06",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_07",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_08",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_09",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_10",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_11",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_12",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_13",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_14",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_15",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_16",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_17",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_18",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_19",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_20",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_21",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_22",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_23",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_24",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_25",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_26",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_27",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_28",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_29",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_30",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_31",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_32",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_33",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_34",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_35",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_36",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_37",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_38",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_39",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_40",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_41",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_42",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_43",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_44",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_45",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_46",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_47",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_48",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_49",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_50",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_51",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_53",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_54",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_55",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_56",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_57",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_58",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_59",
+          "status": "pass"
+        },
+        {
+          "name": "listed ref_60",
+          "status": "pass"
+        },
+        {
+          "name": "reference-only ref_52_missing has no copy in the kit",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_01.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_02.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_03.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_04.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_05.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_06.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_07.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_08.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_09.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_10.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_11.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_12.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_13.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_14.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_15.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_16.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_17.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_18.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_19.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_20.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_21.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_22.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_23.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_24.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_25.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_26.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_27.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_28.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_29.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_30.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_31.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_32.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_33.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_34.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_35.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_36.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_37.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_38.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_39.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_40.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_41.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_42.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_43.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_44.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_45.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_46.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_47.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_48.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_49.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_50.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_51.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_53.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_54.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_55.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_56.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_57.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_58.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_59.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/batch_2026-12-15_commons/ref_60.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "no refs/ committed",
+          "status": "pass"
+        }
+      ],
+      "method": "rk",
+      "status": "warn",
+      "summary": "185 pass, 0 fail, 1 warn, 0 skip"
+    }
+  ],
+  "schemaVersion": 1
+}

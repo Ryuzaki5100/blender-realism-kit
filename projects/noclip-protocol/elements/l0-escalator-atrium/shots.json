@@ -1,0 +1,84 @@
+{
+ "schemaVersion": 1,
+ "aspect": 1.6,
+ "shots": [
+  {
+   "id": "eye_hall",
+   "kind": "eye",
+   "storey": "S0",
+   "at": [
+    -13.0,
+    -5.0
+   ],
+   "look": [
+    8.0,
+    0.5,
+    2.2
+   ],
+   "fovDeg": 68
+  },
+  {
+   "id": "slot_up",
+   "kind": "look_up",
+   "connector": "esc_long",
+   "back": 4.5,
+   "targetT": 0.85,
+   "aimHeightM": 1.0,
+   "fovDeg": 60
+  },
+  {
+   "id": "riding",
+   "kind": "riding",
+   "connector": "esc_long",
+   "t": 0.3,
+   "lookAheadM": 9.0,
+   "aimHeightM": 2.6,
+   "fovDeg": 66
+  },
+  {
+   "id": "crossing",
+   "kind": "eye",
+   "storey": "S1",
+   "at": [
+    0.0,
+    12.0
+   ],
+   "look": [
+    14.0,
+    6.5,
+    7.0
+   ],
+   "fovDeg": 70
+  },
+  {
+   "id": "overlook",
+   "kind": "overlook",
+   "storey": "S1",
+   "at": [
+    20.4,
+    10.0
+   ],
+   "look": [
+    34.0,
+    9.0,
+    1.5
+   ],
+   "fovDeg": 78
+  },
+  {
+   "id": "top_landing",
+   "kind": "top_landing",
+   "connector": "esc_long",
+   "back": 0.8,
+   "fovDeg": 72
+  },
+  {
+   "id": "balcony_back",
+   "kind": "top_landing",
+   "connector": "esc_long",
+   "back": 1.2,
+   "reverse": true,
+   "fovDeg": 72
+  }
+ ]
+}

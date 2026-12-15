@@ -1,0 +1,1562 @@
+{
+ "schemaVersion": 1,
+ "element": "l0_escalator_atrium",
+ "entries": [
+  {
+   "id": "ref_01",
+   "title": "1utama promenade.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:1utama_promenade.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_01.jpg",
+   "sha256": "1a6b57ec2a2d5321d40a49e42442f95a253b61a3f63f947dfe667fe4ff723318",
+   "licence": {
+    "class": "cc0",
+    "name": "Public domain",
+    "url": null,
+    "attribution": "Craig (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_02",
+   "title": "20021103150NR Dresden-Innere Altstadt Altmarkt Galerie.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:20021103150NR_Dresden-Innere_Altstadt_Altmarkt_Galerie.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_02.jpg",
+   "sha256": "f788d8374e67bf8c2cb40cd91c6d0a853c6b62f7a497699d215394f1f4778539",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "J\u00f6rg Blobelt (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_03",
+   "title": "20040821200DR Dresden Altmarktgalerie Rolltreppenauge.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:20040821200DR_Dresden_Altmarktgalerie_Rolltreppenauge.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_03.jpg",
+   "sha256": "6712d799f00a248b983b2df284f7b810861cc974a9cf49a21a1f50a9133d798c",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "J\u00f6rg Blobelt (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_04",
+   "title": "20060516005DR Dresden Prager Stra\u00dfe Peek & Cloppenburg.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:20060516005DR_Dresden_Prager_Stra%C3%9Fe_Peek_%26_Cloppenburg.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_04.jpg",
+   "sha256": "48919f40f8de9390c8ad0eae881ef8dabaeb0835eda47074e59da8929929ed28",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "J\u00f6rg Blobelt (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_05",
+   "title": "2010-09-24 16-10-04 Seedamm-Center.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:2010-09-24_16-10-04_Seedamm-Center.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_05.jpg",
+   "sha256": "e7bbe1d81d3745930da62a18ca9914a62a31843581e260062fbbb21ec1e1ccd8",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_06",
+   "title": "Dos Mares Interior 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Dos_Mares_Interior_3.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_06.jpg",
+   "sha256": "d020ed36421c4321b87f16867fcb0d2ae08b5fd5a95ae355a745771aefc1ebee",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Anidae (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_07",
+   "title": "Dos Mares Interior 5.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Dos_Mares_Interior_5.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_07.jpg",
+   "sha256": "8e7e185448fa0a7bb110ae488baefd564577dcd235e5ca00c49b4cb42758c57e",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Anidae (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_08",
+   "title": "Dot Baires Shopping, interior (Septiembre de 2026) - (4).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Dot_Baires_Shopping,_interior_(Septiembre_de_2026)_-_(4).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_08.jpg",
+   "sha256": "540ab62b5ead92925aadf98fbdd77f98712913d4e5f45e395309bb0fa782cf72",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Just a Man (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_09",
+   "title": "Dot Baires Shopping, interior (Septiembre de 2026) - (5).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Dot_Baires_Shopping,_interior_(Septiembre_de_2026)_-_(5).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_09.jpg",
+   "sha256": "4bb1bd72edc9b8fefed49c3019f9a183c960fd5b09834d74cd8a0079945ef27e",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Just a Man (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_10",
+   "title": "Einkaufszentrum Rheinpark, St Margrethen Schweiz.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Einkaufszentrum_Rheinpark,_St_Margrethen_Schweiz.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_10.jpg",
+   "sha256": "28dd21a7aa22c27e0401e753ec8335e596fc86a4f7fa6497726980b76f2ec0e9",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0 at",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "attribution": "Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at) (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_11",
+   "title": "Einkaufszentrum Rheinpark, St Margrethen Schweiz 1.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Einkaufszentrum_Rheinpark,_St_Margrethen_Schweiz_1.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_11.jpg",
+   "sha256": "aaa7aa3d50f0f600056a2a040493a318dee5f45dd8b6f4b66c9230afa6910646",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0 at",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "attribution": "Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at) (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_12",
+   "title": "Einkaufszentrum Rheinpark, St Margrethen Schweiz 3.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Einkaufszentrum_Rheinpark,_St_Margrethen_Schweiz_3.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_12.jpg",
+   "sha256": "4f9cf03aead3a5e61bc62dd197b48238105e0cffd117e9ec721b190d880d32c5",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0 at",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "attribution": "Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at) (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_13",
+   "title": "Escalators at cabot circus in bristol arp.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Escalators_at_cabot_circus_in_bristol_arp.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_13.jpg",
+   "sha256": "9141cf7200e387f83ce2abd45d27d7da6914bf85a9e5d28b5a12c28290f08fb2",
+   "licence": {
+    "class": "cc0",
+    "name": "Public domain",
+    "url": null,
+    "attribution": "Arpingstone (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_14",
+   "title": "Escaleras Real Plaza Salaverry (1).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Escaleras_Real_Plaza_Salaverry_(1).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_14.jpg",
+   "sha256": "08be02d6f7c455d44a6dd7591d5764eb9325abfe6894672199d77c76486ceecf",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "Mayimb\u00fa (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_15",
+   "title": "Glattzentrum - Innenansicht 2011-11-19 18-46-40 ShiftN.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Glattzentrum_-_Innenansicht_2011-11-19_18-46-40_ShiftN.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_15.jpg",
+   "sha256": "643caee2599f15b3924d4620edcdc07be24da15ff710fcf72ffaece93b728d08",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_16",
+   "title": "Glattzentrum - Innenansicht 2012-01-30 16-49-07 (GT-I9100) ShiftN.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Glattzentrum_-_Innenansicht_2012-01-30_16-49-07_(GT-I9100)_ShiftN.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_16.jpg",
+   "sha256": "6a8b0ca79b76f4fcccbeadd6762a331a07931c5c9894fcb79a591ae3d0f1f0b4",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_17",
+   "title": "Glattzentrum - Innenansicht 2012-02-01 16-03-48 (TZ20).JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Glattzentrum_-_Innenansicht_2012-02-01_16-03-48_(TZ20).JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_17.jpg",
+   "sha256": "37c2eacdcb31afb8b1a41e7d5f9890268293565ccc95ed1298ea5348aa387310",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_18",
+   "title": "Glattzentrum IMG 5557.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Glattzentrum_IMG_5557.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_18.jpg",
+   "sha256": "7f6beccb87f7683ca473cdb891abd3a64ca65db981e9bdc20d12b397657e5f06",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_19",
+   "title": "Glattzentrum IMG 5563.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Glattzentrum_IMG_5563.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_19.jpg",
+   "sha256": "04456504febb45971d71d062ffc3f4538a342938557ea24496181141be150e21",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_20",
+   "title": "Indooroopilly Shopping Centre 02.2014 03.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Indooroopilly_Shopping_Centre_02.2014_03.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_20.jpg",
+   "sha256": "a42752582a962888ca229483718fe4f55af5e39b8430acafcd2fb63cbc9f9db2",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Chris Olszewski (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_21",
+   "title": "Indooroopilly Shopping Centre 02.2014 12.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Indooroopilly_Shopping_Centre_02.2014_12.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_21.jpg",
+   "sha256": "e50f2e6da93aaf5420404e83f6fbae5866af2d742e9a068e5ac757c6e43e9541",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Kgbo (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_22",
+   "title": "Interior of Living World Kota Wisata (01).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Interior_of_Living_World_Kota_Wisata_(01).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_22.jpg",
+   "sha256": "727a2b8ffb89df8eb3a35e28c7eaa69aacb1275943c4ac38b261beadf860162f",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "RasyaAbhirama13 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_23",
+   "title": "Interior of shopping center - 2010 (1226).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Interior_of_shopping_center_-_2010_(1226).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_23.jpg",
+   "sha256": "678860f43268f53c7c1ddd22e244221bbf690c2f8faef8f3bc1832a31e6132b3",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0",
+    "attribution": "sulos (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_24",
+   "title": "Kuningan City, Jakarta interior.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Kuningan_City,_Jakarta_interior.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_24.jpg",
+   "sha256": "71aee6beafc8d2e0bcd049d6580f77cdea51a6febbdf77c6d2493e4f7501bf15",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "RasyaAbhirama13 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_25",
+   "title": "Loom Bielefeld Plaza.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Loom_Bielefeld_Plaza.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_25.jpg",
+   "sha256": "3c68d5504bfe503abe0340cf29b5b8cfb5e92bff07c5d5e80867db26acc407a2",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "P6G47TG (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_26",
+   "title": "Luisencenter Darmstadt In 2009 I.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Luisencenter_Darmstadt_In_2009_I.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_26.jpg",
+   "sha256": "af4f947656af7ae2c24aa5741307a2d7059282b349b7899f10eff5b6dd54b2fe",
+   "licence": {
+    "class": "cc0",
+    "name": "Public domain",
+    "url": null,
+    "attribution": "Ingolfson (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_27",
+   "title": "MBK Bangkok 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:MBK_Bangkok_2.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_27.jpg",
+   "sha256": "97af75772c0d08a5921ae1513f91e04ca0197e6382943d0770a2f822dea3a0a5",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.5",
+    "url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "attribution": "Christian Henrich (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_28",
+   "title": "Main Dome Escalator Replacement 01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Main_Dome_Escalator_Replacement_01.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_28.jpg",
+   "sha256": "c226d348bca74a497cbc710b64a9a05abf14fa12210e43ec15495863404b1268",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution": "No more horses (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_29",
+   "title": "MyZeil Blick nach unten.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:MyZeil_Blick_nach_unten.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_29.jpg",
+   "sha256": "c268783e162cc620b68002447d1c25172be12f434dc6e7118fada4e9729eaf5e",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution": "Stefan Bellini (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_30",
+   "title": "Norcenter, escaleras mec\u00e1nicas.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Norcenter,_escaleras_mec%C3%A1nicas.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_30.jpg",
+   "sha256": "55f8c5ec8e9278e3fb726b652ab09a6c60e7a8eb143d1643ae9aabba569a6db6",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Just a Man (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_31",
+   "title": "Peter Stehlik 2009.09.26 077.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Peter_Stehlik_2009.09.26_077.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_31.jpg",
+   "sha256": "32ecfd240de81ab9bc9a189df3e74d1a18655362d0fc764086091359f9dbcb19",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Peter Stehlik PS-2507 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_32",
+   "title": "Peter Stehlik 2009.10.09 004a.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Peter_Stehlik_2009.10.09_004a.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_32.jpg",
+   "sha256": "4e65d3230cadcf91aab228ff8be8f317f18c3461f8587dba40041978d2631412",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Peter Stehlik PS-2507 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_33",
+   "title": "Phoenix market.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Phoenix_market.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_33.jpg",
+   "sha256": "680aaf252261b57b8c67ff0fe642d3683eb3318043cc7dc986cb57994ac331f1",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Nandhinikandhasamy (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_34",
+   "title": "Plaza Blok M (01).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Plaza_Blok_M_(01).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_34.jpg",
+   "sha256": "5648015939915f58de0db5488ae7709a13ec582bc948db300b81fd6096b952a6",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution": "Seeharee (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_35",
+   "title": "Plaza Blok M (02).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Plaza_Blok_M_(02).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_35.jpg",
+   "sha256": "43d2bf928faf432c6b8636f0e7bf0cb4ad38993dcbdb80f84971d97a362760e1",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution": "Seeharee (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_36",
+   "title": "Ramla mall (1).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Ramla_mall_(1).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_36.jpg",
+   "sha256": "fd6ebec7be927e466cbd091af36ddb76b034b59b6f0554d7e4ae0cf4cfab87e3",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "Avi1111 dr. avishai teicher (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_37",
+   "title": "Ramla mall (4).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Ramla_mall_(4).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_37.jpg",
+   "sha256": "4ed2c911a9e1d142fb0850626d3bf81d52e94711091209545e0a438b32893aad",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "Avi1111 dr. avishai teicher (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_38",
+   "title": "Rapperswil - Sonnenhof 2011-01-03 15-38-20 ShiftN.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Rapperswil_-_Sonnenhof_2011-01-03_15-38-20_ShiftN.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_38.jpg",
+   "sha256": "4a12867f5d06e98a01fe9aebf837ff386f249d7e6e5f0d5bcefae7e363ca4387",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_39",
+   "title": "Seedamm-Center 2010-09-24 16-04-04.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Seedamm-Center_2010-09-24_16-04-04.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_39.jpg",
+   "sha256": "c937ec0552c9b91f35968eb06eea04730e6906245d64406794eb29381de938c1",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_40",
+   "title": "Seedammcenter - Innenansicht 2011-11-23 14-57-45 (SX230).JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Seedammcenter_-_Innenansicht_2011-11-23_14-57-45_(SX230).JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_40.jpg",
+   "sha256": "ecbf4249a34726b9d2971a5f31acf4868437178dd30ae560efd944a902d2e45b",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Roland zh (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_41",
+   "title": "Shoppers (2366082686).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Shoppers_(2366082686).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_41.jpg",
+   "sha256": "c7cab206e22730fbbaf3f0f3e6caaa4b83f9780ebd9f18526e720c91d70fd9e0",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "attribution": "Son of Groucho from Scotland (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_42",
+   "title": "Shopville zurich.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Shopville_zurich.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_42.jpg",
+   "sha256": "e6ba1ee2840669fa4fe9b3b201e92a4a73f97a8a7c62b7204054211cb421a12f",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attribution": "Toni from Zurich, Switzerland (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_43",
+   "title": "Somerset Mall 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Somerset_Mall_1.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_43.jpg",
+   "sha256": "6b9859e2f31946f8956a455001d6d0e039bc8ba815efbacb60a449c0c4a046c9",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "HelenOnline (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_44",
+   "title": "Somerset Mall 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Somerset_Mall_2.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_44.jpg",
+   "sha256": "1dcd06f80645e5bc63fb4a783b7a9fe00fe7f73ceb6174e9b316ef3c28f7d09e",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "HelenOnline (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_45",
+   "title": "Sunrise Mall 152347.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Sunrise_Mall_152347.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_45.jpg",
+   "sha256": "cea95b6efcb37afd4269210c2e53b1ca326f7b0fb020a50edec16d632b0c8963",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Abdul Hanif Arromy (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_46",
+   "title": "Electric stairs-other.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Electric_stairs-other.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_46.jpg",
+   "sha256": "71a94f5015ff2df2ff1b1f44efa7151b044ad718d370b706d2024ac7eda49c0f",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "attribution": "photos8.com (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_47",
+   "title": "Surabaya Shopping mall 06.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Surabaya_Shopping_mall_06.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_47.jpg",
+   "sha256": "d7838af8ed2a16af52d0325ff59969b6eb1bcddbbbace6066007c9077dbabfe5",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0",
+    "attribution": "sulos (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_48",
+   "title": "Tamini Square Main Atrium.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Tamini_Square_Main_Atrium.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_48.jpg",
+   "sha256": "8f0ba1cff7dff7f732c59e17aef24ac5657ec2dd0abd4f27e6a2e1b1102a5269",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "RasyaAbhirama13 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_49",
+   "title": "The Mall In Columbia interior near Nordstrom.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Mall_In_Columbia_interior_near_Nordstrom.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_49.jpg",
+   "sha256": "1407411fa762d4a4dde470b1baae25eaf01d576decad1f2451fb3fe844f39ff9",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Baron Maddock (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_50",
+   "title": "Vitoria - Dendaraba 01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Dendaraba_01.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_50.jpg",
+   "sha256": "4c3df2db38df33c4553571a308f335adcbc7fb1fa39d8a9b599c36f544d9ce16",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "Basotxerri (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_51",
+   "title": "Westend.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Westend.JPG",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_51.jpg",
+   "sha256": "2e75aaaa154aa65cfb448a2e994aed67dcfac3aa8b6d647f8d3884b641030f12",
+   "licence": {
+    "class": "cc0",
+    "name": "Public domain",
+    "url": null,
+    "attribution": "myself (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_53",
+   "title": "BACC 2024 (1).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:BACC_2024_(1).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_53.jpg",
+   "sha256": "f4da61399e5b98f7707a6b15e0472ca82ce00caed6a9d115161bdc75fd112892",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution": "Welcome to Thailand (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_54",
+   "title": "BACC 2024 (2).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:BACC_2024_(2).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_54.jpg",
+   "sha256": "e483a73b0fbb650571277a283b2d4a6a4706c234796792f08e1dfa5fd6dc6ccf",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution": "Welcome to Thailand (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_55",
+   "title": "Ccis (5642216852).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Ccis_(5642216852).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_55.jpg",
+   "sha256": "bd0aca23812b4276d06c822a18d01c0ccc6fe667f69db03db593755c59180a83",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "attribution": "Jason Woodhead (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_56",
+   "title": "Farmer's Plaza atrium.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Farmer%27s_Plaza_atrium.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_56.jpg",
+   "sha256": "cf20a1d3e2bf22b1cece167cd21c6ee5d6a8999010289753174b9d2fda9745af",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution": "Hariboneagle927 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_57",
+   "title": "Tevestrasse 3-5, Atrium, N, 2022 Angyalf\u00f6ld.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Tevestrasse_3-5,_Atrium,_N,_2022_Angyalf%C3%B6ld.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_57.jpg",
+   "sha256": "a0f31d6b8a829e2d052e62bbf6dcccbf4e682b42bc4163b2f7fee45be7fb0f93",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution": "Globetrotter19 (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_58",
+   "title": "Utzon, paustian forest of columns (1985-87).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Utzon,_paustian_forest_of_columns_(1985-87).jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_58.jpg",
+   "sha256": "9bcb85a302c893080943f5813d8ff84cd4b6f23076741f9e6ff67bbf91c5102d",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "attribution": "seier+seier (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_59",
+   "title": "500px photo (151675035).jpeg",
+   "url": "https://commons.wikimedia.org/wiki/File:500px_photo_(151675035).jpeg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_59.jpg",
+   "sha256": "db1bd5d0a7ea9e0be1151cb8c917d2bbdd048a7c8757b2a0bbc110af50941333",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0",
+    "attribution": "\nMagdalena Roeseler (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "ref_60",
+   "title": "Cath\u00e9dral de b\u00e9ton.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9dral_de_b%C3%A9ton.jpg",
+   "localPath": "work/refs/batch_2026-12-15_commons/ref_60.jpg",
+   "sha256": "1919f2c67b73b228c05681881322ed7f90548baa62b7256193340fe353ff5ef6",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution": "Timothy Cohen (Wikimedia Commons)"
+   },
+   "obtained": {
+    "method": "official_api",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Wikimedia Commons, 960 px thumbnail via the Commons API (generic User-Agent). Reference only: not committed, not an input to image-to-3D."
+  },
+  {
+   "id": "model_cx_escalator",
+   "title": "cx_escalator.fbx, the connectors session's realistic escalator (1 storey), read-only copy",
+   "url": "file:///projects/noclip-protocol/elements/cx-escalator/work/export/cx_escalator.fbx",
+   "localPath": "work/models/cx_escalator.fbx",
+   "sha256": "0be293267bcb48bd70f614e374e0f18894a5e14518f09d4646b386dcccd62e58",
+   "licence": {
+    "class": "own_work",
+    "name": "own work (owner project)",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "texture_source"
+   ],
+   "committed": false,
+   "notes": "Copied read-only from the connectors session's export folder into work/ (git-ignored). Stretched in Blender for longer spans."
+  },
+  {
+   "id": "map_l0_wallpaper",
+   "title": "kit-generated maps: projects/noclip-protocol/elements/l0-wallpaper/work/bake/chevron-2048",
+   "url": "file:///projects/noclip-protocol/elements/l0-wallpaper/work/bake/chevron-2048",
+   "localPath": "work/finishes/wallpaper",
+   "sha256": null,
+   "licence": {
+    "class": "own_work",
+    "name": "own work (generated by this kit)",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "own_render",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "texture_source"
+   ],
+   "committed": false,
+   "notes": "Copied from the sibling element's git-ignored bake folder."
+  },
+  {
+   "id": "map_l0_ceiling_tile",
+   "title": "kit-generated maps: projects/noclip-protocol/elements/l0-ceiling-tile/work/bake/tile-2048",
+   "url": "file:///projects/noclip-protocol/elements/l0-ceiling-tile/work/bake/tile-2048",
+   "localPath": "work/finishes/ceiling",
+   "sha256": null,
+   "licence": {
+    "class": "own_work",
+    "name": "own work (generated by this kit)",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "own_render",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "texture_source"
+   ],
+   "committed": false,
+   "notes": "Copied from the sibling element's git-ignored bake folder."
+  },
+  {
+   "id": "map_l0_carpet",
+   "title": "kit-generated maps: projects/noclip-protocol/elements/l0-carpet/work/bake/v6/2048",
+   "url": "file:///projects/noclip-protocol/elements/l0-carpet/work/bake/v6/2048",
+   "localPath": "work/finishes/carpet",
+   "sha256": null,
+   "licence": {
+    "class": "own_work",
+    "name": "own work (generated by this kit)",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "own_render",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "texture_source"
+   ],
+   "committed": false,
+   "notes": "Copied from the sibling element's git-ignored bake folder."
+  },
+  {
+   "id": "map_l0_carpet_macro",
+   "title": "kit-generated maps: projects/noclip-protocol/elements/l0-carpet-macro/work/macro/1024",
+   "url": "file:///projects/noclip-protocol/elements/l0-carpet-macro/work/macro/1024",
+   "localPath": "work/finishes/macro",
+   "sha256": null,
+   "licence": {
+    "class": "own_work",
+    "name": "own work (generated by this kit)",
+    "url": null,
+    "attribution": null
+   },
+   "obtained": {
+    "method": "own_render",
+    "date": "2026-12-15",
+    "by": "builder"
+   },
+   "allowedUses": [
+    "reference",
+    "texture_source"
+   ],
+   "committed": false,
+   "notes": "Copied from the sibling element's git-ignored bake folder."
+  },
+  {
+   "id": "ref_52_missing",
+   "title": "ref_52 (a Commons file) returned 404 at 960 px and was dropped; 59 photographs kept",
+   "url": "https://commons.wikimedia.org/wiki/File:Hala-europejska.jpg",
+   "localPath": null,
+   "sha256": null,
+   "licence": {
+    "class": "unknown",
+    "name": "not obtained"
+   },
+   "obtained": {
+    "method": "read_only_no_copy",
+    "date": "2026-12-15"
+   },
+   "allowedUses": [
+    "reference"
+   ],
+   "committed": false,
+   "notes": "Not obtained; no file kept."
+  }
+ ]
+}

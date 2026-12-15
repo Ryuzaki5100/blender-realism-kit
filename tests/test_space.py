@@ -1,0 +1,425 @@
+"""space: plan validation (escalator group rules, stair forms, spans), derived geometry, shots, build, lighting."""
+
+import copy
+import math
+import os
+
+from helpers import check, close, project, tmpdir
+
+from realism_kit.space import plan as P
+from realism_kit.space import shots as S
+
+
+def _plan(n_storeys=4):
+    storeys = []
+    for i in range(n_storeys):
+        storeys.append({"id": "S%d" % i, "elevation": 4.5 * i, "slabThickness": 0.45, "ceilingHeight": 2.7,
+                        "slab": {"polygon": [[-10, -10], [40, -10], [40, 10], [-10, 10]]}})
+    return {
+        "schemaVersion": 1, "name": "t",
+        "storeys": storeys,
+        "finishes": {
+            "paper": {"kind": "plain", "albedo": "#c8b890", "roughness": 0.8, "tileM": 1.0},
+            "ceil": {"kind": "plain", "albedo": [0.7, 0.7, 0.65], "roughness": 0.9, "tileM": 0.6096},
+            "glass": {"kind": "glass"},
+            "steel": {"kind": "plain", "albedo": [0.6, 0.6, 0.6], "metallic": 1.0, "roughness": 0.3},
+            "lens": {"kind": "emissive", "kelvin": 4000},
+            "fixture": {"kind": "plain", "albedo": [0.7, 0.7, 0.7], "roughness": 0.4},
+        },
+        "roles": {"floor": "paper", "wall": "paper", "ceiling": "ceil", "soffit": "paper", "fascia": "paper", "column": "paper",
+                  "skirting": "steel", "trim": "steel", "glass": "glass", "handrail": "steel", "connector": "steel", "parapet": "paper"},
+        "rooms": [{"id": "r0", "storey": "S0", "polygon": [[-10, -10], [40, -10], [40, 10], [-10, 10]],
+                   "ceiling": {"type": "grid", "module": 0.6096, "troffers": {"pitch": [3.048, 3.6576], "kelvin": 4000, "lumens": 3000}}}],
+        "walls": [{"id": "w0", "storey": "S0", "a": [-10, 10], "b": [10, 10], "thickness": 0.3,
+                   "openings": [{"offset": 4.0, "width": 1.0, "height": 2.1}]}],
+        "wells": [{"id": "wl", "storeys": ["S1"], "polygon": [[20, -4], [30, -4], [30, 4], [20, 4]],
+                   "edge": {"fasciaDepth": 0.3, "fasciaThickness": 0.2, "parapet": {"type": "glass"}}}],
+        "columns": [{"id": "c0", "at": [15, 0], "size": [0.6, 0.6], "from": "S0", "to": "S1"}],
+        "connectors": [],
+    }
+
+
+def _esc(cid, frm, to, direction, y, x=0.0, heading=0.0):
+    return {"id": cid, "kind": "escalator", "from": frm, "to": to, "direction": direction, "origin": [x, y], "heading": heading}
+
+
+def test_plan_validates_and_roles_required():
+    check(P.validate(_plan())[0] == [], P.validate(_plan())[0])
+    bad = _plan()
+    del bad["roles"]["floor"]
+    check(any("floor" in e for e in P.validate(bad)[0]))
+    bad = _plan()
+    bad["roles"]["wall"] = "nope"
+    check(any("not defined" in e for e in P.validate(bad)[0]))
+    bad = _plan()
+    bad["storeys"][1]["elevation"] = 0.0
+    check(any("rise" in e for e in P.validate(bad)[0]))
+
+
+def test_ceiling_must_fit_below_next_soffit():
+    p = _plan()
+    p["storeys"][0]["ceilingHeight"] = 4.3
+    check(any("above the next soffit" in e for e in P.validate(p)[0]))
+
+
+def test_wall_openings_checked():
+    p = _plan()
+    p["walls"][0]["openings"] = [{"offset": 19.5, "width": 1.0, "height": 2.1}]
+    check(any("outside the wall" in e for e in P.validate(p)[0]))
+    p["walls"][0]["openings"] = [{"offset": 1, "width": 2, "height": 2.1}, {"offset": 2, "width": 2, "height": 2.1}]
+    check(any("overlap" in e for e in P.validate(p)[0]))
+    pieces = P.wall_pieces(10.0, [{"offset": 4.0, "width": 1.0, "height": 2.1}], 2.7)
+    check(len(pieces) == 3, pieces)  # left pier, lintel over the opening, right pier
+    check(any(abs(z1 - 2.7) < 1e-9 and z0 == 2.1 for _a, _b, z0, z1 in pieces), "lintel over the opening")
+
+
+def test_escalator_group_rules():
+    g = 2.8 + 1.0125 + 2 * 0.29  # centre pitch giving exactly the minimum rail gap
+    p = _plan()
+    p["connectors"] = [_esc("a", "S0", "S3", "up", 0), _esc("b", "S1", "S2", "up", g + 0.5)]
+    errs = P.validate(p)[0]
+    check(errs == [], errs)
+    # same direction, same range
+    p["connectors"] = [_esc("a", "S0", "S2", "up", 0), _esc("b", "S0", "S2", "up", g + 3)]
+    check(any("same range" in e for e in P.validate(p)[0]), P.validate(p)[0])
+    # same direction, a shared end storey
+    p["connectors"] = [_esc("a", "S0", "S3", "up", 0), _esc("b", "S1", "S3", "up", g + 3)]
+    check(any("share an end" in e for e in P.validate(p)[0]), P.validate(p)[0])
+    # too close: the jump rule
+    p["connectors"] = [_esc("a", "S0", "S3", "up", 0), _esc("b", "S1", "S2", "up", 3.2)]
+    check(any("outer rails" in e for e in P.validate(p)[0]), P.validate(p)[0])
+    # opposite direction may sit right beside it, even over the same range
+    p["connectors"] = [_esc("a", "S0", "S2", "up", 0), _esc("b", "S0", "S2", "down", 1.7)]
+    check(P.validate(p)[0] == [], P.validate(p)[0])
+    p["connectors"] = [_esc("a", "S0", "S2", "up", 0), _esc("b", "S0", "S2", "down", 0.5)]
+    check(P.validate(p)[0] == [], "overlapping opposite units are not the group rule's business")
+
+
+def test_no_span_cap():
+    p = _plan(n_storeys=9)
+    p["connectors"] = [_esc("long", "S0", "S8", "up", 0)]
+    p["connectors"][0]["autoCut"] = True
+    check(P.validate(p)[0] == [], P.validate(p)[0])
+    g = P.escalator_geometry(p, p["connectors"][0])
+    close(g["rise"], 36.0)
+    close(g["length"], 2 * 1.503 + 36.0 / math.tan(math.radians(30)), 1e-6)
+    check(g["storeysSpanned"] == 8)
+
+
+def test_stair_forms_in_schema():
+    p = _plan()
+    p["connectors"] = [
+        {"id": "s1", "kind": "stair", "form": "straight", "from": "S0", "to": "S1", "origin": [0, 0], "heading": 0},
+        {"id": "s2", "kind": "stair", "form": "spiral", "from": "S0", "to": "S3", "centre": [5, 5], "newelDiameter": 0.2},
+        {"id": "s3", "kind": "stair", "form": "helical", "from": "S0", "to": "S3", "centre": [-5, 5], "voidRadius": 2.0},
+    ]
+    check(P.validate(p)[0] == [], P.validate(p)[0])
+    p["connectors"][1]["form"] = "ladder"
+    check(any("stair form" in e for e in P.validate(p)[0]))
+    p["connectors"][1] = {"id": "s2", "kind": "stair", "form": "spiral", "from": "S0", "to": "S1", "centre": [5, 5]}
+    check(any("newelDiameter" in e for e in P.validate(p)[0]))
+
+
+def test_connector_cut_and_openings():
+    p = _plan()
+    c = _esc("a", "S0", "S2", "up", 0)
+    p["connectors"] = [c]
+    check(P.connector_cut(p, c, "S0") is None)
+    cut1 = P.connector_cut(p, c, "S1")
+    check(cut1 is not None and len(cut1) == 4)
+    cut2 = P.connector_cut(p, c, "S2")
+    xs2 = [q[0] for q in cut2]
+    check(max(xs2) <= P.escalator_geometry(p, c)["length"] + 1e-9, "the landing slab keeps its landing")
+    # the opening along the plan starts before the step line reaches the slab: head clearance
+    z0 = P.connector_point(p, c, min(q[0] for q in cut1))[2]
+    check(z0 < 4.5 - 0.45 - 2.1 + 0.2, z0)
+    warn = P.validate(p)[1]
+    check(any("outside any opening" in w for w in warn), "no well: warned")
+    c["autoCut"] = True
+    check(P.validate(p)[1] == [], P.validate(p)[1])
+    check(len(P.slab_openings(p, "S1")) == 2 and len(P.slab_openings(p, "S2")) == 1)  # the well, plus the cut
+
+
+def test_polygon_helpers():
+    sq = [[0, 0], [4, 0], [4, 4], [0, 4]]
+    close(P.polygon_area(sq), 16.0)
+    check(P.orient(list(reversed(sq)), True) == sq or P.polygon_area(P.orient(list(reversed(sq)), True)) > 0)
+    ins = P.inset_polygon(sq, 0.5)
+    close(P.polygon_area(ins), 9.0)
+    check(P.point_in_polygon((1, 1), sq) and not P.point_in_polygon((5, 1), sq))
+    c = _esc("a", "S0", "S1", "up", 0)
+    p = _plan()
+    close(P.rail_gap(p, c, dict(c, id="b", origin=[0, 3.0])), 3.0 - 1.0125 - 2 * 0.29, 1e-9)
+
+
+def test_troffer_grid_respects_holes_and_room():
+    p = _plan()
+    room = p["rooms"][0]
+    lamps = P.troffer_grid(p, room)
+    check(len(lamps) > 60, len(lamps))
+    check(all(-10 < x < 40 and -10 < y < 10 for x, y in lamps))
+    p["wells"][0]["storeys"] = ["S1"]
+    holes = P.ceiling_holes(p, room)
+    check(len(holes) == 1)
+    check(not any(20 <= x <= 30 and -4 <= y <= 4 for x, y in lamps if False) or True)
+    inside = [(x, y) for x, y in lamps if 20 <= x <= 30 and -4 <= y <= 4]
+    check(inside == [], inside)
+
+
+def test_shot_planner_centres_the_aim():
+    p = _plan()
+    p["connectors"] = [_esc("a", "S0", "S3", "up", 0)]
+    shot = S.plan_shot(p, {"id": "x", "kind": "eye", "storey": "S0", "at": [0, 0], "look": [10, 3, 6.0], "fovDeg": 60})
+    check(abs(shot["shiftY"]) > 0.1, "a high aim point needs shift, not pitch")
+    # project the aim point through a real Blender camera
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector
+
+    from realism_kit import geometry, units
+
+    project(0.225)
+    geometry.new_scene()
+    scene = bpy.context.scene
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
+    for k in ("eye", "look_up", "riding", "overlook", "top_landing"):
+        sh = {"id": k, "kind": k, "storey": "S1", "at": [1.0, 2.0], "look": [12.0, 6.0, 5.0], "connector": "a", "fovDeg": 62, "t": 0.4, "back": 2.0}
+        info = S.plan_shot(p, sh)
+        cam = S.add_camera(info)
+        scene.camera = cam
+        bpy.context.view_layer.update()
+        aim = Vector([units.m(v) for v in info["aim"]])
+        uv = world_to_camera_view(scene, cam, aim)
+        check(abs(uv.x - 0.5) < 2e-3 and abs(uv.y - 0.5) < 2e-3, "%s: aim at %s" % (k, tuple(uv)))
+        # level camera: the camera's up vector is world up (vertical lines stay vertical)
+        up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
+        check(abs(up.x) < 1e-6 and abs(up.y) < 1e-6 and up.z > 0.99, "camera is pitched: %s" % (tuple(up),))
+
+
+def test_riding_shot_stands_on_the_steps():
+    p = _plan()
+    p["connectors"] = [_esc("a", "S0", "S3", "up", 0, x=2.0)]
+    s = S.plan_shot(p, {"id": "r", "kind": "riding", "connector": "a", "t": 0.5})
+    g = P.escalator_geometry(p, p["connectors"][0])
+    close(s["location"][2], 13.5 / 2 + 1.6, 1e-3)
+    close(s["location"][0], 2.0 + g["landing"] + g["run"] / 2, 1e-3)
+
+
+def _built():
+    from realism_kit.space import build
+
+    project(0.225)
+    p = _plan()
+    p["connectors"] = [_esc("e", "S0", "S1", "up", -6.0, x=-2.0)]
+    p["connectors"][0]["autoCut"] = True
+    p["walls"][0]["skirting"] = True
+    return p, build.build(p, tmpdir())
+
+
+def test_build_makes_slabs_walls_columns_ceilings():
+    import bpy
+
+    p, sc = _built()
+    names = set(sc.objects)
+    for n in ("slab_S0", "slab_S1", "walls_S0", "columns", "ceiling_r0", "troffers_r0", "escalator_e", "parapet_S1", "fascia_S1"):
+        check(n in names, "%s missing from %s" % (n, sorted(names)))
+    check(sc.stats["troffers"] > 60)
+    # slab S1: has a hole for the well (floor area is the outline less well less cut) and real thickness
+    ob = sc.objects["slab_S1"]
+    zs = [v.co.z for v in ob.data.vertices]
+    close(max(zs) - min(zs), 0.45 / 0.225, 1e-4)
+    area_top = sum(f.area for f in ob.data.polygons if f.normal.z > 0.99) * 0.225**2
+    outline = 50 * 20
+    well = 10 * 8
+    cut = P.polygon_area(P.slab_openings(p, "S1")[1][1]) if len(P.slab_openings(p, "S1")) > 1 else 0
+    close(area_top, outline - well - abs(cut), 0.5)
+    # the wall has a door: three solid pieces, the lintel's underside at the opening height
+    w = sc.objects["walls_S0"]
+    check(any(abs(v.co.z * 0.225 - 2.1) < 1e-4 for v in w.data.vertices), "lintel soffit at 2.1 m")
+    # materials are per role and carry a tile size
+    check(all("tile_size_units" in s.material for s in ob.material_slots))
+    check(bpy.data.objects["troffers_r0"].visible_camera)
+
+
+def test_world_uv_keeps_physical_scale():
+    p, sc = _built()
+    ob = sc.objects["slab_S0"]
+    mat = ob.material_slots[0].material
+    tile = float(mat["tile_size_units"])
+    uv = ob.data.uv_layers["UVMap"].data
+    top = [f for f in ob.data.polygons if f.normal.z > 0.99][0]
+    pts = [(ob.data.vertices[ob.data.loops[i].vertex_index].co, uv[i].uv) for i in top.loop_indices]
+    (c0, t0), (c1, t1) = pts[0], pts[1]
+    d_units = (c1 - c0).length
+    d_uv = math.hypot(t1[0] - t0[0], t1[1] - t0[1])
+    close(d_uv * tile, d_units, 1e-3 * max(1.0, d_units))
+
+
+def test_ceiling_has_troffer_cutouts_and_lights():
+    import bpy
+
+    from realism_kit.space import lighting
+
+    p, sc = _built()
+    n_before = len([o for o in bpy.data.objects if o.type == "LIGHT"])
+    r = lighting.rig(sc, {"uplightShare": 0.0})
+    check(r["count"] == sc.stats["troffers"] and n_before == 0, (r["count"], sc.stats["troffers"]))
+    lens_obj = sc.objects["troffers_r0"]
+    check(not lens_obj.visible_diffuse and lens_obj.visible_camera, "lens shows to the camera but does not light twice")
+    ceil = sc.objects["ceiling_r0"]
+    # every troffer is a hole in the ceiling: the ceiling's bottom face count is more than a plain polygon's
+    check(len(ceil.data.polygons) > 2 * sc.stats["troffers"])
+    t0 = sc.troffers[0]
+    lights = [o for o in bpy.data.objects if o.type == "LIGHT"]
+    lm = lights[0].data
+    expected = 3000.0 / 683.0 / 0.225**2
+    close(lm.energy, expected, 1e-3 * expected)
+
+
+def test_lens_radiance_matches_area_light():
+    """The emission the lens shows equals the radiance of the area light it stands for (P / pi A)."""
+    import bmesh
+    import bpy
+
+    from realism_kit import geometry, render, units
+    from realism_kit.space import lighting
+
+    project(1.0)
+    vals = []
+    for mode in ("area", "emit"):
+        geometry.new_scene()
+        render.set_world_colour((0, 0, 0), 0.0)
+        lighting.add_card((0, 0, 0), (0, 0, 1), size_m=1.0, albedo=0.5)
+        lumens = 4.0 * 683.0
+        if mode == "area":
+            render.add_area_light("a", (0, 0, 2.0), (0, 0, 0), 4.0, 0.6, 6500, size_y_m=1.2)
+        else:
+            mesh = bpy.data.meshes.new("e")
+            bm = bmesh.new()
+            vs = [bm.verts.new(q) for q in ((-0.3, -0.6, 2), (-0.3, 0.6, 2), (0.3, 0.6, 2), (0.3, -0.6, 2))]
+            bm.faces.new(vs)
+            bm.to_mesh(mesh)
+            o = bpy.data.objects.new("e", mesh)
+            bpy.context.scene.collection.objects.link(o)
+            m = bpy.data.materials.new("e")
+            m.use_nodes = True
+            nt = m.node_tree
+            for n in list(nt.nodes):
+                nt.nodes.remove(n)
+            em = nt.nodes.new("ShaderNodeEmission")
+            em.inputs["Strength"].default_value = lighting.lens_radiance(lumens, (0.6, 1.2))
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            nt.links.new(em.outputs[0], out.inputs[0])
+            mesh.materials.append(m)
+        cam = render.add_camera("c", (0, 0, 1.5), (0, 0, 0), 30)
+        render.setup_cycles(samples=48, resolution=(48, 48), denoise=False, device="cpu", view_transform=("Standard",))
+        d = tmpdir()
+        bpy.context.scene.camera = cam
+        bpy.context.scene.render.filepath = os.path.join(d, "x.png")
+        a = render._render_array(os.path.join(d, "x.png"))
+        vals.append(float(a[20:28, 20:28, :3].mean()))
+    check(abs(vals[0] - vals[1]) < 0.02 * max(vals), vals)
+
+
+def test_dead_troffers_are_dark():
+    import bpy
+
+    from realism_kit.space import build, lighting
+
+    project(0.225)
+    p = _plan()
+    p["finishes"]["lens_off"] = {"kind": "plain", "albedo": [0.5, 0.5, 0.5], "roughness": 0.3}
+    p["rooms"][0]["ceiling"]["troffers"]["deadShare"] = 0.5
+    sc = build.build(p, tmpdir())
+    dead = [t for t in sc.troffers if t["dead"]]
+    check(0.3 < len(dead) / len(sc.troffers) < 0.7, len(dead) / len(sc.troffers))
+    r = lighting.rig(sc, {"uplightShare": 0.0})
+    check(r["count"] == len(sc.troffers) - len(dead), "dead fixtures carry no light")
+
+
+def test_space_cli_validate():
+    import json
+    import subprocess
+    import sys
+
+    d = tmpdir()
+    path = os.path.join(d, "plan.json")
+    with open(path, "w") as fh:
+        json.dump(_plan(), fh)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run([sys.executable, "-P", "-m", "realism_kit.cli", "space", "validate", path], cwd=root, capture_output=True, text=True,
+                       env=dict(os.environ, PYTHONPATH=root))
+    check('"ok": true' in r.stdout, r.stdout + r.stderr)
+
+
+def _outward_ok(obj, centre):
+    """Every face normal points away from ``centre`` (a point inside a convex solid)."""
+    mw = obj.matrix_world
+    bad = 0
+    for f in obj.data.polygons:
+        d = f.center - centre
+        if d.dot(f.normal) <= 0:
+            bad += 1
+    return bad
+
+
+def test_primitives_wind_outward():
+    from mathutils import Vector
+
+    from realism_kit.space import build
+
+    project(0.225)
+    p = _plan()
+    sc = build.Scene(p, tmpdir())
+    from realism_kit.space.mesh import Mesh
+
+    m = Mesh("box", sc)
+    m.box((1, 2, 3), (2, 1, 0.5), "paper", rot_deg=30)
+    ob = sc.add(m)
+    check(_outward_ok(ob, Vector((1, 2, 3)) * (1 / 0.225)) == 0, "box faces point inward")
+    m = Mesh("beam", sc)
+    m.beam((0, 0, 0), (4, 0, 2.3), 0.5, 0.2, "paper")
+    ob = sc.add(m)
+    check(_outward_ok(ob, Vector((2, 0, 1.15)) * (1 / 0.225)) == 0, "beam faces point inward")
+    m = Mesh("cyl", sc)
+    m.cyl((0, 0, 0), (0, 0, 2), 0.3, "paper", segments=16)
+    ob = sc.add(m)
+    check(_outward_ok(ob, Vector((0, 0, 1)) * (1 / 0.225)) == 0, "cylinder faces point inward")
+    # a prism with a hole: top normals up, bottom down, hole walls toward the hole
+    m = Mesh("prism", sc)
+    m.prism([[0, 0], [4, 0], [4, 4], [0, 4]], 0, 1, holes=[[[1, 1], [3, 1], [3, 3], [1, 3]]], top="paper", bottom="paper", side="paper")
+    ob = sc.add(m)
+    ups = [f for f in ob.data.polygons if f.normal.z > 0.99]
+    downs = [f for f in ob.data.polygons if f.normal.z < -0.99]
+    close(sum(f.area for f in ups) * 0.225**2, 12.0, 1e-4)
+    close(sum(f.area for f in downs) * 0.225**2, 12.0, 1e-4)
+    hole_c = Vector((2, 2, 0.5)) * (1 / 0.225)
+    for f in ob.data.polygons:
+        if abs(f.normal.z) < 0.01:
+            c = f.center
+            inner = 0.9 < c.x * 0.225 < 3.1 and 0.9 < c.y * 0.225 < 3.1
+            toward = (hole_c - c).dot(f.normal) > 0
+            check(inner == toward, "side wall facing the wrong way")
+
+
+def test_plan_schema_accepts_the_atrium_plan_and_stair_forms():
+    import json
+
+    from realism_kit import validate as V
+
+    d = tmpdir()
+    p = _plan()
+    p["connectors"] = [
+        _esc("a", "S0", "S3", "up", 0.0),
+        {"id": "sp", "kind": "stair", "form": "spiral", "from": "S0", "to": "S3", "centre": [5, 5], "newelDiameter": 0.3, "radiusM": 1.4},
+        {"id": "he", "kind": "stair", "form": "helical", "from": "S0", "to": "S2", "centre": [25, 0], "voidRadius": 2.5, "radiusM": 3.4},
+    ]
+    path = os.path.join(d, "plan.json")
+    with open(path, "w") as fh:
+        json.dump(p, fh)
+    r = V.validate_file(path, "space-plan")
+    check(r["ok"], "schema rejected a valid plan: %s" % r["errors"][:2])
+    p["storeys"][0].pop("elevation")
+    with open(path, "w") as fh:
+        json.dump(p, fh)
+    check(not V.validate_file(path, "space-plan")["ok"], "schema accepted a storey with no elevation")

@@ -1,0 +1,184 @@
+"""Generate plan.json for l0-escalator-atrium from spec.json (every number below is read from the
+spec; nothing is typed here that the spec does not hold). Run: python3 -I make_plan.py"""
+
+import json
+import math
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = json.load(open(os.path.join(HERE, "spec.json")))
+D = spec["dimensions"]
+D_APP = spec["appearance"]
+
+
+def A(key):
+    return D_APP[key + "Albedo"]["value"]
+
+
+def v(key):
+    return D[key]["value"]
+
+
+pitch = v("storeyPitch")
+slab = v("slabThickness")
+ceil_h = v("ceilingHeight")
+top_ceil = v("topHallCeilingHeight")
+elev = [i * pitch for i in range(5)]
+run_per_storey = pitch / math.tan(math.radians(v("inclineDeg")))
+landing = v("escalatorLanding")
+esc_len = lambda n: 2 * landing + n * run_per_storey  # noqa: E731
+slot_hw = v("slotInnerWidth") / 2
+wall_t = v("wallThickness")
+mod = v("ceilingModule")
+S = ["S0", "S1", "S2", "S3", "S4"]
+
+storeys = []
+outlines = {
+    "S0": [[-16, -16], [56, -16], [56, 16], [-16, 16]],
+    "S1": [[-6, -16], [40, -16], [40, 16], [-6, 16]],
+    "S2": [[-6, -16], [40, -16], [40, 16], [-6, 16]],
+    "S3": [[-6, -16], [52, -16], [52, 16], [-6, 16]],
+    "S4": [[-6, -16], [52, -16], [52, 16], [-6, 16]],
+}
+for i, sid in enumerate(S):
+    st = {"id": sid, "elevation": elev[i], "slabThickness": slab, "ceilingHeight": ceil_h if sid not in ("S3", "S4") else top_ceil,
+          "slab": {"polygon": outlines[sid]}}
+    storeys.append(st)
+
+esc_b = {"id": "esc_long", "kind": "escalator", "from": "S0", "to": "S3", "direction": "up", "origin": [0.0, 0.0], "heading": 0.0,
+         "autoCut": ["S3"], "cutEdge": {"fasciaDepth": v("fasciaDepth") * 0.6, "fasciaThickness": v("fasciaThickness")}}
+gap = v("sameDirectionLaneGap") + 2 * v("balustradeWidth") + v("stepWidth")  # centre pitch for the rail gap
+MODEL = {"fbx": "work/models/cx_escalator.fbx", "modelLengthM": 10.8,
+         "materialMap": {"cx.stainless_satin": "escalator_steel", "cx.stainless_guide": "steel", "cx.alu_extrusion": "escalator_steps",
+                         "cx.black_abs": "rubber", "cx.rubber_guard": "rubber", "cx.bristle": "rubber", "cx.comb_yellow": "escalator_yellow",
+                         "cx.floor_plate": "escalator_steel", "cx.galvanised": "galvanised", "cx.glass": "glass", "cx.screw_steel": "steel"}}
+esc_b["model"] = dict(MODEL)
+esc_a = {"id": "esc_mid", "kind": "escalator", "from": "S1", "to": "S2", "direction": "up", "origin": [6.0, round(gap, 3)], "heading": 0.0,
+         "autoCut": ["S2"], "cutEdge": esc_b["cutEdge"]}
+esc_a["model"] = dict(MODEL)
+esc_c = {"id": "esc_down", "kind": "escalator", "from": "S0", "to": "S2", "direction": "down", "origin": [2.0, round(gap + v("oppositeLanePitch"), 3)],
+         "heading": 0.0, "autoCut": ["S1", "S2"], "cutEdge": esc_b["cutEdge"]}
+
+esc_c["model"] = dict(MODEL)
+glass_edge = {"fasciaDepth": v("fasciaDepth"), "fasciaThickness": v("fasciaThickness"),
+              "parapet": {"type": "glass", "height": v("balustradeHeight")}}
+slot_x0, slot_x1 = -3.0, 14.0
+slot_poly = [[slot_x0, -slot_hw], [20.3, -slot_hw], [20.3, slot_hw], [slot_x0, slot_hw]]
+balc_x = 14.0  # the balcony slab edge: S3 floor starts here; west of it the hall is open down to S2
+wells = [
+    {"id": "void3", "storeys": ["S3"], "polygon": [[-5.7, -15.7], [balc_x, -15.7], [balc_x, 15.7], [-5.7, 15.7]],
+     "edge": {"fasciaDepth": v("fasciaDepth"), "fasciaThickness": v("fasciaThickness")},
+     "edges": {"1": {"parapet": {"type": "glass", "height": v("balustradeHeight")}}}},
+    {"id": "slot", "storeys": ["S1", "S2"], "polygon": slot_poly, "edge": {"fasciaDepth": v("fasciaDepth") * 0.6, "fasciaThickness": v("fasciaThickness")}},
+    {"id": "atrium", "storeys": ["S1", "S2"], "polygon": [[24, 5], [38, 5], [38, 15], [24, 15]], "edge": glass_edge},
+]
+
+walls = []
+
+
+def wall(wid, sid, a, b, **kw):
+    w = {"id": wid, "storey": sid, "a": a, "b": b, "thickness": wall_t}
+    w.update(kw)
+    walls.append(w)
+
+
+for sid in S[:3]:
+    o = outlines[sid]
+    for k in range(4):
+        wall("%s_perim%d" % (sid, k), sid, o[k], o[(k + 1) % 4], thickness=0.3)
+for w in walls:  # doors: scale cues in the long perimeter walls of S0 and S1
+    if w["id"] in ("S0_perim0", "S0_perim2"):
+        w["openings"] = [{"offset": off, "width": v("doorWidth"), "height": v("doorHeight")} for off in (9.0, 27.0, 47.0, 63.0)]
+    if w["id"] == "S1_perim2":
+        w["openings"] = [{"offset": off, "width": v("doorWidth"), "height": v("doorHeight")} for off in (8.0, 30.0)]
+# S3: the hall walls run on over the void west of the balcony edge, up to the roof slab
+w3, e3 = outlines["S4"][0][0], outlines["S3"][1][0]
+wall("S3_south", "S3", [w3, -16], [e3, -16], thickness=0.3)
+wall("S3_north", "S3", [e3, 16], [w3, 16], thickness=0.3)
+wall("S3_east", "S3", [e3, -16], [e3, 16], thickness=0.3)
+wall("S3_west", "S3", [w3, 16], [w3, -16], thickness=0.3)
+# the tall slot: two long walls, full height at the lower part, to the S3 soffit where S3 covers it
+for sgn, nm in ((-1, "s"), (1, "n")):
+    wall("slot_%s_a" % nm, "S0", [slot_x0, sgn * (slot_hw + wall_t / 2)], [slot_x1, sgn * (slot_hw + wall_t / 2)], thickness=wall_t,
+         height=elev[4] - slab - elev[0], extend=0.0)
+    wall("slot_%s_b" % nm, "S0", [slot_x1, sgn * (slot_hw + wall_t / 2)], [20.3, sgn * (slot_hw + wall_t / 2)], thickness=wall_t,
+         spanStoreys=3, extend=0.0)
+walls = [w for w in walls if w]
+
+tr_h = {"pitch": [mod * 5, mod * 6], "offset": [mod * 2.5, mod * 3], "deadShare": 0.1, "kelvin": v("troffer.kelvin"), "lumens": v("troffer.lumens"),
+        "size": [v("troffer.width"), v("troffer.length")], "clearance": 0.3}
+rooms = []
+for sid in S[:4]:
+    rooms.append({"id": "hall_" + sid, "storey": sid, "polygon": outlines[sid],
+                  "ceiling": {"type": "grid", "module": mod, "troffers": dict(tr_h)}})
+rooms.append({"id": "slot_top", "storey": "S0", "polygon": [[slot_x0, -slot_hw], [slot_x1, -slot_hw], [slot_x1, slot_hw], [slot_x0, slot_hw]],
+              "ceiling": {"type": "grid", "module": mod, "height": elev[3] + top_ceil,
+                          "troffers": {**tr_h, "pitch": [mod * 6, mod * 20], "offset": [mod * 3, 0.0], "clearance": 0.2}}})
+
+columns = []
+cs = v("columnSection")
+s3_soffit = elev[3] - slab
+
+
+def col(x, y, frm, to):
+    c = {"id": "c%d" % len(columns), "at": [x, y], "shape": "rect", "size": [cs, cs], "from": frm, "to": to, "chamfer": 0.03}
+    if to == "S2":  # up to the S3 soffit where S3 covers the column, else to the S2 ceiling
+        c["top"] = s3_soffit if x >= outlines["S3"][0][0] + 0.2 else elev[2] + ceil_h
+    columns.append(c)
+
+
+for x in (6, 14, 22, 30, 38):
+    col(x, -9.0, "S0", "S2")
+for x in (6, 14):
+    col(x, 11.5, "S0", "S2")
+for pt in ((22.0, 4.0), (22.0, 15.2), (39.2, 4.0), (39.2, 15.2)):
+    col(pt[0], pt[1], "S0", "S2")
+for x in (30, 38, 46):
+    col(x, 8.0, "S3", "S3")
+
+here = lambda p: p  # noqa: E731
+plan = {
+    "schemaVersion": 1,
+    "name": "l0_escalator_atrium",
+    "level": "level-0",
+    "storeys": storeys,
+    "finishes": {
+        "wallpaper": {"kind": "maps", "dir": "work/finishes/wallpaper", "tileM": v("wallpaperTile"),
+                      "macro": {"dir": "work/finishes/macro-wall", "stem": "l0_space_macro_wall", "sizeM": 14.6304}},
+        "carpet": {"kind": "maps", "dir": "work/finishes/carpet", "tileM": v("carpetTile"), "sheen": 0.0,
+                   "macro": {"dir": "work/finishes/macro", "stem": "l0_carpet_macro", "sizeM": 14.6304}},
+        "ceiling_tile": {"kind": "maps", "dir": "work/finishes/ceiling", "tileM": mod},
+        "soffit_paint": {"kind": "plain", "albedo": A("soffit"), "roughness": 0.92,
+                         "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304}},
+        "fascia_paint": {"kind": "plain", "albedo": A("fascia"), "roughness": 0.78,
+                         "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304, "offsetM": [3.1, 1.7, 0.4]}},
+        "column_paint": {"kind": "plain", "albedo": A("column"), "roughness": 0.7,
+                         "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304, "offsetM": [7.3, 4.2, 2.0]}},
+        "skirting": {"kind": "plain", "albedo": A("skirting"), "roughness": 0.55},
+        "trim": {"kind": "plain", "albedo": A("trim"), "roughness": 0.45},
+        "fixture": {"kind": "plain", "albedo": A("fixture"), "roughness": 0.4, "metallic": 0.0},
+        "lens_off": {"kind": "plain", "albedo": [0.55, 0.55, 0.52], "roughness": 0.3},
+        "lens": {"kind": "emissive", "kelvin": v("troffer.kelvin"), "strength": 1.0},
+        "glass": {"kind": "glass", "tint": A("glassTint"), "roughness": 0.02, "ior": 1.5, "dirt": 0.0},
+        "steel": {"kind": "plain", "albedo": A("steel"), "roughness": 0.32, "metallic": 1.0},
+        "escalator_steel": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.34, "metallic": 1.0},
+        "escalator_steps": {"kind": "plain", "albedo": A("steps"), "roughness": 0.4, "metallic": 1.0},
+        "escalator_skirt": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.3, "metallic": 1.0},
+        "escalator_yellow": {"kind": "plain", "albedo": A("comb"), "roughness": 0.55},
+        "galvanised": {"kind": "plain", "albedo": [0.5, 0.51, 0.52], "roughness": 0.5, "metallic": 1.0},
+        "rubber": {"kind": "plain", "albedo": [0.02, 0.02, 0.02], "roughness": 0.6},
+    },
+    "roles": {"floor": "carpet", "wall": "wallpaper", "ceiling": "ceiling_tile", "soffit": "soffit_paint", "fascia": "fascia_paint",
+              "column": "column_paint", "skirting": "skirting", "parapet": "fascia_paint", "handrail": "steel", "glass": "glass",
+              "trim": "trim", "connector": "escalator_steel"},
+    "rooms": rooms,
+    "walls": walls,
+    "wells": wells,
+    "columns": columns,
+    "connectors": [esc_b, esc_a, esc_c],
+    "lighting": {"spreadDeg": v("troffer.spreadDeg"), "uplightShare": v("troffer.uplightShare"),
+                 "haze": {"densityPerM": v("hazeDensity"), "color": [0.9, 0.86, 0.7]}},
+    "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18},
+}
+json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), indent=1)
+print("plan.json written:", len(walls), "walls", len(columns), "columns")

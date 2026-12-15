@@ -1,0 +1,14 @@
+{
+  "kind": "carpet_macro",
+  "stem": "l0_space_macro_wall",
+  "seed": 1301,
+  "res": 1024,
+  "broadloomWidthM": 3.66,
+  "widths": 4,
+  "layers": {
+    "blotch": {"amplitude": 0.11, "cellsM": [4.0, 2.0, 1.0, 0.45], "weights": [1.0, 0.8, 0.5, 0.3]},
+    "crush": {"amplitude": 0.0},
+    "seams": {"amplitude": 0.0, "stepAmplitude": 0.0}
+  },
+  "overlay": {"tileMeanLinear": [0.6, 0.55, 0.4], "blend": "linear"}
+}

@@ -22,6 +22,7 @@ Version 0.3.0 (see `CHANGELOG.md`). No licence file yet: the owner decides.
 | `realism_kit.macro` | Large-scale, seamless overlay maps (soft blotches, pile-lay patches, optional broadloom seams) at a stated physical size, as a multiplier field (grey, mean 0.5) and an RGBA decal for Roblox `Texture`. See Macro overlay below. |
 | `realism_kit.printed`, `realism_kit.printed_preview` | Printed and moulded tileable surfaces drawn in 2D (numpy, seconds): wallpaper rolls (chevron chain-stripe, dot lattice) and a 2 x 2 ft fissured ceiling tile with half a T-bar on every edge (and a louvred vent variant); colour is a separate palette step; eye-height wall and ceiling previews. See Printed surfaces below. |
 | `realism_kit.compare` | `rk compare`: candidate crop vs reference crops at matched scale and exposure; colour, spectrum, texture, repetition, edge and flatness metrics, JSON + gate between rounds (numpy only; runs inside Blender because it reads JPEGs with it). Learned metrics are a slot, not installed. |
+| `realism_kit.space` | Whole architectural spaces: a JSON plan (storeys, slabs with soffit and fascia, wells with glass / solid / railing parapets, walls with openings, columns, suspended ceilings with troffers, escalators, stairs, imported models) built in Blender, a level-camera shot planner, troffer-array lighting with grey-card exposure. `rk space ...`. See Space toolkit below. |
 | `realism_kit.measure` | Bounding box in metres and units; compare with a declared real-world size. |
 | `realism_kit.export` | FBX export with scale from units; engine profiles as JSON data (`export/engines/roblox.json`). |
 | `realism_kit.validate`, `checks`, `checks_scene`, `recipe`, `views`, `photometry` | The gate tools behind `rk validate`, `rk check`, `rk compile-recipe`, `rk views`; see Command line. |
@@ -96,6 +97,56 @@ ceiling preview (looking up 30 and 45 degrees from eye height, emissive troffers
 power so a neutral grey reads a stated linear value. Element examples: `projects/noclip-protocol/elements/l0-wallpaper/`,
 `l0-ceiling-tile/`. A repeating tile cannot hold position-dependent grime, gradients or per-tile sag: those are
 engine layers listed in each element's `progress.md`.
+
+## Space toolkit: whole architectural spaces
+
+`realism_kit.space` builds a multi-storey space from one JSON plan (metres, x east, y north, z up), plans named
+architectural cameras, and lights it. It is project-agnostic; a game supplies finishes and numbers.
+
+```sh
+bin/rk space describe                         # roles, parapet / ceiling / stair types, the escalator rules
+bin/rk space validate plan.json               # schema + semantics (no Blender); errors fail, warnings do not
+bin/rk space shots plan.json shots.json       # camera numbers for every named shot (no Blender)
+bin/rk space build plan.json --out scene.blend [--no-lights]
+bin/rk space render plan.json shots.json --out DIR [--only a,b] [--samples 128] [--width 1600] [--ev 1.5] [--standard]
+```
+
+Modules: `space.plan` (schema, validation, derived geometry: pure Python), `space.finishes` (finish -> material),
+`space.mesh` (oriented boxes, prisms with holes, cylinders, physical-scale UVs), `space.build`, `space.connectors`,
+`space.shots`, `space.lighting`, `space.run`.
+
+**Plan.** `storeys[]` (`elevation` = finished floor, `slabThickness`, `ceilingHeight`, `slab.polygon`, optional slab `edge` /
+`edges`), `finishes{}` (kinds `maps` | `registry` | `plain` | `glass` | `emissive`, each with `tileM` and an optional `macro`),
+`roles{}` (floor, wall, ceiling, soffit, fascia, column, skirting, parapet, handrail, glass, trim, connector -> finish id),
+`rooms[]` (polygon + ceiling `grid` | `plain` | `none` with a troffer lattice), `walls[]` (segment, thickness, `spanStoreys` or
+`height`, openings with sill / height, skirting), `wells[]` (slab openings through one or more storeys, with an `edge`
+treatment: `fasciaDepth`, `fasciaThickness`, `parapet {type: none | solid | glass | railing, height}`, per-edge overrides by
+index), `columns[]` (rect or round, from / to storey), `connectors[]`, `fixtures[]`.
+
+**Connectors.** `escalator` (any span: rise / tan(incline) of run plus a landing at each end; `autoCut` opens the slabs it
+crosses with head clearance), `stair` with `form` `straight` | `spiral` (round a newel post) | `helical` (round an open void),
+`box`, and `model` / `model: {fbx, fitLengthM, offsetM}` for an imported FBX. Escalator group rules, enforced by `validate`
+(owner, 2026-12-15, escalators only): parallel escalators serve different floor ranges; two running the same direction
+differ at BOTH ends; their outer rails are at least 2.8 m (12.5 studs) apart, so nobody can hop across; there is no maximum
+span. Stairs are not subject to this (they go both ways); they vary in form.
+
+**Build.** Real slab thickness with soffit and fascia faces; fascia downstands and parapets on every slab and well edge; walls
+cut around openings; skirting; columns; suspended ceiling planes with a hole per troffer and a recessed fixture (flange,
+housing, lens); UVs from the face plane so a tile is `tileM` metres on every surface and coplanar pieces stay continuous;
+macro variation per finish (`macro: {dir, stem, sizeM}` multiplies the colour by an `rk macro build` overlay projected from
+world position, or `macro: {noise: {...}}`).
+
+**Shots.** Every shot is a level camera (no pitch: vertical lines stay vertical) aimed by lens shift. Kinds: `eye`, `riding`
+(on the steps of a connector), `look_up` (from behind the low landing up the run), `overlook`, `top_landing`. A test projects
+every shot's aim point through a real Blender camera and checks it lands at the frame centre.
+
+**Lighting.** One area light per troffer (kelvin, `lumens / 683` watts, `spread` narrower than Lambert, a small uplight
+share), the lens mesh visible to the camera only with emission `P / (pi A)` (a test shows it equals the light), dead fixtures
+dark, no fill, a black world. Exposure is set once from an 18 percent grey card (`lighting.expose`): a probe reads the card in
+the Standard transform and the view exposure puts it at 0.18 linear, so under-exposure cannot turn warm light mustard.
+`lighting.record` writes `lighting.json`.
+
+Element example: `projects/noclip-protocol/elements/l0-escalator-atrium/`.
 
 ## Install
 

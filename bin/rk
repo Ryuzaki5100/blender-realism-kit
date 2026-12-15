@@ -7,6 +7,7 @@
 #   rk microsurface <build|colorize|preview|describe> ...   modelled micro-geometry maps, colour as a separate step
 #   rk macro <build|preview|describe> ...    large-scale tileable overlay maps (blotches, pile crush, seams)
 #   rk printed <build|colorize|preview|tile|describe> ...   wallpaper / ceiling-tile maps (printed, moulded surfaces)
+#   rk space <describe|validate|shots|build|render> ...   whole architectural spaces: plan JSON -> Blender scene -> named shots
 #   rk compare --candidate IMG --ref IMG ...   metrics against reference crops + gate between rounds (numpy, via Blender)
 #   rk validate <file.json> [--schema NAME]   JSON Schema check (no Blender)
 #   rk compile-recipe <element dir>           recipe -> registered builder scaffold (no Blender)
@@ -25,7 +26,7 @@ done
 ROOT="$(cd -P "$(dirname "$src")/.." && pwd)"
 
 BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
-usage() { sed -n '2,16p' "$src" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,17p' "$src" | sed 's/^# \{0,1\}//'; }
 if [ $# -lt 1 ]; then usage >&2; exit 2; fi
 
 # Pure-Python commands (no bpy) run in plain python3 >= 3.11 when there is one: fast, no Blender.
@@ -46,9 +47,12 @@ case "$cmd" in
   check)
     script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@"
     case "${2:-}" in provenance|literals|schemas) pure=1; module="realism_kit.cli" ;; esac ;;
+  space)
+    script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@"
+    case "${2:-}" in describe|validate|shots) pure=1; module="realism_kit.cli" ;; esac ;;
   sample|bake|describe|views|microsurface|macro|printed|compare) script="$ROOT/realism_kit/cli.py"; set -- "$cmd" "$@" ;;
   -h|--help|help) usage; exit 0 ;;
-  *) echo "rk: unknown command '$cmd' (describe | sample | bake | views | microsurface | macro | printed | compare | validate | compile-recipe | check | test)" >&2; exit 2 ;;
+  *) echo "rk: unknown command '$cmd' (describe | sample | bake | views | microsurface | macro | printed | compare | space | validate | compile-recipe | check | test)" >&2; exit 2 ;;
 esac
 
 # --help of any command needs no Blender either
