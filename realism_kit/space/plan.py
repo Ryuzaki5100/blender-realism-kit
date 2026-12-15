@@ -361,6 +361,31 @@ def slab_openings(plan, sid):
 
 
 # ---- validation ------------------------------------------------------------------------------------
+ALBEDO_WARN = (0.15, 0.85)  # floor and ceiling luminance albedo outside this is not a real surface
+
+
+def finish_luminance(plan, fid, base_dir=None):
+    """Luminance albedo (linear) of a finish after its ``grade``, or None when it cannot be known without files."""
+    f = plan["finishes"].get(fid) or {}
+    rgb = None
+    if f.get("kind") == "plain":
+        a = f.get("albedo")
+        if isinstance(a, str) and a.startswith("#") and len(a) == 7:
+            c = [int(a[i : i + 2], 16) / 255.0 for i in (1, 3, 5)]
+            rgb = [((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in c]
+        elif isinstance(a, (list, tuple)) and len(a) == 3:
+            rgb = [float(v) for v in a]
+    elif f.get("kind") == "maps" and base_dir:
+        cj = os.path.join(base_dir, f.get("dir", ""), "colour.json")
+        if os.path.isfile(cj):
+            rgb = json.load(open(cj)).get("meanLinear")
+    if not rgb:
+        return None
+    g = f.get("grade") or [1.0, 1.0, 1.0]
+    r, gg, b = (rgb[i] * g[i] for i in range(3))
+    return 0.2126 * r + 0.7152 * gg + 0.0722 * b
+
+
 def validate(plan, base_dir=None, check_files=False):
     """Return ``(errors, warnings)`` (lists of strings). Errors make a plan unbuildable."""
     err, warn = [], []
@@ -418,6 +443,18 @@ def validate(plan, base_dir=None, check_files=False):
             warn.append("roles: unknown role %s" % role)
         if fid not in plan["finishes"]:
             err.append("roles.%s: finish %s is not defined" % (role, fid))
+    seen = {}
+    for role in ("floor", "ceiling"):
+        if role in plan["roles"]:
+            seen[plan["roles"][role]] = role
+    for st in plan["storeys"]:
+        if st.get("floor") in plan["finishes"]:
+            seen[st["floor"]] = "floor"
+    for fid, role in seen.items():
+        y = finish_luminance(plan, fid, base_dir)
+        if y is not None and not (ALBEDO_WARN[0] <= y <= ALBEDO_WARN[1]):
+            warn.append("finish %s (%s): luminance albedo %.3f is outside %.2f-%.2f; set a plausible albedo and match photo ratios by "
+                        "lighting and exposure, never by albedo" % (fid, role, y, ALBEDO_WARN[0], ALBEDO_WARN[1]))
     for role in ("floor", "wall", "ceiling", "soffit", "fascia", "column"):
         if role not in plan["roles"]:
             err.append("roles: %s is required" % role)

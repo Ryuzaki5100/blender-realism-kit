@@ -399,7 +399,7 @@
   "wallpaperGrade": {
    "value": [
     1.0,
-    1.1,
+    1.15,
     0.86
    ],
    "unit": "1",
@@ -409,9 +409,9 @@
   },
   "carpetGrade": {
    "value": [
-    0.18,
-    0.14,
-    0.05
+    0.55,
+    0.5,
+    0.62
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -420,9 +420,9 @@
   },
   "ceilingGrade": {
    "value": [
-    0.8,
-    0.95,
-    1.35
+    1.04,
+    1.05,
+    1.1
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -531,8 +531,8 @@
   },
   "yellowAchieved.wallHueDeg": {
    "value": [
-    58.3,
-    53.3
+    61.0,
+    54.0
    ],
    "unit": "deg",
    "readLevel": "summary",
@@ -541,8 +541,8 @@
   },
   "yellowAchieved.wallSat": {
    "value": [
-    0.347,
-    0.33
+    0.37,
+    0.363
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -552,7 +552,7 @@
   "yellowAchieved.wallGoverR": {
    "value": [
     0.96,
-    0.99
+    1.01
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -561,8 +561,8 @@
   },
   "yellowAchieved.wallBoverR": {
    "value": [
-    0.67,
-    0.65
+    0.64,
+    0.63
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -570,7 +570,7 @@
    "note": "achieved: "
   },
   "yellowAchieved.carpetHueDeg": {
-   "value": 42.5,
+   "value": 41.4,
    "unit": "deg",
    "readLevel": "summary",
    "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
@@ -578,9 +578,9 @@
   },
   "yellowAchieved.carpetOverWallRGB": {
    "value": [
-    0.93,
-    0.83,
-    0.73
+    1.19,
+    1.11,
+    1.27
    ],
    "unit": "1",
    "readLevel": "summary",
@@ -588,14 +588,14 @@
    "note": "achieved: carpet / lit wall box"
   },
   "yellowAchieved.carpetGoverR": {
-   "value": 0.86,
+   "value": 0.9,
    "unit": "1",
    "readLevel": "summary",
    "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
    "note": "achieved: "
   },
   "yellowAchieved.ceilingHueDeg": {
-   "value": 50.0,
+   "value": 42.6,
    "unit": "deg",
    "readLevel": "summary",
    "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
@@ -603,14 +603,28 @@
   },
   "yellowAchieved.ceilingOverWallRGB": {
    "value": [
-    0.6,
-    0.57,
-    0.48
+    0.88,
+    0.8,
+    0.81
    ],
    "unit": "1",
    "readLevel": "summary",
    "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
    "note": "achieved: ceiling / lit wall box"
+  },
+  "exposureBiasStops": {
+   "value": 1.3,
+   "unit": "stops",
+   "readLevel": "summary",
+   "source": "round 5 look loop (progress.md): added to the grey-card exposure so the median lit wall reads display value 0.75-0.80 (critic 4); photo ratios are matched by light and exposure, not albedo",
+   "note": "Recorded in lighting.json as biasStops."
+  },
+  "wallpaperContrast": {
+   "value": 1.6,
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 5 critic 4: chevron lightness difference 8-12 at 5 m, about 1.6x the print contrast",
+   "note": "Print contrast about the map mean (finish contrast)."
   }
  },
  "references": [

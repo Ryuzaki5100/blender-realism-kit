@@ -69,42 +69,32 @@ def _steps(sc, c, g, name=None):
     def pt(sv, d, z):
         return (o[0] + t[0] * sv + n[0] * d, o[1] + t[1] * sv + n[1] * d, z)
 
-    ridge_n = max(1, int(tread / CLEAT_PITCH))
-    rise_n = max(1, int(riser / CLEAT_PITCH))
+    # Cleats run front to back (along the direction of travel) so they mesh with the comb; the riser ribs are
+    # vertical and interleave with them. Lateral profile: ridge top 3/8 of the pitch, groove CLEAT_DEPTH lower.
+    nr = max(1, int(round(2 * sw / CLEAT_PITCH)))
+    pitch = 2 * sw / nr
+    prof = []  # (d, drop) along the width, left to right
+    for j in range(nr):
+        d0 = -sw + j * pitch
+        prof += [(d0, 0.0), (d0 + 0.375 * pitch, 0.0), (d0 + 0.375 * pitch, CLEAT_DEPTH), (d0 + pitch, CLEAT_DEPTH), (d0 + pitch, 0.0)]
+    prof = [prof[0]] + [q for k, q in enumerate(prof[1:], 1) if q != prof[k - 1]]
     for i in range(nsteps):
         s0 = L0 + i * tread
         zt = z0 + (i + 1) * riser
         zb = zt - riser
-        prof = []  # (s, z, finish for the edge leaving this point)
-        prof.append((s0, zb, riser_f))
-        prof.append((s0 + tread, zb, riser_f))
-        prof.append((s0 + tread, zt, riser_f))
-        # top, running back toward s0: ridges at zt, grooves CLEAT_DEPTH lower
-        pitch = tread / ridge_n
-        for j in range(ridge_n):
-            a = s0 + tread - j * pitch
-            prof.append((a, zt, tread_f))
-            prof.append((a - 0.375 * pitch, zt, tread_f))
-            prof.append((a - 0.375 * pitch, zt - CLEAT_DEPTH, tread_f))
-            prof.append((a - pitch, zt - CLEAT_DEPTH, tread_f))
-        # front riser, running down from zt to zb with horizontal grooves
-        rp = riser / rise_n
-        for j in range(rise_n):
-            za = zt - j * rp
-            prof.append((s0, za, riser_f))
-            prof.append((s0, za - 0.375 * rp, riser_f))
-            prof.append((s0 + CLEAT_DEPTH, za - 0.375 * rp, riser_f))
-            prof.append((s0 + CLEAT_DEPTH, za - rp, riser_f))
-        k = len(prof)
-        # close the loop: the last point returns to (s0, zb) through (s0, zb)
-        for q in range(k):
-            sa, za, f = prof[q]
-            sb, zb_, _ = prof[(q + 1) % k]
-            if abs(sa - sb) < 1e-9 and abs(za - zb_) < 1e-9:
-                continue
-            m.face([pt(sa, -sw, za), pt(sa, sw, za), pt(sb, sw, zb_), pt(sb, -sw, zb_)], f)
-        m.face([pt(sv, sw, zv) for sv, zv, _ in prof], riser_f)
-        m.face([pt(sv, -sw, zv) for sv, zv, _ in reversed(prof)], riser_f)
+        s1 = s0 + tread
+        for (da, ya), (db, yb) in zip(prof, prof[1:]):
+            if abs(ya - yb) < 1e-9:  # flat: the top of a ridge or a groove floor, over the whole tread
+                m.face([pt(s0, da, zt - ya), pt(s1, da, zt - ya), pt(s1, db, zt - ya), pt(s0, db, zt - ya)], tread_f)
+            else:  # a groove wall, along the tread
+                m.face([pt(s0, da, zt - ya), pt(s1, da, zt - ya), pt(s1, da, zt - yb), pt(s0, da, zt - yb)], tread_f)
+            # vertical rib on the riser: ridges stand proud (offset 0), grooves sit CLEAT_DEPTH back
+            oa, ob = (0.0 if ya == 0.0 else CLEAT_DEPTH), (0.0 if yb == 0.0 else CLEAT_DEPTH)
+            m.face([pt(s0 + oa, da, zb), pt(s0 + ob, db, zb), pt(s0 + ob, db, zt - CLEAT_DEPTH * 0), pt(s0 + oa, da, zt)], riser_f)
+        # side caps and the plain back riser (hidden by the next step)
+        for dd in (-sw, sw):
+            m.face([pt(s0, dd, zb), pt(s1, dd, zb), pt(s1, dd, zt), pt(s0, dd, zt)], riser_f)
+        m.face([pt(s1, -sw, zb), pt(s1, sw, zb), pt(s1, sw, zt), pt(s1, -sw, zt)], riser_f)
         # 40 mm yellow demarcation along both tread sides and the back edge, 0.8 mm proud of the cleats
         zl = zt + 0.0008
         for d0, d1, a0, a1 in ((sw - DEMARC, sw, s0, s0 + tread), (-sw, -sw + DEMARC, s0, s0 + tread),

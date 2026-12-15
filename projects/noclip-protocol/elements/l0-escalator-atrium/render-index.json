@@ -2,7 +2,7 @@
  "element": "l0_escalator_atrium",
  "kit": {
   "version": "0.3.0",
-  "commit": "7bd0d80d0f9526fcc51700afca23ef32fcab8c7a",
+  "commit": "09d8c81858939cb4376473b76e90a4133cc60b5d",
   "dirty": true
  },
  "render": {
@@ -18,8 +18,8 @@
   "seed": 7
  },
  "exposure": {
-  "ev": 4.35,
-  "cardLinearAtEv0": 0.008825,
+  "ev": 5.49,
+  "cardLinearAtEv0": 0.009862,
   "target": 0.18,
   "cardAtM": [
    3.0,
@@ -28,13 +28,15 @@
   ],
   "azimuthDeg": 200.0,
   "tiltDeg": 45.0,
-  "method": "grey card, 18 percent, probed in Standard"
+  "method": "grey card, 18 percent, probed in Standard + biasStops",
+  "probedEv": 4.19,
+  "biasStops": 1.3
  },
  "images": [
   {
    "id": "eye_hall",
    "kind": "eye",
-   "file": "work/renders/round4b/eye_hall.png",
+   "file": "work/renders/round5/eye_hall.png",
    "camera": {
     "location": [
      -13.0,
@@ -60,16 +62,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.3302,
-    "clipped": 0.0207,
-    "dark": 0.0015
+    "meanLuma": 0.7119,
+    "clipped": 0.0882,
+    "dark": 0.0013
    },
-   "sha256": "d225f60f29ab2b002be7801020c9872d1509642c085d8efe8c365d63a36223d9"
+   "sha256": "911382fca77d62fcf21ee4f9d366937666cc33276ad72220215d950138e1044f"
   },
   {
    "id": "slot_up",
    "kind": "look_up",
-   "file": "work/renders/round4b/slot_up.png",
+   "file": "work/renders/round5/slot_up.png",
    "camera": {
     "location": [
      -4.5,
@@ -95,16 +97,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.4471,
-    "clipped": 0.0126,
+    "meanLuma": 0.6946,
+    "clipped": 0.0755,
     "dark": 0.0
    },
-   "sha256": "6efa6a86289f5369e80718cccf05ed45d2bf4dc0ced8577645b35e1059b1e524"
+   "sha256": "186278250f28379ec9404f2de47c1ffb1b4f4e5ee62ff0a6e23b8cfff38bdf02"
   },
   {
    "id": "riding",
    "kind": "riding",
-   "file": "work/renders/round4b/riding.png",
+   "file": "work/renders/round5/riding.png",
    "camera": {
     "location": [
      8.5178,
@@ -130,16 +132,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5332,
-    "clipped": 0.0363,
+    "meanLuma": 0.8113,
+    "clipped": 0.2677,
     "dark": 0.0
    },
-   "sha256": "1336ba9b2c70724dc3b0021474654fdeeaee68f28b42430321a2c4b7755beb1c"
+   "sha256": "851b0956e1b25e5dbd9c0eaa659b8948f5769e40b4003d23b26555b81b912318"
   },
   {
    "id": "crossing",
    "kind": "eye",
-   "file": "work/renders/round4b/crossing.png",
+   "file": "work/renders/round5/crossing.png",
    "camera": {
     "location": [
      0.0,
@@ -165,16 +167,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.3722,
-    "clipped": 0.0267,
-    "dark": 0.0014
+    "meanLuma": 0.704,
+    "clipped": 0.1216,
+    "dark": 0.0006
    },
-   "sha256": "02f992def00dae13202e3b3d03d4a8348ad72f9f2713a93d6ac6eb3632da3a69"
+   "sha256": "548a4cefaf4db30236bc5856f7a1fad52aa515ffe92ceecb5799f9e38234cb78"
   },
   {
    "id": "overlook",
    "kind": "overlook",
-   "file": "work/renders/round4b/overlook.png",
+   "file": "work/renders/round5/overlook.png",
    "camera": {
     "location": [
      20.4,
@@ -200,16 +202,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.3856,
-    "clipped": 0.0043,
+    "meanLuma": 0.7437,
+    "clipped": 0.1204,
     "dark": 0.0011
    },
-   "sha256": "247556b1b8a3d6492ff9b4bd518f4039748ff5f926b233461d3415353daaec7f"
+   "sha256": "9b55a64b3dde214c3cbf92f4f331d0225c6dd74ccce838a38199e1200763281e"
   },
   {
    "id": "top_landing",
    "kind": "eye",
-   "file": "work/renders/round4b/top_landing.png",
+   "file": "work/renders/round5/top_landing.png",
    "camera": {
     "location": [
      28.4,
@@ -235,16 +237,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.506,
-    "clipped": 0.0307,
-    "dark": 0.0001
+    "meanLuma": 0.8227,
+    "clipped": 0.3571,
+    "dark": 0.0
    },
-   "sha256": "342204d51551b2eba6597b2ea0795b89c960fee1c1c8b5e37d1f96ba947f5ae1"
+   "sha256": "4449e38652d34312e1d6fbf3b8a701ab36727182e9237e1653ba98ac8af15b91"
   },
   {
    "id": "balcony_back",
    "kind": "top_landing",
-   "file": "work/renders/round4b/balcony_back.png",
+   "file": "work/renders/round5/balcony_back.png",
    "camera": {
     "location": [
      25.1887,
@@ -270,16 +272,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5066,
-    "clipped": 0.0248,
-    "dark": 0.0014
+    "meanLuma": 0.8176,
+    "clipped": 0.3399,
+    "dark": 0.001
    },
-   "sha256": "be80c5109c2c96c74e2c360b108b31b8d2f7a180a4bc1f42d8efc9f1db42188a"
+   "sha256": "cac963af2f97474f04a2b2ee33d1dd0208c71f8b5c6328ed97d007649d610c03"
   },
   {
    "id": "pair",
    "kind": "eye",
-   "file": "work/renders/round4b/pair.png",
+   "file": "work/renders/round5/pair.png",
    "camera": {
     "location": [
      27.5,
@@ -305,16 +307,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.4698,
-    "clipped": 0.0278,
+    "meanLuma": 0.7854,
+    "clipped": 0.3346,
     "dark": 0.0
    },
-   "sha256": "dc5f826c3a6a27852af80a189b93d958ccaeb24e7a68a1646bd000dc07281e8d"
+   "sha256": "c2f3edea5e084cb710e2e1e58fcc0c2ddbab260672432485ebf9ad156a888b28"
   },
   {
    "id": "column",
    "kind": "eye",
-   "file": "work/renders/round4b/column.png",
+   "file": "work/renders/round5/column.png",
    "camera": {
     "location": [
      28.0,
@@ -340,16 +342,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5293,
-    "clipped": 0.0692,
+    "meanLuma": 0.8415,
+    "clipped": 0.4252,
     "dark": 0.0
    },
-   "sha256": "770f49068e3d53460955384876aefbf1352ee66f63835daff39e784c6e7a2754"
+   "sha256": "aa5081aa6f4ace1cf756c5d009fe8ec3115f2ee4974945234eb3439e0f7ed5f4"
   },
   {
    "id": "under_long",
    "kind": "eye",
-   "file": "work/renders/round4b/under_long.png",
+   "file": "work/renders/round5/under_long.png",
    "camera": {
     "location": [
      12.8,
@@ -375,16 +377,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.2562,
-    "clipped": 0.0,
-    "dark": 0.0015
+    "meanLuma": 0.4314,
+    "clipped": 0.0003,
+    "dark": 0.0
    },
-   "sha256": "33ae30319060eb893cdf2bd031e389f14c3288f362df5d70be7d99fb0be5bdae"
+   "sha256": "0f103212a7cd033d4011cbb998ec3054caaad8d9968652cd1d2a2a29b7a3d5ed"
   },
   {
    "id": "under_mid",
    "kind": "eye",
-   "file": "work/renders/round4b/under_mid.png",
+   "file": "work/renders/round5/under_mid.png",
    "camera": {
     "location": [
      20.0,
@@ -410,16 +412,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.2014,
-    "clipped": 0.0002,
-    "dark": 0.0014
+    "meanLuma": 0.4159,
+    "clipped": 0.0046,
+    "dark": 0.0
    },
-   "sha256": "270738c27ac6611a85937333486bf973b5a5e8e0c698bd7b7149d70e56168e4a"
+   "sha256": "616aeb0a45bafbf556ec2b1829d026d61153e5cb8f3ec0c26cfc9652c6a81372"
   },
   {
    "id": "under_down",
    "kind": "eye",
-   "file": "work/renders/round4b/under_down.png",
+   "file": "work/renders/round5/under_down.png",
    "camera": {
     "location": [
      20.5,
@@ -445,16 +447,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.2613,
-    "clipped": 0.0252,
-    "dark": 0.0001
+    "meanLuma": 0.5739,
+    "clipped": 0.0543,
+    "dark": 0.0
    },
-   "sha256": "29ab27c5064a3a166a3bc7c7dbfd459ed11764ae6a294a0dba5d472aeaf4db2f"
+   "sha256": "1bc7d44675a325ed19a6b86025a078ad866bc1704092c7ca14eec5087bdb9610"
   },
   {
    "id": "lane_exit",
    "kind": "eye",
-   "file": "work/renders/round4b/lane_exit.png",
+   "file": "work/renders/round5/lane_exit.png",
    "camera": {
     "location": [
      33.0,
@@ -480,16 +482,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.4624,
-    "clipped": 0.0162,
+    "meanLuma": 0.8303,
+    "clipped": 0.28,
     "dark": 0.0
    },
-   "sha256": "65d75dde6d7d4fce2e1f02b8fbbae6b163ab0dad8abb5a16f1a9b3d9bed380da"
+   "sha256": "b24f3f4315e0aec675100d464413ef7112fd15c6b1535dfbc6232289d8ef7f0c"
   },
   {
    "id": "wall_corner",
    "kind": "eye",
-   "file": "work/renders/round4b/wall_corner.png",
+   "file": "work/renders/round5/wall_corner.png",
    "camera": {
     "location": [
      32.0,
@@ -515,16 +517,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.35,
-    "clipped": 0.0069,
-    "dark": 0.0252
+    "meanLuma": 0.737,
+    "clipped": 0.0916,
+    "dark": 0.0251
    },
-   "sha256": "33d9307c4675d6b5cdebba7b956cfd1766e31d197fc3bb687202b0c9bdb53f97"
+   "sha256": "f21cd63ad65490f53ab82b14ca09ed9b85346676ae786baeeab11d94b38f057a"
   },
   {
    "id": "tread_close",
    "kind": "eye",
-   "file": "work/renders/round4b/tread_close.png",
+   "file": "work/renders/round5/tread_close.png",
    "camera": {
     "location": [
      -0.6,
@@ -550,13 +552,13 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.3054,
-    "clipped": 0.0,
-    "dark": 0.0027
+    "meanLuma": 0.4833,
+    "clipped": 0.0183,
+    "dark": 0.0
    },
-   "sha256": "b367027a38d81f07868aca1c780b7ef946363f00535904e393125dcc786be8ef"
+   "sha256": "73b3f0e2c262fecf43ec42fc048f411e76a234d7e831a042d08a90250eb380b6"
   }
  ],
- "renderDir": "work/renders/round4b",
- "round": 4
+ "renderDir": "work/renders/round5",
+ "round": 5
 }

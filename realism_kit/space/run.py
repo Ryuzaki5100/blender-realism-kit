@@ -72,6 +72,11 @@ def render_shots(plan_path, shots_path, out_dir, only=None, samples=128, width=1
         ev_rec = L.expose(sc, expo["cardAt"], os.path.join(out_dir, "_probe.png"), azimuth_deg=expo.get("azimuthDeg", 0.0),
                           tilt_deg=expo.get("tiltDeg", 45.0), distance_m=expo.get("distanceM", 1.5), target=expo.get("target", 0.18))
         ev_rec["method"] = "grey card, 18 percent, probed in Standard"
+        if expo.get("biasStops"):  # a stated, recorded offset (e.g. to put the median wall at a display value)
+            ev_rec["probedEv"] = ev_rec["ev"]
+            ev_rec["biasStops"] = expo["biasStops"]
+            ev_rec["ev"] = round(ev_rec["ev"] + expo["biasStops"], 3)
+            ev_rec["method"] += " + biasStops"
     scene.view_settings.exposure = ev_rec["ev"]
     index = {"element": plan["name"], "kit": kit_info(), "render": settings, "exposure": ev_rec, "images": []}
     for i in infos:

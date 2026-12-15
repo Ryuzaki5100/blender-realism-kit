@@ -20,7 +20,8 @@ Every kind accepts ``macro`` so a big surface does not show its tile:
     {"noise": {"scaleM": 3.0, "amount": 0.10, "detailM": 0.4}}
         procedural tonal blotch from world position, no map needed.
 
-Every kind also accepts ``"specular": 0..1`` (Principled specular level; dead matt pile is about 0.1, the
+Every kind also accepts ``"contrast": {"k": 1.6, "pivot": [r, g, b]}`` (raises a printed pattern's contrast about
+its mean, before macro and grade), ``"specular": 0..1`` (Principled specular level; dead matt pile is about 0.1, the
 Blender default 0.5), and ``"grade": [r, g, b]``, a per-channel linear gain on the base colour (after the
 macro), used to move a surface to a hue measured on references; the gains are recorded in the spec.
 
@@ -231,6 +232,35 @@ def add_grade(mat, gain):
     return mat
 
 
+def add_contrast(mat, k, pivot):
+    """Base Color = pivot + k * (base - pivot) per channel (k > 1 raises the print contrast about its mean)."""
+    nt = mat.node_tree
+    bsdf = _principled(mat)
+    link = bsdf.inputs["Base Color"].links[0] if bsdf.inputs["Base Color"].links else None
+    base_sock = link.from_socket if link else None
+    base_val = tuple(bsdf.inputs["Base Color"].default_value)
+    if link:
+        nt.links.remove(link)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.clamp_factor = False
+    mix.inputs[0].default_value = float(k)
+    mix.inputs[6].default_value = (float(pivot[0]), float(pivot[1]), float(pivot[2]), 1.0)
+    if base_sock is not None:
+        nt.links.new(base_sock, mix.inputs[7])
+    else:
+        mix.inputs[7].default_value = base_val
+    clampn = nt.nodes.new("ShaderNodeMix")  # clamp at 0 so a strong print never goes negative
+    clampn.data_type = "RGBA"
+    clampn.blend_type = "LIGHTEN"
+    clampn.inputs[0].default_value = 1.0
+    nt.links.new(mix.outputs[2], clampn.inputs[6])
+    clampn.inputs[7].default_value = (0.0, 0.0, 0.0, 1.0)
+    nt.links.new(clampn.outputs[2], bsdf.inputs["Base Color"])
+    mat["contrast"] = float(k)
+    return mat
+
+
 def make(fid, f, base_dir="."):
     """Material for finish ``fid`` (a dict of one of the kinds above). Carries ``tile_size_units``."""
     kind = f["kind"]
@@ -255,6 +285,8 @@ def make(fid, f, base_dir="."):
     mat["tile_size_units"] = units.m(tile)
     mat["finish_id"] = fid
     mat["finish_kind"] = kind
+    if f.get("contrast"):
+        add_contrast(mat, f["contrast"]["k"], f["contrast"]["pivot"])
     if f.get("macro"):
         add_macro(mat, f["macro"], base_dir)
     if f.get("grade"):

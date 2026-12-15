@@ -164,6 +164,7 @@ plan = {
     "storeys": storeys,
     "finishes": {
         "wallpaper": {"kind": "maps", "dir": "work/finishes/wallpaper", "tileM": v("wallpaperTile"), "grade": G("wallpaper"),
+                      "contrast": {"k": D_APP["wallpaperContrast"]["value"], "pivot": json.load(open(os.path.join(HERE, "work/finishes/wallpaper/colour.json")))["meanLinear"]},
                       "macro": {"dir": "work/finishes/macro-wall", "stem": "l0_space_macro_wall", "sizeM": 14.6304}},
         "carpet": {"kind": "maps", "dir": "work/finishes/carpet", "tileM": v("carpetTile"), "sheen": 0.0, "grade": G("carpet"), "specular": 0.1,
                    "macro": {"dir": "work/finishes/macro", "stem": "l0_carpet_macro", "sizeM": 14.6304}},
@@ -204,7 +205,7 @@ plan = {
     "lighting": {"spreadDeg": v("troffer.spreadDeg"), "uplightShare": v("troffer.uplightShare"),
                  "haze": {"densityPerM": v("hazeDensity"), "color": [0.9, 0.86, 0.7]}},
     "wear": {"seed": 11, "tints": wear_tints},
-    "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18},
+    "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18, "biasStops": D_APP["exposureBiasStops"]["value"]},
 }
 json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), indent=1)
 print("plan.json written:", len(walls), "walls", len(columns), "columns")

@@ -179,3 +179,30 @@ boxes; hopper-shaped esc_down cut fascia; handrail join at slice seams; troffer 
 (they are the critic's real sizes, so far shots show them as a few pixels); the lane has a soft 6 cm edge; wear is a Blender decal
 set, the lane and tide roughness changes are Blender-only (a Roblox Decal carries colour only); `top_landing` itself still does not
 show the lane. Placeholders: the escalator geometry is the connectors session's FBX stretched, steps, truss and glass edges are the kit's.
+
+## Round 5 (after critique 4: 7/14; walls match Level 0, carpet mud, ceiling blue-black)
+Cause (critic): the round-4 photo ratios were folded into albedo, which counts the photo's light twice; a 5-7 percent floor gives no bounce
+and the ceiling goes black. Fix: plausible albedos, light and exposure decide the ratios.
+1. Albedos and exposure. Carpet grade x(0.55, 0.50, 0.62) on the map mean (0.36, 0.31, 0.135) = albedo (0.20, 0.155, 0.084), luminance 0.16 (the
+   critic asked 0.25-0.30 then allowed a trim to 0.15-0.30: 0.16 because the floor already reads brighter than the wall, see below);
+   ceiling grade x(1.04, 1.05, 1.10), the 1.35 blue gain is gone (albedo about 0.70, 0.66, 0.55); wall grade kept except G 1.10 to 1.15
+   (wall G/R was 0.94). Exposure: plan `exposure.biasStops` 1.3 on top of the grey card (probed EV 4.19, used 5.49; recorded in
+   render-index and lighting.json) puts the median lit wall at display 0.757 (target 0.75-0.80).
+   Measured on eye_hall vs oglevel0.jpg (display values, same boxes as round 4): wall hue 54.0-61.0 (photo 55-59), sat 0.36-0.37 (0.38-0.54),
+   G/R 0.96-1.01 (0.99), B/R 0.63-0.64 (0.62); carpet hue 41.4 (47), sat 0.32, G/R 0.90 (0.86), carpet/wall (1.19, 1.11, 1.27) (photo 0.76,
+   0.66, 0.41); ceiling hue 42.6, ceiling/wall (0.88, 0.80, 0.81) (photo 0.69, 0.60, 0.37; look-loop note 0.8, 0.8, 0.75). The ceiling now
+   lifts with the bounce and sits on the look-loop numbers. The carpet is NOT matched in lightness: with real albedo it is brighter than
+   the wall (floor gets direct troffer light, 1.2x wall); the photo's carpet is darker. I stayed inside the 0.15-0.30 albedo band and
+   report it instead of dropping below. Record: spec.json appearance yellowAchieved.*, exposureBiasStops.
+2. Wallpaper chevron: finish `contrast` {k 1.6, pivot = map mean} (raises the print about its mean, before macro and grade), spec
+   wallpaperContrast 1.6. The grey-green motif colour is unchanged (only its contrast); I did not measure dL* at 5 m.
+3. Cleats along travel: treads now carry ridges and grooves running front to back (8 mm pitch, 6 mm deep, ridge top 3/8 of the pitch, about 120 per tread),
+   riser ribs vertical, offset 6 mm so they interleave (`connectors._steps` rewritten; side caps and a plain back riser; test checks
+   every tread top face runs along the travel). NOT done: the comb teeth lining up with the cleats (the comb plate is the FBX's; no kit comb yet).
+4. Toolkit lesson: prompts/04-material.md rule "photo ratios are not albedo"; README paragraph; `plan.validate` warns when a floor or ceiling
+   finish's luminance albedo (after grade; plain or maps with colour.json) is outside 0.15-0.85 (`plan.ALBEDO_WARN`, `finish_luminance`);
+   `exposure.biasStops` in run.py. Tests 147 pass (146 before; one new for cleat direction and the albedo warning). The atrium plan validates
+   with no warnings.
+Renders: `work/renders/round5/` (1600x1000, 160 spp, Standard), the same 15 shots as round 4.
+Known issues for critic 5: carpet lighter than wall and pale tan; doors black holes; bare fascias; hopper fascia of the esc_down cut; handrail
+joins; flat troffer lens; comb teeth vs cleats; scuffs small at distance; wear roughness cues Blender-only.

@@ -507,6 +507,38 @@ def test_demarcation_glass_edges_grade_and_specular():
     check(mix, "grade multiply node")
 
 
+def test_cleats_run_front_to_back_and_albedo_warning():
+    import bpy
+
+    from realism_kit.space import build as B
+    from realism_kit.space import connectors as CN
+
+    project(0.225)
+    p = _plan()
+    c = _esc("a", "S0", "S1", "up", 0)
+    p["connectors"] = [c]
+    p["finishes"]["escalator_steps"] = {"kind": "plain", "albedo": [0.19, 0.19, 0.2]}
+    sc = B.build(p, tmpdir())
+    ob = sc.objects["steps_a"]
+    it = [i for i, sl in enumerate(ob.material_slots) if sl.material.name == "escalator_steps"][0]
+    g = P.escalator_geometry(p, c)
+    tread = g["run"] / round(g["rise"] / CN.RISER)
+    ext = []
+    for pl in ob.data.polygons:
+        if pl.material_index == it and abs(pl.normal.z) > 0.9:
+            vs = [ob.data.vertices[i].co * 0.225 for i in pl.vertices]
+            ext.append((max(v.x for v in vs) - min(v.x for v in vs), max(v.y for v in vs) - min(v.y for v in vs)))
+    long_along = sum(1 for dx, dy in ext if dx > 0.9 * tread and dy < CN.CLEAT_PITCH)
+    check(len(ext) > 0 and long_along > 0.9 * len(ext), "ridges and grooves run along the travel direction: %d of %d" % (long_along, len(ext)))
+    p2 = _plan()
+    p2["finishes"]["paper"]["albedo"] = [0.05, 0.05, 0.05]
+    p2["finishes"]["ceil"]["grade"] = [1.5, 1.5, 1.5]
+    err, warn = P.validate(p2)
+    check(sum("outside 0.15-0.85" in w for w in warn) == 2, warn)
+    err, warn = P.validate(_plan())
+    check(not any("outside 0.15" in w for w in warn), warn)
+
+
 def test_render_index_has_scale_and_compare_reads_it():
     import json
     import math as _m

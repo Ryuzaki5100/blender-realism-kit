@@ -139,8 +139,10 @@ graded carpet. Textures are seeded numpy PNGs in `work/wear` (scuff 2048 x 384 f
 per pixel), so an engine can show them as Decals; the roughness changes (damp, lane) are Blender-only cues (a Roblox Decal
 carries colour only). Not built yet: grime at handrail returns.
 
+**Photo ratios are not albedo.** Measured photo ratios include the photo's light and exposure; set plausible albedos, then match ratios by lighting and exposure (`exposure.biasStops` in the plan, recorded in `lighting.json`). `space validate` warns when a floor or ceiling albedo is outside 0.15-0.85.
+
 **Grade and specular.** Any finish takes `"grade": [r, g, b]` (a per-channel linear gain on the base colour, after the macro) and
-`"specular": 0..1` (Principled specular level; dead matt pile is about 0.1). Use them to move a surface to a hue measured on
+`"contrast": {"k", "pivot"}` (print contrast about its mean), `"specular": 0..1` (Principled specular level; dead matt pile is about 0.1). Use them to move a surface to a hue measured on
 references (`tools/look/measure.sh` ratios, hue/saturation of display values) and record the gains in the element spec.
 
 **Connectors.** `escalator` (any span: rise / tan(incline) of run plus a landing at each end; `autoCut` opens the slabs it
