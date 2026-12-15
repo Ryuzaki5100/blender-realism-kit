@@ -9,6 +9,31 @@ left-or-right judge (unlicensed; method only); LL3M's critic that emits a number
 BlenderWorld's hidden binary rubric; Anthropic's advice to let the model crop and zoom and to name
 concrete faults to avoid.
 
+## Metrics first, critic second
+
+The vision critic alone cannot drive a fix loop: scores sit at 6 or 7 for rounds on end and say little
+about which way a change moved. So a round meets the machine gate **before** any critic sees it.
+
+1. Render the round (stage 6) and crop the same region the references cover. Give each crop its
+   metres per pixel (from the camera, or the texture's texel density) so the scale can be matched.
+2. Run `rk compare --candidate {crop} --ref {ref} [--ref ...] --cand-mpp {m} --ref-mpp {m}
+   --previous {dir}/compare-{n-1}.json --out {dir}/compare-{n}.json`. It crops, matches scale and
+   exposure (and says so), then reports Lab colour, spectrum, texture, repetition, edge-sharpness and
+   flatness-at-distance distances. Round 1 has no `--previous` and is the baseline.
+3. **Gate.** The round passes only if the combined distance fell and no single metric rose by more
+   than the tolerance (both numbers are printed and in the JSON). A failed round goes back to stage 8
+   with the metrics that moved the wrong way; **the critic does not see it**.
+4. Only a round that passed goes to the critic below. The critic's score is the **second** gate.
+5. Learned metrics (DINO, CLIP, LPIPS, DISTS) are a slot, not available until the owner approves a model
+   download. Until then the critic and the metrics are the only judges, and the owner's blind A/B
+   (stage 11) is the last.
+
+The metrics are blunt: they do not know what a carpet is. A round can pass the gate and still be
+wrong, which is what the critic and the owner are for. Do not tune to the metric alone: if every
+metric improves but the picture reads worse, say so in `progress.md` and trust the picture.
+References must come from the real product at a similar scale; soft low-resolution photos reward
+smoothness, so say in the round notes what the references can and cannot resolve.
+
 ## Rules
 - A **fresh agent**, not a fork. It gets images and words, nothing about how they were made.
 - Send Round A alone. Only after it answers, send Round B to the same agent.
@@ -101,6 +126,8 @@ severity and fix hint, `pairwise[]`, `rubric_result`.
 ## Gate
 
 Machine:
+- `rk compare` gate passed for this round (`compare-{n}.json` has `gate.status` `pass`, or `baseline`
+  for the first round); a round that failed it is not sent to the critic.
 - `rk validate {dir}/review-{n}.json`.
 - Each item has an axis, an evidence string that names an image id, and a severity; at most 3 items
   are tagged `fix` for the next round, ranked by severity (the rest are `deferred`).

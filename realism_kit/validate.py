@@ -27,7 +27,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_DIRS = (os.path.join(ROOT, "schemas"), os.path.join(ROOT, "realism_kit"))
-NAMES = ("spec", "recipe", "review", "verify", "provenance", "checks")
+NAMES = ("spec", "recipe", "review", "verify", "provenance", "checks", "compare")
 
 _UNSUPPORTED = ("unevaluatedProperties", "unevaluatedItems", "$dynamicRef", "$recursiveRef")
 

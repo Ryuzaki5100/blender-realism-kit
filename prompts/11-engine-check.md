@@ -32,6 +32,32 @@ owner's yes.
   explicit yes for this batch**, with the file count and total size stated when asking.
 - Capture: Studio in Edit mode, camera at the shot position, `screen_capture`.
 
+## The in-engine look-target bay
+
+A swatch in Blender at 0.2 m is not what a player sees. Judge the look in the engine, in a **bay**
+built for it, and treat Blender as the bake station, not the judge.
+
+- **Bay.** One corridor bay in Studio at player height (eye height from the project file): carpet,
+  wall, the wall-floor junction, ceiling, one lit troffer (fluorescent falloff and pooling) and a
+  dark run (a stretch where the light is out). It uses the real materials and the real kit parts,
+  not stand-ins.
+- **Settings as the game.** Future lighting, the project's exposure and colour grade, and the camcorder
+  effect (post-process) **on**. Capture from a fixed camera at the shots the references cover.
+- **Beside the reference frame.** Each capture is paired with the reference frame it targets
+  (same framing as far as the real photo allows), in one picture, so the compare is made on what the
+  player gets. `rk compare` can run on matched crops of the capture and the reference
+  (metres per pixel from the camera), as the machine check of this stage.
+- **Texture limit.** Roblox caps textures at **1024 px** (verify and write back to the profile). Bake
+  and judge at 1024: a 2048 bake or a detail that needs more is invisible in the game. Tile size is
+  set from the spec module size, so decide texel density before the bake.
+- **Blender is the bake station.** Maps leave Blender; the engine capture decides whether they
+  work. A fault seen only in Blender is not a fault; a fault seen in the bay is, whatever Blender
+  shows. Effects the engine cannot do are written as "lost, accepted".
+- **Final gate: the owner's blind pairwise A/B.** The owner is shown the bay capture and the reference
+  (or two candidate captures) with positions shuffled and no labels, and picks the closer. Machine
+  metrics and the critic's Round C narrow the candidates; the owner's blind choice is the last word.
+  Record the choices (and the shuffle) in `progress.md`.
+
 ## Prompt A: bind and capture (builder)
 
 ```
@@ -64,9 +90,15 @@ Machine:
   normal map in the profile's convention, mesh within the confirmed limits).
 - Served texture size and triangle limit recorded and written back to the profile if they were
   unconfirmed.
-- Captures exist for every shot, labelled, within the size limit.
+- Captures exist for every shot, labelled, within the size limit, taken in the bay (Future lighting,
+  camcorder effect on) with the reference frame beside each one.
+- Textures served at or below the 1024 px cap; the `rk compare` of capture against reference crops
+  written (`compare-engine-{n}.json`).
 
 Vision (Round C): no zero; at least 10 of 14; no axis more than one point below its Round B score.
+
+Owner: the blind pairwise A/B in the bay is the final gate; Round C and the machine metrics do not
+replace it.
 
 ## On failure
 Fix in this order: binding and tiling, light colour and range, exposure and fog, then the maps.

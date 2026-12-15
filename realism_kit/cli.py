@@ -18,6 +18,8 @@
     rk printed preview DIR --out OUT --kind wall|ceiling [--vent-dir DIR]   eye-height wall / ceiling renders
     rk printed tile DIR --out F.png [--n 2]   n x n tiled colour map
     rk printed describe
+    rk compare --candidate IMG --ref IMG [--ref IMG ...] [--cand-crop x,y,w,h] [--ref-crop x,y,w,h]
+               [--cand-mpp M] [--ref-mpp M] [--previous PREV.json] [--out ROUND.json]   metrics vs reference crops, gate
     rk check <which> --dir DIR   mesh | maps | lights | images | provenance | roundtrip | literals |
                                  schemas | all; writes DIR/checks.json, exit 1 on a failure
     rk compile-recipe DIR        recipe -> registered builder scaffold or verification
@@ -167,6 +169,23 @@ def _parser():
     cp.add_argument("--distances-m", default="1,3,10")
     cp.add_argument("--project", default=None)
     cp.add_argument("--level", default=None, help=LEVEL_HELP)
+
+    cm = sub.add_parser(
+        "compare",
+        help="machine metrics of a candidate crop against reference crops, with a pass/fail gate between rounds",
+        description="Crops, matches scale (metres per pixel) and exposure, then reports Lab colour, spectrum, texture, "
+        "repetition, edge and flatness distances (numpy only, no models). With --previous the round passes only if the "
+        "combined distance fell and no metric regressed beyond the tolerance. Run before the vision critic.",
+    )
+    cm.add_argument("--candidate", required=True)
+    cm.add_argument("--cand-crop", default=None, metavar="x,y,w,h", help="pixels from the top-left")
+    cm.add_argument("--cand-mpp", type=float, default=None, help="metres per pixel of the candidate crop's source image")
+    cm.add_argument("--ref", action="append", default=[], required=True, help="reference image (repeat); PNG, or any format through Blender")
+    cm.add_argument("--ref-crop", action="append", default=[], metavar="x,y,w,h", help="once, or once per --ref")
+    cm.add_argument("--ref-mpp", action="append", default=[], help="metres per pixel; once, or once per --ref")
+    cm.add_argument("--previous", default=None, help="an earlier compare JSON: per-metric movement and the gate")
+    cm.add_argument("--out", default=None, help="write the compare JSON here")
+    cm.add_argument("--size", type=int, default=512, help="largest working square, px (default 512)")
 
     pr = sub.add_parser(
         "printed",
@@ -461,6 +480,17 @@ def cmd_microsurface(args):
     raise SystemExit("unknown microsurface command")
 
 
+def cmd_compare(args):
+    from realism_kit import compare
+
+    doc = compare.run(args.candidate, args.ref, cand_crop=args.cand_crop, cand_mpp=args.cand_mpp, ref_crops=args.ref_crop,
+                      ref_mpps=args.ref_mpp, previous=args.previous, out=args.out, size=args.size)
+    print(compare.summary(doc))
+    gate = doc["gate"]["status"]
+    return {"ok": gate != "fail", "combined": doc["combined"], "gate": gate, "norm": {k: v["norm"] for k, v in doc["metrics"].items()},
+            "out": os.path.abspath(args.out) if args.out else None}
+
+
 def cmd_macro(args):
     from realism_kit import macro
 
@@ -644,7 +674,7 @@ def main(argv=None):
         os.environ["REALISM_PROJECT"] = os.path.abspath(args.project)
     if getattr(args, "level", None):
         os.environ["REALISM_LEVEL"] = args.level
-    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro, "printed": cmd_printed}[args.cmd]
+    fn = {"sample": cmd_sample, "bake": cmd_bake, "describe": cmd_describe, "check": cmd_check, "compile-recipe": cmd_compile_recipe, "views": cmd_views, "microsurface": cmd_microsurface, "macro": cmd_macro, "compare": cmd_compare, "printed": cmd_printed}[args.cmd]
     payload = contract.run("rk_" + args.cmd.replace("-", "_"), fn, args)
     if payload.get("ok") is False and contract.in_background():
         sys.exit(1)

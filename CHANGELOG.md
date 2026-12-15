@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `compare` (new): `rk compare` measures a candidate crop against reference crops at matched metres per pixel and
+  exposure (numpy only, no models): Lab mean and spread, radial power-spectrum slope and band energy, LBP and
+  gradient-orientation histograms, autocorrelation repetition, edge-sharpness percentiles, flatness after 4x / 8x
+  downsample. JSON (`compare.schema.json`, `rk validate --schema compare`) plus a text summary; `--previous` reports
+  per-metric movement and a gate (combined distance fell, no metric rose beyond 0.10). Learned metrics (DINO, CLIP,
+  LPIPS, DISTS) are a slot that reports "not available" until a model is approved. Prompts: new `04a-source.md`
+  (sourced base, procedural variation), `07-critique.md` (metrics gate before the critic), `11-engine-check.md`
+  (in-engine look-target bay, 1024 px cap, owner's blind A/B).
+- Tests: 119 (was 107).
+
 - `printed` (new): tileable wallpaper (`pattern` chevron | dots; roll seam on the tile edge with gap, lift, shadow and
   paste band; per-roll tone and drop match; ink misregistration and density noise; emboss and paper grain) and
   `ceiling_tile` (fissured mineral-fibre tile with half a T-bar on each edge, contact shadow, measured fissure

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blender-realism-kit.local/schemas/compare.schema.json",
+  "title": "rk compare output",
+  "description": "One round of machine metrics of a candidate crop against reference crops (realism_kit/compare.py). Distances are 0 for identical; norm = distance / scale (1.0 is clearly different); combined is the weighted mean of the norms.",
+  "type": "object",
+  "required": ["schemaVersion", "tool", "inputs", "matching", "perReference", "metrics", "learned", "combined", "gate"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "tool": {"const": "rk compare"},
+    "inputs": {"type": "object"},
+    "matching": {
+      "type": "object",
+      "required": ["scaleMatched", "exposureNormalised", "note"],
+      "properties": {
+        "scaleMatched": {"type": "boolean", "description": "false when a metres-per-pixel value was missing: pixel scale was assumed equal"},
+        "exposureNormalised": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "perReference": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["reference", "matching", "distance", "detail"],
+        "properties": {
+          "reference": {"type": "string"},
+          "matching": {
+            "type": "object",
+            "required": ["scaleMatched", "size", "exposureNormalised", "exposureGain"],
+            "properties": {
+              "scaleMatched": {"type": "boolean"},
+              "candidateMpp": {"type": ["number", "null"]},
+              "referenceMpp": {"type": ["number", "null"]},
+              "targetMpp": {"type": ["number", "null"]},
+              "size": {"type": "integer", "minimum": 1},
+              "exposureNormalised": {"type": "boolean"},
+              "exposureGain": {"type": "number", "description": "linear-light multiplier applied to the candidate"},
+              "medianYCandidate": {"type": "number"},
+              "medianYReference": {"type": "number"}
+            }
+          },
+          "distance": {"type": "object"},
+          "detail": {"type": "object"}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["lab_mean", "lab_spread", "spec_slope", "band_energy", "lbp", "orientation", "repetition", "edges", "flatness"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["distance", "scale", "weight", "norm", "catches"],
+        "properties": {
+          "distance": {"type": ["number", "null"]},
+          "scale": {"type": "number"},
+          "weight": {"type": "number"},
+          "norm": {"type": ["number", "null"]},
+          "catches": {"type": "string"}
+        }
+      }
+    },
+    "learned": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["available", "metric"],
+        "properties": {
+          "available": {"type": "boolean"},
+          "metric": {"type": "string"},
+          "reason": {"type": "string"},
+          "distance": {"type": "number"}
+        }
+      }
+    },
+    "combined": {"type": "number", "minimum": 0},
+    "gate": {
+      "type": "object",
+      "required": ["tolerance", "minGain", "status", "reason"],
+      "properties": {
+        "tolerance": {"type": "number"},
+        "minGain": {"type": "number"},
+        "status": {"enum": ["baseline", "pass", "fail"]},
+        "reason": {"type": "string"},
+        "combinedBefore": {"type": "number"},
+        "combinedAfter": {"type": "number"},
+        "regressed": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "previous": {
+      "type": ["object", "null"],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["moved"],
+            "properties": {
+              "before": {"type": ["number", "null"]},
+              "after": {"type": ["number", "null"]},
+              "change": {"type": ["number", "null"]},
+              "moved": {"enum": ["closer", "same", "farther", "n/a"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}
