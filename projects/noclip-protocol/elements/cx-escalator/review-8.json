@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 8,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v11/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v11/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v11/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v11/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v11/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v11/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v11/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E05/E02 skirt brush missing or white granite band."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E03 handrail thick and bulbous."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E01 cladding reads as tan wood laminate."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "E02/E07 brush-stroke comb wear; treads, skirts pristine."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "Room floor tan, not olive carpet."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Tired too weak; all but the comb looks new."
+  }
+ ],
+ "items": [
+  {
+   "id": "R8-01",
+   "axis": "material_truth",
+   "evidence": "E01: cladding tan wood laminate with diagonal streaks.",
+   "severity": "major",
+   "fixHint": "Cool grey satin stainless, fine even grain along the panel, broad soft highlight (ref_01, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-02",
+   "axis": "construction",
+   "evidence": "E05, E02: skirt brush a white granite band or empty channel.",
+   "severity": "major",
+   "fixHint": "Continuous black bristle strip in aluminium channel above the step line (ref_02).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-03",
+   "axis": "wear_cause",
+   "evidence": "E05: treads uniformly clean.",
+   "severity": "major",
+   "fixHint": "Darker grooves, brighter rib tops in the walk path.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-04",
+   "axis": "wear_cause",
+   "evidence": "E02, E07: long parallel brush-stroke comb wear.",
+   "severity": "major",
+   "fixHint": "Chipped, dulled paint at roots, edges, screws; irregular bare metal (ref_06, ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-05",
+   "axis": "palette",
+   "evidence": "E01, E03, E06: room floor smooth tan.",
+   "severity": "major",
+   "fixHint": "Olive loop carpet, darker and greener, against the plate's edge strip.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-06",
+   "axis": "intent",
+   "evidence": "E01, E02, E03, E05: all but the comb looks new.",
+   "severity": "major",
+   "fixHint": "Skirt toe scuffs, handrail splice, faded decals, dull cladding at hand height.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-07",
+   "axis": "wear_cause",
+   "evidence": "E07: black grime with yellow confetti specks.",
+   "severity": "minor",
+   "fixHint": "Grey-black packed grit and fluff.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-08",
+   "axis": "scale",
+   "evidence": "E03: handrail thick and bulbous.",
+   "severity": "minor",
+   "fixHint": "Slim flat 80x30 mm C-section (ref_06, ref_07).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-09",
+   "axis": "construction",
+   "evidence": "E03: loop looks free-standing.",
+   "severity": "minor",
+   "fixHint": "Rides round glass or a guide filling the newel curve.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-10",
+   "axis": "construction",
+   "evidence": "E01: no head guard or lower pit trim.",
+   "severity": "minor",
+   "fixHint": "Triangular guard, edge strip at the floor junction.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-11",
+   "axis": "construction",
+   "evidence": "E01: upper soffit box unsupported.",
+   "severity": "minor",
+   "fixHint": "Clad truss end built into the slab with fascia.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-12",
+   "axis": "intent",
+   "evidence": "E01-E06: one caution decal.",
+   "severity": "minor",
+   "fixHint": "Hold-handrail sign at the newel (ref_05, ref_06, ref_08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-13",
+   "axis": "light",
+   "evidence": "E01, E04: flat light, no contact shadow, clipped troffers.",
+   "severity": "minor",
+   "fixHint": "Falloff between fittings, shadow under the incline.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-14",
+   "axis": "material_truth",
+   "evidence": "E03, E02: specular blobs, streaky decking.",
+   "severity": "minor",
+   "fixHint": "Long clean environment reflections.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-15",
+   "axis": "material_truth",
+   "evidence": "E07: yellow haze on grey fingers.",
+   "severity": "minor",
+   "fixHint": "Yellow reflection only at the base.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-16",
+   "axis": "material_truth",
+   "evidence": "E05: razor cleat edges.",
+   "severity": "minor",
+   "fixHint": "Small variation and dirt.",
+   "disposition": "deferred"
+  }
+ ]
+}

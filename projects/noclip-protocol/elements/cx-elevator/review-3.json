@@ -1,0 +1,280 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 3,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B); critic flagged most car/landing refs as wrong era/type",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v5/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v5/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v5/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v5/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v5/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v5/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v5/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v5/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V06 box rails, no counterweight, floating guardrail."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "V08/V02 car carpet pattern 4-5x too coarse."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V04/V05 COP faceplate spangle mottle."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "V02 kick-zone marks right; sill, rails, carpet clean."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "V07 louvre even; V01 corner scallops; V06 spotlight cone."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "V02 olive-brown low walls; V03 maroon unlit arrow."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Empty and quietly wrong reads; tired too weak."
+  }
+ ],
+ "items": [
+  {
+   "id": "R3-01",
+   "axis": "construction",
+   "evidence": "V06: rails are box columns; one runs into the beams.",
+   "severity": "blocker",
+   "fixHint": "T89 T-rails on bracket clips, fishplates, grease-black blades (ref12, clip01).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-02",
+   "axis": "construction",
+   "evidence": "V06: no counterweight in view.",
+   "severity": "blocker",
+   "fixHint": "Frame with stacked filler blocks on its own rails, rope bank to it (ref11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-03",
+   "axis": "construction",
+   "evidence": "V06: crosshead and guardrail float with no car top.",
+   "severity": "blocker",
+   "fixHint": "Car-top deck with toeboard, inspection station, door operator, travelling cable (ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-04",
+   "axis": "material_truth",
+   "evidence": "V04, V05: COP faceplate grey spangle mottle.",
+   "severity": "blocker",
+   "fixHint": "Brushed No. 4 grain, fingerprints, polished patch round buttons (ref06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-05",
+   "axis": "wear_cause",
+   "evidence": "V08: sill ribs clean and mirror-like.",
+   "severity": "major",
+   "fixHint": "Dark packed dirt and fibre in grooves, worn bright tops, gib slot.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-06",
+   "axis": "light",
+   "evidence": "V07, V01: even louvre glow; point-light scallops on wall tops.",
+   "severity": "major",
+   "fixHint": "Tee-bar grid, dark vent row, corner falloff, uneven lamp rows; no scallops.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-07",
+   "axis": "scale",
+   "evidence": "V08, V02: car carpet 4-5x too coarse, mismatched with landing carpet.",
+   "severity": "major",
+   "fixHint": "3-5 mm loops at the level carpet's scale; aluminium edge frame.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-08",
+   "axis": "construction",
+   "evidence": "V01 vs V02: light curtain inconsistent, runs below the door.",
+   "severity": "major",
+   "fixHint": "Matching strips on both returns or both leading edges, ending at the shoes.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-09",
+   "axis": "construction",
+   "evidence": "V03: doors only ~0.55 m open.",
+   "severity": "major",
+   "fixHint": "Fully retracted leaves, full opening, landing sill in view.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-10",
+   "axis": "material_truth",
+   "evidence": "V01, V02, V07: stainless smooth gradients, no grain.",
+   "severity": "major",
+   "fixHint": "Anisotropic No. 4 streaks, hand marks at shoulder height.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-11",
+   "axis": "intent",
+   "evidence": "V07, V01: factory-new white louvre.",
+   "severity": "major",
+   "fixHint": "Yellowed slightly uneven diffuser, dead lamp section, dust in cells.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-12",
+   "axis": "palette",
+   "evidence": "V02: olive-brown cast low on walls and doors.",
+   "severity": "major",
+   "fixHint": "Neutral grey darkening to the floor, no hue shift.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-13",
+   "axis": "construction",
+   "evidence": "V01: no side-wall handrail.",
+   "severity": "major",
+   "fixHint": "38 mm tube on returned brackets on the side walls too (spec).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-14",
+   "axis": "construction",
+   "evidence": "V01: no landing doors or landing sill past the car doors.",
+   "severity": "major",
+   "fixHint": "Retracted landing leaves and a landing sill across the gap.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-15",
+   "axis": "material_truth",
+   "evidence": "V06: flat line-pattern block wall.",
+   "severity": "major",
+   "fixHint": "Rough block with paint runs, dust ledges, conduit (ref12).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-16",
+   "axis": "wear_cause",
+   "evidence": "V06: no grease or dust on rails and brackets.",
+   "severity": "major",
+   "fixHint": "Black oily streaks on blades, grey dust on brackets (ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-17",
+   "axis": "palette",
+   "evidence": "V03: unlit down arrow maroon (blood risk).",
+   "severity": "minor",
+   "fixHint": "Dark grey or smoked unlit segment.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-18",
+   "axis": "construction",
+   "evidence": "V03: plain hall buttons, no lantern.",
+   "severity": "minor",
+   "fixHint": "Arrow buttons and a hall lantern over the frame.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-19",
+   "axis": "construction",
+   "evidence": "V03: bullnose header is a tube with end caps.",
+   "severity": "minor",
+   "fixHint": "Formed stainless head, mitred corners, jamb floor plate.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-20",
+   "axis": "material_truth",
+   "evidence": "V04, V05: tags identical and pristine.",
+   "severity": "minor",
+   "fixHint": "Slightly worn symbols, a few scratches.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-21",
+   "axis": "construction",
+   "evidence": "V02: gap under closed doors at the centre.",
+   "severity": "minor",
+   "fixHint": "Constant small running gap, shoes in the groove.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-22",
+   "axis": "light",
+   "evidence": "V06: single spotlight cone.",
+   "severity": "minor",
+   "fixHint": "Pendant or strip run plus car-top lamp spill, or near dark.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-23",
+   "axis": "material_truth",
+   "evidence": "V02, V07, V08: very wide lens, heavy DOF blur.",
+   "severity": "minor",
+   "fixHint": "24-35 mm equivalent lens, less blur.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-24",
+   "axis": "intent",
+   "evidence": "V08, V02: no carpet walking line.",
+   "severity": "minor",
+   "fixHint": "Flattened darker path door to COP (spec wear).",
+   "disposition": "deferred"
+  }
+ ]
+}

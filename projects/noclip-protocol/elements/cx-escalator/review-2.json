@@ -1,0 +1,246 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 2,
+ "round": "B",
+ "critic": "fresh claude subagent (blind round A then B vs refs), owner lifted round cap 2026-12-15",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v5/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v5/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v5/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v5/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v5/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v5/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v5/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E01/E03 parts present; E07 comb teeth end-on over ribs."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E06/E01 lower end on a 0.2 m plinth box, not flush in a pit."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E02/E03 landing plate reads as open grating."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "All seven images factory clean."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E03/E06 cladding bronze; E01/E06 glass face green."
+  },
+  {
+   "axis": "intent",
+   "score": 0,
+   "evidence": "Reads new and showroom clean, no stop button, stickers, inlet boot."
+  }
+ ],
+ "items": [
+  {
+   "id": "R2-01",
+   "axis": "construction",
+   "evidence": "E07, E05: comb teeth end-on over the ribs.",
+   "severity": "blocker",
+   "fixHint": "Tapered fingers ~4 mm root, tips below rib tops in the grooves, dark gap each side (ref_06, ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-02",
+   "axis": "wear_cause",
+   "evidence": "E02-E07: no wear.",
+   "severity": "blocker",
+   "fixHint": "Yellow worn to aluminium on nose rib tops, darker grooves, polished 0.6 m walk path, dust in plate grid, skirt shoe scuffs to 0.1 m, glossy handrail top, one splice (spec wear, ref_11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-03",
+   "axis": "scale",
+   "evidence": "E06, E01: lower end on a raised plinth box.",
+   "severity": "major",
+   "fixHint": "Floor plate flush with finished floor in a pit (ref_03, ref_05, ref_08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-04",
+   "axis": "material_truth",
+   "evidence": "E02, E03: landing plate reads as open square grating.",
+   "severity": "major",
+   "fixHint": "Solid cast waffle plate, raised bars on a closed base, corner screws, extruded edge strips, cast maker name (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-05",
+   "axis": "construction",
+   "evidence": "E03, E06: bare slot, open black box, stray blade at the newel.",
+   "severity": "major",
+   "fixHint": "Black moulded newel housing with a rubber inlet guard low down (ref_03, ref_05, ref_08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-06",
+   "axis": "construction",
+   "evidence": "E06: flat D panel with a straight cut beside square-ended glass.",
+   "severity": "major",
+   "fixHint": "Glass follows the newel curve to a rounded corner; handrail rides continuously (ref_06, ref_07).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-07",
+   "axis": "construction",
+   "evidence": "E02, E03: no skirt deflector brushes.",
+   "severity": "major",
+   "fixHint": "Black bristle strip in an aluminium channel above the step line on both skirts (ref_02).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-08",
+   "axis": "intent",
+   "evidence": "E03, E06: no stop button, keyswitch, stickers, unit number.",
+   "severity": "major",
+   "fixHint": "Red e-stop and keyswitch on the newel/skirt plate, caution pictograms, unit number (ref_11, ref_05).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-09",
+   "axis": "construction",
+   "evidence": "E02, E03: yellow on the nose only.",
+   "severity": "major",
+   "fixHint": "Yellow demarcation on nose and both side edges (spec, ref_06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-10",
+   "axis": "palette",
+   "evidence": "E01, E06: glass face strongly green.",
+   "severity": "major",
+   "fixHint": "Clear tempered glass, near colourless face-on, green only at the cut edge (ref_03, ref_07).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-11",
+   "axis": "palette",
+   "evidence": "E01, E03, E06: cladding bronze/champagne.",
+   "severity": "major",
+   "fixHint": "Neutral satin stainless grey-silver (ref_07, ref_11, ref_02).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-12",
+   "axis": "palette",
+   "evidence": "E03, E06: handrail dark brown.",
+   "severity": "minor",
+   "fixHint": "Neutral black rubber, satin top; never warm toward maroon.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-13",
+   "axis": "material_truth",
+   "evidence": "E07: cork-like tooth ends, silver stripe, yellow glow under teeth.",
+   "severity": "major",
+   "fixHint": "Solid moulded yellow fingers, no glow.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-14",
+   "axis": "construction",
+   "evidence": "E01, E04: truss curves into the ceiling; zero-thickness slab hole.",
+   "severity": "major",
+   "fixHint": "Upper slab with its own floor plate and comb, real slab edge and guard balustrade (ref_06, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-15",
+   "axis": "material_truth",
+   "evidence": "E06: ribbed wavy handrail on the turn.",
+   "severity": "minor",
+   "fixHint": "Smooth evenly stretched rubber (ref_05, ref_07).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-16",
+   "axis": "construction",
+   "evidence": "E02: proud riser in the landing zone; skewed comb joints.",
+   "severity": "minor",
+   "fixHint": "Steps run flat in the transition; joints square; countersunk screws.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-17",
+   "axis": "construction",
+   "evidence": "E06: stray shiny stub under the newel.",
+   "severity": "minor",
+   "fixHint": "Return disappears into the deck through the inlet.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-18",
+   "axis": "material_truth",
+   "evidence": "E05-E07: razor edges, wavy riser fins.",
+   "severity": "minor",
+   "fixHint": "Small bevels with thin highlights; even ribs.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-19",
+   "axis": "material_truth",
+   "evidence": "E03, E06, E07: brush lines straight across curves; floor streaked.",
+   "severity": "minor",
+   "fixHint": "Brushing follows forming direction; building floor not brushed.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-20",
+   "axis": "material_truth",
+   "evidence": "E05: peach mottling on a pale panel reads as a stain.",
+   "severity": "minor",
+   "fixHint": "Even satin sheen; keep out of the red family.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-21",
+   "axis": "intent",
+   "evidence": "E01, E04: black voids, emissive rectangles, one warm cast.",
+   "severity": "minor",
+   "fixHint": "Ordinary lit office/mall surroundings, yellowed walls, olive carpet, housed fittings.",
+   "disposition": "fix"
+  }
+ ]
+}

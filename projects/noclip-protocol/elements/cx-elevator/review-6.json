@@ -1,0 +1,216 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 6,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v8/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v8/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v8/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v8/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v8/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v8/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v8/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v8/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V08 smooth chrome landing sill."
+  },
+  {
+   "axis": "scale",
+   "score": 2,
+   "evidence": "COP 2.45:1, 40 mm rings, 1.4:1 opening, 400x200 block all agree."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V01/V02 stainless mirrors almost nothing."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "V06 shaft spotless."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "Landing has its own downlights; louvre banding."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "Landing wall cream in V01, taupe in V03."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Too little age on the car."
+  }
+ ],
+ "items": [
+  {
+   "id": "R6-01",
+   "axis": "material_truth",
+   "evidence": "V01, V02, V03: stainless mirrors almost nothing.",
+   "severity": "major",
+   "fixHint": "Long vertical blooms of the ceiling, blurred rail and door reflections, value swing down the panel (ref13, ref15).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-02",
+   "axis": "wear_cause",
+   "evidence": "V06: shaft spotless.",
+   "severity": "major",
+   "fixHint": "Greasy rail blades, fluff on ledges and car top, mottled block (ref19, ref20, ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-03",
+   "axis": "light",
+   "evidence": "V01, V03: landing lit by its own downlights.",
+   "severity": "major",
+   "fixHint": "Dim landing, car pool spilling across sill and frame.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-04",
+   "axis": "wear_cause",
+   "evidence": "V04, V05: identical ragged margins on every tab.",
+   "severity": "major",
+   "fixHint": "Chips to bare metal near the button on used tabs; unused tabs intact (ref06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-05",
+   "axis": "construction",
+   "evidence": "V08: smooth chrome landing sill, one groove.",
+   "severity": "major",
+   "fixHint": "Ribbed extrusion full width, dirt packed on the walk path.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-06",
+   "axis": "construction",
+   "evidence": "V01: no sill at the car entrance; carpet continuous.",
+   "severity": "major",
+   "fixHint": "Car sill, dark running gap, landing sill.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-07",
+   "axis": "construction",
+   "evidence": "V03: no landing door leaves in the open entrance.",
+   "severity": "major",
+   "fixHint": "Leaf edges stacked behind the frame, gap, sills (ref14).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-08",
+   "axis": "intent",
+   "evidence": "V01, V02, V07: too little age.",
+   "severity": "major",
+   "fixHint": "Dull film, polished smears and scratches, door nicks, yellowed laminate, carpet path.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-09",
+   "axis": "light",
+   "evidence": "V07: diagonal banding over identical cells.",
+   "severity": "minor",
+   "fixHint": "Soft tube glows, uneven panels, dust in cells.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-10",
+   "axis": "palette",
+   "evidence": "V01, V03: wallcovering changes between views.",
+   "severity": "minor",
+   "fixHint": "One consistent slightly yellowed tone.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-11",
+   "axis": "construction",
+   "evidence": "V03: hall station a box without fixings.",
+   "severity": "minor",
+   "fixHint": "Shallow faceplate with screws, lit or tactile buttons (ref14).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-12",
+   "axis": "material_truth",
+   "evidence": "V04, V05: denoiser wax, blobby letters.",
+   "severity": "minor",
+   "fixHint": "Crisp dark-filled engraving, spun button caps (ref06, ref08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-13",
+   "axis": "construction",
+   "evidence": "V05: push cap under EMERGENCY USE.",
+   "severity": "minor",
+   "fixHint": "Keyed cylinder (ref06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-14",
+   "axis": "wear_cause",
+   "evidence": "V08: even groove grime band.",
+   "severity": "minor",
+   "fixHint": "Heaviest at mid-opening, thinning to the ends.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-15",
+   "axis": "light",
+   "evidence": "V06: one hard spot into black.",
+   "severity": "minor",
+   "fixHint": "Caged shaft lamps at intervals (ref19).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-16",
+   "axis": "construction",
+   "evidence": "V02: light curtain flat on door faces into the sill.",
+   "severity": "minor",
+   "fixHint": "Leading-edge profiles stopping short of sill and header.",
+   "disposition": "fix"
+  }
+ ]
+}

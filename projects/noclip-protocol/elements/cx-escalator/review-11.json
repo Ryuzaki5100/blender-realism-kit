@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "element": "cx_escalator",
+  "review": 11,
+  "round": "B",
+  "critic": "fresh critic agent (claude-opus-5-5), blind Round A then Round B; did not read scripts, recipe, checks or prior reviews",
+  "images": [
+    {"id": "side", "kind": "render", "file": "work/renders/v14/side.png"},
+    {"id": "comb", "kind": "render", "file": "work/renders/v14/comb.png"},
+    {"id": "newel", "kind": "render", "file": "work/renders/v14/newel.png"},
+    {"id": "low_landing", "kind": "render", "file": "work/renders/v14/low_landing.png"},
+    {"id": "step", "kind": "render", "file": "work/renders/v14/step.png"},
+    {"id": "newel_side", "kind": "render", "file": "work/renders/v14/newel_side.png"},
+    {"id": "comb_macro", "kind": "render", "file": "work/renders/v14/comb_macro.png"},
+    {"id": "n3_side", "kind": "render", "file": "work/renders/modular-n3-v14/side.png"},
+    {"id": "n3_joint_out", "kind": "render", "file": "work/renders/modular-n3-v14/joint_out.png"},
+    {"id": "n3_joint_in", "kind": "render", "file": "work/renders/modular-n3-v14/joint_in.png"},
+    {"id": "n3_joint_close", "kind": "render", "file": "work/renders/modular-n3-v14/joint_close.png"},
+    {"id": "n3_low_landing", "kind": "render", "file": "work/renders/modular-n3-v14/low_landing.png"},
+    {"id": "n3_comb", "kind": "render", "file": "work/renders/modular-n3-v14/comb.png"},
+    {"id": "n3_newel", "kind": "render", "file": "work/renders/modular-n3-v14/newel.png"},
+    {"id": "REF03", "kind": "reference", "file": "work/refs/ref_03.jpg", "provenance": "ref_03"},
+    {"id": "REF06", "kind": "reference", "file": "work/refs/ref_06.jpg", "provenance": "ref_06"},
+    {"id": "REF07", "kind": "reference", "file": "work/refs/ref_07.jpg", "provenance": "ref_07"},
+    {"id": "REF09", "kind": "reference", "file": "work/refs/ref_09.jpg", "provenance": "ref_09"}
+  ],
+  "answers": {
+    "whatIsIt": "A single-width inclined commercial escalator (about 30 degrees) with satin stainless side cladding, frameless clear glass balustrade, black C-section rubber handrail looping round stainless newel ends with black inlet guards, ribbed aluminium steps with yellow edge lines, yellow comb segments and a ribbed metal landing plate; set in a beige office/mall atrium. The n3 set is a much longer single flight.",
+    "materials": [
+      "Satin (No. 4 brushed) stainless steel sheet cladding, skirt and decking, folded sheet about 3 mm, panels roughly 1.2 m",
+      "Die-cast aluminium step treads with fine cleats (about 9 mm pitch) and finned risers",
+      "Yellow powder-coated or painted cast comb segments, screwed, worn to bare metal at the finger roots",
+      "Ribbed aluminium/steel landing floor plate, grooves along the travel direction",
+      "10 mm clear tempered glass in a stainless clamp channel",
+      "Black moulded rubber handrail, C section about 80 x 30 mm, semi-gloss",
+      "Black rubber/ABS handrail inlet guard and skirt deflector profile; stainless e-stop plate with red button"
+    ],
+    "estimatedSizeM": "Step about 1.0 m wide, rise about 5 m in the v14 set (one storey of a high atrium) and roughly 15 m in n3; cues: step width against the comb segments, newel height against the carpet floor.",
+    "missing": [
+      "Skirt brushes (deflectors) along the incline: only a short black profile at the landing (comb), none in n3_joint_in or low_landing",
+      "Dirt in tread grooves and a polished walking path on the steps",
+      "Intermediate support or any visible truss bearing on the long n3 flight (n3_side)",
+      "Direction/status indicator or caution signage at the newels (REF03, REF06 show them); one small pictogram only",
+      "Handrail splice or any variation along the handrail"
+    ],
+    "wrongAsReal": [
+      "n3_joint_in: pale crumpled triangles at the step ends against the skirt, as if a sheet were torn or the step cheek pokes through",
+      "n3_joint_out: step side frames visible beside the treads, reading as an open gap between steps and skirt",
+      "step / low_landing / n3_low_landing: treads spotless, grooves same value as rib tops, at distance read as plain dark stairs",
+      "n3_side: a three-storey single flight with no intermediate support under the truss",
+      "comb: short black deflector profile ends in a square cut in mid-air",
+      "comb / n3_comb: landing plate mottled like spangled galvanised steel rather than aluminium",
+      "n3_joint_close: dark band beside the decking carries brush scratches at an angle to the long axis"
+    ],
+    "renderFaults": [
+      "step: dark skirt band on the right carries a wavy procedural ripple",
+      "comb_macro: paint loss is soft blotchy halos, the screw has an octagonal pale halo like a decal",
+      "comb: yellow smear streak at the left image edge on the skirt",
+      "n3_joint_out / n3_joint_close: skirt streaks look like repeated brush strokes painted on",
+      "side / n3_side: clean uniform cladding and even fill read as a product visualisation"
+    ],
+    "threeWords": ["clean", "humming", "empty"]
+  },
+  "scores": [
+    {"axis": "construction", "score": 1, "evidence": "newel and comb show a convincing inlet guard, comb segments and meshing cleats, but n3_joint_in has crumpled artefacts where steps meet the skirt, the skirt brushes are absent along the incline, and n3_side has no intermediate support."},
+    {"axis": "scale", "score": 2, "evidence": "comb and newel agree with a 1 m step, 9 mm cleat pitch and an 80 x 30 mm handrail; nothing reads off against the floor or ceiling module in side."},
+    {"axis": "material_truth", "score": 1, "evidence": "Stainless, rubber and cast aluminium read right in newel and comb, but the comb landing plate reads as spangled galvanised steel and step shows a wavy noise on the skirt band."},
+    {"axis": "wear_cause", "score": 1, "evidence": "comb_macro paint loss at the comb edge and the walking smudge on the newel landing plate have causes, but step and low_landing treads are spotless with grooves no darker than the ribs."},
+    {"axis": "palette", "score": 2, "evidence": "comb yellow is a clean signal yellow close to REF06 and the satin steel stays neutral under the warm room light in newel."},
+    {"axis": "intent", "score": 1, "evidence": "Used-but-maintained reads only in macro shots; side and n3_low_landing look factory new next to REF09."}
+  ],
+  "items": [
+    {"id": "R11-01", "axis": "construction", "evidence": "n3_joint_in: pale crumpled triangular shapes at the ends of the steps against the skirt; n3_joint_out: step side frames show beside each tread, so the step-to-skirt gap reads open rather than a 4 mm slot.", "severity": "major", "fixHint": "A continuous satin skirt that hides the step cheeks, with only a thin dark 4 mm gap line beside each tread; no pale folds.", "images": ["n3_joint_in", "n3_joint_out"], "disposition": "fix"},
+    {"id": "R11-02", "axis": "construction", "evidence": "comb shows a short black deflector profile that stops in a square cut; n3_joint_in and low_landing show no brush strip anywhere along the incline.", "severity": "major", "fixHint": "Black bristle brush strips in an aluminium holder running the full skirt length on both sides, turning down with the transition and ending at the landing with a capped end.", "images": ["comb", "n3_joint_in", "low_landing"], "disposition": "fix"},
+    {"id": "R11-03", "axis": "wear_cause", "evidence": "step, low_landing and n3_joint_in: tread grooves are the same value as the rib tops and the steps carry no walking path, so the flight reads unused.", "severity": "major", "fixHint": "Grooves visibly darker with dust and grease, rib tops brighter in a 0.6 m central walking band, yellow lines dulled at the nose where shoes land.", "images": ["step", "low_landing", "n3_joint_in"], "disposition": "fix"},
+    {"id": "R11-04", "axis": "construction", "evidence": "n3_side: the three-storey flight spans the whole height as one unsupported beam; its soffit shows no panel joints, while side shows 1.2 m cladding joints.", "severity": "major", "fixHint": "An intermediate support column or bearing under the truss and the same soffit panel joints as the single-storey version.", "images": ["n3_side", "side"], "disposition": "deferred"},
+    {"id": "R11-05", "axis": "material_truth", "evidence": "comb and n3_comb: the landing floor plate shows a mottled spangle pattern that reads as hot-dip galvanised steel, not the aluminium or stainless plate in REF03.", "severity": "minor", "fixHint": "An even satin aluminium sheen with brightness changes only from traffic, no crystalline mottling.", "images": ["comb", "n3_comb"], "disposition": "deferred"},
+    {"id": "R11-06", "axis": "material_truth", "evidence": "step: the dark skirt band at right carries a wavy ripple pattern; n3_joint_close: the dark band beside the decking has brush scratches at an angle to its long axis.", "severity": "minor", "fixHint": "A flat satin surface whose fine grain runs along the length of each sheet.", "images": ["step", "n3_joint_close"], "disposition": "deferred"},
+    {"id": "R11-07", "axis": "wear_cause", "evidence": "comb_macro: paint loss is soft pale blotches with fuzzy edges and the screw has an octagonal pale halo that reads as a decal.", "severity": "minor", "fixHint": "Chipped paint with sharp edges and bare metal at finger roots; a screw head with a ring of worn paint following its countersink.", "images": ["comb_macro"], "disposition": "deferred"},
+    {"id": "R11-08", "axis": "wear_cause", "evidence": "n3_joint_out and n3_joint_close: the dark skirt carries repeated light streaks of the same shape that look painted on rather than shoe scuffs.", "severity": "minor", "fixHint": "Horizontal rubber scuffs low on the skirt near the tread line, varied in length, concentrated near the landings.", "images": ["n3_joint_out", "n3_joint_close"], "disposition": "deferred"},
+    {"id": "R11-09", "axis": "intent", "evidence": "low_landing and n3_low_landing: the moving flight reads as a plain dark stair with no yellow edge lines visible beyond the first few steps; REF06 shows the lines reading strongly at distance.", "severity": "minor", "fixHint": "Yellow side and nose lines legible up the whole flight from the lower landing.", "images": ["low_landing", "n3_low_landing"], "disposition": "deferred"},
+    {"id": "R11-10", "axis": "other", "evidence": "comb and n3_comb: a yellow smear streak at the left image edge on the skirt.", "severity": "minor", "fixHint": "No stray yellow on the skirt outside the pictogram.", "images": ["comb", "n3_comb"], "disposition": "deferred"},
+    {"id": "R11-11", "axis": "construction", "evidence": "Joint check: n3_joint_close and n3_joint_in show no break in decking, handrail or glass at the section joints; n3_joint_out shows one cladding seam that matches the 1.2 m panel joints in side. Joints read invisible.", "severity": "minor", "fixHint": "Keep as is; only the soffit joints in n3_side need to match the single-storey version (R11-04).", "images": ["n3_joint_close", "n3_joint_in", "n3_joint_out"], "disposition": "deferred"}
+  ],
+  "weakestImage": "n3_joint_in",
+  "total": 8
+}

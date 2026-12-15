@@ -1,0 +1,280 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 2,
+ "round": "B",
+ "critic": "fresh claude subagent (blind round A then B vs refs), owner lifted round cap 2026-12-15",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v4/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v4/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v4/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v4/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v4/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v4/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v4/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v4/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V03 handrail on one bracket; no door leaves."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "V03 opening reads 0.5 W/H, rail near chest."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V04/V05 tabs look like woven linen; buttons black domes."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "V01-V08 factory new."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "V07 diffuser blown flat white; V02/V08 floor crushed."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "V01/V02/V07 stainless dark bronze-brown."
+  },
+  {
+   "axis": "intent",
+   "score": 0,
+   "evidence": "Not tired; COP not a manufactured part."
+  }
+ ],
+ "items": [
+  {
+   "id": "R2-01",
+   "axis": "wear_cause",
+   "evidence": "All images: no wear.",
+   "severity": "blocker",
+   "fixHint": "Hand polish and fingerprints on COP and rail, scuffed kick plates and door bottoms, packed sill grooves, carpet path, greasy rails (spec wear; ref06, ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-02",
+   "axis": "light",
+   "evidence": "V06: evenly spaced emissive white squares on shaft walls.",
+   "severity": "blocker",
+   "fixHint": "Plain wall with conduit, cable trays and one or two bulkhead fittings (ref12, clip01_f30).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-03",
+   "axis": "construction",
+   "evidence": "V06: shaft walls end in black void.",
+   "severity": "blocker",
+   "fixHint": "Closed four-sided shaft, walls running out of frame (ref11, ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-04",
+   "axis": "material_truth",
+   "evidence": "V04, V05: tabs with woven texture, flat grey symbols.",
+   "severity": "blocker",
+   "fixHint": "Smooth black engraved plates, crisp raised white symbols, full Braille cell (ref06, ref08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-05",
+   "axis": "material_truth",
+   "evidence": "V01, V04, V05: black dome buttons, unlit.",
+   "severity": "major",
+   "fixHint": "Concave satin stainless with polished bezel and ring lamp (ref06-ref08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-06",
+   "axis": "intent",
+   "evidence": "V01, V02, V04: COP bare.",
+   "severity": "major",
+   "fixHint": "Speaker grille, engraved alarm/emergency legends, key switch, capacity/maker plate, lamps (ref06, ref04).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-07",
+   "axis": "construction",
+   "evidence": "V06: rails black box/I-sections.",
+   "severity": "major",
+   "fixHint": "T89 T-sections on bracket clips with fishplates and grease film (spec; ref12).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-08",
+   "axis": "palette",
+   "evidence": "V06: chrome car-top rail, glossy black crosshead.",
+   "severity": "major",
+   "fixHint": "Painted steel (yellow/primer) with toe board; matte painted frame with dust (ref12).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-09",
+   "axis": "construction",
+   "evidence": "V06: empty counterweight frame, loose rope ends.",
+   "severity": "major",
+   "fixHint": "Stacked filler blocks; ropes in shackles with springs on a hitch plate (spec; ref11).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-10",
+   "axis": "construction",
+   "evidence": "V01-V03: no door leaves, no light curtain.",
+   "severity": "major",
+   "fixHint": "Stainless centre-opening leaves with sill shoes and a light-curtain strip (spec; ref10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-11",
+   "axis": "light",
+   "evidence": "V02: doorway black void.",
+   "severity": "major",
+   "fixHint": "Closed leaves, or the lit landing.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-12",
+   "axis": "palette",
+   "evidence": "V01, V02, V07: stainless dark bronze-brown.",
+   "severity": "major",
+   "fixHint": "Mid neutral grey satin under 4000 K (spec albedo 0.67/0.64/0.60; ref04, ref06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-13",
+   "axis": "light",
+   "evidence": "V07, V01: ceiling clipped flat, printed egg-crate, one divider.",
+   "severity": "major",
+   "fixHint": "2x3 lay-in grid with tee bars, louvre depth, falloff, lamp variation.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-14",
+   "axis": "light",
+   "evidence": "V02, V08: floor and sill crushed near black.",
+   "severity": "major",
+   "fixHint": "Carpet and sill ribs in mid tones under 1600 lm.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R2-15",
+   "axis": "construction",
+   "evidence": "V03: one central bracket, no returns, rail high.",
+   "severity": "major",
+   "fixHint": "Brackets every ~0.85 m, ends returned, top at 0.83 m.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-16",
+   "axis": "scale",
+   "evidence": "V03: opening proportion ~0.5.",
+   "severity": "minor",
+   "fixHint": "1.35 x 1.91 m (~0.7).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-17",
+   "axis": "material_truth",
+   "evidence": "V08: sill glossy black with smeared highlights.",
+   "severity": "major",
+   "fixHint": "Matte/satin extruded aluminium, fine ribs, dirt in grooves.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-18",
+   "axis": "construction",
+   "evidence": "V08, V02: no carpet edge angle, no sill gap.",
+   "severity": "minor",
+   "fixHint": "28 mm angle 2 mm proud; 32-45 mm running clearance.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-19",
+   "axis": "material_truth",
+   "evidence": "V04, V05: ghost disc round the down button.",
+   "severity": "minor",
+   "fixHint": "Only the bezel ring.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-20",
+   "axis": "material_truth",
+   "evidence": "V06: purple-green noise on masonry.",
+   "severity": "minor",
+   "fixHint": "Flat grey CMU with mortar, patches, dust.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-21",
+   "axis": "palette",
+   "evidence": "V03: landing wallpaper cool grey-taupe.",
+   "severity": "minor",
+   "fixHint": "Yellowed warm office wall, darker at hand and floor height.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-22",
+   "axis": "construction",
+   "evidence": "V03: hall buttons unmarked.",
+   "severity": "minor",
+   "fixHint": "Arrow-engraved buttons in a screwed plate; Braille jamb plate.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-23",
+   "axis": "construction",
+   "evidence": "V07: no emergency light or speaker in ceiling.",
+   "severity": "minor",
+   "fixHint": "At least an emergency light and speaker.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R2-24",
+   "axis": "material_truth",
+   "evidence": "All: razor edges, uniform brushing.",
+   "severity": "minor",
+   "fixHint": "1.5 mm formed edge highlight; grain tone varying per panel.",
+   "disposition": "deferred"
+  }
+ ]
+}

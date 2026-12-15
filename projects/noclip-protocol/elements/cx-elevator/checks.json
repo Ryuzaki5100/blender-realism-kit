@@ -1,10 +1,10 @@
 {
   "element": "cx_elevator",
   "kit": {
-    "commit": "8ea963e93546acb2eec5e138bb62a255ba52836d",
+    "commit": "7b40e83e0be56dbaeec258b7a7870b3a2ef45d6c",
     "version": "0.3.0"
   },
-  "ok": true,
+  "ok": false,
   "results": [
     {
       "check": "schemas",
@@ -36,6 +36,41 @@
           "value": "review"
         },
         {
+          "name": "review-2.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-3.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-4.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-5.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-6.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-7.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-8.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
           "name": "verify-1.json",
           "status": "pass",
           "value": "verify"
@@ -44,11 +79,16 @@
           "name": "verify-2.json",
           "status": "pass",
           "value": "verify"
+        },
+        {
+          "name": "verify-3.json",
+          "status": "pass",
+          "value": "verify"
         }
       ],
       "method": "rk",
       "status": "pass",
-      "summary": "7 pass, 0 fail, 0 warn, 0 skip"
+      "summary": "15 pass, 0 fail, 0 warn, 0 skip"
     },
     {
       "check": "mesh",
@@ -59,20 +99,20 @@
             2.475,
             2.475
           ],
-          "message": "2.4750 m vs spec --expect 2.475 m (tolerance 2%)",
+          "message": "2.4766 m vs spec --expect 2.475 m (tolerance 2%)",
           "name": "l0_elevator_car_a: size x",
           "status": "pass",
-          "value": 2.475
+          "value": 2.47655
         },
         {
           "limit": [
             2.1375,
             2.1375
           ],
-          "message": "2.1375 m vs spec --expect 2.1375 m (tolerance 2%)",
+          "message": "2.1383 m vs spec --expect 2.1375 m (tolerance 2%)",
           "name": "l0_elevator_car_a: size y",
           "status": "pass",
-          "value": 2.1375
+          "value": 2.13827
         },
         {
           "limit": [
@@ -90,14 +130,14 @@
           "status": "pass"
         },
         {
-          "message": "all edges have two faces",
+          "message": "l0_elevator_car_a_cop_legend_key: 2304 boundary edges, 0 edges with 3+ faces; l0_elevator_car_a_cop_legend_alarm: 2420 boundary edges, 0 edges with 3+ faces; l0_elevator_car_a_cop_plate_cap: 4272 boundary edges, 0 edges with 3+ faces; l0_elevator_car_a_cop_plate_maker: 1236 boundary edges, 0 edges with 3+ faces; l0_elevator_car_a_cop_plate_year: 2408 boundary edges, 0 edges with 3+ faces",
           "name": "l0_elevator_car_a: manifold",
-          "status": "pass"
+          "status": "fail"
         },
         {
-          "message": "kit check failed on float32 noise (sub-millimetre shells at 4+ studs from the origin); float64 recheck of 299 shells: all outward, smallest volume 6.01e-08 studs^3",
+          "message": "float64 recheck confirms inward shells: [('l0_elevator_car_a_cop_legend_key', -6.894354144363023e-05), ('l0_elevator_car_a_cop_legend_key', -5.801284820970004e-05), ('l0_elevator_car_a_cop_legend_key', -7.398815427133698e-05), ('l0_elevator_car_a_cop_legend_key', -5.057218306999308e-05), ('l0_elevator_car_a_cop_legend_key', -6.746126412139619e-05)]",
           "name": "l0_elevator_car_a: normals",
-          "status": "warn"
+          "status": "fail"
         },
         {
           "message": "no loose vertices or edges",
@@ -105,29 +145,30 @@
           "status": "pass"
         },
         {
-          "message": "299 parts, all touching",
+          "message": "7 groups that do not touch (within 0.001 m): {l0_elevator_car_a_base,l0_elevator_car_a_button_alarm,l0_elevator_car_a_button_alarm_lens,l0_elevator_car_a_button_close} {l0_elevator_car_a_ceiling_lens,l0_elevator_car_a_ceiling_louvre} {l0_elevator_car_a_ceiling_lens,l0_elevator_car_a_ceiling_louvre} {l0_elevator_car_a_ceiling_lens,l0_elevator_car_a_ceiling_louvre} {l0_elevator_car_a_ceiling_lens,l0_elevator_car_a_ceiling_louvre} {l0_elevator_car_a_ceiling_lens,l0_elevator_car_a_ceiling_louvre}",
           "name": "l0_elevator_car_a: floating parts",
-          "status": "pass"
+          "status": "fail",
+          "value": 7
         },
         {
-          "message": "39 unique names",
+          "message": "58 unique names",
           "name": "l0_elevator_car_a: names",
           "status": "pass"
         },
         {
-          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_car_a_handrail with 4744",
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_car_a_handrail with 5384",
           "name": "l0_elevator_car_a: triangles per mesh",
           "status": "warn",
-          "value": 4744
+          "value": 5384
         },
         {
-          "message": "spec.budget.maxTris is not set; 25356 tris in total",
+          "message": "spec.budget.maxTris is not set; 46440 tris in total",
           "name": "l0_elevator_car_a: triangle budget",
           "status": "skip",
-          "value": 25356
+          "value": 46440
         },
         {
-          "message": "248 faces with more than 4 vertices",
+          "message": "246 faces with more than 4 vertices",
           "name": "l0_elevator_car_a: n-gons",
           "status": "warn"
         },
@@ -136,30 +177,30 @@
             0.68625,
             0.68625
           ],
-          "message": "0.6863 m vs spec --expect 0.68625 m (tolerance 2%)",
+          "message": "0.6870 m vs spec --expect 0.68625 m (tolerance 2%)",
           "name": "l0_elevator_door_a: size x",
           "status": "pass",
-          "value": 0.68625
+          "value": 0.68702
         },
         {
           "limit": [
-            0.05625,
-            0.05625
+            0.06475,
+            0.06475
           ],
-          "message": "0.0563 m vs spec --expect 0.05625 m (tolerance 2%)",
+          "message": "0.0647 m vs spec --expect 0.06475 m (tolerance 2%)",
           "name": "l0_elevator_door_a: size y",
           "status": "pass",
-          "value": 0.05625
+          "value": 0.06472
         },
         {
           "limit": [
-            1.935,
-            1.935
+            1.9476,
+            1.9476
           ],
-          "message": "1.9350 m vs spec --expect 1.935 m (tolerance 2%)",
+          "message": "1.9484 m vs spec --expect 1.9476 m (tolerance 2%)",
           "name": "l0_elevator_door_a: size z",
           "status": "pass",
-          "value": 1.935
+          "value": 1.94837
         },
         {
           "message": "all scales are 1",
@@ -182,26 +223,26 @@
           "status": "pass"
         },
         {
-          "message": "2 parts, all touching",
+          "message": "9 parts, all touching",
           "name": "l0_elevator_door_a: floating parts",
           "status": "pass"
         },
         {
-          "message": "2 unique names",
+          "message": "5 unique names",
           "name": "l0_elevator_door_a: names",
           "status": "pass"
         },
         {
-          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_door_a with 108",
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_door_a_shoe with 432",
           "name": "l0_elevator_door_a: triangles per mesh",
           "status": "warn",
-          "value": 108
+          "value": 432
         },
         {
-          "message": "spec.budget.maxTris is not set; 216 tris in total",
+          "message": "spec.budget.maxTris is not set; 812 tris in total",
           "name": "l0_elevator_door_a: triangle budget",
           "status": "skip",
-          "value": 216
+          "value": 812
         },
         {
           "message": "none",
@@ -213,30 +254,30 @@
             0.68625,
             0.68625
           ],
-          "message": "0.6863 m vs spec --expect 0.68625 m (tolerance 2%)",
+          "message": "0.6878 m vs spec --expect 0.68625 m (tolerance 2%)",
           "name": "l0_elevator_door_landing_a: size x",
           "status": "pass",
-          "value": 0.68625
+          "value": 0.6878
         },
         {
           "limit": [
-            0.05625,
-            0.05625
+            0.05785,
+            0.05785
           ],
-          "message": "0.0563 m vs spec --expect 0.05625 m (tolerance 2%)",
+          "message": "0.0578 m vs spec --expect 0.05785 m (tolerance 2%)",
           "name": "l0_elevator_door_landing_a: size y",
           "status": "pass",
-          "value": 0.05625
+          "value": 0.0578
         },
         {
           "limit": [
-            1.935,
-            1.935
+            1.9476,
+            1.9476
           ],
-          "message": "1.9350 m vs spec --expect 1.935 m (tolerance 2%)",
+          "message": "1.9484 m vs spec --expect 1.9476 m (tolerance 2%)",
           "name": "l0_elevator_door_landing_a: size z",
           "status": "pass",
-          "value": 1.935
+          "value": 1.94837
         },
         {
           "message": "all scales are 1",
@@ -259,26 +300,26 @@
           "status": "pass"
         },
         {
-          "message": "2 parts, all touching",
+          "message": "6 parts, all touching",
           "name": "l0_elevator_door_landing_a: floating parts",
           "status": "pass"
         },
         {
-          "message": "2 unique names",
+          "message": "3 unique names",
           "name": "l0_elevator_door_landing_a: names",
           "status": "pass"
         },
         {
-          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_door_landing_a with 108",
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_door_landing_a_shoe with 432",
           "name": "l0_elevator_door_landing_a: triangles per mesh",
           "status": "warn",
-          "value": 108
+          "value": 432
         },
         {
-          "message": "spec.budget.maxTris is not set; 216 tris in total",
+          "message": "spec.budget.maxTris is not set; 648 tris in total",
           "name": "l0_elevator_door_landing_a: triangle budget",
           "status": "skip",
-          "value": 216
+          "value": 648
         },
         {
           "message": "none",
@@ -316,9 +357,9 @@
           "status": "pass"
         },
         {
-          "message": "closed shells point outward",
+          "message": "kit check failed on float32 noise (sub-millimetre shells at 4+ studs from the origin); float64 recheck of 54 shells: all outward, smallest volume 2.87e-07 studs^3",
           "name": "l0_elevator_frame_a: normals",
-          "status": "pass"
+          "status": "warn"
         },
         {
           "message": "no loose vertices or edges",
@@ -326,7 +367,7 @@
           "status": "pass"
         },
         {
-          "message": "32 parts, all touching",
+          "message": "54 parts, all touching",
           "name": "l0_elevator_frame_a: floating parts",
           "status": "pass"
         },
@@ -336,19 +377,19 @@
           "status": "pass"
         },
         {
-          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_frame_a_call_up_lens with 640",
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_frame_a_call_up with 1548",
           "name": "l0_elevator_frame_a: triangles per mesh",
           "status": "warn",
-          "value": 640
+          "value": 1548
         },
         {
-          "message": "spec.budget.maxTris is not set; 3472 tris in total",
+          "message": "spec.budget.maxTris is not set; 5264 tris in total",
           "name": "l0_elevator_frame_a: triangle budget",
           "status": "skip",
-          "value": 3472
+          "value": 5264
         },
         {
-          "message": "6 faces with more than 4 vertices",
+          "message": "10 faces with more than 4 vertices",
           "name": "l0_elevator_frame_a: n-gons",
           "status": "warn"
         },
@@ -383,10 +424,10 @@
           "status": "pass"
         },
         {
-          "message": "5 groups that do not touch (within 0.001 m): {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_counterweight}",
+          "message": "9 groups that do not touch (within 0.001 m): {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_guide_rails} {l0_elevator_shaft_a_counterweight} {l0_elevator_shaft_a_counterweight}",
           "name": "l0_elevator_shaft_a: floating parts",
           "status": "warn",
-          "value": 5
+          "value": 9
         },
         {
           "message": "2 unique names",
@@ -394,19 +435,19 @@
           "status": "pass"
         },
         {
-          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_shaft_a_counterweight with 3288",
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_shaft_a_counterweight with 11864",
           "name": "l0_elevator_shaft_a: triangles per mesh",
           "status": "warn",
-          "value": 3288
+          "value": 11864
         },
         {
-          "message": "spec.budget.maxTris is not set; 5208 tris in total",
+          "message": "spec.budget.maxTris is not set; 13784 tris in total",
           "name": "l0_elevator_shaft_a: triangle budget",
           "status": "skip",
-          "value": 5208
+          "value": 13784
         },
         {
-          "message": "60 faces with more than 4 vertices",
+          "message": "68 faces with more than 4 vertices",
           "name": "l0_elevator_shaft_a: n-gons",
           "status": "warn"
         },
@@ -436,37 +477,51 @@
           "status": "pass"
         },
         {
-          "message": "3 groups that do not touch (within 0.001 m): {l0_elevator_cartop_a_crosshead,l0_elevator_cartop_a_shoes,l0_elevator_cartop_a_sling} {l0_elevator_cartop_a_balustrade} {l0_elevator_cartop_a_inspection_box}",
+          "message": "4 groups that do not touch (within 0.001 m): {l0_elevator_cartop_a_crosshead,l0_elevator_cartop_a_shoes,l0_elevator_cartop_a_sling} {l0_elevator_cartop_a_balustrade,l0_elevator_cartop_a_deck,l0_elevator_cartop_a_door_operator,l0_elevator_cartop_a_inspection_box} {l0_elevator_cartop_a_door_operator} {l0_elevator_cartop_a_cartop_lamp}",
           "name": "l0_elevator_cartop_a: floating parts",
           "status": "warn",
-          "value": 3
+          "value": 4
         },
         {
-          "message": "5 unique names",
+          "message": "9 unique names",
           "name": "l0_elevator_cartop_a: names",
           "status": "pass"
         },
         {
-          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_cartop_a_balustrade with 4584",
+          "message": "engine limit unconfirmed (profile maxTrianglesPerMesh is null); most is l0_elevator_cartop_a_crosshead with 21896",
           "name": "l0_elevator_cartop_a: triangles per mesh",
           "status": "warn",
-          "value": 4584
+          "value": 21896
         },
         {
-          "message": "spec.budget.maxTris is not set; 7408 tris in total",
+          "message": "spec.budget.maxTris is not set; 38032 tris in total",
           "name": "l0_elevator_cartop_a: triangle budget",
           "status": "skip",
-          "value": 7408
+          "value": 38032
         },
         {
-          "message": "38 faces with more than 4 vertices",
+          "message": "242 faces with more than 4 vertices",
           "name": "l0_elevator_cartop_a: n-gons",
           "status": "warn"
         }
       ],
       "method": "rk",
-      "status": "warn",
-      "summary": "47 pass, 0 fail, 13 warn, 7 skip"
+      "status": "fail",
+      "summary": "44 pass, 3 fail, 13 warn, 7 skip"
+    },
+    {
+      "check": "maps",
+      "command": "rk check maps --dir projects/noclip-protocol/elements/cx-elevator",
+      "items": [
+        {
+          "message": "no map folder /Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/bake",
+          "name": "inputs",
+          "status": "skip"
+        }
+      ],
+      "method": "rk",
+      "status": "skip",
+      "summary": "0 pass, 0 fail, 0 warn, 1 skip"
     },
     {
       "check": "lights",
@@ -507,10 +562,10 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm vs spec [1600.0, 1600.0] lm",
+          "message": "480 lm vs spec [1600.0, 1600.0] lm",
           "name": "hall_troffers lumens",
-          "status": "pass",
-          "value": 1600
+          "status": "fail",
+          "value": 480
         },
         {
           "limit": [
@@ -527,15 +582,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm vs spec [1600.0, 1600.0] lm",
+          "message": "400 lm vs spec [1600.0, 1600.0] lm",
           "name": "shaft_lamps lumens",
-          "status": "pass",
-          "value": 1600
+          "status": "fail",
+          "value": 400
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r colour",
+          "name": "shaft_lamp_0 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -544,15 +599,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_0 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b colour",
+          "name": "shaft_lamp_1 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -561,15 +616,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_1 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.001 colour",
+          "name": "shaft_lamp_2 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -578,15 +633,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.001 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_2 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.001 colour",
+          "name": "shaft_lamp_3 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -595,15 +650,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.001 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_3 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.002 colour",
+          "name": "shaft_lamp_4 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -612,15 +667,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.002 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_4 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.003 colour",
+          "name": "shaft_lamp_5 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -629,15 +684,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.003 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_5 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.002 colour",
+          "name": "shaft_lamp_6 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -646,15 +701,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.002 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_6 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.004 colour",
+          "name": "shaft_lamp_7 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -663,15 +718,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.004 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_7 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.005 colour",
+          "name": "shaft_lamp_8 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -680,15 +735,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.005 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_8 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.003 colour",
+          "name": "shaft_lamp_9 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -697,15 +752,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.003 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_9 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.006 colour",
+          "name": "shaft_lamp_10 colour",
           "status": "pass",
           "value": 0.0
         },
@@ -714,15 +769,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.006 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "400 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "shaft_lamp_10 power",
+          "status": "fail",
+          "value": 400.0
         },
         {
           "limit": 0.02,
           "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.007 colour",
+          "name": "cartop_lamp colour",
           "status": "pass",
           "value": 0.0
         },
@@ -731,219 +786,15 @@
             1600.0,
             1600.0
           ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.007 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.004 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.004 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.008 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.008 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.009 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.009 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.005 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.005 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.010 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.010 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.011 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.011 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.006 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.006 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.012 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.012 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.013 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.013 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_r.007 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_r.007 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.014 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.014 power",
-          "status": "pass",
-          "value": 1600.0
-        },
-        {
-          "limit": 0.02,
-          "message": "light colour [1.0, 0.6209, 0.3992] vs kelvin_to_rgb(4000) [1.0, 0.621, 0.399], worst channel 0.000",
-          "name": "shaft_lamp_b.015 colour",
-          "status": "pass",
-          "value": 0.0
-        },
-        {
-          "limit": [
-            1600.0,
-            1600.0
-          ],
-          "message": "1600 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
-          "name": "shaft_lamp_b.015 power",
-          "status": "pass",
-          "value": 1600.0
+          "message": "800 lm from the light's watts (683 lm per W) vs spec [1600.0, 1600.0] lm",
+          "name": "cartop_lamp power",
+          "status": "fail",
+          "value": 800.0
         }
       ],
       "method": "rk",
-      "status": "pass",
-      "summary": "54 pass, 0 fail, 0 warn, 0 skip"
+      "status": "fail",
+      "summary": "16 pass, 14 fail, 0 warn, 0 skip"
     },
     {
       "check": "images",
@@ -955,7 +806,7 @@
           "status": "pass"
         },
         {
-          "message": "1920x1200, mean luma 0.27",
+          "message": "1920x1200, mean luma 0.50",
           "name": "image car_cop",
           "status": "pass",
           "value": [
@@ -964,7 +815,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.12",
+          "message": "1920x1200, mean luma 0.52",
           "name": "image car_doors",
           "status": "pass",
           "value": [
@@ -973,7 +824,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.28",
+          "message": "1920x1200, mean luma 0.45",
           "name": "image landing_open",
           "status": "pass",
           "value": [
@@ -982,7 +833,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.16",
+          "message": "1920x1200, mean luma 0.46",
           "name": "image cop_close",
           "status": "pass",
           "value": [
@@ -991,7 +842,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.16",
+          "message": "1920x1200, mean luma 0.47",
           "name": "image cop_tabs",
           "status": "pass",
           "value": [
@@ -1000,7 +851,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.12",
+          "message": "1920x1200, mean luma 0.56",
           "name": "image sill_close",
           "status": "pass",
           "value": [
@@ -1009,7 +860,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.15",
+          "message": "1920x1200, mean luma 0.14",
           "name": "image shaft",
           "status": "pass",
           "value": [
@@ -1018,7 +869,7 @@
           ]
         },
         {
-          "message": "1920x1200, mean luma 0.32",
+          "message": "1920x1200, mean luma 0.62",
           "name": "image car_ceiling",
           "status": "pass",
           "value": [
@@ -1198,6 +1049,46 @@
           "message": "licence proprietary_other: reference and measured values only",
           "name": "entry src_ew_cab",
           "status": "warn"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref13_landing_doors_cc0",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref14_landing_stainless_granite",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref15_car_stainless_tallink",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref16_cartop_ropes_box",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref17_cartop_mrl_hoist",
+          "status": "pass"
+        },
+        {
+          "message": "open_attribution, uses reference,measured_values",
+          "name": "entry ref18_cop_worn_hilton",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref19_shaft_rails_brackets",
+          "status": "pass"
+        },
+        {
+          "message": "cc0, uses reference,measured_values",
+          "name": "entry ref20_shoe_guide_dust",
+          "status": "pass"
         },
         {
           "name": "listed clip01_short",
@@ -1404,6 +1295,38 @@
           "status": "pass"
         },
         {
+          "name": "ref file refs/ref13_landing_doors_cc0.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref14_landing_stainless_granite.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref15_car_stainless_tallink.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref16_cartop_ropes_box.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref17_cartop_mrl_hoist.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref18_cop_worn_hilton.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref19_shaft_rails_brackets.jpg",
+          "status": "pass"
+        },
+        {
+          "name": "ref file refs/ref20_shoe_guide_dust.jpg",
+          "status": "pass"
+        },
+        {
           "name": "ref file refs/view/clip01_f02.jpg",
           "status": "pass"
         },
@@ -1482,7 +1405,57 @@
       ],
       "method": "rk",
       "status": "warn",
-      "summary": "96 pass, 0 fail, 7 warn, 0 skip"
+      "summary": "112 pass, 0 fail, 7 warn, 0 skip"
+    },
+    {
+      "check": "roundtrip",
+      "command": "rk check roundtrip --dir projects/noclip-protocol/elements/cx-elevator",
+      "items": [
+        {
+          "limit": [
+            2.475,
+            2.475
+          ],
+          "message": "re-imported 10.3790 m vs spec width 2.475 m (scale factor 22.5)",
+          "name": "size x",
+          "status": "fail",
+          "value": 10.379
+        },
+        {
+          "limit": [
+            2.1375,
+            2.1375
+          ],
+          "message": "re-imported 9.3350 m vs spec depth 2.1375 m (scale factor 22.5)",
+          "name": "size y",
+          "status": "fail",
+          "value": 9.335
+        },
+        {
+          "limit": [
+            2.475,
+            2.475
+          ],
+          "message": "re-imported 10.0620 m vs spec height 2.475 m (scale factor 22.5)",
+          "name": "size z",
+          "status": "fail",
+          "value": 10.062
+        },
+        {
+          "message": "lowest point -1.4625 m, footprint centre (0.0000, 1.4075) m; profile: floor centre (origin at the centre of the footprint, z = 0 is the floor)",
+          "name": "pivot",
+          "status": "fail"
+        },
+        {
+          "message": "212344 triangles after re-import",
+          "name": "triangles",
+          "status": "pass",
+          "value": 212344
+        }
+      ],
+      "method": "rk",
+      "status": "fail",
+      "summary": "1 pass, 4 fail, 0 warn, 0 skip"
     },
     {
       "check": "literals",

@@ -112,25 +112,25 @@
       "note": "EN 115-1 yellow line width recalled as 30 mm; standard not opened. KONE confirms yellow painting on three sides."
     },
     "combToothLength": {
-      "value": 0.055,
+      "value": 0.04,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Tooth length from carrier lip to tip, raised from 45 mm so the engagement reads (EN 115-1 gives no figure, assumed)."
+      "note": "Tooth length from carrier lip to tip, raised from 45 mm so the engagement reads (EN 115-1 gives no figure, assumed). | round 8: 0.04 m (assumed): stiff fingers from the body edge; the 0.055 m fingers plus the hidden root length read as long bent tines at E07 (R6-01)."
     },
     "combToothWidth": {
-      "value": 0.0038,
+      "value": 0.0046,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Finger width at the root: leaves about 1 mm of dark gap each side in the 5.4-6 mm groove."
+      "note": "Finger width at the root: leaves about 1 mm of dark gap each side in the 5.4-6 mm groove. | round 4: finger root fills the groove (groove 5.4-6 mm) leaving about 0.5 mm dark gap each side"
     },
     "combToothTipWidth": {
-      "value": 0.0012,
+      "value": 0.0032,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Pointed tip."
+      "note": "Pointed tip. | round 4: finger tip wide enough to read at 1 m"
     },
     "combToothBelowTread": {
       "value": 0.003,
@@ -168,18 +168,18 @@
       "note": "Estimated from ref_05 (cast waffle grid): crossed bars about 11 mm apart, plate 1 m wide = about 90 bars."
     },
     "floorBarWidth": {
-      "value": 0.0032,
+      "value": 0.0075,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Bar width in the grid."
+      "note": "Bar width in the grid. | round 4: wider bars on a closed base so the plate reads as solid cast waffle (ref_05), not grating | round 4b: 6.6 mm bars on 11 mm pitch (4.4 mm recesses) so the relief reads as cast waffle at 1 m, ref_05 | round 5: 3.5 mm bars (about a third of the pitch, as in ref_05 zoom): with 6.6 mm bars the isolated recesses read as holes in a perforated sheet (R3-06) | round 12 (R10-01): 7.5 mm flat lands between 3.5 mm grooves (assumed): the waffle read as an open grating in four reviews whatever the recess tone; a solid plate with shallow closed grooves along the travel (coordinator brief; ref_03 solid plate, ref_06 solid plate with raised pads)"
     },
     "floorBarHeight": {
-      "value": 0.0025,
+      "value": 0.0015,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Raised bar height."
+      "note": "Raised bar height. | round 4: bars 3 mm proud of the closed base (cast waffle relief 2-3 mm) | round 12 (R10-01): grooves 1.5 mm deep (assumed): shallow and closed, never through"
     },
     "floorEdgeStripWidth": {
       "value": 0.045,
@@ -378,11 +378,11 @@
       "note": "Deck sheet."
     },
     "combCarrierLength": {
-      "value": 0.2,
+      "value": 0.12,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Carrier behind the teeth; real combs are 150 to 250 mm deep in total."
+      "note": "Carrier behind the teeth; real combs are 150 to 250 mm deep in total. | round 6: 0.12 m (R4-06: the 0.2 m carrier plus fingers read as a 350-400 mm yellow band; ref_05/ref_06 combs are a narrow 100-200 mm band ahead of a larger grey plate)"
     },
     "riserSetback": {
       "value": null,
@@ -433,11 +433,11 @@
       "note": "Rubber inlet flap thickness (strips hung across the inlet mouth, ref_03/08)."
     },
     "combToothThicknessRoot": {
-      "value": 0.004,
+      "value": 0.007,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Comb finger thickness at the root; fingers drop into the step grooves (the groove is about 5.4-6 mm wide)."
+      "note": "Comb finger thickness at the root; fingers drop into the step grooves (the groove is about 5.4-6 mm wide). | round 7: 0.007 m (assumed): the cast tooth root fills most of the 8 mm groove depth; at 4 mm the open groove below each root showed as a dark slot (R5-03, ref_05/ref_06). | round 8: unused from round 8: the finger underside is flat 0.8 mm above the groove floor, so the thickness follows from the inclined top (about 4 mm at the root, 1.2 mm at the tip)."
     },
     "combToothThicknessTip": {
       "value": 0.0012,
@@ -454,11 +454,11 @@
       "note": "Tip top 6 mm below the rib tops; rib height is 8 mm so the finger bottom (7.2 mm down) stays above the groove floor."
     },
     "riserCurveSagitta": {
-      "value": 0.01,
+      "value": 0.004,
       "unit": "m",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Forward bulge of the curved cleated riser over its height (the clip shows a curved riser face; value assumed)."
+      "note": "Forward bulge of the curved cleated riser over its height (the clip shows a curved riser face; value assumed). | round 5: 0.004 (R3-03: the 10 mm bow read as wavy fanned fins at the step shot; ref_01/ref_10 fins read straight)"
     },
     "paintCapDepth": {
       "value": 0.0015,
@@ -494,6 +494,118 @@
       "source": "assumed",
       "readLevel": "assumed",
       "note": "Depth of the black inlet housing out of the newel end face; shallow so the rail, which curves up past the inlet, stays inside the slot (rise over this depth is about 6 mm)."
+    },
+    "handrailProfileWidth": {
+      "value": 0.08,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 5 (R3-11): real C-section width; review-3 asks 80-100 mm, ref_06/ref_07 read slim. The game envelope (handrailWidth 0.5 stud = 0.1125 m) stays the catalog size."
+    },
+    "handrailProfileHeight": {
+      "value": 0.03,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 5 (R3-11): C-section height about 0.4 of the width (slim, ref_06/ref_07); the old 0.079 m section read as a tyre. | round 8: 0.030 m per the round 8 brief (80 x 30 mm C-section, R6-05)."
+    },
+    "landingDepth": {
+      "value": 0.65,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 6: landing end (truss end to comb front face) = old floor plate 2 studs + old carrier 0.2 m, so the step layout of rounds 1-5 stays put while the comb narrows and the grey floor plate grows."
+    },
+    "landingFrameWidth": {
+      "value": 0.025,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 6 (R4-01): aluminium edge strip framing the pit-set landing where it meets the room floor (ref_05 shows extruded strips at the plate edges)."
+    },
+    "newelGlassBand": {
+      "value": 0.029,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 6 (R4-03/R4-04): stainless edge band round the rounded glass end, between the glass and the handrail turn (ref_07/ref_08), keeps the rail wrapping the newel closely. | round 7: 0.029 m (assumed) = the guide cap depth from 0.02 stud below the glass top to the handrail underside, so the straight guide and the newel band are one continuous profile and the rounded glass end tops out at the straight glass height (R5-06: the deeper guide ended as a floating block inside the loop)."
+    },
+    "newelBootFlange": {
+      "value": 0.012,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-12): width of the matte rubber boot round the handrail inlet, standing proud of the black lips (ref_08)."
+    },
+    "estopPlate": {
+      "value": 0.07,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-12): square yellow backplate of the emergency stop on the newel base inner face (typical 70 mm legend plate, ref_08/ref_11)."
+    },
+    "estopHeadDiameter": {
+      "value": 0.026,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-12): red mushroom head of the stop button, 40 mm (the common push-button mushroom size); it stands 30 mm proud of the plate, with a 12 mm black collar. | round 9: 26 mm red button recessed 2 mm in a 34 mm black bezel (ref_11), not a domed mushroom head (R7-03 blood flag)."
+    },
+    "decalWidth": {
+      "value": 0.12,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-12): caution sticker on the newel base, 120 x 80 mm (ref_05 shows a yellow caution sticker on the newel housing)."
+    },
+    "decalHeight": {
+      "value": 0.08,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-12): see decalWidth."
+    },
+    "decalThickness": {
+      "value": 0.0005,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7: vinyl sticker thickness; the black print sits one more layer proud."
+    },
+    "combBodyLength": {
+      "value": 0.035,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Cast comb segment body from the slot roots back to the seam with the carrier (assumed; ref_05/ref_06 show a 30-40 mm solid band behind the teeth). R6-01: a visible body edge the fingers project from."
+    },
+    "combBodySeam": {
+      "value": 0.0015,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Joint between the comb segment and the carrier (assumed): the segment is a separate casting, so a thin dark seam shows."
+    },
+    "combToothRootBelowTread": {
+      "value": -0.004,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 12 (R10-02): negative = above. The comb body rises 4 mm over the rib tops at the slot roots (assumed), so the yellow fingers stand over the ribs and fall into the grooves to combToothTipBelowTread at the tips (about 14 deg): the step ribs run under the comb as built, where round 8-11's fingers (1.5 mm under the rib tops) were hidden between the ribs. Round 8: 0.0015 under."
+    },
+    "estopPlateWidth": {
+      "value": 0.04,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 9 (R7-03): stainless stop-switch plate, ref_11 (about 40 mm on a newel band); fits the 64 mm flat between the base's rounded nose and the decking."
+    },
+    "estopPlateHeight": {
+      "value": 0.17,
+      "unit": "m",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 9: plate carries the STOP label, the bezelled button and a key switch (ref_11)."
     }
   },
   "albedo": {
@@ -816,14 +928,14 @@
     },
     "yellowPaintAlbedo": {
       "value": [
-        0.74,
-        0.52,
-        0.02
+        0.9,
+        0.65,
+        0.01
       ],
       "unit": "none",
       "source": "assumed",
       "readLevel": "assumed",
-      "note": "Safety yellow (RAL 1018 like); linear RGB estimate, never red"
+      "note": "Safety yellow (RAL 1018 like); linear RGB estimate, never red | round 6: [0.9, 0.65, 0.01] linear = sRGB about 243 211 26, a clean signal/traffic yellow in the RAL 1003/1023 family (assumed; R4-12 asks clean signal yellow, not ochre). The v7 mustard came from the darker [0.82, 0.6, 0.02] plus a 0.14 grey grime mix; grime is now dark and confined to crevices. A lemon RAL 1018 [0.85, 0.78, 0.03] was tried against the ref_06 comb (sRGB 150 143 41, daylight) and read olive under the 4100 K room light, which R3-07 rejected, so it was not kept."
     },
     "brushBristleAlbedo": {
       "value": 0.03,
@@ -885,6 +997,49 @@
       "source": "assumed: cast aluminium plate, duller than the treads (dust and oxide), same reasoning as treadAlbedo.",
       "readLevel": "assumed",
       "note": "Floor plate is darker than the step cleat tips."
+    },
+    "floorBarGroup": {
+      "value": 0,
+      "unit": "count",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 5 (R3-06): every 4th bar line of the cast waffle is left out in both directions, giving the plaid of larger and smaller cells seen in the ref_05 zoom. | round 12 (R10-01): 0 = ribbed plate: lands along the travel only, no cross bars, no left-out lines"
+    },
+    "bareAluminiumAlbedo": {
+      "value": [
+        0.56,
+        0.57,
+        0.58
+      ],
+      "unit": "linear",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 6 (R4-05): worn-through cast aluminium under paint reads grey and dull (roughness about 0.5), not bright white frost."
+    },
+    "riserAlbedo": {
+      "value": 0.18,
+      "unit": "linear",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 6 (R4-13, R4-02): risers are black/charcoal coated die-cast (ref_01, ref_10 read dark from below), set apart from the aluminium cleats. | round 7: 0.18 (assumed): at 0.09 the risers read near-black from below (R5-11); dark grey coat, still darker than the 0.58 rib tops."
+    },
+    "estopRedAlbedo": {
+      "value": [
+        0.55,
+        0.02,
+        0.02
+      ],
+      "unit": "linear",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-12): glossy signal-red moulded plastic (RAL 3000 family) on a yellow plate, clear-coated so the dome highlight reads as a button, never a flat red patch."
+    },
+    "treadFilm": {
+      "value": 0.45,
+      "unit": "fraction",
+      "source": "assumed",
+      "readLevel": "assumed",
+      "note": "Round 7 (R5-11): fraction of the tread's reflectance that is diffuse (oxide and trodden-in grime film on old cast aluminium). As a pure metal in the dim Level 0 room the rib tops measured albedo 0.33 against the grey card, not the spec 0.58, and read near black from below."
     }
   }
 }

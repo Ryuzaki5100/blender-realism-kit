@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 8,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v10/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v10/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v10/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v10/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v10/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v10/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v10/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v10/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V03 no leaves in the jambs, no hall lantern."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "V03 hall indicator ~2x normal."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V04/V05 printed arrows on buttons, grey plastic rings."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "V01/V02 full-height cloud blotches."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "V03/V07 car lit evenly."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "Stainless pulled to dark pewter."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Soot-stained stainless beside spotless laminate."
+  }
+ ],
+ "items": [
+  {
+   "id": "R8-01",
+   "axis": "wear_cause",
+   "evidence": "V02, V01: full-height cloud-noise blotches.",
+   "severity": "blocker",
+   "fixHint": "Even satin film, hand smears at 0.9-1.5 m, low scuffs, clean above head height (ref13).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-02",
+   "axis": "material_truth",
+   "evidence": "V04, V05: arrows printed on buttons, grey plastic rings.",
+   "severity": "major",
+   "fixHint": "Plain spun stainless buttons with centre dot in a thin metal ring (ref06, ref08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-03",
+   "axis": "material_truth",
+   "evidence": "V04, V05: torn-paper tab wear, flat white glyphs.",
+   "severity": "major",
+   "fixHint": "Raised glyphs and Braille worn bright, crisp fill chips (ref06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-04",
+   "axis": "wear_cause",
+   "evidence": "V04, V01: soot halo round buttons, haze blob.",
+   "severity": "major",
+   "fixHint": "Polished patches and fingerprints round used buttons.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-05",
+   "axis": "construction",
+   "evidence": "V03: empty entrance, no lantern.",
+   "severity": "major",
+   "fixHint": "Leaves stacked behind jambs, grooved sills, hall lantern (ref14).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-06",
+   "axis": "construction",
+   "evidence": "V06: doubled rope hitches.",
+   "severity": "major",
+   "fixHint": "One socket per rope on a hitch plate (ref16).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-07",
+   "axis": "light",
+   "evidence": "V07, V03: car lit like a lightbox.",
+   "severity": "major",
+   "fixHint": "Centre pool, darker corners, wall gradient.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-08",
+   "axis": "wear_cause",
+   "evidence": "V07, V03: spotless laminate.",
+   "severity": "major",
+   "fixHint": "Hip scuffs, trolley rubs, darkened reveal edges.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-09",
+   "axis": "material_truth",
+   "evidence": "V08: smeared ribs, streak grime, styrofoam crumbs.",
+   "severity": "major",
+   "fixHint": "Crisp ribs, packed dark troughs, polished tops, grey-brown fluff.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-10",
+   "axis": "construction",
+   "evidence": "V08, V01: black void gap.",
+   "severity": "minor",
+   "fixHint": "Fascia and groove walls catch light.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-11",
+   "axis": "scale",
+   "evidence": "V03: hall indicator ~2x normal.",
+   "severity": "minor",
+   "fixHint": "0.3-0.4 m wide, 50-75 mm digits (ref14).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-12",
+   "axis": "material_truth",
+   "evidence": "V06: sequin chequer plate.",
+   "severity": "minor",
+   "fixHint": "Dull plate with dust and footprints (ref17).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-13",
+   "axis": "wear_cause",
+   "evidence": "V06: clean rails, brackets, guardrail.",
+   "severity": "minor",
+   "fixHint": "Oily runs, lint mats, chipped paint (ref20).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-14",
+   "axis": "light",
+   "evidence": "V06: cold, many lamps.",
+   "severity": "minor",
+   "fixHint": "Sparse warm pools (ref19).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-15",
+   "axis": "material_truth",
+   "evidence": "V05: raised chrome EMERGENCY USE.",
+   "severity": "minor",
+   "fixHint": "Engraved black-filled (ref06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-16",
+   "axis": "material_truth",
+   "evidence": "V03: chrome rolled frame.",
+   "severity": "minor",
+   "fixHint": "Brushed formed frame, flat faces (ref14).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R8-17",
+   "axis": "material_truth",
+   "evidence": "V01, V02: blurred gradient reflections.",
+   "severity": "minor",
+   "fixHint": "Readable smears of ceiling light and opposite wall.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R8-18",
+   "axis": "construction",
+   "evidence": "V01, V02: no capacity plate or certificate.",
+   "severity": "minor",
+   "fixHint": "Capacity plate and framed certificate (ref13).",
+   "disposition": "deferred"
+  }
+ ]
+}

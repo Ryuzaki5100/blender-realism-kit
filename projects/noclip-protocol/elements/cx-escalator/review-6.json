@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 6,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v9/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v9/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v9/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v9/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v9/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v9/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v9/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E07 wavy fanned comb teeth on the cleats."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E03 thick round handrail."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E01 cladding blown near-white, horizontal grain."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "Comb scuffs scattered, no walk path."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "Room beige not olive; cladding value high."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Showroom-clean."
+  }
+ ],
+ "items": [
+  {
+   "id": "R6-01",
+   "axis": "construction",
+   "evidence": "E07, E02: cleats and comb teeth curve, fan and overlap.",
+   "severity": "blocker",
+   "fixHint": "Straight rigid teeth from a visible comb body into the grooves (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-02",
+   "axis": "intent",
+   "evidence": "E05, E02, E01, E03: no decades of use.",
+   "severity": "major",
+   "fixHint": "Dark grooves, worn nose yellow, polished plate path, skirt scuffs, glass haze, root grime (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-03",
+   "axis": "material_truth",
+   "evidence": "E01: green/white speckle along glass top.",
+   "severity": "major",
+   "fixHint": "Clean glass, faint green edge, reflections.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-04",
+   "axis": "palette",
+   "evidence": "E01: cladding blown near-white, horizontal grain.",
+   "severity": "major",
+   "fixHint": "Mid-grey satin reflecting room, grain along panel (ref_03, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-05",
+   "axis": "scale",
+   "evidence": "E03: thick round handrail.",
+   "severity": "major",
+   "fixHint": "Slim C-section ~80x30 mm with lips (ref_06, ref_07).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-06",
+   "axis": "wear_cause",
+   "evidence": "E02, E07: smears scattered over comb plates.",
+   "severity": "major",
+   "fixHint": "Wear on walk line, tooth roots, front edge (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-07",
+   "axis": "palette",
+   "evidence": "E01, E06: beige carpet, clean sand walls.",
+   "severity": "minor",
+   "fixHint": "Olive loop carpet, yellowed wallpaper.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-08",
+   "axis": "construction",
+   "evidence": "E07: proud flat-disc screw.",
+   "severity": "minor",
+   "fixHint": "Flush countersunk cross or hex, dirt in recess.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-09",
+   "axis": "material_truth",
+   "evidence": "E02, E03: plate reads open lattice.",
+   "severity": "minor",
+   "fixHint": "Fine shallow dense relief on closed base (ref_05).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-10",
+   "axis": "construction",
+   "evidence": "E06, E03: e-stop half hidden.",
+   "severity": "minor",
+   "fixHint": "Plain view, STOP label, key switch (ref_11).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-11",
+   "axis": "material_truth",
+   "evidence": "E05: smooth grey boxes, razor rib ends.",
+   "severity": "minor",
+   "fixHint": "Soft cast edges, brighter rib tops.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-12",
+   "axis": "material_truth",
+   "evidence": "E03: decking glossy toy plastic.",
+   "severity": "minor",
+   "fixHint": "Satin steel decking, semi-gloss black housing.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-13",
+   "axis": "construction",
+   "evidence": "E01: stage-lit upper underside; lower landing on raised platform lip.",
+   "severity": "minor",
+   "fixHint": "Ends in pits flush with floors (ref_03).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R6-14",
+   "axis": "construction",
+   "evidence": "E04: no well trim at ceiling crossing.",
+   "severity": "minor",
+   "fixHint": "Finished wellway edge with balustrade.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-15",
+   "axis": "construction",
+   "evidence": "E02, E03: one cut-off decal.",
+   "severity": "minor",
+   "fixHint": "Caution plates on each newel (ref_05, ref_08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R6-16",
+   "axis": "light",
+   "evidence": "E04, E01: clipped troffers, even light.",
+   "severity": "minor",
+   "fixHint": "Falloff between fixtures, contact shadows.",
+   "disposition": "deferred"
+  }
+ ]
+}

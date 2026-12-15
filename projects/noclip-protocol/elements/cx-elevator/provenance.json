@@ -769,6 +769,198 @@
    ],
    "committed": false,
    "notes": "Cab finishes: #4 satin stainless, laminate panels with black enamel reveals, stainless base, drop ceilings; Otis 2000 early 1990s had vertical side-wall lighting."
+  },
+  {
+   "id": "ref13_landing_doors_cc0",
+   "title": "Elevator Doors.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Elevator_Doors.jpg",
+   "localPath": "work/refs/ref13_landing_doors_cc0.jpg",
+   "sha256": "40786dd4699e6397aa1f61fd53c0267c256f2cc58793599c3527890cf61add34",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Wikimedia Commons file page (author per page); date taken Taken on 29 July 201"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Ordinary stainless landing doors and a plain call/indicator strip in a corridor (stainless frame, plain header, no designer details). Use for V03 landing: frame, door gap, finish and the wall/corridor light. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref14_landing_stainless_granite",
+   "title": "Elevator 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Elevator_2.jpg",
+   "localPath": "work/refs/ref14_landing_stainless_granite.jpg",
+   "sha256": "1b7ab7fc193f19419808c496ff362958c6a4258a5d95de11b78513048ec246b8",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Wikimedia Commons file page (author per page); date taken 21 March 2017 (accor"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Two stainless landings, one with the doors open: brushed No. 4 stainless leaves, plain hall button pair, small lantern over the frame, car interior visible. Use for V03 and the open-door car view. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref15_car_stainless_tallink",
+   "title": "Tallink-MS Baltic Queen-Elevator.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Tallink-MS_Baltic_Queen-Elevator.JPG",
+   "localPath": "work/refs/ref15_car_stainless_tallink.jpg",
+   "sha256": "167211789ac1f0b4ae8b9e234ead266c9b4ed6ca07bf5e611c70e409c1e35907",
+   "licence": {
+    "class": "cc0",
+    "name": "Public domain",
+    "url": null,
+    "attribution": "Wikimedia Commons file page (author per page); date taken 2010-01-11"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Plain stainless car interior (ship, 2010): brushed doors, plain panels, COP strip at the side edge. Closest ordinary-stainless cab in the set; use for V01/V02 steel finish and grain. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref16_cartop_ropes_box",
+   "title": "Elevator hoist ropes on top of Lift car.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Elevator_hoist_ropes_on_top_of_Lift_car.jpg",
+   "localPath": "work/refs/ref16_cartop_ropes_box.jpg",
+   "sha256": "6150c3e31ab78adb1969f309c5e224ceafe3d9b7fb668e50fba084f63e42eeaf",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Wikimedia Commons file page (author per page); date taken 2011-08-27"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Car top seen from the shaft: hoist rope sockets and shackle springs on the crosshead, painted guard rail, an electrical box, travelling-cable clip. Use for V06 car-top deck and crosshead. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref17_cartop_mrl_hoist",
+   "title": "MRL elevator hoist.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:MRL_elevator_hoist.JPG",
+   "localPath": "work/refs/ref17_cartop_mrl_hoist.jpg",
+   "sha256": "7cf858c0477c99a3e73ca8baa60a07a71dadc1bf0e1992f41b2da83c1cf9a182",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Wikimedia Commons file page (author per page); date taken 2011-10-25"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Looking down at a car top: rails on bracket clips, inspection box with switches, junction boxes, cable runs, painted deck. Use for V06 deck, rails, brackets. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref18_cop_worn_hilton",
+   "title": "Hilton Niagara Falls Tower 2 elevator buttons.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Hilton_Niagara_Falls_Tower_2_elevator_buttons.jpg",
+   "localPath": "work/refs/ref18_cop_worn_hilton.jpg",
+   "sha256": "cb1df6624e3b5455b2315b2a2bb67f0e64651693105b3eb9c5c660bee9940910",
+   "licence": {
+    "class": "open_attribution",
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Wikimedia Commons file page (author per page); date taken 2021-09-15 16:07:43"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Brushed stainless COP faceplate with Braille tabs and round buttons: directional grain, fingerprint wear round the buttons. Use for V04/V05 faceplate grain and wear. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref19_shaft_rails_brackets",
+   "title": "Aufzugsschacht.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Aufzugsschacht.JPG",
+   "localPath": "work/refs/ref19_shaft_rails_brackets.jpg",
+   "sha256": "0ce2a08eebad9da182d82c760e71dcbfdc4d7d73362065715cf0220d9c8b025b",
+   "licence": {
+    "class": "cc0",
+    "name": "Public domain",
+    "url": null,
+    "attribution": "Wikimedia Commons file page (author per page); date taken 06.02.09"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Hoistway looking down: continuous T rails on bracket clips, cable runs, block/concrete wall, a lamp run. Use for V06 shaft construction and light. 1280 px thumbnail; reference only, never committed or uploaded."
+  },
+  {
+   "id": "ref20_shoe_guide_dust",
+   "title": "Elevator shoe guide（Mitsubishi ）.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Elevator_shoe_guide%EF%BC%88Mitsubishi_%EF%BC%89.jpg",
+   "localPath": "work/refs/ref20_shoe_guide_dust.jpg",
+   "sha256": "2b420d34da77eba8eb4942d0049bdb5c0ae9797ac4a582cf779363777ae5cd49",
+   "licence": {
+    "class": "cc0",
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Wikimedia Commons file page (author per page); date taken 2025-02-08 16:01:14"
+   },
+   "obtained": {
+    "method": "manual_download",
+    "date": "2026-12-15",
+    "by": "builder (round 5; owner approved reference downloads for analysis only)"
+   },
+   "allowedUses": [
+    "reference",
+    "measured_values"
+   ],
+   "committed": false,
+   "notes": "Guide shoe on a rail (CC0): grease, dust and fibre, worn bright tops. Use for rail and shoe wear. 1280 px thumbnail; reference only, never committed or uploaded."
   }
  ]
 }

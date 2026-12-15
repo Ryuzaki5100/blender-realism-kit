@@ -1,0 +1,222 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 5,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v8/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v8/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v8/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v8/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v8/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v8/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v8/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E01 upper truss end bare speckled block, no slab edge."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E01 upper landing ~1 m below adjacent slab top."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E06 round mirror-gloss handrail."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "E07 camouflage blotches on comb plate."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E02/E05 mustard yellow; E04 near-black treads."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Tired far too weak; plain room."
+  }
+ ],
+ "items": [
+  {
+   "id": "R5-01",
+   "axis": "scale",
+   "evidence": "E01: upper landing ~1 m below adjacent ceiling slab top.",
+   "severity": "blocker",
+   "fixHint": "One continuous upper floor with landing flush (ref_06, ref_08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-02",
+   "axis": "construction",
+   "evidence": "E01: bare speckled truss end block with black box.",
+   "severity": "blocker",
+   "fixHint": "Truss on a support angle hidden by a slab-edge fascia (ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-03",
+   "axis": "construction",
+   "evidence": "E07, E05: comb fingers lie on top of the cleats; dark slots at roots.",
+   "severity": "major",
+   "fixHint": "Tapered fingers between ribs, tips below rib tops, no holes (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-04",
+   "axis": "construction",
+   "evidence": "E07, E05: cleats bow and fan; riser fins zig-zag.",
+   "severity": "major",
+   "fixHint": "Straight parallel ribs ~9 mm pitch (ref_10, ref_01).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-05",
+   "axis": "material_truth",
+   "evidence": "E06, E01: round mirror-gloss handrail.",
+   "severity": "major",
+   "fixHint": "Flat C-section ~80 mm, lips, semi-gloss back (ref_07).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-06",
+   "axis": "construction",
+   "evidence": "E06: floating brushed block inside loop; second small loop ends in a box.",
+   "severity": "major",
+   "fixHint": "One rail turning once, nothing hanging free (ref_08, ref_03).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-07",
+   "axis": "construction",
+   "evidence": "E03, E04: no skirt brushes.",
+   "severity": "major",
+   "fixHint": "Black bristle deflector along each skirt (ref_02).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-08",
+   "axis": "wear_cause",
+   "evidence": "E07, E02: comb wear blotches and sprayed fleck band.",
+   "severity": "major",
+   "fixHint": "Worn tooth tips and central lane, grime at roots (ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-09",
+   "axis": "intent",
+   "evidence": "E01, E03, E04: glass, cladding, decks, handrail pristine.",
+   "severity": "major",
+   "fixHint": "Smeared glass, skirt toe scuffs, dulled rail with splice, corner grime (ref_05, ref_08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-10",
+   "axis": "palette",
+   "evidence": "E02, E05: yellow mustard/gold.",
+   "severity": "major",
+   "fixHint": "Signal yellow ~sRGB 243 211 26 (ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-11",
+   "axis": "palette",
+   "evidence": "E04: treads near black.",
+   "severity": "major",
+   "fixHint": "Mid-grey rib tops catching light, darker grooves (ref_06, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-12",
+   "axis": "construction",
+   "evidence": "E01, E04: no e-stop, signage or inlet flaps.",
+   "severity": "major",
+   "fixHint": "Red stop button, caution decal, rubber inlet guard (ref_08, ref_11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-13",
+   "axis": "construction",
+   "evidence": "E04, E02: yellow only a nose band.",
+   "severity": "minor",
+   "fixHint": "Yellow on nose and both side edges.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-14",
+   "axis": "intent",
+   "evidence": "E01, E06: plain tan walls and floor.",
+   "severity": "minor",
+   "fixHint": "Yellowed wallpaper, olive loop carpet.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-15",
+   "axis": "material_truth",
+   "evidence": "E03, E06: mirror-gloss brown newel, no marks.",
+   "severity": "minor",
+   "fixHint": "Soft gloss black, scuffs and handprints.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-16",
+   "axis": "wear_cause",
+   "evidence": "E02, E03: plate grid clean.",
+   "severity": "minor",
+   "fixHint": "Dust in cells, polished bar tops on the walk path (ref_05).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-17",
+   "axis": "construction",
+   "evidence": "E01: no well fascia or intersection guard.",
+   "severity": "minor",
+   "fixHint": "Finished well edge, triangular baffle.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-18",
+   "axis": "light",
+   "evidence": "E01, E04: blown troffers, flat ambient, identical grain.",
+   "severity": "minor",
+   "fixHint": "Louvred troffers, soft shadows, panel variation.",
+   "disposition": "deferred"
+  }
+ ]
+}

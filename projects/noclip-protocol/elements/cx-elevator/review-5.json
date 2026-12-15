@@ -1,0 +1,256 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 5,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v7/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v7/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v7/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v7/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v7/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v7/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v7/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v7/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V06 bare car-top slab."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "V02/V03/V08 carpet tufts 2-3 cm."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V01/V07 stainless reflects nothing; V03 chrome frame."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "Nothing where hands go; shaft spotless."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "V07 uniform louvre; landing evenly lit."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "V03 clean cream wall; V07 grey side walls."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Reads freshly installed."
+  }
+ ],
+ "items": [
+  {
+   "id": "R5-01",
+   "axis": "light",
+   "evidence": "V07, V01, V02: uniform louvre, no lamp bands, falloff or vent row.",
+   "severity": "blocker",
+   "fixHint": "Brighter tube bands, greyer cells between, dark vent row, darker upper corners.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-02",
+   "axis": "material_truth",
+   "evidence": "V07, V01, V03: stainless reflects nothing, reads as plastic.",
+   "severity": "blocker",
+   "fixHint": "Streaky anisotropic reflections of lights and opposite walls (ref13, ref15).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-03",
+   "axis": "wear_cause",
+   "evidence": "V04, V05, V02: no use wear on COP or doors.",
+   "severity": "major",
+   "fixHint": "Worn tab edges, scratches, polished button faces, fingerprint film, low door scuffs (ref06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-04",
+   "axis": "construction",
+   "evidence": "V06: bare car-top slab.",
+   "severity": "major",
+   "fixHint": "Door operator and header, travelling cable, junction boxes, conduit, chequer deck (ref16, ref17).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-05",
+   "axis": "wear_cause",
+   "evidence": "V06: shaft spotless.",
+   "severity": "major",
+   "fixHint": "Grease on rail blades, dust on brackets, shoes, counterweight; mottled block (ref12, ref20).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-06",
+   "axis": "material_truth",
+   "evidence": "V06: granite-like speckled block, crisp joints.",
+   "severity": "major",
+   "fixHint": "Fine porous grey CMU, sunken joints, splashes, patches (ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-07",
+   "axis": "material_truth",
+   "evidence": "V03: mirror-chrome tube landing frame.",
+   "severity": "major",
+   "fixHint": "Formed brushed stainless frame, narrow face, returned (ref13, ref14).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-08",
+   "axis": "scale",
+   "evidence": "V02, V03, V08: car carpet tufts 2-3 cm.",
+   "severity": "major",
+   "fixHint": "Fine loop pile at the landing carpet's scale.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-09",
+   "axis": "light",
+   "evidence": "V01, V03: landing lit evenly from nowhere.",
+   "severity": "major",
+   "fixHint": "Dim corridor lit by spill from the car.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-10",
+   "axis": "palette",
+   "evidence": "V03, V01: clean cream wallpaper.",
+   "severity": "major",
+   "fixHint": "Duller, darker, warmer yellow-beige, uneven at hand height.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-11",
+   "axis": "material_truth",
+   "evidence": "V07: matte grey side walls.",
+   "severity": "minor",
+   "fixHint": "Stainless sides, laminate back only (spec).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R5-12",
+   "axis": "material_truth",
+   "evidence": "V04, V05: smooth buttons.",
+   "severity": "minor",
+   "fixHint": "Spun concentric face, lit ring (ref06, ref08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-13",
+   "axis": "construction",
+   "evidence": "V05: extruded EMERGENCY USE letters, bad kerning.",
+   "severity": "minor",
+   "fixHint": "Engraved, paint-filled, even spacing.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-14",
+   "axis": "construction",
+   "evidence": "V02: thin strip between carpet and doors.",
+   "severity": "minor",
+   "fixHint": "~100 mm grooved sill, carpet in edge angle (ref14).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-15",
+   "axis": "construction",
+   "evidence": "V03, V01: no arrows, capacity plate, certificate.",
+   "severity": "minor",
+   "fixHint": "Arrow buttons, capacity plate, framed certificate (ref13).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-16",
+   "axis": "wear_cause",
+   "evidence": "V08: uniform groove smear.",
+   "severity": "minor",
+   "fixHint": "Packed grit at centre walk line and groove ends.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-17",
+   "axis": "construction",
+   "evidence": "V06: doubled hitch, shelf-like bracket.",
+   "severity": "minor",
+   "fixHint": "Single hitch plate row, regular clip pairs.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-18",
+   "axis": "light",
+   "evidence": "V06: one hard spot, black voids.",
+   "severity": "minor",
+   "fixHint": "Shaft lamp run or car-top lamp with dim fill (ref19).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-19",
+   "axis": "material_truth",
+   "evidence": "V01, V03, V07: razor edges.",
+   "severity": "minor",
+   "fixHint": "~1.5 mm rounded edges with thin highlight.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-20",
+   "axis": "material_truth",
+   "evidence": "V04, V05: stretched grain noise with blotches.",
+   "severity": "minor",
+   "fixHint": "Fine continuous grain, soft oval fingerprints.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R5-21",
+   "axis": "material_truth",
+   "evidence": "V03: hall indicator glare, sticker look.",
+   "severity": "minor",
+   "fixHint": "Dark lens with lit segments behind.",
+   "disposition": "deferred"
+  }
+ ]
+}

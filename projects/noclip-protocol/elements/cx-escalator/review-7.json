@@ -1,0 +1,230 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 7,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v10/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v10/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v10/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v10/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v10/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v10/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v10/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E06 cladding covers half the e-stop."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E01 cladding panels ~2 m vs spec 1.2 m."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E01 cladding grain reads as laminate."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "E07 smoke-like haze only; E02 clean."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E07 yellow mustard in shade; cladding takes wall beige."
+  },
+  {
+   "axis": "intent",
+   "score": 0,
+   "evidence": "Nothing reads tired; E02/E05 brand new."
+  }
+ ],
+ "items": [
+  {
+   "id": "R7-01",
+   "axis": "intent",
+   "evidence": "E02, E05, E07, E03: no traffic wear.",
+   "severity": "blocker",
+   "fixHint": "Yellow worn off along the walk path, dark packed grooves, scuffed comb nose (ref_05, ref_10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-02",
+   "axis": "wear_cause",
+   "evidence": "E07: smoke-like haze at comb roots.",
+   "severity": "blocker",
+   "fixHint": "Crisp gritty grime packed in slots with sharp edges.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-03",
+   "axis": "palette",
+   "evidence": "E03: e-stop a red bulge at floor level, no plate; could read as a drop (blood risk).",
+   "severity": "blocker",
+   "fixHint": "Red button recessed in a labelled metal plate on the newel band (ref_11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-04",
+   "axis": "construction",
+   "evidence": "E06: cladding covers half the e-stop plate.",
+   "severity": "major",
+   "fixHint": "Fully clear on its own plate (ref_11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-05",
+   "axis": "material_truth",
+   "evidence": "E01: cladding grain reads as laminate.",
+   "severity": "major",
+   "fixHint": "Fine uniform satin brushing (ref_04, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-06",
+   "axis": "wear_cause",
+   "evidence": "E03, E06: uniform matte handrail.",
+   "severity": "major",
+   "fixHint": "Glossy hand-polished back, duller sides, splice line (ref_07).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-07",
+   "axis": "construction",
+   "evidence": "E01: upper end runs into a lit box.",
+   "severity": "major",
+   "fixHint": "Truss into the slab edge, clad soffit, fascia (ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-08",
+   "axis": "palette",
+   "evidence": "E07, E02: yellow shades to mustard.",
+   "severity": "major",
+   "fixHint": "Signal yellow staying yellow in shadow (ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-09",
+   "axis": "construction",
+   "evidence": "E02: skirt deflector a rigid bar.",
+   "severity": "major",
+   "fixHint": "Bristle brush in an aluminium channel (ref_02).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-10",
+   "axis": "wear_cause",
+   "evidence": "E02, E03: plate uniform.",
+   "severity": "major",
+   "fixHint": "Polished bar tops, dust-filled grid (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-11",
+   "axis": "material_truth",
+   "evidence": "E05: riser cleats bend lower left.",
+   "severity": "minor",
+   "fixHint": "Straight vertical fins (ref_10).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-12",
+   "axis": "construction",
+   "evidence": "E03, E06: square box inlet with chrome rod.",
+   "severity": "minor",
+   "fixHint": "Moulded flush inlet with lip (ref_05, ref_08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-13",
+   "axis": "scale",
+   "evidence": "E01: cladding panels ~2 m.",
+   "severity": "minor",
+   "fixHint": "1.2 m panels (spec, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-14",
+   "axis": "construction",
+   "evidence": "E01, E04: no anti-strike guard.",
+   "severity": "minor",
+   "fixHint": "Triangular guard at the slab crossing.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-15",
+   "axis": "construction",
+   "evidence": "E03, E06: no caution plate.",
+   "severity": "minor",
+   "fixHint": "Yellow caution plate (ref_05, ref_03).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-16",
+   "axis": "wear_cause",
+   "evidence": "E05, E03: no skirt toe scuffs.",
+   "severity": "minor",
+   "fixHint": "Fine horizontal marks ~0.1 m above tread.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-17",
+   "axis": "material_truth",
+   "evidence": "E04: distant steps flat grey.",
+   "severity": "minor",
+   "fixHint": "Ribs and yellow lines still read (ref_06, ref_09).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-18",
+   "axis": "construction",
+   "evidence": "E02: cropped off-colour decal.",
+   "severity": "minor",
+   "fixHint": "Complete legible plate.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-19",
+   "axis": "material_truth",
+   "evidence": "E01, E07: razor joints, hovering soft shadows.",
+   "severity": "minor",
+   "fixHint": "Bevel highlights, tight contact shadows.",
+   "disposition": "deferred"
+  }
+ ]
+}

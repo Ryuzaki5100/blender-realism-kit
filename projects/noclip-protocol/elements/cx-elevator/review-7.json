@@ -1,0 +1,240 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 7,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v9/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v9/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v9/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v9/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v9/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v9/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v9/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v9/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "V08 carpet butts the sill with no edge angle."
+  },
+  {
+   "axis": "scale",
+   "score": 2,
+   "evidence": "Opening, rail, braille, sill pitch agree."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V01/V02/V07 full-height combed streaks."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "COP wear right; wall streaks uniform."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "V03 car evenly lit, no pool or falloff."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "Landing wall cool grey-brown, dark."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Car looks newly fitted except the COP."
+  }
+ ],
+ "items": [
+  {
+   "id": "R7-01",
+   "axis": "material_truth",
+   "evidence": "V01, V02, V07, V04: full-height streaky smears like rain.",
+   "severity": "blocker",
+   "fixHint": "Even satin with soft broad blurred reflections; grain invisible beyond ~30 cm (ref13, ref15).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-02",
+   "axis": "light",
+   "evidence": "V03, V02, V01: car evenly lit.",
+   "severity": "major",
+   "fixHint": "Floor pool, darker lower walls and corners, ceiling bands in the stainless (ref14, ref15).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-03",
+   "axis": "palette",
+   "evidence": "V03, V01: landing walls cool grey-brown, dark.",
+   "severity": "major",
+   "fixHint": "Warm cream to yellow-beige, lighter than the carpet.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-04",
+   "axis": "wear_cause",
+   "evidence": "V01, V02, V07: stainless wear uniform floor to ceiling.",
+   "severity": "major",
+   "fixHint": "Palm haze at 0.9-1.5 m near COP, door edges, rail; clean above 1.8 m (ref06, ref13).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-05",
+   "axis": "construction",
+   "evidence": "V08, V01: carpet meets sill with no edge.",
+   "severity": "major",
+   "fixHint": "Aluminium angle around the carpet insert, then the sill.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-06",
+   "axis": "wear_cause",
+   "evidence": "V08: clean ribs, cloudy blotches, empty black gap.",
+   "severity": "major",
+   "fixHint": "Lint and grit packed in roots and shoe groove, bright walked tops, debris in the gap (ref20, ref12).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-07",
+   "axis": "wear_cause",
+   "evidence": "V04, V05: same right-edge loss on every tab.",
+   "severity": "minor",
+   "fixHint": "Each tab different, most-used worst (ref06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-08",
+   "axis": "material_truth",
+   "evidence": "V08: rounded corrugated ribs, plasticky.",
+   "severity": "major",
+   "fixHint": "Sharp-topped ribs ~11 mm, square shoe groove, dull mill sheen.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-09",
+   "axis": "material_truth",
+   "evidence": "V08, V01: carpet reads cork, no pile.",
+   "severity": "minor",
+   "fixHint": "Loop pile with sheen variation, flattened lane door to COP.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-10",
+   "axis": "intent",
+   "evidence": "V03, V07: laminate and ceiling pristine.",
+   "severity": "major",
+   "fixHint": "Yellowed knocked laminate, trolley scuffs, dust and insects on louvres, a dim bay, grubby vent.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-11",
+   "axis": "light",
+   "evidence": "V07: every bay equal, cells regular.",
+   "severity": "major",
+   "fixHint": "Lamp shadows, panel colour and brightness differences.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-12",
+   "axis": "construction",
+   "evidence": "V06: no door operator, no toe board.",
+   "severity": "major",
+   "fixHint": "Operator box over the header, kickplate, labels, inspection station (ref16, ref17).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-13",
+   "axis": "wear_cause",
+   "evidence": "V06: same blotch on every block, clean rails and deck.",
+   "severity": "major",
+   "fixHint": "Varied smears, oily rail streaks, lint, grimy chequer (ref12, ref20).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R7-14",
+   "axis": "light",
+   "evidence": "V06: many even lamps plus black void.",
+   "severity": "minor",
+   "fixHint": "Fewer fixtures, light washing along the walls (ref19).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-15",
+   "axis": "material_truth",
+   "evidence": "V04, V05: grey plastic bezels, symbols on buttons.",
+   "severity": "minor",
+   "fixHint": "Spun stainless faces, symbol on the tab (ref06, ref08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-16",
+   "axis": "construction",
+   "evidence": "V02: plain black meeting edge.",
+   "severity": "minor",
+   "fixHint": "Slim sensor strip with end caps.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-17",
+   "axis": "material_truth",
+   "evidence": "V04, V05: denoiser smear.",
+   "severity": "minor",
+   "fixHint": "Crisp scratches.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-18",
+   "axis": "construction",
+   "evidence": "V03: no landing sill, floor plate or hall arrows.",
+   "severity": "minor",
+   "fixHint": "Flush landing sill, cast floor plate, arrows (ref13, ref14).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R7-19",
+   "axis": "intent",
+   "evidence": "V01: no boundary at the car door.",
+   "severity": "minor",
+   "fixHint": "Sill transition and light change.",
+   "disposition": "deferred"
+  }
+ ]
+}

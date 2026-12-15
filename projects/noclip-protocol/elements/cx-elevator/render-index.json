@@ -1,7 +1,7 @@
 {
   "element": "cx-elevator",
   "kit": {
-    "commit": "8ea963e93546acb2eec5e138bb62a255ba52836d",
+    "commit": "7b40e83e0be56dbaeec258b7a7870b3a2ef45d6c",
     "version": "0.3.0"
   },
   "schemaVersion": 1,
@@ -9,19 +9,19 @@
     "denoise": true,
     "device": "GPU:METAL",
     "engine": "CYCLES",
-    "exposure_ev": 1.5166571140289307,
+    "exposure_ev": 6.737598419189453,
     "resolution": [
       1920,
       1200
     ],
-    "samples": 160,
+    "samples": 192,
     "seed": 7,
     "sources": "car diffuser (car shots), hall troffers (landing shot), shaft lamps (shaft shot); the others are off per shot",
-    "view_transform": "Standard",
+    "view_transform": "AgX",
     "white_balance_kelvin": 4000,
     "world": "black, strength 0"
   },
-  "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
+  "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
   "shots": [
     {
       "camera": {
@@ -33,44 +33,44 @@
         "look_at_units": [
           3.613,
           -1.285,
-          7.498
+          4.355
         ]
       },
-      "distance_m": 1.842,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_car_cop.png",
-      "fov_deg": 82,
+      "distance_m": 1.946,
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_car_cop.png",
+      "fov_deg": 72,
       "id": "car_cop",
       "kind": "setting",
-      "note": "inside the car, standing eye height, facing the COP, ceiling light in the top of the frame",
-      "samples": 160,
+      "note": "inside the car, standing eye height, facing the COP and the open doorway: car sill, running gap and landing sill at the bottom",
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "de599d456fe2e14adfaf4c816bd8477cb75a685a0b9f3b25a39972ae1a46e951",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "9232e1d7e4553a034b2df00bc0c991601ed920bd2a90fbb9fe401b280c5b2643",
       "target": "assembly"
     },
     {
       "camera": {
         "location_units": [
-          0.0,
+          2.0,
           -9.1,
           7.164
         ],
         "look_at_units": [
-          0.0,
+          0.3,
           -1.285,
-          4.653
+          4.453
         ]
       },
-      "distance_m": 1.847,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_car_doors.png",
-      "fov_deg": 80,
+      "distance_m": 1.9,
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_car_doors.png",
+      "fov_deg": 74,
       "id": "car_doors",
       "kind": "setting",
-      "note": "inside the car facing the doors (open)",
-      "samples": 160,
+      "note": "inside the car facing the closed doors from the back-right, the right side wall with its handrail in frame",
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "d700783fdc473f143d2f12789622a251972dab141b8fcfc66b3c8720b6f22f35",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "c95225536ffe6449b336cb3c94cbb626780a3b28feae9e8b5da69af3471ffeaa",
       "target": "assembly"
     },
     {
@@ -87,15 +87,15 @@
         ]
       },
       "distance_m": 3.281,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_landing_open.png",
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_landing_open.png",
       "fov_deg": 62,
       "id": "landing_open",
       "kind": "setting",
       "note": "open doors seen from the landing, standing eye height",
-      "samples": 160,
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "19a9a4d5ff6ea84c543fa0bbca84fa1b838537bc954ca83fca8189657aab71c2",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "b611caf4a4c6d3b1d91e74901096d94d25ddb84ae9dc2f283926d45e44abe873",
       "target": "assembly"
     },
     {
@@ -112,15 +112,15 @@
         ]
       },
       "distance_m": 0.6,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_cop_close.png",
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_cop_close.png",
       "fov_deg": 52,
       "id": "cop_close",
       "kind": "closeup",
       "note": "COP close-up, 0.6 m, square on to the panel (the left edge stays on the panel, clear of the doorway)",
-      "samples": 160,
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "4d3eeec7e29848d15473e13b4ef121514571fb504b25ef69d4356135aac99c2f",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "121e226fd2990e1239d89a53f912c9ffee0bbc0c2a46c59ac2e5d250f995d32d",
       "target": "assembly"
     },
     {
@@ -137,15 +137,15 @@
         ]
       },
       "distance_m": 0.416,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_cop_tabs.png",
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_cop_tabs.png",
       "fov_deg": 42,
       "id": "cop_tabs",
       "kind": "closeup",
       "note": "tactile tabs and Braille beside the UP and DOWN buttons, 0.4 m",
-      "samples": 160,
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "93b20c2415152f6a9e1b7f5f7d70c94ae28c4b833c1b1614ccd8553aac66d32a",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "71293c4dcfc255d886f48d0f2dada2de3b3df8b0a6448dd709daf4497edb9923",
       "target": "assembly"
     },
     {
@@ -162,65 +162,65 @@
         ]
       },
       "distance_m": 0.731,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_sill_close.png",
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_sill_close.png",
       "fov_deg": 54,
       "id": "sill_close",
       "kind": "closeup",
       "note": "sill and carpet junction, 0.6 m, looking down",
-      "samples": 160,
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "73f6789a790ee975e14cae06ea947aa29f88c502ac4d8dd642b1f198a60243b5",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "972e090b6eea6ef8113653eccc7379e7c2b5e6f7c78c01e6da053a26abdaf892",
       "target": "assembly"
     },
     {
       "camera": {
         "location_units": [
-          -10.064,
-          -1.25,
-          17.553
+          -4.444,
+          12.444,
+          22.109
         ],
         "look_at_units": [
-          4.0,
-          -12.45,
-          20.553
+          0.889,
+          -11.533,
+          14.553
         ]
       },
-      "distance_m": 4.101,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_shaft.png",
-      "fov_deg": 90,
+      "distance_m": 5.782,
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_shaft.png",
+      "fov_deg": 74,
       "id": "shaft",
       "kind": "setting",
-      "note": "cut-away (left wall removed) from just outside the shaft, looking diagonally at the back corner: rails and brackets, sling, crosshead and ropes, car-top balustrade, counterweight, block courses",
-      "samples": 160,
+      "note": "the hoistway from the landing side with the front wall removed, camera a little above the car roof: car-top deck with toeboard, inspection station, door operator and work lamp, crosshead and rope bank, T rails on bracket clips, the counterweight on its own rails behind, block walls, conduit, travelling cable, the lamp run",
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "9e21acb6ce7b3e11c9991b5b84d934adaabffcb1ee9371d0644a6787d2c5892a",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "6f39524a469b63866a5b30266f42a021a6994e56e3cfac78c77324831f5d2aeb",
       "target": "assembly"
     },
     {
       "camera": {
         "location_units": [
-          -4.3,
-          -9.3,
+          -3.6,
+          -1.985,
           7.164
         ],
         "look_at_units": [
-          2.5,
-          -2.45,
-          9.253
+          1.0,
+          -9.7,
+          8.253
         ]
       },
-      "distance_m": 2.222,
-      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v4/cx_car_ceiling.png",
-      "fov_deg": 88,
+      "distance_m": 2.036,
+      "file": "/Users/ryuzaki/blender-realism-kit/projects/noclip-protocol/elements/cx-elevator/work/renders/v12/cx_car_ceiling.png",
+      "fov_deg": 80,
       "id": "car_ceiling",
       "kind": "setting",
       "note": "inside the car looking up at the ceiling: tiles, T-bar grid and the diffuser light",
-      "samples": 160,
+      "samples": 192,
       "seed": 7,
-      "settingsHash": "ed93e5fbad1175bea5c6a9d00b5721fa6dd163e7bd50be91fbe4ebed4a9b185f",
-      "sha256": "b7c51666547f34e0d61d57cd2fa1bb276f975b860dde2286e6373d39d897381a",
+      "settingsHash": "1e934263190fe2dcce3e6628d9b412799dee4f0eb3a393bd7de65cc49b1241ee",
+      "sha256": "3e9ce150dbde4c0e45e5e83d5f5cb0ea75cc882ca494d8c0ace2975e3703f388",
       "target": "assembly"
     }
   ],

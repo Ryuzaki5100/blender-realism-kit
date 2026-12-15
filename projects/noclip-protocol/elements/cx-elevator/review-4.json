@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_elevator",
+ "review": 4,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "V01",
+   "kind": "render",
+   "file": "work/renders/v6/cx_car_cop.png"
+  },
+  {
+   "id": "V02",
+   "kind": "render",
+   "file": "work/renders/v6/cx_car_doors.png"
+  },
+  {
+   "id": "V03",
+   "kind": "render",
+   "file": "work/renders/v6/cx_landing_open.png"
+  },
+  {
+   "id": "V04",
+   "kind": "render",
+   "file": "work/renders/v6/cx_cop_close.png"
+  },
+  {
+   "id": "V05",
+   "kind": "render",
+   "file": "work/renders/v6/cx_cop_tabs.png"
+  },
+  {
+   "id": "V06",
+   "kind": "render",
+   "file": "work/renders/v6/cx_shaft.png"
+  },
+  {
+   "id": "V07",
+   "kind": "render",
+   "file": "work/renders/v6/cx_car_ceiling.png"
+  },
+  {
+   "id": "V08",
+   "kind": "render",
+   "file": "work/renders/v6/cx_sill_close.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "No car handrail in V01/V02/V07; bare car top V06."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "V03 landing doors ~0.25 m open."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "V02 coarse smeared wood-like grain."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "V02/V03 mirrored knot blotches; V08 clean sills."
+  },
+  {
+   "axis": "light",
+   "score": 1,
+   "evidence": "V07 even louvre; V06 spot cones into black."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "V02/V07 stainless too dark, mauve."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "V02 reads grimy and stained, not slightly tired."
+  }
+ ],
+ "items": [
+  {
+   "id": "R4-01",
+   "axis": "material_truth",
+   "evidence": "V02, V01, V04, V05: coarse smeared dark grain reads as wood or a painted wipe.",
+   "severity": "blocker",
+   "fixHint": "Fine <1 mm No. 4 grain shown mainly as anisotropic reflection smear; light even grey (ref13, ref15).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-02",
+   "axis": "wear_cause",
+   "evidence": "V02, V03: identical knot blotches mirrored on both leaves; drip streaks.",
+   "severity": "blocker",
+   "fixHint": "Unique hand haze at leading edges 1.0-1.5 m, scuffs in lower 0.3 m.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-03",
+   "axis": "construction",
+   "evidence": "V01, V02, V07 vs V03: handrail missing or inconsistent.",
+   "severity": "major",
+   "fixHint": "38 mm tube 0.83 m high on brackets every ~0.85 m, returned ends, same in every view.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-04",
+   "axis": "scale",
+   "evidence": "V03: landing doors ~0.25 m open, car doors not behind; tube frame.",
+   "severity": "major",
+   "fixHint": "Fully open ~1.35 m with car doors aligned; crisp formed frame with square returns (ref13, ref14).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-05",
+   "axis": "construction",
+   "evidence": "V06: no ropes to the car, no hitch, operator or inspection box readable.",
+   "severity": "major",
+   "fixHint": "Rope hitches with shackles and springs, door operator, yellow inspection box, lamp, wiring (ref16, ref17).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-06",
+   "axis": "light",
+   "evidence": "V07, V01: uniform louvre, no corner falloff, no vent row, no wall gradient.",
+   "severity": "major",
+   "fixHint": "Lamp lines behind louvre, darker corners, vent row, walls brighter at top (ref15).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-07",
+   "axis": "light",
+   "evidence": "V06: spotlight cones, pure black frame.",
+   "severity": "major",
+   "fixHint": "Caged bulkheads or tubes with soft falloff along the wall, dim grey fill (ref19, ref12).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-08",
+   "axis": "wear_cause",
+   "evidence": "V06: rails, brackets, counterweight, blocks clean.",
+   "severity": "major",
+   "fixHint": "Oily rail blades, dust and lint on ledges and brackets (ref20, ref11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-09",
+   "axis": "wear_cause",
+   "evidence": "V08: sill grooves clean, landing sill bright.",
+   "severity": "major",
+   "fixHint": "Packed dark grit in grooves, dull worn walk path.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-10",
+   "axis": "palette",
+   "evidence": "V02, V07: stainless too dark, mauve; V07 flat grey.",
+   "severity": "major",
+   "fixHint": "Light satin grey, consistent across views (spec albedo ~0.65).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-11",
+   "axis": "material_truth",
+   "evidence": "V08, V03: carpet blobs up close, scale differs.",
+   "severity": "major",
+   "fixHint": "Crisp few-mm loops at constant scale, aluminium edge angle.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-12",
+   "axis": "intent",
+   "evidence": "V02, V01: drip streaks read wet and dirty.",
+   "severity": "major",
+   "fixHint": "Faint fingerprint film, polished buttons, darker carpet walking line.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-13",
+   "axis": "wear_cause",
+   "evidence": "V04, V05: grime a diffuse cloud on the plate.",
+   "severity": "minor",
+   "fixHint": "Polished button faces, worn tactile plates, fine scratches (ref06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-14",
+   "axis": "construction",
+   "evidence": "V04: tabs and braille flat, pasted.",
+   "severity": "minor",
+   "fixHint": "Raised tabs, braille domes catching light (ref06, ref08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-15",
+   "axis": "palette",
+   "evidence": "V03: landing wall pinkish beige.",
+   "severity": "minor",
+   "fixHint": "Dulled yellowed off-white vinyl.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-16",
+   "axis": "construction",
+   "evidence": "V03: blank 2-button hall station.",
+   "severity": "minor",
+   "fixHint": "Arrow buttons with halos, screws, braille (ref08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-17",
+   "axis": "construction",
+   "evidence": "V02: light curtain runs past head to sill.",
+   "severity": "minor",
+   "fixHint": "Slim edge profile within leaf height, capped.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-18",
+   "axis": "construction",
+   "evidence": "V01: untextured landing box beyond doors.",
+   "severity": "minor",
+   "fixHint": "Landing carpet, troffer, baseboard.",
+   "disposition": "deferred"
+  }
+ ]
+}

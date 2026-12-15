@@ -1,109 +1,271 @@
 {
-  "element": "cx-escalator",
-  "rig": "lighting.json",
-  "images": [
-    {
-      "id": "low_landing",
-      "file": "work/renders/final/low_landing.png",
-      "camera": {
-        "loc_studs": [
-          -32.0,
-          0.6,
-          7.2
-        ],
-        "look_at_studs": [
-          -6.0,
-          0.0,
-          12.5
-        ],
-        "fov_deg": 66
-      },
-      "what": "bottom landing at eye height (1.6 m) looking up the escalator: comb, steps, balustrade, handrails"
-    },
-    {
-      "id": "comb",
-      "file": "work/renders/final/comb.png",
-      "camera": {
-        "loc_studs": [
-          -25.6,
-          -1.4,
-          2.6
-        ],
-        "look_at_studs": [
-          -20.8,
-          0.2,
-          0.2
-        ],
-        "fov_deg": 46
-      },
-      "what": "comb plate teeth meeting the step ribs, floor plate, skirt brush"
-    },
-    {
-      "id": "newel",
-      "file": "work/renders/final/newel.png",
-      "camera": {
-        "loc_studs": [
-          -28.5,
-          5.2,
-          3.4
-        ],
-        "look_at_studs": [
-          -23.6,
-          2.9,
-          1.9
-        ],
-        "fov_deg": 44
-      },
-      "what": "handrail entering the newel housing, inlet guard, glass end"
-    },
-    {
-      "id": "side",
-      "file": "work/renders/final/side.png",
-      "camera": {
-        "loc_studs": [
-          0.0,
-          -88.0,
-          10.5
-        ],
-        "look_at_studs": [
-          0.0,
-          0.0,
-          10.5
-        ],
-        "fov_deg": 37
-      },
-      "what": "whole unit from the side: proportions, transitions, cladding, balustrade"
-    },
-    {
-      "id": "step",
-      "file": "work/renders/final/step.png",
-      "camera": {
-        "loc_studs": [
-          -2.5,
-          -2.4,
-          9.6
-        ],
-        "look_at_studs": [
-          -0.3,
-          0.0,
-          8.0
-        ],
-        "fov_deg": 42
-      },
-      "what": "step tread ribs, yellow demarcation, riser fins, skirt brush"
-    }
-  ],
-  "cycles": {
-    "engine": "CYCLES",
-    "device": "GPU:METAL",
-    "view_transform": "Standard",
-    "samples": 160,
-    "resolution": [
-      1600,
-      900
+ "element": "cx-escalator",
+ "rig": "lighting.json",
+ "images": [
+  {
+   "id": "side",
+   "file": "work/renders/v14/side.png",
+   "camera": {
+    "loc_studs": [
+     0.0,
+     -88.0,
+     10.5
     ],
-    "denoise": true,
-    "seed": 7
+    "look_at_studs": [
+     0.0,
+     0.0,
+     10.5
+    ],
+    "fov_deg": 37
+   },
+   "what": "whole unit from the side: proportions, transitions, cladding, balustrade"
   },
-  "note": "Renders are in the git-ignored work/ folder; round1 holds the first pass (heavier comb wear)."
+  {
+   "id": "comb",
+   "file": "work/renders/v14/comb.png",
+   "camera": {
+    "loc_studs": [
+     -25.6,
+     -1.4,
+     2.6
+    ],
+    "look_at_studs": [
+     -20.8,
+     0.2,
+     0.2
+    ],
+    "fov_deg": 46
+   },
+   "what": "comb plate teeth meeting the step ribs, floor plate, skirt brush"
+  },
+  {
+   "id": "newel",
+   "file": "work/renders/v14/newel.png",
+   "camera": {
+    "loc_studs": [
+     -28.5,
+     5.2,
+     3.4
+    ],
+    "look_at_studs": [
+     -23.6,
+     2.9,
+     1.9
+    ],
+    "fov_deg": 44
+   },
+   "what": "handrail entering the newel housing, inlet guard, glass end"
+  },
+  {
+   "id": "low_landing",
+   "file": "work/renders/v14/low_landing.png",
+   "camera": {
+    "loc_studs": [
+     -32.0,
+     0.6,
+     7.2
+    ],
+    "look_at_studs": [
+     -6.0,
+     0.0,
+     12.5
+    ],
+    "fov_deg": 66
+   },
+   "what": "bottom landing at eye height (1.6 m) looking up the escalator: comb, steps, balustrade, handrails"
+  },
+  {
+   "id": "step",
+   "file": "work/renders/v14/step.png",
+   "camera": {
+    "loc_studs": [
+     -2.5,
+     -2.4,
+     9.6
+    ],
+    "look_at_studs": [
+     -0.3,
+     0.0,
+     8.0
+    ],
+    "fov_deg": 42
+   },
+   "what": "step tread ribs, yellow demarcation, riser fins, skirt brush"
+  },
+  {
+   "id": "newel_side",
+   "file": "work/renders/v14/newel_side.png",
+   "camera": {
+    "loc_studs": [
+     -23.2,
+     -13.0,
+     2.9
+    ],
+    "look_at_studs": [
+     -23.2,
+     -2.9,
+     2.2
+    ],
+    "fov_deg": 30
+   },
+   "what": "E06 side-on newel end: handrail half turn, nose, inlet housing, base block"
+  },
+  {
+   "id": "comb_macro",
+   "file": "work/renders/v14/comb_macro.png",
+   "camera": {
+    "loc_studs": [
+     -22.3,
+     -0.9,
+     0.95
+    ],
+    "look_at_studs": [
+     -20.95,
+     -0.1,
+     0.2
+    ],
+    "fov_deg": 26
+   },
+   "what": "E07 macro of comb fingers sitting down in the cleat grooves"
+  },
+  {
+   "id": "n3_side",
+   "file": "work/renders/modular-n3-v14/side.png",
+   "camera": {
+    "loc_studs": [
+     0.0,
+     -215.01705922171772,
+     30.5
+    ],
+    "look_at_studs": [
+     0.0,
+     0.0,
+     30.5
+    ],
+    "fov_deg": 37
+   },
+   "what": "whole 3-storey unit from the side, assembled from the pieces"
+  },
+  {
+   "id": "n3_joint_out",
+   "file": "work/renders/modular-n3-v14/joint_out.png",
+   "camera": {
+    "loc_studs": [
+     -38.641016151377556,
+     -11.0,
+     13.7
+    ],
+    "look_at_studs": [
+     -34.641016151377556,
+     -3.4,
+     11.2
+    ],
+    "fov_deg": 40
+   },
+   "what": "first section joint from outside: cladding seam, deck, glass, handrail"
+  },
+  {
+   "id": "n3_joint_in",
+   "file": "work/renders/modular-n3-v14/joint_in.png",
+   "camera": {
+    "loc_studs": [
+     -39.641016151377556,
+     0.6,
+     14.799999999999999
+    ],
+    "look_at_studs": [
+     -33.641016151377556,
+     -2.4,
+     11.399999999999999
+    ],
+    "fov_deg": 50
+   },
+   "what": "first section joint from the steps: skirt, brush, deck, glass, handrail"
+  },
+  {
+   "id": "n3_joint_close",
+   "file": "work/renders/modular-n3-v14/joint_close.png",
+   "camera": {
+    "loc_studs": [
+     -36.24101615137756,
+     0.9,
+     13.2
+    ],
+    "look_at_studs": [
+     -34.24101615137756,
+     -2.5,
+     11.299999999999999
+    ],
+    "fov_deg": 50
+   },
+   "what": "first section joint close: glass pane joint, deck, skirt sheet joint and brush"
+  },
+  {
+   "id": "n3_low_landing",
+   "file": "work/renders/modular-n3-v14/low_landing.png",
+   "camera": {
+    "loc_studs": [
+     -66.64101615137756,
+     0.6,
+     7.2
+    ],
+    "look_at_studs": [
+     -40.641016151377556,
+     0.0,
+     12.5
+    ],
+    "fov_deg": 66
+   },
+   "what": "bottom landing at eye height (1.6 m) looking up the escalator: comb, steps, balustrade, handrails"
+  },
+  {
+   "id": "n3_comb",
+   "file": "work/renders/modular-n3-v14/comb.png",
+   "camera": {
+    "loc_studs": [
+     -60.24101615137756,
+     -1.4,
+     2.6
+    ],
+    "look_at_studs": [
+     -55.44101615137755,
+     0.2,
+     0.2
+    ],
+    "fov_deg": 46
+   },
+   "what": "comb plate teeth meeting the step ribs, floor plate, skirt brush"
+  },
+  {
+   "id": "n3_newel",
+   "file": "work/renders/modular-n3-v14/newel.png",
+   "camera": {
+    "loc_studs": [
+     -63.141016151377556,
+     5.2,
+     3.4
+    ],
+    "look_at_studs": [
+     -58.24101615137756,
+     2.9,
+     1.9
+    ],
+    "fov_deg": 44
+   },
+   "what": "handrail entering the newel housing, inlet guard, glass end"
+  }
+ ],
+ "cycles": {
+  "engine": "CYCLES",
+  "device": "GPU:METAL",
+  "view_transform": "Standard",
+  "samples": 160,
+  "resolution": [
+   1600,
+   900
+  ],
+  "denoise": true,
+  "seed": 7
+ },
+ "note": "Round 12 (review-10 R10-01 ribbed solid floor plate, R10-02 comb fingers over the ribs, R10-03 handrail splice off the joint): work/renders/v14 is the one-storey standard set (= modular N=1), work/renders/modular-n3-v14 the three-storey unit from the pieces. Renders are in the git-ignored work/ folder."
 }

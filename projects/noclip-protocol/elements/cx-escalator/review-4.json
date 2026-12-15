@@ -1,0 +1,238 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 4,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v7/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v7/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v7/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v7/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v7/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v7/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v7/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E01/E06 lower landing on a raised box; newel disc ends in a bare cut."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E02 yellow comb band ~350-400 mm deep."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E06 flat matte newel and handrail; invisible glass; comb reads brushed sheet."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "E07 nose wear right; comb plate white frost blotches."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E02 mustard yellow; E04 steps light silver."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Liminal reads; unit looks recently installed."
+  }
+ ],
+ "items": [
+  {
+   "id": "R4-01",
+   "axis": "construction",
+   "evidence": "E01: lower landing on raised plinth with exposed edge.",
+   "severity": "blocker",
+   "fixHint": "Pit-set, plate flush with floor, metal edge strip (ref_03, ref_05, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-02",
+   "axis": "construction",
+   "evidence": "E05: yellow blocks on a dark crossbar; chevron corner.",
+   "severity": "blocker",
+   "fixHint": "Yellow paint on cleat tops flush with ribs, meshing riser fins (ref_01, ref_06, ref_10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-03",
+   "axis": "material_truth",
+   "evidence": "E03, E06: flat matte newel disc, handrail gap.",
+   "severity": "major",
+   "fixHint": "Glossy moulded housing, handrail wraps closely (ref_05, ref_07, ref_08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-04",
+   "axis": "construction",
+   "evidence": "E06: newel ends in a vertical cut, glass not carried.",
+   "severity": "major",
+   "fixHint": "Glass runs to a rounded end inside the handrail turn (ref_06-08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-05",
+   "axis": "wear_cause",
+   "evidence": "E02, E07: white frost-like blotches on the comb.",
+   "severity": "major",
+   "fixHint": "Grey bare metal on finger tips and walking band, dark grime in roots (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-06",
+   "axis": "scale",
+   "evidence": "E02, E03: yellow comb band ~350-400 mm deep.",
+   "severity": "major",
+   "fixHint": "Narrow 100-200 mm comb ahead of a larger grey floor plate (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-07",
+   "axis": "material_truth",
+   "evidence": "E02, E07: comb segments read as brushed sheet.",
+   "severity": "major",
+   "fixHint": "Cast, coated, slightly textured, tapered fingers into the grooves (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-08",
+   "axis": "intent",
+   "evidence": "E01, E03, E04: too clean.",
+   "severity": "major",
+   "fixHint": "Skirt toe scuffs, dull cladding base, polished handrail with splice, glass fingermarks, worn stickers.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-09",
+   "axis": "construction",
+   "evidence": "E02, E03: no skirt brushes.",
+   "severity": "major",
+   "fixHint": "Black bristle strip in aluminium channel (ref_02).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-10",
+   "axis": "construction",
+   "evidence": "E03, E06: no e-stop or caution label.",
+   "severity": "major",
+   "fixHint": "Red stop button and keyhole plate, yellow pictogram (ref_05, ref_11).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-11",
+   "axis": "material_truth",
+   "evidence": "E02, E03: plate grid reads open and coarse.",
+   "severity": "minor",
+   "fixHint": "Dense closed cast waffle, low relief, dust in recesses (ref_05).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-12",
+   "axis": "palette",
+   "evidence": "E02, E07: dull ochre yellow.",
+   "severity": "minor",
+   "fixHint": "Clean signal yellow (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-13",
+   "axis": "palette",
+   "evidence": "E04: steps light silver.",
+   "severity": "minor",
+   "fixHint": "Dark charcoal with yellow lines (ref_01, ref_06, ref_10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-14",
+   "axis": "material_truth",
+   "evidence": "E01, E04, E06: glass invisible.",
+   "severity": "minor",
+   "fixHint": "Edges, joints, green tint, reflections.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-15",
+   "axis": "material_truth",
+   "evidence": "E01, E06: matte handrail.",
+   "severity": "minor",
+   "fixHint": "Glossy top with long specular streaks.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R4-16",
+   "axis": "construction",
+   "evidence": "E01: upper landing overhangs slab over a lit soffit.",
+   "severity": "minor",
+   "fixHint": "Bears on slab edge, plain well edge, head guard (ref_09).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-17",
+   "axis": "scale",
+   "evidence": "E01: balustrade reads low.",
+   "severity": "minor",
+   "fixHint": "Accepted spec conflict (0.776 m game height).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-18",
+   "axis": "material_truth",
+   "evidence": "E01: cladding grain horizontal.",
+   "severity": "minor",
+   "fixHint": "Grain along the incline (ref_09).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-19",
+   "axis": "wear_cause",
+   "evidence": "E07: identical chips on each cleat tip.",
+   "severity": "minor",
+   "fixHint": "Wear heaviest in the walking centre, varied.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R4-20",
+   "axis": "light",
+   "evidence": "E04, E01: clipped white troffers.",
+   "severity": "minor",
+   "fixHint": "Lens or louvre and frame visible.",
+   "disposition": "deferred"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 9,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v12/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v12/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v12/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v12/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v12/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v12/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v12/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E01 lower landing a raised dark box; upper newel on a grey block."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E01/E03 handrail ~0.75-0.8 m (known spec conflict)."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E02 plate recesses bright, reads as grating; E05 brush as stone."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 1,
+   "evidence": "Comb wear camouflage islands cut at seams."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E05/E07 yellow under fingers glows."
+  },
+  {
+   "axis": "intent",
+   "score": 1,
+   "evidence": "Steps, skirt, cladding, glass clean."
+  }
+ ],
+ "items": [
+  {
+   "id": "R9-01",
+   "axis": "wear_cause",
+   "evidence": "E02, E03, E07: comb wear noise-mask islands cut at seams.",
+   "severity": "major",
+   "fixHint": "Loss at finger roots and lip in a 0.6 m lane, rest dulled, fading across seams (ref_06, ref_10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-02",
+   "axis": "intent",
+   "evidence": "E02, E04, E05: treads uniform clean grey.",
+   "severity": "major",
+   "fixHint": "Near-black packed grooves, bright walked rib tops, worn nose yellow.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-03",
+   "axis": "construction",
+   "evidence": "E01: lower landing proud of the floor as a dark box.",
+   "severity": "major",
+   "fixHint": "Plate flush with room floor, aluminium edge strips (ref_03, ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-04",
+   "axis": "material_truth",
+   "evidence": "E02, E03, E06: bright plate recesses read as grating.",
+   "severity": "major",
+   "fixHint": "Dark grimy recesses, dull bars, low contrast (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-05",
+   "axis": "palette",
+   "evidence": "E05, E07: yellow under fingers glows.",
+   "severity": "major",
+   "fixHint": "Shadowed and darker than open paint.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-06",
+   "axis": "material_truth",
+   "evidence": "E05: skirt brush reads as granite or felt.",
+   "severity": "major",
+   "fixHint": "Fine black bristles with ragged edge in a thin channel (ref_02).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-07",
+   "axis": "construction",
+   "evidence": "E01: upper newel on a cantilevered grey block.",
+   "severity": "major",
+   "fixHint": "Enters the slab, plate flush with the upper floor, cased slab edge.",
+   "disposition": "fix"
+  },
+  {
+   "id": "R9-08",
+   "axis": "scale",
+   "evidence": "E01, E03: handrail low (accepted spec conflict).",
+   "severity": "minor",
+   "fixHint": "~0.9 m above step nose.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-09",
+   "axis": "intent",
+   "evidence": "E01, E03, E06: spotless glass and deck.",
+   "severity": "minor",
+   "fixHint": "Hand-height smears, dust at bottom edge.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-10",
+   "axis": "intent",
+   "evidence": "E01: identical spotless cladding.",
+   "severity": "minor",
+   "fixHint": "Tone variation, dust lines at joints, low scuffs.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-11",
+   "axis": "construction",
+   "evidence": "E03, E06: inlet guards read as clamped boxes.",
+   "severity": "minor",
+   "fixHint": "Moulded into the newel base with a flush lip.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-12",
+   "axis": "wear_cause",
+   "evidence": "E03, E06: mirror-perfect newel cap.",
+   "severity": "minor",
+   "fixHint": "Swirl marks, hand dulling, dust in the joint.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-13",
+   "axis": "intent",
+   "evidence": "E07: identical fingers, even grit band.",
+   "severity": "minor",
+   "fixHint": "Occasional chipped tips, uneven grit.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-14",
+   "axis": "intent",
+   "evidence": "E01, E02: almost no signage.",
+   "severity": "minor",
+   "fixHint": "Caution plate on each newel.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-15",
+   "axis": "light",
+   "evidence": "E01, E04: flat light, weak contact shadow.",
+   "severity": "minor",
+   "fixHint": "Contact shadows under the landing and truss.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-16",
+   "axis": "material_truth",
+   "evidence": "E02: moir\u00e9 in the plate.",
+   "severity": "minor",
+   "fixHint": "No aliasing.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R9-17",
+   "axis": "material_truth",
+   "evidence": "E03: CG-sharp chrome highlights on the cap.",
+   "severity": "minor",
+   "fixHint": "Softer gloss.",
+   "disposition": "deferred"
+  }
+ ]
+}

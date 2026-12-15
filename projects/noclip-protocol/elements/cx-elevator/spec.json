@@ -301,10 +301,10 @@
    "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
   },
   "handrailStopFromFront": {
-   "value": 0.6,
+   "value": 0.3,
    "unit": "m",
    "readLevel": "assumed",
-   "note": "Side rails stop this far short of the front return so the rail is interrupted at the control panel (EN 81-70 asks for it).",
+   "note": "Round 6: 0.3 m (was 0.6). The COP is on the front return, not on the side wall, so the rail need not stop far short of it; ref13 and ref15 show side rails running to within about 0.3 m of the front. Side rails stop this far short of the front return so the rail is interrupted at the control panel (EN 81-70 asks for it).",
    "source": "https://corada.com/documents/2019CBCPG/11b-407-4-10-support-rail"
   },
   "copWidth": {
@@ -762,6 +762,27 @@
    "note": "Round 2: the close button's tab, immediately left of it, between the two door buttons.",
    "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
   },
+  "wearScuffHeight": {
+   "value": 0.3,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4 (R2-01): shoes, bags and trolleys scuff the car walls and door leaves below 300 mm (kick plates are 110 mm; the scuffs run above them).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "wearPolishRadius": {
+   "value": 0.42,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4 (R2-01): hands polish and grease the steel within about 420 mm of the operating panel (arm reach round a 0.74 m tall plate).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "wearCarpetPathWidth": {
+   "value": 0.7,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4 (R2-01): flattened carpet path from the door to the back wall, 700 mm wide (one to two people).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
   "wearFingerprintRadius": {
    "value": 0.03,
    "unit": "m",
@@ -774,6 +795,27 @@
    "unit": "m",
    "readLevel": "assumed",
    "note": "R1-04: width of the flattened carpet strip behind the sill (300 mm, one stride of foot traffic).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "louvrePitch": {
+   "value": 0.045,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4: egg-crate louvre blade pitch 25 mm (typical 1/2 to 1 in cell).",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "louvreDepth": {
+   "value": 0.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4: louvre blade depth 30 mm.",
+   "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
+  },
+  "louvreBlade": {
+   "value": 0.0012,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4: louvre blade thickness 1.2 mm.",
    "source": "https://ufgscriteriadocreport.tpub.com/14240/142400026.htm"
   },
   "railBracketReach": {
@@ -917,7 +959,7 @@
    "source": "https://api.physicallybased.info/v2/lightsources"
   },
   "ceilingColumns": {
-   "value": 4,
+   "value": 2,
    "unit": "count",
    "readLevel": "assumed",
    "note": "Ceiling panel grid across the width.",
@@ -1008,17 +1050,17 @@
    "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
   },
   "hallLanternWidth": {
-   "value": 0.62,
+   "value": 0.38,
    "unit": "m",
    "readLevel": "assumed",
-   "note": "Housing width: position indicator in the middle, an arrow lamp each side.",
+   "note": "Round 10 (review-8 R8-11, ref14): 0.3 to 0.4 m housing, an arrow lamp each side of the position digits; was 0.62 m, about twice a real lantern.",
    "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
   },
   "hallLanternHeight": {
-   "value": 0.15,
+   "value": 0.12,
    "unit": "m",
    "readLevel": "datasheet",
-   "note": "Lamp visible height 2-1/2 in (63 mm) minimum (ADA 407.2.2); housing 150 mm.",
+   "note": "Round 10 (R8-11): 120 mm housing so each arrow lamp is 65 mm tall (ADA 407.2.2: visible signal 2-1/2 in, 64 mm, minimum) and the digits 66 mm (ref14 50 to 75 mm); was 0.15 m.",
    "source": "https://www.access-board.gov/ada/guides/chapter-4-elevators-and-platform-lifts/"
   },
   "landingSillDepth": {
@@ -1027,6 +1069,13 @@
    "readLevel": "assumed",
    "note": "Landing sill spans the wall thickness.",
    "source": "https://elevatorworld.com/?p=14827"
+  },
+  "railLength": {
+   "value": 5.0,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 4: guide rails are delivered in 5 m lengths, joined with fishplates.",
+   "source": "https://www.yuanqielevator.com/elevator-special-guide-rail-t75-t78-t82-t89-t114-t127-main-rail-auxiliary-rail-solid-guide-rail-hollow-guide-rail-product/"
   },
   "railBase": {
    "value": 0.089,
@@ -1125,13 +1174,292 @@
    "readLevel": "assumed",
    "note": "Gap between car back and the counterweight.",
    "source": "repo config/assets/catalog.json (l0_elevator_car_a / door_a / frame_a) and config/scale.json metresPerStud 0.225"
+  },
+  "ceilingVentStrip": {
+   "value": 0.09,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Depth of the slotted vent row between the back wall and the first lamp row; the old tile ceiling had vent slots, the louvred ceiling has none (review R3-06 asks for a dark vent row). Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "blockMortarRecess": {
+   "value": 0.008,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Depth the mortar joints sit behind the block faces (raked/struck joint 6 to 10 mm); real geometry so the courses throw shadow. Assumed from ASTM C270 practice.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "slabNibDepth": {
+   "value": 0.05,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Floor slab edge nib proud of the hoistway block wall at each storey, a dust ledge (review R3-15). Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "slabNibHeight": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Floor slab edge nib height. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "conduitDiameter": {
+   "value": 0.0234,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "3/4 in EMT conduit outside diameter, 0.922 in (NEC Chapter 9 Table 4).",
+   "source": "https://www.nfpa.org/ (NEC) / assumed"
+  },
+  "conduitClampSpacing": {
+   "value": 1.5,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "EMT strap spacing; NEC 358.30 allows 3 m, tighter assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "junctionBoxSize": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Square pull box on the hoistway wall. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "junctionBoxDepth": {
+   "value": 0.1,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Pull box depth. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "stripLampLength": {
+   "value": 1.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Caged LED/fluorescent batten length; the 4 ft tube of the era (FL11 4000 K, spec light.kelvin).",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "stripLampWidth": {
+   "value": 0.08,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Batten pan width. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "stripLampSpacing": {
+   "value": 2.4,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Vertical spacing of the lamp run up the hoistway wall (review R3-22: a strip run, not a single cone). Assumed; shaftLampSpacing 1 m was a render aid.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "cartopLampLumens": {
+   "value": 800,
+   "unit": "lm",
+   "readLevel": "assumed",
+   "note": "60 W incandescent work lamp in a wire cage on the balustrade (car-top lamp, ASME A17.1 2.14.1.2 requires a light and outlet on the car top). Assumed 800 lm.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "cartopLampHeight": {
+   "value": 0.5,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Car-top lamp lens height above the roof. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "travellingCableDiameter": {
+   "value": 0.028,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round-equivalent diameter of a flat 24-core travelling cable (about 45 x 12 mm). Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "deckPlateThickness": {
+   "value": 0.004,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Diamond tread plate over the car roof (4 mm nominal 3 + 1 tread). Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "doorOperatorWidth": {
+   "value": 1.5,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Door operator housing across the roof front over a 1.35 m opening; ref16/ref17 show a box and a belt run. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "doorOperatorDepth": {
+   "value": 0.28,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Door operator housing depth. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "doorOperatorHeight": {
+   "value": 0.26,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Door operator housing height. Assumed.",
+   "source": "assumed; provenance ref16_cartop_ropes_box / ref17_cartop_mrl_hoist (Wikimedia Commons, reference only)"
+  },
+  "stripLampLumens": {
+   "value": 600,
+   "unit": "lm",
+   "readLevel": "assumed",
+   "note": "Hoistway work lighting: a caged 4 ft batten every 2.4 m at about 600 lm after the fixture's cage and opal loss (one view exposure is shared with the car, so the hoistway must stay dim). Assumed.",
+   "source": "assumed; ref19_shaft_rails_brackets shows a lit lamp run"
+  },
+  "grainFineAcross": {
+   "value": 0.00015,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Width of a single No. 4 polishing line: 120 to 180 grit abrasive scratches are about 0.1 to 0.2 mm wide; assumed from the grit size, not measured.",
+   "source": "https://www.ssina.com/education/stainless-steel-finishes/ (No. 4: unidirectional finish polished with 120 to 180 grit abrasive)"
+  },
+  "grainFineAlong": {
+   "value": 0.03,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Length over which one fine polishing line stays coherent before the next pass; assumed so the grain reads continuous at 0.4 m.",
+   "source": "https://www.ssina.com/education/stainless-steel-finishes/ (No. 4: unidirectional finish polished with 120 to 180 grit abrasive)"
+  },
+  "grainCoarseAcross": {
+   "value": 0.0006,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Width of the coarser belt-pass bands of a No. 4 finish (a few lines together); assumed, under the 1 mm the brief requires.",
+   "source": "https://www.ssina.com/education/stainless-steel-finishes/ (No. 4: unidirectional finish polished with 120 to 180 grit abrasive)"
+  },
+  "grainCoarseAlong": {
+   "value": 0.12,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Length of a coarse band; assumed.",
+   "source": "https://www.ssina.com/education/stainless-steel-finishes/ (No. 4: unidirectional finish polished with 120 to 180 grit abrasive)"
+  },
+  "wearHandLow": {
+   "value": 1.0,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Lowest edge of the palm haze on door leaves and walls (people push or steady themselves at hand height, 1.0 to 1.5 m; brief).",
+   "source": "review-4.json R4-02 fixHint"
+  },
+  "wearHandHigh": {
+   "value": 1.5,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Top edge of the palm haze.",
+   "source": "review-4.json R4-02 fixHint"
+  },
+  "wearHandEdge": {
+   "value": 0.25,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Width of the palm-haze zone measured from a leaf's meeting edge (a hand's width plus drift).",
+   "source": "review-4.json R4-02 fixHint"
+  },
+  "shackleRodDiameter": {
+   "value": 0.016,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Threaded shackle rod of a 10 mm rope hitch (M16 typical for 8 to 10 mm ropes); not read from a datasheet.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "wedgeSocketLength": {
+   "value": 0.2,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Body of the rope wedge socket, read by proportion from ref16 (about 20 rope diameters).",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "wedgeSocketWidth": {
+   "value": 0.045,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Wedge socket body width at its widest, by proportion from ref16.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "hitchSpringOuterDiameter": {
+   "value": 0.05,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Rope hitch compression spring outside diameter, by proportion from ref16.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "hitchSpringLength": {
+   "value": 0.09,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Free length of the hitch spring under load, by proportion.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "hitchSpringWire": {
+   "value": 0.007,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Spring wire diameter.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "hitchRodExposed": {
+   "value": 0.06,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Shackle rod showing between the crosshead top and the socket.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "hitchPlateThickness": {
+   "value": 0.016,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Rope hitch plate under the crosshead flange.",
+   "source": "ref16_cartop_ropes_box (provenance.json): wedge sockets on threaded shackle rods through the hitch plate, compression springs, double nuts"
+  },
+  "lampTubeDiameter": {
+   "value": 0.026,
+   "unit": "m",
+   "readLevel": "datasheet",
+   "note": "Round 6 (review-4). T8 fluorescent tube, 26 mm (1 in); two tubes per luminaire behind the opal panel give the brighter lamp lines.",
+   "source": "https://en.wikipedia.org/wiki/Fluorescent_lamp_formats"
+  },
+  "leafTravel": {
+   "value": 0.675,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 6 (review-4). Leaf travel when open: runtime LEAF_TRAVEL 3.0 studs (0.675 m), which puts each leaf's meeting edge on the jamb, so the 1.35 m opening is clear; the leaf runs 0.55 stud past the car side inside the hoistway.",
+   "source": "repo src/server/connectors/ElevatorRuntime.luau constants (CAR_FLOOR_TOP, CAR_LEAF_Z, LEAF_WIDTH, FRAME_Z, LANDING_LEAF_Z)"
+  },
+  "frameReturnDepth": {
+   "value": 0.025,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 7 (R5-07): the formed entrance frame stands proud of the wall finish by its return (backbend); about 1 in on drawn hollow-metal and stainless entrance frames. Assumed, from the same VA detail as frameFaceWidth.",
+   "source": "https://cfm.va.gov/cfm/til/sDetail/Div14ConveyEquip/SD142100-04.pdf"
+  },
+  "frameBendRadius": {
+   "value": 0.0027,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 7 (R5-07): inside bend radius of the formed 2.7 mm sheet, about one sheet thickness (press-brake practice); gives the frame a narrow bright edge line, not a tube."
+  },
+  "cagedLampSpacing": {
+   "value": 1.5,
+   "unit": "m",
+   "readLevel": "assumed",
+   "note": "Round 8 (R6-15): vertical spacing of the caged bulkhead lamps in each of the two runs on the back wall (the runs staggered by half a step). Render set only; chosen so the cut-away shows pools and gradients, not one spot.",
+   "source": "assumed; ref19_shaft_rails_brackets shows caged lamps at intervals"
+  },
+  "cagedLampLumens": {
+   "value": 400,
+   "unit": "lm",
+   "readLevel": "assumed",
+   "note": "Round 8: one caged 5 W LED bulkhead, about 400 lm after the opal globe. Render set only.",
+   "source": "assumed"
   }
  },
  "albedo": {
   "value": [
-   0.669,
-   0.639,
-   0.598
+   0.655,
+   0.645,
+   0.625
   ],
   "unit": "linear rgb",
   "source": "https://api.physicallybased.info/v2/materials",

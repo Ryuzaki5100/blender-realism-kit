@@ -1,48 +1,53 @@
 {
-  "element": "cx_elevator",
-  "note": "Only physical fixtures, no fill, world black. Emission strength of a Lambertian panel: L = lumens / 683 / (pi * area_m2) in W m-2 sr-1; scale-invariant (cxlib.lens_strength; the kit uses 683 lm/W, realism_kit.photometry). Exposure is set once for the scene.",
-  "formula": "strength = (lumens / 683) / (pi * area_m2)",
-  "sources": [
-    {
-      "id": "car_diffuser",
-      "object": "l0_elevator_car_a_ceiling_lens",
-      "kelvin": 4000,
-      "lumens": 1600,
-      "areaM2": 2.131,
-      "state": "on",
-      "why": "One opal diffuser over the two middle T-bar columns by three rows: the car's only light, visible in V01 and the ceiling shot. 4000 K cool white (FL11/TL84). Lumens assumed (spec light.lumens). Indicator lamps and button rings (a few mW) are camera-visible only (visible_diffuse and visible_glossy off): they are not scene lights. Round 3: prismatic row texture (12 mm), 150 mm eggcrate line, edge falloff to 0.66, strength x1.28 so the mean emission is unchanged (spec lumens kept); tint (1.0, 1.0, 0.9) corrects the cool cast."
-    },
-    {
-      "id": "hall_troffers",
-      "object": "scene_hall_troffers",
-      "kelvin": 4000,
-      "lumens": 1600,
-      "areaM2": 0.72,
-      "count": 4,
-      "state": "landing_open and car_cop (V01, through the doorway) only",
-      "why": "Render set only, on for the landing shot and V01 only: four 2x4 troffers, same lumens as the car light (spec hallFixtureLumens). Off for every other car interior shot."
-    },
-    {
-      "id": "shaft_lamps",
-      "object": "shaft_lamp_r / shaft_lamp_b (area lights, 0.30 m square)",
-      "kelvin": 4000,
-      "lumens": 1600,
-      "areaM2": 0.09,
-      "count": "one per shaftLampSpacing (1 m) on the right and back walls",
-      "state": "shaft shot only",
-      "why": "Render set only, on for the shaft shot only: work lights as camera-invisible area lights of the spec lumens (1600 lm, 4000 K) in front of white luminaire plates, so the plates do not glare. Replaces the glowing emitter boxes of v2. Round 3 helper: the luminaire plates (cx_shaft_lamp_plate) are camera-only emitters (diffuse, glossy, transmission visibility off, they light nothing) with a radial falloff, strength set from the exposure so the brightest plate pixel is about 0.85. The scene light is still the area light."
-    }
-  ],
-  "viewTransform": "Standard (material truth); no look, no grain, no vignette, world black strength 0",
-  "neutral": true,
-  "exposureEV": 3.004,
-  "exposureNote": "Round 2: auto_exposure on car_cop (car only), then lowered in 0.25 EV steps until the 99.5th percentile pixel of every shot is under 0.95 (the diffuser no longer clips). Lights are unchanged. Camera white balance 4000 K for all shots.",
-  "helpers": [
-    {
-      "id": "shaft_lamp_plates",
-      "object": "scene_shaft_lamps",
-      "kind": "camera-only emitter",
-      "note": "no light contribution"
-    }
-  ]
+ "element": "cx_elevator",
+ "note": "Only physical fixtures, no fill, world black. Emission strength of a Lambertian panel: L = lumens / 683 / (pi * area_m2) in W m-2 sr-1; scale-invariant (cxlib.lens_strength; the kit uses 683 lm/W, realism_kit.photometry). Exposure is set once for the scene.",
+ "formula": "strength = (lumens / 683) / (pi * area_m2)",
+ "sources": [
+  {
+   "id": "car_diffuser",
+   "object": "l0_elevator_car_a_ceiling_lens",
+   "kelvin": 4000,
+   "lumens": 1600,
+   "areaM2": 5.0,
+   "state": "on",
+   "why": "Round 6 (R4-06): a 2 x 3 lay-in T-bar grid of six opal luminaires under 30 mm egg-crate louvres (1600 lm total, spec light.lumens), 4000 K. Behind each panel two T8 tubes (lampTubeDiameter) give brighter lamp lines at 1/4 and 3/4 of the cell; tube ends and cell edges are dimmer; each luminaire has its own level (0.86 to 1.1); the ceiling falls off toward the walls to 0.55 per axis (corners darker). Strength = lumens/683/(pi*area) divided by the sampled mean of those factors (cxlib._diffuser_mean), so the flux stays the spec lumens. Tint (1,1,1). Round 7 (R5-01): tube profile 0.10 + 2.6 cos^n (was 0.45 + 2.2), wall falloff to 0.35 per axis (was 0.55): measured on V07, tube band 0.894 against 0.499 between the tubes (display luma, 1.79:1; v7 0.855/0.648 = 1.32:1); vent row 0.030 (v7 0.227), ceiling centre 0.753 against 0.641 at the walls (v7 0.753/0.683). Same lumens (mean renormalised). Round 9 (R7-02, R7-10, R7-11): wall falloff to 0.22 per axis; a louvre cut-off cos^1 on top of the opal's Lambertian (flux kept by (K+2)/2; a narrower beam, K 4 to 10, brightened the floor and so the lower walls, measured on V03); luminaire (1, 1) runs an ageing tube at 0.55, a little greener; lamp-holder shadows at the tube ends (0.45); dust on the opal (up to 12 percent) and a few dead insects as dark-grey silhouettes; all assumed."
+  },
+  {
+   "id": "hall_troffers",
+   "object": "scene_hall_troffers",
+   "kelvin": 4000,
+   "lumens": 480,
+   "areaM2": 0.72,
+   "count": 2,
+   "state": "landing_open and car_cop (V01, through the doorway) only",
+   "why": "Render set only, on for the landing shot and V01 only. Round 8 (R6-03): no fitting over the landing; only the corridor's far pair is left (y 23 studs, 5.1 m from the frame, behind the landing camera) at 0.12 of spec hallFixtureLumens (1600 lm -> 192 lm each, assumed: a corridor on its night level), so the wallpaper keeps one dim tone and the car's pool is the light at the doorway. Round 7 had it at 0.35. Round 9 (R7-03): 0.3 of spec (480 lm each, assumed): at 0.12 the yellow wallpaper read grey-brown in V03 and cream in V01; at 0.3 it is its own warm cream in both."
+  },
+  {
+   "id": "shaft_lamps",
+   "object": "shaft_lamp_0..n (point lights, 30 mm globe) and cartop_lamp (area light)",
+   "kelvin": 4000,
+   "lumens": 400,
+   "areaM2": 0.0028,
+   "count": "two staggered runs on the back wall, one lamp every cagedLampSpacing (1.5 m) from the pit to the roof, plus the car-top lamp",
+   "state": "shaft shot only",
+   "why": "Round 8 (R6-15, ref19): caged bulkhead lamps at intervals replace the batten run and the landing spill: a galvanised base, an opal globe (camera-only emitter) and a wire cage, a point light 0.1 m off the block, cagedLampLumens 400 lm each (assumed 5 W LED bulkhead), 4000 K. Each throws a pool on the wall round it and a gradient into the shaft. Shaft shot only."
+  }
+ ],
+ "viewTransform": "AgX (camera-like highlight roll-off); no look, no grain, no vignette, world black strength 0",
+ "neutral": true,
+ "exposureEV": 5.604,
+ "exposureNote": "Round 6: auto_exposure on car_cop (mean display luminance 0.30 to 0.45), then lowered in 0.25 EV steps until the 99.5th percentile of the lit surfaces of every shot is under 0.95. The luminaires (opal lens, the louvre in front of it, hall troffers, lamp plates, LED and button lenses) are masked out of that cap with a holdout render, as a camera exposing a car lets the fitting clip (ref15); before, the ceiling shot's louvre set the one exposure and every stainless wall rendered dark. One exposure for all shots; lights unchanged.",
+ "helpers": [
+  {
+   "id": "shaft_lamp_plates",
+   "object": "scene_shaft_lamps",
+   "kind": "camera-only emitter",
+   "note": "no light contribution"
+  }
+ ],
+ "whiteBalance": {
+  "kelvin": 4000,
+  "tint": -12,
+  "note": "Round 6 (R4-10): camera white balance from an 18 percent grey card on the back wall (GREYCARD=1): at tint 0 it read R 1.04 : G 1 : B 1.04 (the mauve cast); tint -12 gives 1.00 : 1.00 : 1.00. Set once for every shot."
+ }
 }

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "element": "cx_escalator",
+  "review": 10,
+  "round": "B",
+  "critic": "fresh critic agent (claude-opus-5-5), images and spec values only; no scripts, recipe, checks or prior reviews read",
+  "images": [
+    {"id": "side", "kind": "render", "file": "work/renders/v13/side.png"},
+    {"id": "comb", "kind": "render", "file": "work/renders/v13/comb.png"},
+    {"id": "newel", "kind": "render", "file": "work/renders/v13/newel.png"},
+    {"id": "low_landing", "kind": "render", "file": "work/renders/v13/low_landing.png"},
+    {"id": "step", "kind": "render", "file": "work/renders/v13/step.png"},
+    {"id": "newel_side", "kind": "render", "file": "work/renders/v13/newel_side.png"},
+    {"id": "comb_macro", "kind": "render", "file": "work/renders/v13/comb_macro.png"},
+    {"id": "n3_side", "kind": "render", "file": "work/renders/modular-n3-v13/side.png"},
+    {"id": "n3_joint_out", "kind": "render", "file": "work/renders/modular-n3-v13/joint_out.png"},
+    {"id": "n3_joint_in", "kind": "render", "file": "work/renders/modular-n3-v13/joint_in.png"},
+    {"id": "n3_joint_close", "kind": "render", "file": "work/renders/modular-n3-v13/joint_close.png"},
+    {"id": "n3_low_landing", "kind": "render", "file": "work/renders/modular-n3-v13/low_landing.png"},
+    {"id": "n3_comb", "kind": "render", "file": "work/renders/modular-n3-v13/comb.png"},
+    {"id": "n3_newel", "kind": "render", "file": "work/renders/modular-n3-v13/newel.png"},
+    {"id": "ref_01", "kind": "reference", "file": "work/refs/ref_01.jpg", "provenance": "ref_01"},
+    {"id": "ref_02", "kind": "reference", "file": "work/refs/ref_02.jpg", "provenance": "ref_02"},
+    {"id": "ref_03", "kind": "reference", "file": "work/refs/ref_03.jpg", "provenance": "ref_03"},
+    {"id": "ref_04", "kind": "reference", "file": "work/refs/ref_04.jpg", "provenance": "ref_04"},
+    {"id": "ref_05", "kind": "reference", "file": "work/refs/ref_05.jpg", "provenance": "ref_05"},
+    {"id": "ref_06", "kind": "reference", "file": "work/refs/ref_06.jpg", "provenance": "ref_06"},
+    {"id": "ref_07", "kind": "reference", "file": "work/refs/ref_07.jpg", "provenance": "ref_07"},
+    {"id": "ref_08", "kind": "reference", "file": "work/refs/ref_08.jpg", "provenance": "ref_08"},
+    {"id": "ref_09", "kind": "reference", "file": "work/refs/ref_09.jpg", "provenance": "ref_09"},
+    {"id": "ref_10", "kind": "reference", "file": "work/refs/ref_10.jpg", "provenance": "ref_10"},
+    {"id": "ref_11", "kind": "reference", "file": "work/refs/ref_11.jpg", "provenance": "ref_11"}
+  ],
+  "answers": {
+    "whatIsIt": "A single-width commercial inclined escalator (about 30 degrees) between a ground floor and a mezzanine, with satin stainless cladding and decks, glass balustrade, black rubber handrail looping round the newel ends, aluminium cleated steps with yellow edge lines, yellow comb plate segments and a gridded landing plate; plus a three-storey version of the same unit.",
+    "materials": [
+      "Satin (No.4-like) stainless sheet: side cladding, inner/outer decks, skirt, newel base block; brushed, folded, panel joints",
+      "Clear tempered glass balustrade, roughly 10 mm, in a stainless clamp profile, faint green edge",
+      "Black rubber C-section handrail, semi-gloss, on a stainless guide",
+      "Die-cast aluminium steps: ribbed tread, finned riser, painted yellow side and nose bands",
+      "Yellow-coated aluminium comb plate segments with countersunk fixings",
+      "Landing floor plate drawn as a crossed-bar grid with dark holes between bars (reads as an open grating, not a solid cast plate)",
+      "Black nylon skirt brush (deflector) strip with yellow caution decal on the skirt"
+    ],
+    "estimatedSizeM": "About 1.0 m step width, 1.1-1.2 m overall between balustrades, rise about 4.5-5 m in side; cues: the 600 mm ceiling grid in low_landing and the step-to-handrail height (~0.9-1.0 m) in newel.",
+    "missing": [
+      "A solid, walkable landing floor plate (cast waffle or fine-ribbed) instead of an open grid",
+      "Comb teeth visibly interleaving with the tread cleats (comb_macro shows cleats ending at the plate edge in a grit band)",
+      "An intermediate support at the middle floor in the three-storey span (n3_side)",
+      "Traffic wear: worn yellow on step noses, skirt scuffs at brush height, polished bar tops on the landing plate, handrail gloss on its back",
+      "Any small signs of service life on the cladding: access panel screws, a maker's plate, fingerprints on the glass"
+    ],
+    "wrongAsReal": [
+      "comb, newel, newel_side, n3_comb: the landing plate is an open lattice with black voids under it; nobody would put a see-through grating at an escalator landing (refs show solid cast or ribbed plates)",
+      "comb_macro: no comb fingers; the step ribs simply stop at a yellow plate edge over a band of black grit",
+      "n3_side: a three-storey run as one unsupported beam from ground to top landing with no intermediate pier or support at the middle floor",
+      "n3_joint_in: a light, square-edged collar on the handrail at the first section joint; a real handrail is one continuous loop with at most a faint splice line",
+      "step, comb_macro: tread ribs read chunky and bar-like, with deep black slots, more like a bar grate than a fine die-cast cleat",
+      "side, n3_side: clean blank cladding panels with no fixings, labels or marks; looks factory-new, not used"
+    ],
+    "renderFaults": [
+      "low_landing, n3_low_landing, n3_joint_out: at distance the treads read as smooth dark-grey stair boards; cleats and yellow lines disappear",
+      "n3_joint_close, n3_joint_out: the black inner deck shows long irregular light streaks that read as wood grain or smeared scratches rather than a brushing direction",
+      "side: glass almost invisible, cladding flat-lit; the whole unit reads like a clean CAD model against the wall"
+    ],
+    "threeWords": ["clean", "humming", "showroom"]
+  },
+  "scores": [
+    {"axis": "construction", "score": 1, "evidence": "newel and newel_side show a convincing handrail inlet, stop button, deck block and glass clamp, but comb_macro has no comb fingers meshing the cleats, the landing plate in comb is an open grating, and n3_side has no support under the long span."},
+    {"axis": "scale", "score": 1, "evidence": "low_landing and newel agree with a ~1 m step and ~1 m handrail height against the 600 mm ceiling grid, but in comb_macro and step the tread ribs read coarse and chunky next to the comb plate screw heads (needs a Blender measurement against cleatPitch 0.009 m / cleatThickness 0.003 m)."},
+    {"axis": "material_truth", "score": 1, "evidence": "The satin stainless and rubber handrail in newel and n3_joint_close are recognisable, but the landing plate in comb is not the cast waffle or ribbed product of ref_05/ref_03/ref_06, and the treads in low_landing read as flat grey boards."},
+    {"axis": "wear_cause", "score": 1, "evidence": "comb_macro shows yellow worn off the comb edge with grit in the meshing line (a clear cause), but the step yellow bands in comb, the skirt in n3_joint_in and the landing plate are pristine, so most spec'd wear is absent."},
+    {"axis": "palette", "score": 2, "evidence": "comb and comb_macro show a clean signal yellow, neutral satin steel and near-black rubber that sit correctly under the warm 4000 K-ish room light, matching ref_06 and ref_07."},
+    {"axis": "intent", "score": 1, "evidence": "side and n3_side read as a new, unused showroom unit rather than a used but maintained office escalator; only the comb edge in comb_macro shows life."}
+  ],
+  "items": [
+    {
+      "id": "R10-01",
+      "axis": "material_truth",
+      "evidence": "comb, n3_comb, newel and newel_side: the landing floor plate is a crossed-bar lattice with black voids between the bars, reading as an open drain grating you could drop a coin through; ref_05 shows a solid cast waffle plate, ref_03 a solid brushed plate, ref_06 a solid plate with raised rounded pads.",
+      "severity": "blocker",
+      "fixHint": "A solid aluminium landing plate: shallow raised waffle or rib pattern on a continuous base, cells the same metal one tone darker with dust, not black voids; bar tops polished by traffic in the walking line.",
+      "images": ["comb", "n3_comb", "newel", "newel_side", "ref_05", "ref_03", "ref_06"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R10-02",
+      "axis": "construction",
+      "evidence": "comb_macro (the shot meant to show it): no comb fingers are visible; the step cleats run straight up to the yellow plate edge and stop over a band of black grit, so nothing meshes. comb shows the same edge as a plain line.",
+      "severity": "major",
+      "fixHint": "A row of short yellow (or bare-metal worn) comb fingers projecting off the plate edge, each finger sitting down into a tread groove between two ribs, finger tips rounded and slightly worn; grit packed between finger roots, not as a flat band.",
+      "images": ["comb_macro", "comb"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R10-03",
+      "axis": "construction",
+      "evidence": "n3_joint_in (crop around the handrail above the first section joint): the handrail has a light grey, square-edged collar about a hand-width long, the only place along the run where the rail changes; the joint is visible exactly where it should be invisible. The other joint cues (cladding seam in n3_joint_out, glass gap and deck in n3_joint_close, skirt) read as ordinary panel joints.",
+      "severity": "major",
+      "fixHint": "One continuous handrail with no break, sleeve or brightness change at the section boundary; at most one faint splice line somewhere along the loop, not tied to the module joint.",
+      "images": ["n3_joint_in"],
+      "disposition": "fix"
+    },
+    {
+      "id": "R10-04",
+      "axis": "wear_cause",
+      "evidence": "comb and n3_joint_in: step nose and side yellow bands are uniformly fresh; the skirt above the brush has no scuffs; the landing plate has no polished walking line; the handrail back is uniform. Only the comb edge in comb_macro carries wear.",
+      "severity": "major",
+      "fixHint": "Yellow rubbed to bare aluminium on rib tops at the nose centre, more where feet land; a faint horizontal scuff band on the skirt at brush/shoe height; bright bar tops along the centre of the landing; a slightly glossier back on the handrail.",
+      "images": ["comb", "n3_joint_in", "n3_comb"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-05",
+      "axis": "material_truth",
+      "evidence": "low_landing, n3_low_landing and n3_joint_out: at 3-15 m the treads read as smooth dark-grey stair boards; the ribbed silver shimmer and the yellow edge lines vanish after the first few steps, unlike ref_06/ref_09 where the run reads as fine silver ribbing with yellow lines all the way up.",
+      "severity": "major",
+      "fixHint": "At distance, treads that keep a fine anisotropic silver sheen along the rib direction and yellow edge lines visible on every step up the run.",
+      "images": ["low_landing", "n3_low_landing", "n3_joint_out", "ref_06", "ref_09"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-06",
+      "axis": "construction",
+      "evidence": "n3_side: the three-storey unit is one straight beam from the ground landing to the top with nothing under it at the middle floor level; a real long-rise truss has an intermediate support where it passes a slab.",
+      "severity": "major",
+      "fixHint": "An intermediate support (column or a bearing on the middle floor slab edge) under the truss, clad in the same steel, at the storey line.",
+      "images": ["n3_side"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-07",
+      "axis": "intent",
+      "evidence": "side: the cladding is a row of blank pale panels with clean seams, no fixings, no maker's plate, no fingerprints or smudges on glass or steel; the unit reads as a showroom model, not one used daily for years.",
+      "severity": "major",
+      "fixHint": "Small signs of service: a few countersunk screws at panel corners, a small maker's or inspection plate near the lower newel, faint hand smudges on the glass at handrail height, slightly duller steel near the floor.",
+      "images": ["side", "n3_side"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-08",
+      "axis": "scale",
+      "evidence": "step and comb_macro: the tread ribs read chunky and widely spaced next to the comb plate screw heads, with deep black slots, more bar-grate than fine die-cast cleat; I do not measure from pixels, please measure rib top width and pitch in Blender against cleatThickness 0.003 m and cleatPitch 0.009 m.",
+      "severity": "minor",
+      "fixHint": "Ribs that read as fine, tight lines a finger-width spans several of, with grooves a dark grey (dust) rather than pure black voids.",
+      "images": ["step", "comb_macro"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-09",
+      "axis": "material_truth",
+      "evidence": "n3_joint_close and n3_joint_out: the black inner deck/skirt surface carries long, irregular light streaks that read as wood grain or smeared scratches rather than a uniform brushing direction.",
+      "severity": "minor",
+      "fixHint": "A fine, even, straight brushing along the run on the dark panel, with only a few isolated scratches.",
+      "images": ["n3_joint_close", "n3_joint_out"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-10",
+      "axis": "palette",
+      "evidence": "newel and newel_side: the newel end and base block are bright satin steel, while the spec construction says black newels and ref_03/ref_08 show black newel housings at the handrail turn.",
+      "severity": "minor",
+      "fixHint": "Decide per spec: either black newel housings at the turn (as ref_03/ref_08) or record the steel newel as a deliberate choice in the spec.",
+      "images": ["newel", "newel_side", "ref_03", "ref_08"],
+      "disposition": "deferred"
+    },
+    {
+      "id": "R10-11",
+      "axis": "construction",
+      "evidence": "n3_joint_close (crop at the glass foot): at the section glass joint the clamp line shows a short pale stub where the two panes meet, unlike other pane gaps along the run.",
+      "severity": "minor",
+      "fixHint": "The pane gap at the module joint identical to every other pane gap: same width, same clamp line, no stub.",
+      "images": ["n3_joint_close"],
+      "disposition": "deferred"
+    }
+  ],
+  "weakestImage": "comb",
+  "total": 7,
+  "pass": false
+}

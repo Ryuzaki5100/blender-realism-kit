@@ -1,0 +1,246 @@
+{
+ "schemaVersion": 1,
+ "element": "cx_escalator",
+ "review": 3,
+ "round": "B",
+ "critic": "fresh claude subagent (blind A then B)",
+ "images": [
+  {
+   "id": "E01",
+   "kind": "render",
+   "file": "work/renders/v6/side.png"
+  },
+  {
+   "id": "E02",
+   "kind": "render",
+   "file": "work/renders/v6/comb.png"
+  },
+  {
+   "id": "E03",
+   "kind": "render",
+   "file": "work/renders/v6/newel.png"
+  },
+  {
+   "id": "E04",
+   "kind": "render",
+   "file": "work/renders/v6/low_landing.png"
+  },
+  {
+   "id": "E05",
+   "kind": "render",
+   "file": "work/renders/v6/step.png"
+  },
+  {
+   "id": "E06",
+   "kind": "render",
+   "file": "work/renders/v6/newel_side.png"
+  },
+  {
+   "id": "E07",
+   "kind": "render",
+   "file": "work/renders/v6/comb_macro.png"
+  }
+ ],
+ "scores": [
+  {
+   "axis": "construction",
+   "score": 1,
+   "evidence": "E01 truss ends in the ceiling void, no upper landing."
+  },
+  {
+   "axis": "scale",
+   "score": 1,
+   "evidence": "E06 tyre-like ribbed handrail; landing on a plinth."
+  },
+  {
+   "axis": "material_truth",
+   "score": 1,
+   "evidence": "E05 wavy riser fins, granite-like skirt."
+  },
+  {
+   "axis": "wear_cause",
+   "score": 0,
+   "evidence": "E01-E07 no wear with a cause."
+  },
+  {
+   "axis": "palette",
+   "score": 1,
+   "evidence": "E02/E07 olive-tan comb plates; near-black treads."
+  },
+  {
+   "axis": "intent",
+   "score": 0,
+   "evidence": "Reads new and unused; landing to nowhere."
+  }
+ ],
+ "items": [
+  {
+   "id": "R3-01",
+   "axis": "construction",
+   "evidence": "E01, E04: truss ends in the ceiling void; fairing runs sideways into nothing.",
+   "severity": "blocker",
+   "fixHint": "Arrives at an upper floor through a balustraded well opening (ref_03, ref_09).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-02",
+   "axis": "wear_cause",
+   "evidence": "E01-E07: no wear.",
+   "severity": "blocker",
+   "fixHint": "Worn yellow at noses, dark grooves, polished floor-plate path, glossy handrail back, skirt scuffs (ref_05, ref_11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-03",
+   "axis": "material_truth",
+   "evidence": "E05: wavy fanned riser fins.",
+   "severity": "major",
+   "fixHint": "Straight evenly spaced cast fins meshing with the cleats (ref_01, ref_10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-04",
+   "axis": "material_truth",
+   "evidence": "E05: speckled granite skirt.",
+   "severity": "major",
+   "fixHint": "Satin stainless with fine directional brushing (ref_06, ref_11).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-05",
+   "axis": "construction",
+   "evidence": "E07, E02: comb teeth are the step rods' ends on top of the plate.",
+   "severity": "major",
+   "fixHint": "Separate screwed toothed segment 0.2-0.3 m wide, fingers between cleats below the tread surface (ref_05, ref_06).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-06",
+   "axis": "material_truth",
+   "evidence": "E02, E03: floor plate reads as perforated sheet.",
+   "severity": "major",
+   "fixHint": "Solid cast waffle with raised crossed bars, aluminium edge strips (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-07",
+   "axis": "palette",
+   "evidence": "E02, E07: comb plates olive-tan.",
+   "severity": "major",
+   "fixHint": "Safety yellow (ref_06) or aluminium with yellow comb (ref_05).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-08",
+   "axis": "construction",
+   "evidence": "E01, E06: lower landing on a raised plinth box.",
+   "severity": "major",
+   "fixHint": "Landing plate flush with floor finish (ref_03, ref_05, ref_08).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-09",
+   "axis": "construction",
+   "evidence": "E02, E03: no skirt brushes.",
+   "severity": "major",
+   "fixHint": "Black brush strip in an aluminium channel above the step (ref_02, ref_06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-10",
+   "axis": "construction",
+   "evidence": "E03, E06: no handrail inlet guard.",
+   "severity": "major",
+   "fixHint": "Black rubber/brush-lipped inlet at the base of the loop (ref_05, ref_08).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-11",
+   "axis": "material_truth",
+   "evidence": "E06, E03: ribbed swollen handrail.",
+   "severity": "major",
+   "fixHint": "Smooth black C-section 80-100 mm, semi-gloss back (ref_06, ref_07).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-12",
+   "axis": "palette",
+   "evidence": "E07: yellow fades softly like a glow.",
+   "severity": "major",
+   "fixHint": "Hard-edged paint or inserts, worn to bare metal on rib tops (ref_06).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-13",
+   "axis": "construction",
+   "evidence": "E01, E04: no signs or e-stop.",
+   "severity": "minor",
+   "fixHint": "Caution stickers; red stop button with key switch (ref_11).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-14",
+   "axis": "palette",
+   "evidence": "E02, E04: treads near-black.",
+   "severity": "minor",
+   "fixHint": "Mid-grey aluminium (albedo ~0.58), dark grooves, bright rib tips (ref_10).",
+   "disposition": "fix"
+  },
+  {
+   "id": "R3-15",
+   "axis": "construction",
+   "evidence": "E03: stray diagonal rod near the newel base.",
+   "severity": "minor",
+   "fixHint": "Nothing loose.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-16",
+   "axis": "wear_cause",
+   "evidence": "E03: single causeless smudge on the plate.",
+   "severity": "minor",
+   "fixHint": "Dirt in waffle recesses and edges, polished walked centre (ref_05).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-17",
+   "axis": "material_truth",
+   "evidence": "E01: glass nearly invisible.",
+   "severity": "minor",
+   "fixHint": "Green edge, reflections, stainless clamps (ref_01, ref_09).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-18",
+   "axis": "construction",
+   "evidence": "E01: cladding joints even, no trims.",
+   "severity": "minor",
+   "fixHint": "Trim profiles at deck and bottom, slightly uneven panel lines (ref_09).",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-19",
+   "axis": "material_truth",
+   "evidence": "E01, E04: blown troffers, shadowless light.",
+   "severity": "minor",
+   "fixHint": "Housed fittings, shading on the steps.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-20",
+   "axis": "material_truth",
+   "evidence": "E05, E07: razor cleats, identical repeats.",
+   "severity": "minor",
+   "fixHint": "Small bevels, variation, dirt.",
+   "disposition": "deferred"
+  },
+  {
+   "id": "R3-21",
+   "axis": "palette",
+   "evidence": "E01, E06: room too clean and even.",
+   "severity": "minor",
+   "fixHint": "Yellowed wallpaper, olive loop carpet with texture.",
+   "disposition": "deferred"
+  }
+ ]
+}

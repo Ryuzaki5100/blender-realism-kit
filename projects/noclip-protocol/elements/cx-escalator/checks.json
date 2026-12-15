@@ -1,7 +1,7 @@
 {
   "element": "cx_escalator",
   "kit": {
-    "commit": "14baa856fa670ac6970b45b5867bc61c0b3711eb",
+    "commit": "7b40e83e0be56dbaeec258b7a7870b3a2ef45d6c",
     "version": "0.3.0"
   },
   "ok": false,
@@ -29,11 +29,36 @@
           "name": "checks.json",
           "status": "pass",
           "value": "checks"
+        },
+        {
+          "name": "review-1.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "review-2.json",
+          "status": "pass",
+          "value": "review"
+        },
+        {
+          "name": "verify-1.json",
+          "status": "pass",
+          "value": "verify"
+        },
+        {
+          "name": "verify-2.json",
+          "status": "pass",
+          "value": "verify"
+        },
+        {
+          "name": "verify-3.json",
+          "status": "pass",
+          "value": "verify"
         }
       ],
       "method": "rk",
       "status": "pass",
-      "summary": "4 pass, 0 fail, 0 warn, 0 skip"
+      "summary": "9 pass, 0 fail, 0 warn, 0 skip"
     },
     {
       "check": "mesh",
