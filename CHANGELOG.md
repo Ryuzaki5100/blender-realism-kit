@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `space` round 4: crisp scuff clusters (5-30 mm streaks, tapered, no rectangular alpha edge) at corners, jambs, column arrises
+  and newel sides; comb lanes 1.0 m wide; wavy tide line; wear tints from the graded carpet; finish `grade` and `specular`;
+  treads take one finish over the whole cleat profile, 40 mm yellow demarcation on every tread; `glass_edge` 12 mm edge face on
+  guards and on the free boundary of imported glass sheets.
+- `compare`: with `--repeats N` the gate tolerance is `max(configured 0.10, 2 x measured combined noise)`, stated in the output
+  and in `gate.toleranceNote`.
+
 - `space` round 3: `space.wear` (decals with a named cause: comb lanes, soil blotches, damp, scuffs, guard-base grit; hue guard);
   clad truss under every model escalator; thin-glass finish; ceiling edge trim skipped where a void removes the ceiling.
 - `compare`: a previous round made with a different advisory set is recomputed with the current set (warning, both numbers kept);

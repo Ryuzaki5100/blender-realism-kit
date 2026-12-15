@@ -2,13 +2,13 @@
  "element": "l0_escalator_atrium",
  "kit": {
   "version": "0.3.0",
-  "commit": "f5c548924032047664d82b3682653b17a7105471",
+  "commit": "7bd0d80d0f9526fcc51700afca23ef32fcab8c7a",
   "dirty": true
  },
  "render": {
   "engine": "CYCLES",
   "device": "GPU:METAL",
-  "view_transform": "AgX",
+  "view_transform": "Standard",
   "samples": 160,
   "resolution": [
    1600,
@@ -18,8 +18,8 @@
   "seed": 7
  },
  "exposure": {
-  "ev": 4.002,
-  "cardLinearAtEv0": 0.011234,
+  "ev": 4.35,
+  "cardLinearAtEv0": 0.008825,
   "target": 0.18,
   "cardAtM": [
    3.0,
@@ -34,7 +34,7 @@
   {
    "id": "eye_hall",
    "kind": "eye",
-   "file": "eye_hall.png",
+   "file": "work/renders/round4b/eye_hall.png",
    "camera": {
     "location": [
      -13.0,
@@ -60,16 +60,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.555,
-    "clipped": 0.0083,
-    "dark": 0.003
+    "meanLuma": 0.3302,
+    "clipped": 0.0207,
+    "dark": 0.0015
    },
-   "sha256": "8f41f16113acec45da3de7c5f85032a7f2ef7128210015a45eae2383e068c135"
+   "sha256": "d225f60f29ab2b002be7801020c9872d1509642c085d8efe8c365d63a36223d9"
   },
   {
    "id": "slot_up",
    "kind": "look_up",
-   "file": "slot_up.png",
+   "file": "work/renders/round4b/slot_up.png",
    "camera": {
     "location": [
      -4.5,
@@ -95,16 +95,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.4272,
-    "clipped": 0.0049,
+    "meanLuma": 0.4471,
+    "clipped": 0.0126,
     "dark": 0.0
    },
-   "sha256": "cc0c014680076202e69030f8922054eb8dc1037d63fa28cd7eade7f4ef3949bd"
+   "sha256": "6efa6a86289f5369e80718cccf05ed45d2bf4dc0ced8577645b35e1059b1e524"
   },
   {
    "id": "riding",
    "kind": "riding",
-   "file": "riding.png",
+   "file": "work/renders/round4b/riding.png",
    "camera": {
     "location": [
      8.5178,
@@ -130,16 +130,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5277,
-    "clipped": 0.022,
+    "meanLuma": 0.5332,
+    "clipped": 0.0363,
     "dark": 0.0
    },
-   "sha256": "babf7ab435ba7ea32719a5d5ffda002a7656ffb400ed79ee510646ab8cee2fe9"
+   "sha256": "1336ba9b2c70724dc3b0021474654fdeeaee68f28b42430321a2c4b7755beb1c"
   },
   {
    "id": "crossing",
    "kind": "eye",
-   "file": "crossing.png",
+   "file": "work/renders/round4b/crossing.png",
    "camera": {
     "location": [
      0.0,
@@ -165,16 +165,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5231,
-    "clipped": 0.0131,
-    "dark": 0.0031
+    "meanLuma": 0.3722,
+    "clipped": 0.0267,
+    "dark": 0.0014
    },
-   "sha256": "4047fea39caefec113ca9457485da2513efdf19fbe69f4b5bf837dda166315b1"
+   "sha256": "02f992def00dae13202e3b3d03d4a8348ad72f9f2713a93d6ac6eb3632da3a69"
   },
   {
    "id": "overlook",
    "kind": "overlook",
-   "file": "overlook.png",
+   "file": "work/renders/round4b/overlook.png",
    "camera": {
     "location": [
      20.4,
@@ -200,16 +200,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5406,
-    "clipped": 0.0002,
-    "dark": 0.0012
+    "meanLuma": 0.3856,
+    "clipped": 0.0043,
+    "dark": 0.0011
    },
-   "sha256": "ef58d03e5ed90c4fef812a23f65423562a6f71f9d4a046904adcb0dd5acc941d"
+   "sha256": "247556b1b8a3d6492ff9b4bd518f4039748ff5f926b233461d3415353daaec7f"
   },
   {
    "id": "top_landing",
    "kind": "eye",
-   "file": "top_landing.png",
+   "file": "work/renders/round4b/top_landing.png",
    "camera": {
     "location": [
      28.4,
@@ -235,16 +235,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5769,
-    "clipped": 0.0026,
-    "dark": 0.0028
+    "meanLuma": 0.506,
+    "clipped": 0.0307,
+    "dark": 0.0001
    },
-   "sha256": "66e129af794dc58c4f67d377dba8922484156bb27b14f35a344b529bdcaea863"
+   "sha256": "342204d51551b2eba6597b2ea0795b89c960fee1c1c8b5e37d1f96ba947f5ae1"
   },
   {
    "id": "balcony_back",
    "kind": "top_landing",
-   "file": "balcony_back.png",
+   "file": "work/renders/round4b/balcony_back.png",
    "camera": {
     "location": [
      25.1887,
@@ -270,16 +270,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5609,
-    "clipped": 0.0021,
-    "dark": 0.0017
+    "meanLuma": 0.5066,
+    "clipped": 0.0248,
+    "dark": 0.0014
    },
-   "sha256": "191b2c202eb10858249020a82f75e411e23b49403b388e7cf1a90b4aabc93553"
+   "sha256": "be80c5109c2c96c74e2c360b108b31b8d2f7a180a4bc1f42d8efc9f1db42188a"
   },
   {
    "id": "pair",
    "kind": "eye",
-   "file": "pair.png",
+   "file": "work/renders/round4b/pair.png",
    "camera": {
     "location": [
      27.5,
@@ -305,16 +305,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.5674,
-    "clipped": 0.0008,
+    "meanLuma": 0.4698,
+    "clipped": 0.0278,
     "dark": 0.0
    },
-   "sha256": "a3eb601c6593768abf556fd973fb6e220cccc46d5753fb9adbf293efa63df306"
+   "sha256": "dc5f826c3a6a27852af80a189b93d958ccaeb24e7a68a1646bd000dc07281e8d"
   },
   {
    "id": "column",
    "kind": "eye",
-   "file": "column.png",
+   "file": "work/renders/round4b/column.png",
    "camera": {
     "location": [
      28.0,
@@ -340,16 +340,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.6086,
-    "clipped": 0.0572,
+    "meanLuma": 0.5293,
+    "clipped": 0.0692,
     "dark": 0.0
    },
-   "sha256": "c4a7474010dc3c55f4facb012334845f84f8ae0fc4cb511971e5f787c039ab08"
+   "sha256": "770f49068e3d53460955384876aefbf1352ee66f63835daff39e784c6e7a2754"
   },
   {
    "id": "under_long",
    "kind": "eye",
-   "file": "under_long.png",
+   "file": "work/renders/round4b/under_long.png",
    "camera": {
     "location": [
      12.8,
@@ -375,16 +375,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.2535,
+    "meanLuma": 0.2562,
     "clipped": 0.0,
-    "dark": 0.0
+    "dark": 0.0015
    },
-   "sha256": "3189c923e561b7dfe4351fcd7de1712a57d1aa6d0b1055ba62442a46af47f26b"
+   "sha256": "33ae30319060eb893cdf2bd031e389f14c3288f362df5d70be7d99fb0be5bdae"
   },
   {
    "id": "under_mid",
    "kind": "eye",
-   "file": "under_mid.png",
+   "file": "work/renders/round4b/under_mid.png",
    "camera": {
     "location": [
      20.0,
@@ -410,16 +410,16 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.2944,
-    "clipped": 0.0,
-    "dark": 0.0011
+    "meanLuma": 0.2014,
+    "clipped": 0.0002,
+    "dark": 0.0014
    },
-   "sha256": "6cc7daa33635539792bb25fe2032321cfd91df073960637e7e979977deca6c0a"
+   "sha256": "270738c27ac6611a85937333486bf973b5a5e8e0c698bd7b7149d70e56168e4a"
   },
   {
    "id": "under_down",
    "kind": "eye",
-   "file": "under_down.png",
+   "file": "work/renders/round4b/under_down.png",
    "camera": {
     "location": [
      20.5,
@@ -445,295 +445,118 @@
    ],
    "samples": 160,
    "stats": {
-    "meanLuma": 0.4553,
-    "clipped": 0.0181,
+    "meanLuma": 0.2613,
+    "clipped": 0.0252,
+    "dark": 0.0001
+   },
+   "sha256": "29ab27c5064a3a166a3bc7c7dbfd459ed11764ae6a294a0dba5d472aeaf4db2f"
+  },
+  {
+   "id": "lane_exit",
+   "kind": "eye",
+   "file": "work/renders/round4b/lane_exit.png",
+   "camera": {
+    "location": [
+     33.0,
+     0.15,
+     15.1
+    ],
+    "yawDeg": -178.7724,
+    "shiftX": 0.0,
+    "shiftY": -0.19016,
+    "fovDeg": 62,
+    "aim": [
+     26.0,
+     0.0,
+     13.5
+    ]
+   },
+   "focusDistanceM": 7.1821,
+   "metresPerPixelAtFocus": 0.005394,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.4624,
+    "clipped": 0.0162,
     "dark": 0.0
    },
-   "sha256": "1b7d681f71a9d5ba2470fdca64317d5ff20772974529f1b2ff58a007f647b4df"
+   "sha256": "65d75dde6d7d4fce2e1f02b8fbbae6b163ab0dad8abb5a16f1a9b3d9bed380da"
+  },
+  {
+   "id": "wall_corner",
+   "kind": "eye",
+   "file": "work/renders/round4b/wall_corner.png",
+   "camera": {
+    "location": [
+     32.0,
+     -6.0,
+     1.6
+    ],
+    "yawDeg": -84.1737,
+    "shiftX": -0.0,
+    "shiftY": -0.07912,
+    "fovDeg": 60,
+    "aim": [
+     33.0,
+     -15.8,
+     0.7
+    ]
+   },
+   "focusDistanceM": 9.8919,
+   "metresPerPixelAtFocus": 0.007139,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.35,
+    "clipped": 0.0069,
+    "dark": 0.0252
+   },
+   "sha256": "33d9307c4675d6b5cdebba7b956cfd1766e31d197fc3bb687202b0c9bdb53f97"
+  },
+  {
+   "id": "tread_close",
+   "kind": "eye",
+   "file": "work/renders/round4b/tread_close.png",
+   "camera": {
+    "location": [
+     -0.6,
+     0.0,
+     1.6
+    ],
+    "yawDeg": 0.0,
+    "shiftX": 0.0,
+    "shiftY": -0.4356,
+    "fovDeg": 50,
+    "aim": [
+     2.6,
+     0.0,
+     0.3
+    ]
+   },
+   "focusDistanceM": 3.454,
+   "metresPerPixelAtFocus": 0.002013,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.3054,
+    "clipped": 0.0,
+    "dark": 0.0027
+   },
+   "sha256": "b367027a38d81f07868aca1c780b7ef946363f00535904e393125dcc786be8ef"
   }
  ],
- "round": 3,
- "seamCrops": [
-  {
-   "id": "seam_esc_long_0",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_long_0.png",
-   "camera": {
-    "location": [
-     3.4514,
-     1.7,
-     3.2249
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     3.4514,
-     0.0,
-     1.2249
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.1872,
-    "clipped": 0.0,
-    "dark": 0.0306
-   },
-   "sha256": "c6dbd60acec7e97eec2f60db245d25d0f9baeaa545a13f128fefee9eea75e170"
-  },
-  {
-   "id": "seam_esc_long_1",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_long_1.png",
-   "camera": {
-    "location": [
-     7.3486,
-     1.7,
-     5.475
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     7.3486,
-     0.0,
-     3.475
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.2026,
-    "clipped": 0.0,
-    "dark": 0.0189
-   },
-   "sha256": "b838b6b630211e63143d12ce88beaf4a687e81538e3efe1c25325590809411a9"
-  },
-  {
-   "id": "seam_esc_long_2",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_long_2.png",
-   "camera": {
-    "location": [
-     11.2457,
-     1.7,
-     7.725
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     11.2457,
-     0.0,
-     5.725
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.2426,
-    "clipped": 0.0,
-    "dark": 0.0072
-   },
-   "sha256": "450831160c22c76ef4c789860b04767c1c03ffe6aef7fa1fb8f5e2080662193a"
-  },
-  {
-   "id": "seam_esc_long_3",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_long_3.png",
-   "camera": {
-    "location": [
-     15.1428,
-     1.7,
-     9.9749
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     15.1428,
-     0.0,
-     7.9749
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.3458,
-    "clipped": 0.0,
-    "dark": 0.0079
-   },
-   "sha256": "bf8b1c6e8c164cdcf084ed5875fb7e3559eb5193fce17ac05bf6ce3f77cac8c1"
-  },
-  {
-   "id": "seam_esc_long_4",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_long_4.png",
-   "camera": {
-    "location": [
-     19.0399,
-     1.7,
-     12.2249
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     19.0399,
-     0.0,
-     10.2249
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.4669,
-    "clipped": 0.0,
-    "dark": 0.0005
-   },
-   "sha256": "3233e7205858c4ecb59b91398ebda154cafd0b74350de2aa2b7e3843973afe97"
-  },
-  {
-   "id": "seam_esc_down_0",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_down_0.png",
-   "camera": {
-    "location": [
-     5.4514,
-     8.892,
-     3.2249
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     5.4514,
-     7.192,
-     1.2249
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.4346,
-    "clipped": 0.0,
-    "dark": 0.0
-   },
-   "sha256": "12a977ba3a14347c306d8b68bbbda7e61f79ebeef86d3c47d8080997ee73c60b"
-  },
-  {
-   "id": "seam_esc_down_1",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_down_1.png",
-   "camera": {
-    "location": [
-     9.3486,
-     8.892,
-     5.475
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     9.3486,
-     7.192,
-     3.475
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.4364,
-    "clipped": 0.0,
-    "dark": 0.0
-   },
-   "sha256": "d1bd5dd821a79c6f0e31aab1bf7de9a6403cd29dc324cc69a99e4140e28f2a12"
-  },
-  {
-   "id": "seam_esc_down_2",
-   "kind": "close",
-   "file": "../round2_seams/seam_esc_down_2.png",
-   "camera": {
-    "location": [
-     13.2457,
-     8.892,
-     7.725
-    ],
-    "yawDeg": -90.0,
-    "shiftX": 0.0,
-    "shiftY": -1.10631,
-    "fovDeg": 56,
-    "aim": [
-     13.2457,
-     7.192,
-     5.725
-    ]
-   },
-   "focusDistanceM": 2.6249,
-   "metresPerPixelAtFocus": 0.002791,
-   "seed": 7,
-   "resolution": [
-    1000,
-    625
-   ],
-   "samples": 64,
-   "stats": {
-    "meanLuma": 0.4607,
-    "clipped": 0.0,
-    "dark": 0.0
-   },
-   "sha256": "b4643e6dd7f32953a45f94ac171b6e964ac44787056e16ebf26818e0a85606fb"
-  }
- ],
- "seamCropsNote": "from round 2 (seams unchanged in round 3; esc_down seams 0 and 2 still invalid)"
+ "renderDir": "work/renders/round4b",
+ "round": 4
 }

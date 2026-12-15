@@ -162,6 +162,51 @@
     3.6
    ],
    "fovDeg": 70
+  },
+  {
+   "id": "lane_exit",
+   "kind": "eye",
+   "storey": "S3",
+   "at": [
+    33.0,
+    0.15
+   ],
+   "look": [
+    26.0,
+    0.0,
+    13.5
+   ],
+   "fovDeg": 62
+  },
+  {
+   "id": "wall_corner",
+   "kind": "eye",
+   "storey": "S0",
+   "at": [
+    32.0,
+    -6.0
+   ],
+   "look": [
+    33.0,
+    -15.8,
+    0.7
+   ],
+   "fovDeg": 60
+  },
+  {
+   "id": "tread_close",
+   "kind": "eye",
+   "storey": "S0",
+   "at": [
+    -0.6,
+    0.0
+   ],
+   "look": [
+    2.6,
+    0.0,
+    0.3
+   ],
+   "fovDeg": 50
   }
  ]
 }

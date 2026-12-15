@@ -20,6 +20,10 @@ Every kind accepts ``macro`` so a big surface does not show its tile:
     {"noise": {"scaleM": 3.0, "amount": 0.10, "detailM": 0.4}}
         procedural tonal blotch from world position, no map needed.
 
+Every kind also accepts ``"specular": 0..1`` (Principled specular level; dead matt pile is about 0.1, the
+Blender default 0.5), and ``"grade": [r, g, b]``, a per-channel linear gain on the base colour (after the
+macro), used to move a surface to a hue measured on references; the gains are recorded in the spec.
+
 Paths in ``dir`` are relative to the plan file. UVs are made by the builder from world position
 (``tile_size_units`` custom property), so one tile is ``tileM`` metres wherever it lands.
 """
@@ -204,6 +208,29 @@ def _emissive(name, f):
     return mat
 
 
+def add_grade(mat, gain):
+    """Multiply Base Color by a per-channel linear gain (a measured grade toward a reference hue)."""
+    nt = mat.node_tree
+    bsdf = _principled(mat)
+    link = bsdf.inputs["Base Color"].links[0] if bsdf.inputs["Base Color"].links else None
+    base_sock = link.from_socket if link else None
+    base_val = tuple(bsdf.inputs["Base Color"].default_value)
+    if link:
+        nt.links.remove(link)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs[0].default_value = 1.0
+    if base_sock is not None:
+        nt.links.new(base_sock, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = base_val
+    mix.inputs[7].default_value = (float(gain[0]), float(gain[1]), float(gain[2]), 1.0)
+    nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+    mat["grade"] = [float(g) for g in gain]
+    return mat
+
+
 def make(fid, f, base_dir="."):
     """Material for finish ``fid`` (a dict of one of the kinds above). Carries ``tile_size_units``."""
     kind = f["kind"]
@@ -230,4 +257,9 @@ def make(fid, f, base_dir="."):
     mat["finish_kind"] = kind
     if f.get("macro"):
         add_macro(mat, f["macro"], base_dir)
+    if f.get("grade"):
+        add_grade(mat, f["grade"])
+    if "specular" in f:
+        _principled(mat).inputs["Specular IOR Level"].default_value = float(f["specular"])
+        mat["specular"] = float(f["specular"])
     return mat

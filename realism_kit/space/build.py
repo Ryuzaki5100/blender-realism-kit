@@ -21,7 +21,7 @@ from .mesh import Mesh
 
 DEFAULTS = {
     "skirting": {"height": 0.1, "thickness": 0.012},
-    "glass": {"height": 1.1, "panel": 1.5, "gap": 0.012, "thickness": 0.015, "shoe": [0.10, 0.09], "inset": 0.14,
+    "glass": {"height": 1.1, "panel": 1.5, "gap": 0.012, "thickness": 0.012, "shoe": [0.10, 0.09], "inset": 0.14,
               "rail": 0.045, "railDrop": 0.0},
     "solid": {"height": 1.0, "thickness": 0.2},
     "railing": {"height": 1.05, "post": 0.04, "postPitch": 1.2, "rails": 3, "rail": 0.025, "inset": 0.1},
@@ -126,13 +126,14 @@ def _parapet(sc, m, lp, i, par, z):
         shoe_w, shoe_h = par["shoe"]
         steel = sc.finish_id(par.get("shoeFinish", "handrail"))
         gl = sc.finish_id(par.get("finish", "glass"))
+        edge = "glass_edge" if "glass_edge" in sc.plan["finishes"] else gl  # the 12 mm edge face of the sheet
         m.obox(a, t, n, (0, L), (-shoe_w / 2, shoe_w / 2), (z, z + shoe_h), steel)
         k = max(1, math.ceil(L / par["panel"]))
         pw = (L - par["gap"] * (k - 1)) / k
         for j in range(k):
             s0 = j * (pw + par["gap"])
             m.obox(a, t, n, (s0, s0 + pw), (-par["thickness"] / 2, par["thickness"] / 2), (z + shoe_h - 0.02, z + h - 0.03),
-                   {"y0": gl, "y1": gl, "side": gl, "any": gl})
+                   {"y0": gl, "y1": gl, "x0": edge, "x1": edge, "z0": edge, "z1": edge, "any": gl})
             for ss in (s0 + 0.12, s0 + pw - 0.12):  # point clamps: small steel pads
                 m.obox(a, t, n, (ss - 0.03, ss + 0.03), (-0.02, 0.02), (z + h - 0.28, z + h - 0.22), steel)
         r = par["rail"] / 2

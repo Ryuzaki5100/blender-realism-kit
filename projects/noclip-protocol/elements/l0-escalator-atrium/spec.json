@@ -343,14 +343,14 @@
   },
   "stepsAlbedo": {
    "value": [
-    0.4,
-    0.4,
-    0.42
+    0.19,
+    0.19,
+    0.2
    ],
    "unit": "linear_rgb",
    "readLevel": "assumed",
-   "source": "round 1 critique (atrium-review-1.json fix 1): tread albedo 0.35-0.45, roughness 0.35, cleats 8 mm pitch and 6 mm deep; refs 36, 46, 19, 23",
-   "note": "Metal F0 of a cleated aluminium tread, set from the critique band, not measured."
+   "source": "round 3 critique (atrium-review-3.json fix 3): dielectric dark grey tread, albedo 0.15-0.20, roughness 0.5; cleats 8 mm pitch and 6 mm deep; refs 36, 46, 19",
+   "note": "A satin dielectric tread so it reads mid grey in a dim slot; a bright-metal tread read black in the environment."
   },
   "trussAlbedo": {
    "value": [
@@ -376,14 +376,241 @@
   },
   "combAlbedo": {
    "value": [
-    0.75,
-    0.62,
-    0.04
+    0.6,
+    0.5,
+    0.1
    ],
    "unit": "linear_rgb",
    "readLevel": "assumed",
    "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
    "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "glassEdgeAlbedo": {
+   "value": [
+    0.45,
+    0.55,
+    0.5
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
+   "note": "Painted off-white pushed warm by age; steel kept neutral."
+  },
+  "wallpaperGrade": {
+   "value": [
+    1.0,
+    1.1,
+    0.86
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 look loop (this progress.md, Round 4 section): measured against the Level 0 Wikidot image oglevel0.jpg and the l0-carpet reference mz159 under the Standard view transform",
+   "note": "Per-channel linear gain on the wallpaper map colour so the rendered surface matches the measured display ratios."
+  },
+  "carpetGrade": {
+   "value": [
+    0.18,
+    0.14,
+    0.05
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 look loop (this progress.md, Round 4 section): measured against the Level 0 Wikidot image oglevel0.jpg and the l0-carpet reference mz159 under the Standard view transform",
+   "note": "Per-channel linear gain on the carpet map colour so the rendered surface matches the measured display ratios."
+  },
+  "ceilingGrade": {
+   "value": [
+    0.8,
+    0.95,
+    1.35
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 look loop (this progress.md, Round 4 section): measured against the Level 0 Wikidot image oglevel0.jpg and the l0-carpet reference mz159 under the Standard view transform",
+   "note": "Per-channel linear gain on the ceiling map colour so the rendered surface matches the measured display ratios."
+  },
+  "yellowTarget.wallHueDeg": {
+   "value": [
+    52.1,
+    58.9
+   ],
+   "unit": "deg",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "oglevel0 wall boxes 55.4 and 58.9, mz159 wall 52.1."
+  },
+  "yellowTarget.wallSat": {
+   "value": [
+    0.25,
+    0.54
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "HSV saturation of the display value: oglevel0 0.38-0.54, mz159 0.25."
+  },
+  "yellowTarget.wallGoverR": {
+   "value": [
+    0.97,
+    0.99
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "display G/R of the wall: oglevel0 0.99, look-loop note 0.97 (yellow-green)."
+  },
+  "yellowTarget.wallBoverR": {
+   "value": [
+    0.62,
+    0.75
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "oglevel0 0.62, mz159 0.75."
+  },
+  "yellowTarget.carpetHueDeg": {
+   "value": [
+    39.3,
+    47.2
+   ],
+   "unit": "deg",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "oglevel0 47.2, mz159 39.3."
+  },
+  "yellowTarget.carpetOverWallRGB": {
+   "value": [
+    [
+     0.76,
+     0.95
+    ],
+    [
+     0.66,
+     0.83
+    ],
+    [
+     0.41,
+     0.72
+    ]
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "display ratio carpet/wall per channel: oglevel0 (0.76,0.66,0.41), mz159 (0.95,0.83,0.72); look-loop note 0.80,0.70,0.55."
+  },
+  "yellowTarget.carpetGoverR": {
+   "value": [
+    0.8,
+    0.86
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "look-loop note (carpet G/R 0.80-0.86); oglevel0 0.86, mz159 0.85."
+  },
+  "yellowTarget.ceilingOverWallRGB": {
+   "value": [
+    [
+     0.69,
+     0.8
+    ],
+    [
+     0.6,
+     0.8
+    ],
+    [
+     0.37,
+     0.75
+    ]
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "Wikidot Level 0 image 60-lore/_media/level-0/oglevel0.jpg (note 60-lore/levels/level-0.md revision 51) and the l0-carpet reference mz159_arches_room_fluorescent.jpg; median of a hand-boxed region, sRGB display values, measured with Blender/numpy (the same ratio logic as tools/look/measure.sh)",
+   "note": "ceiling/wall: oglevel0 (0.69,0.60,0.37), mz159 (0.71,0.61,0.46), look-loop note (0.80,0.80,0.75). The two photos read the ceiling in shadow."
+  },
+  "yellowAchieved.wallHueDeg": {
+   "value": [
+    58.3,
+    53.3
+   ],
+   "unit": "deg",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: two wall boxes (shaded, lit)"
+  },
+  "yellowAchieved.wallSat": {
+   "value": [
+    0.347,
+    0.33
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: two wall boxes"
+  },
+  "yellowAchieved.wallGoverR": {
+   "value": [
+    0.96,
+    0.99
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: "
+  },
+  "yellowAchieved.wallBoverR": {
+   "value": [
+    0.67,
+    0.65
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: "
+  },
+  "yellowAchieved.carpetHueDeg": {
+   "value": 42.5,
+   "unit": "deg",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: "
+  },
+  "yellowAchieved.carpetOverWallRGB": {
+   "value": [
+    0.93,
+    0.83,
+    0.73
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: carpet / lit wall box"
+  },
+  "yellowAchieved.carpetGoverR": {
+   "value": 0.86,
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: "
+  },
+  "yellowAchieved.ceilingHueDeg": {
+   "value": 50.0,
+   "unit": "deg",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: "
+  },
+  "yellowAchieved.ceilingOverWallRGB": {
+   "value": [
+    0.6,
+    0.57,
+    0.48
+   ],
+   "unit": "1",
+   "readLevel": "summary",
+   "source": "round 4 render work/renders/round4/eye_hall.png (Standard view transform, Cycles 160 spp), boxes wall 840-980x480-600, carpet 500-1000x780-980, ceiling 500-1020x30-110; same median, display-value logic",
+   "note": "achieved: ceiling / lit wall box"
   }
  },
  "references": [

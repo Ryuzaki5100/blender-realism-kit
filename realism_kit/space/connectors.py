@@ -46,6 +46,7 @@ def build_all(sc):
 
 CLEAT_PITCH = 0.008  # m along the tread; ridge 3 mm wide, groove 5 mm wide
 CLEAT_DEPTH = 0.006
+DEMARC = 0.04  # yellow tread demarcation width (m)
 
 
 def _steps(sc, c, g, name=None):
@@ -57,6 +58,7 @@ def _steps(sc, c, g, name=None):
     t, n = g["t"], g["n"]
     tread_f = _fin(sc, "escalator_steps", "connector")
     riser_f = _fin(sc, "escalator_riser", "handrail")
+    yellow_f = _fin(sc, "escalator_yellow", "trim")
     L0, run, rise, w = g["landing"], g["run"], g["rise"], g["stepWidth"]
     nsteps = max(1, round(rise / RISER))
     riser = rise / nsteps
@@ -82,9 +84,9 @@ def _steps(sc, c, g, name=None):
         for j in range(ridge_n):
             a = s0 + tread - j * pitch
             prof.append((a, zt, tread_f))
-            prof.append((a - 0.375 * pitch, zt, riser_f))
-            prof.append((a - 0.375 * pitch, zt - CLEAT_DEPTH, riser_f))
-            prof.append((a - pitch, zt - CLEAT_DEPTH, riser_f))
+            prof.append((a - 0.375 * pitch, zt, tread_f))
+            prof.append((a - 0.375 * pitch, zt - CLEAT_DEPTH, tread_f))
+            prof.append((a - pitch, zt - CLEAT_DEPTH, tread_f))
         # front riser, running down from zt to zb with horizontal grooves
         rp = riser / rise_n
         for j in range(rise_n):
@@ -103,6 +105,11 @@ def _steps(sc, c, g, name=None):
             m.face([pt(sa, -sw, za), pt(sa, sw, za), pt(sb, sw, zb_), pt(sb, -sw, zb_)], f)
         m.face([pt(sv, sw, zv) for sv, zv, _ in prof], riser_f)
         m.face([pt(sv, -sw, zv) for sv, zv, _ in reversed(prof)], riser_f)
+        # 40 mm yellow demarcation along both tread sides and the back edge, 0.8 mm proud of the cleats
+        zl = zt + 0.0008
+        for d0, d1, a0, a1 in ((sw - DEMARC, sw, s0, s0 + tread), (-sw, -sw + DEMARC, s0, s0 + tread),
+                               (-sw, sw, s0 + tread - DEMARC, s0 + tread)):
+            m.face([pt(a0, d0, zl), pt(a1, d0, zl), pt(a1, d1, zl), pt(a0, d1, zl)], yellow_f)
     sc.add(m)
 
 
@@ -390,6 +397,7 @@ def _model(sc, c):
     ax = (math.cos(h), math.sin(h))
     shift = -lo.x * scale  # put the low end of the model at the origin
     root.location = (units.m(o_[0] + off[0]) + ax[0] * shift, units.m(o_[1] + off[1]) + ax[1] * shift, units.m(z0 + off[2]))
+    _glass_edges(sc, c, [o for o in meshes if any(sl.material is not None and sl.material.get("finish_kind") == "glass" for sl in o.material_slots)])
     if own_steps:
         gg = P.escalator_geometry(sc.plan, c)
         _steps(sc, c, gg)
@@ -398,6 +406,44 @@ def _model(sc, c):
     sc.objects["model_" + c["id"]] = root
     sc.info.setdefault("models", {})[c["id"]] = {"fbx": path, "bboxModel": [round(v, 4) for v in size], "scale": scale, **span_info}
     return True
+
+
+GLASS_EDGE = 0.012  # edge face of a glass sheet (m)
+
+
+def _glass_edges(sc, c, objs):
+    """A 12 mm edge face along the FREE boundary of every imported glass sheet (an edge used by one face,
+    matched by position so the welded slice joins of a stretched unit stay clear), finish ``glass_edge``."""
+    if not objs:
+        return
+    bpy.context.view_layer.update()
+    fid = _fin(sc, "glass_edge", "glass")
+    m = sc.mesh("glass_edges_" + c["id"])
+    key = lambda v: (round(v.x, 5), round(v.y, 5), round(v.z, 5))  # noqa: E731
+    count = 0
+    for o in objs:
+        me = o.data
+        mw = o.matrix_world
+        wv = [mw @ v.co for v in me.vertices]
+        use = {}
+        for poly in me.polygons:
+            nrm = (mw.to_3x3() @ poly.normal).normalized()
+            idx = list(poly.vertices)
+            for i in range(len(idx)):
+                a, b = idx[i], idx[(i + 1) % len(idx)]
+                k = tuple(sorted((key(wv[a]), key(wv[b]))))
+                use.setdefault(k, []).append((a, b, nrm))
+        for k, lst in use.items():
+            if len(lst) != 1:
+                continue
+            a, b, nrm = lst[0]
+            pa, pb = wv[a], wv[b]
+            h = units.m(GLASS_EDGE) / 2.0
+            pts = [pa + nrm * h, pb + nrm * h, pb - nrm * h, pa - nrm * h]
+            m.face([tuple(units.to_metres(c_) for c_ in (q.x, q.y, q.z)) for q in pts], fid)
+            count += 1
+    sc.info.setdefault("glassEdges", {})[c["id"]] = count
+    sc.add(m)
 
 
 def stair(sc, c):

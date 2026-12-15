@@ -127,12 +127,21 @@ index), `columns[]` (rect or round, from / to storey), `connectors[]`, `fixtures
 soffit (`plan.cut_edge_config`, override with `cutEdge`); only the edge across the top landing, where passengers step off, is
 open. `validate` errors when a plan switches the guard off or sets it lower than 1.1 m. Wells use their own `edge`.
 
-**Wear with a cause.** A plan `wear` block (`{"seed": 11, ...}`) lays alpha decals (`space.wear`): a darker traffic lane off each comb
-plate, grime on the comb plates, soil blotches 1 to 3 m along the walking lines between a storey's escalator exits, damp (darker,
-glossier, 0.8 roughness) at wall and column feet with a tide mark up the wall, scuffs above the skirting, kicked grit at the foot
-of glass guards. Every mark records its cause in `scene.info["wear"]`. Stains are yellow-brown (hue 40 to 70) or grey, never
-red-brown (`wear.tint_ok`). Textures are seeded numpy PNGs in `work/wear`, so an engine can show them as Decals; the roughness
-change of damp is a Blender-only cue (a Roblox Decal carries colour only). Not built yet: grime at handrail returns.
+**Wear with a cause.** A plan `wear` block (`{"seed": 11, "tints": {...}}`) lays alpha decals (`space.wear`). Floor: a traffic lane
+as wide as the comb (1.0 m), 15 to 20 percent darker for 1.5 m off each comb then fading over 2 m (crushed pile: roughness 0.6),
+grime on the comb plates, soil blotches along the walking lines between a storey's escalator exits, damp at wall and column
+feet, kicked grit at glass guards. Walls: clusters of crisp rubber and trolley streaks (5 to 30 mm tall, 50 to 400 mm long,
+0.05 to 0.35 m above the floor, edge ramp 3 mm, tapered ends, nothing at the texture border so no rectangle shows) at wall
+corners, door jambs, column arrises and the newel sides beside the combs; a damp tide line (a wavy line 2 to 5 mm wide with a
+darker blotchy band below it). Every mark records its cause in `scene.info["wear"]`. Stains are yellow-brown (hue 40 to 60)
+or grey, never red-brown (`wear.tint_ok`, `wear.fix_hue`); `wear.tints` lets a plan set floor stains as darker copies of its
+graded carpet. Textures are seeded numpy PNGs in `work/wear` (scuff 2048 x 384 for 1.6 x 0.3 m, tide 4096 x 512 for 4.0 x 0.5 m, about 1 mm
+per pixel), so an engine can show them as Decals; the roughness changes (damp, lane) are Blender-only cues (a Roblox Decal
+carries colour only). Not built yet: grime at handrail returns.
+
+**Grade and specular.** Any finish takes `"grade": [r, g, b]` (a per-channel linear gain on the base colour, after the macro) and
+`"specular": 0..1` (Principled specular level; dead matt pile is about 0.1). Use them to move a surface to a hue measured on
+references (`tools/look/measure.sh` ratios, hue/saturation of display values) and record the gains in the element spec.
 
 **Connectors.** `escalator` (any span: rise / tan(incline) of run plus a landing at each end; `autoCut` opens the slabs it
 crosses with head clearance), `stair` with `form` `straight` | `spiral` (round a newel post) | `helical` (round an open void),
@@ -140,7 +149,7 @@ crosses with head clearance), `stair` with `form` `straight` | `spiral` (round a
 repeating a 12-step slice; `steps` (default on) replaces the model's smooth deck with the kit's cleated steps: 8 mm pitch, 6 mm
 deep, cleated dark risers; `plan.model_seams` lists where slices join, and the `close` shot inspects them). Every model unit also gets a clad truss
 (`escalator_truss`: side panels and a bottom soffit 1.0 m below the nose line, joints every 1.2 m). A glass finish with
-`"thin": true` (Fresnel mix of clear and glossy, no refraction) keeps an imported balustrade clear. Escalator group rules, enforced by `validate`
+`"thin": true` (Fresnel mix of clear and glossy, no refraction) keeps an imported balustrade clear; a plan finish `glass_edge` gives every free boundary of an imported glass sheet and every guard panel a 12 mm edge face (guard glass is 12 mm thick). Escalator group rules, enforced by `validate`
 (owner, 2026-12-15, escalators only): parallel escalators serve different floor ranges; two running the same direction
 differ at BOTH ends; their outer rails are at least 2.8 m (12.5 studs) apart, so nobody can hop across; there is no maximum
 span. Stairs are not subject to this (they go both ways); they vary in form.

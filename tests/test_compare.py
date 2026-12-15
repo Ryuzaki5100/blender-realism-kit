@@ -214,3 +214,18 @@ def test_repeats_estimate_noise():
     n = compare.noise_estimate(cand, refs, None, None, 64, (), 4)
     check(n["repeats"] == 4 and n["combinedStd"] >= 0.0 and set(n["metricStd"]) == set(compare.METRICS), n)
     check(n == compare.noise_estimate(cand, refs, None, None, 64, (), 4), "noise estimate is deterministic")
+
+
+def test_gate_tolerance_follows_noise():
+    check(compare.effective_tolerance(0.01) == compare.GATE_TOLERANCE, "quiet noise keeps the configured tolerance")
+    check(abs(compare.effective_tolerance(0.2) - 0.4) < 1e-12, "noisy: twice the noise")
+    rs = _rng(9)
+    cand = _grey(rs.random((S, S)))
+    ref = _grey(_blur(rs.random((S, S)), 2))
+    refs = [{"img": ref, "box": None, "mpp": None, "name": "r"}]
+    prev = compare.compare(cand, refs)
+    cur = compare.compare(_grey(rs.random((S, S))), refs, previous=prev)
+    _rows, g0 = compare.compare_rounds(prev, cur)
+    _rows, g1 = compare.compare_rounds(prev, cur, 5.0, "test note")
+    check(g0["tolerance"] == compare.GATE_TOLERANCE and g1["tolerance"] == 5.0 and g1["regressed"] == [], (g0, g1))
+    check(g1["toleranceNote"] == "test note" and g1["toleranceConfigured"] == compare.GATE_TOLERANCE, g1)

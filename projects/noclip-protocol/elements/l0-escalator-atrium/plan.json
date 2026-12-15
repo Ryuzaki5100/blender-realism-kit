@@ -176,6 +176,11 @@
    "kind": "maps",
    "dir": "work/finishes/wallpaper",
    "tileM": 1.06,
+   "grade": [
+    1.0,
+    1.1,
+    0.86
+   ],
    "macro": {
     "dir": "work/finishes/macro-wall",
     "stem": "l0_space_macro_wall",
@@ -187,6 +192,12 @@
    "dir": "work/finishes/carpet",
    "tileM": 0.32512,
    "sheen": 0.0,
+   "grade": [
+    0.18,
+    0.14,
+    0.05
+   ],
+   "specular": 0.1,
    "macro": {
     "dir": "work/finishes/macro",
     "stem": "l0_carpet_macro",
@@ -196,7 +207,12 @@
   "ceiling_tile": {
    "kind": "maps",
    "dir": "work/finishes/ceiling",
-   "tileM": 0.6096
+   "tileM": 0.6096,
+   "grade": [
+    0.8,
+    0.95,
+    1.35
+   ]
   },
   "soffit_paint": {
    "kind": "plain",
@@ -204,6 +220,11 @@
     0.62,
     0.58,
     0.42
+   ],
+   "grade": [
+    1.0,
+    1.1,
+    0.86
    ],
    "roughness": 0.92,
    "macro": {
@@ -218,6 +239,11 @@
     0.64,
     0.6,
     0.45
+   ],
+   "grade": [
+    1.0,
+    1.1,
+    0.86
    ],
    "roughness": 0.78,
    "macro": {
@@ -237,6 +263,11 @@
     0.62,
     0.58,
     0.43
+   ],
+   "grade": [
+    1.0,
+    1.1,
+    0.86
    ],
    "roughness": 0.7,
    "macro": {
@@ -351,18 +382,18 @@
     0.61,
     0.63
    ],
-   "roughness": 0.34,
-   "metallic": 1.0
+   "roughness": 0.42,
+   "metallic": 0.6
   },
   "escalator_steps": {
    "kind": "plain",
    "albedo": [
-    0.4,
-    0.4,
-    0.42
+    0.19,
+    0.19,
+    0.2
    ],
-   "roughness": 0.35,
-   "metallic": 1.0
+   "roughness": 0.5,
+   "metallic": 0.0
   },
   "escalator_riser": {
    "kind": "plain",
@@ -380,15 +411,25 @@
     0.61,
     0.63
    ],
-   "roughness": 0.3,
-   "metallic": 1.0
+   "roughness": 0.4,
+   "metallic": 0.6
+  },
+  "glass_edge": {
+   "kind": "plain",
+   "albedo": [
+    0.45,
+    0.55,
+    0.5
+   ],
+   "roughness": 0.1,
+   "metallic": 0.0
   },
   "escalator_yellow": {
    "kind": "plain",
    "albedo": [
-    0.75,
-    0.62,
-    0.04
+    0.6,
+    0.5,
+    0.1
    ],
    "roughness": 0.55
   },
@@ -1359,7 +1400,29 @@
   }
  },
  "wear": {
-  "seed": 11
+  "seed": 11,
+  "tints": {
+   "soil": [
+    0.02913,
+    0.0196,
+    0.00303
+   ],
+   "lane": [
+    0.02913,
+    0.0196,
+    0.00303
+   ],
+   "damp": [
+    0.03236,
+    0.02178,
+    0.00337
+   ],
+   "grime": [
+    0.01942,
+    0.01307,
+    0.00202
+   ]
+  }
  },
  "exposure": {
   "cardAt": [

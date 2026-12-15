@@ -100,3 +100,82 @@ Earlier passes in `round3` / `round3b` are superseded.
 
 Known issues for critic 3: wear is subtle (floors read nearly clean outside the comb lanes; strips look soft on walls); treads still
 dark in the slot; handrail join at slice seams; esc_down seams 0 and 2 not re-shot; troffer lens; doors; fascia detail; Level 0 yellow.
+
+## Round 4 (after critique 3: 7/14 FAIL, no zero; wear 1)
+Fixes in the coordinator's order. Renders are under the Standard view transform (Roblox has no AgX).
+
+1. Wear that reads as its causes (`space.wear`, rewritten textures and placement; 305 marks, each with a named cause in `scene.info`).
+   - Wall scuffs: clusters of crisp streaks, 5-30 mm thick, 50-400 mm long, slightly tilted and curved, 0.05-0.35 m above the floor,
+     edge ramp 3 mm (`SCUFF` limits in `wear.py`, tested), tapered ends and an empty 8 px border so no rectangle shows (texture
+     2048 x 384 for 1.6 x 0.3 m, 0.78 mm per px). Placed where traffic turns: both ends of every wall (corners), both sides of
+     every door, 90 percent of column arrises (one face each), the newel sides on the landing next to each comb, plus one
+     cluster per 7 m along a run. Hue: neutral dark (0.05, 0.045, 0.035), low saturation.
+   - Comb lanes: 1.0 m wide (the comb), alpha 0.40 for the first 1.5 m (about 22 percent darker than the carpet), fading to 0 at 3.5 m,
+     elongated pile streaks along the lane, crushed-pile roughness 0.6 (Blender-only cue). BUG FIXED on the way: the lanes and
+     the exit points were 1.5 m inside the unit (under the landing plate), which is why they never showed in round 3's frames;
+     they now start where the plate ends and the carpet begins.
+   - Damp: a wavy tide line 2-5 mm wide (4096 x 512 texture for 4.0 x 0.5 m, 1 mm per px) at 0.24, 0.33 or 0.42 m with a darker
+     blotchy band below it and 0.3 m end ramps; wall-foot damp on the floor stays a soft strip.
+   - Hue 40-60 degrees: `TINTS` hue-checked (`tint_ok` 39.99-60.01), `fix_hue` nudges anything under 40 up to 41. Floor stains are
+     now darker copies (x0.45 soil and lane, x0.5 damp, x0.3 grime) of the GRADED carpet (`wear.tints`, from make_plan), so a stain can
+     never lighten the pile; the tide mark has its own dark yellow tint (0.040, 0.036, 0.016, hue 48).
+   - Own zoom crops at the critic's three spots (round4b renders): `under_down` left wall base shows the corner cluster as crisp
+     dark streaks and a thin wavy tide line; `column` wall bases show small clusters and a faint tide line at 12 m; `top_landing`
+     comb lane lies below the frame (the camera stands 3.6 m past the comb, the lane runs toward it): added `lane_exit` (S3, 7 m back along
+     the lane) where the 1 m lane is plain to see. Also added `wall_corner` (S0, scuff clusters at a wall base) and `tread_close`.
+2. Level 0 yellow, measured (look-loop logic, `measure.sh` ratios plus hue/saturation of display values; method in the spec).
+   - References: the Wikidot Level 0 image `60-lore/_media/level-0/oglevel0.jpg` (note `60-lore/levels/level-0.md`, revision 51) and the
+     l0-carpet reference `mz159_arches_room_fluorescent.jpg` (the logic sheets sheet_01/03 are fiction and were used for hue only: they
+     are not boxed). Boxed medians, display values: wall hue 55-59 (mz159 52), sat 0.25-0.54, G/R 0.99, B/R 0.62-0.75; carpet hue 39-47,
+     G/R 0.85-0.86, carpet/wall (0.76-0.95, 0.66-0.83, 0.41-0.72); ceiling/wall (0.69-0.71, 0.60-0.61, 0.37-0.46) (the look-loop
+     note gives 0.80, 0.80, 0.75).
+   - View transform: AgX desaturated the same scene (carpet sat 0.23, hue 45) against Standard (carpet sat 0.34 before any grade):
+     Standard is the variant; Roblox's own tone mapping is not AgX.
+   - Changes (finish `grade`, a per-channel linear gain, recorded in spec.json appearance `*Grade`): wallpaper x(1.00, 1.10, 0.86) (and the
+     painted soffits, fascias and columns), carpet x(0.18, 0.14, 0.05) with specular 0.1 (dead pile; the specular was lifting the
+     carpet toward white at the grazing angles), ceiling tile x(0.80, 0.95, 1.35). Tile maps and macro overlay are untouched.
+   - Achieved (eye_hall, boxes in the spec): wall hue 58.3-53.3, sat 0.35-0.33, G/R 0.96-0.99, B/R 0.65-0.67; carpet hue 42.5, G/R 0.86,
+     carpet/wall (0.93, 0.83, 0.73); ceiling hue 50.0, ceiling/wall (0.60, 0.57, 0.48).
+     In range for wall hue, G/R, B/R, carpet hue and G/R; carpet/wall is at or just above the top of the photos' spread in R (0.93 vs
+     0.95 top) and mid in G and B; the ceiling ratios sit with oglevel0 and mz159 (not the look-loop's 0.8), and it is MORE saturated than
+     the wall (B/R 0.54 vs 0.67), as in both photos, against the critic's "slightly less saturated" (the critic's wish was not matched).
+     Not done: the wallpaper chevron contrast (dL* 5-8 at 5 m) was not touched.
+   - Deviation: the carpet now renders dark (display value 0.40, albedo about 0.07, 0.05, 0.007) because the photos' carpets read darker
+     than their walls; the spec's albedo band (owner: yellow) is kept for the map, the grade is the difference.
+3. Lighter treads and decking. Tread top profile (ridges, grooves and groove walls) is now one finish (before, the grooves took the dark
+   riser finish, so 60 percent of the tread read black); treads are dielectric albedo (0.19, 0.19, 0.20), roughness 0.5 (the second of the
+   critic's two options); 40 mm yellow demarcation (0.6, 0.5, 0.1) on both tread sides and the back edge of every tread
+   (`connectors.DEMARC`, 3 faces per step, tested); deck and skirt satin: metallic 0.6, roughness 0.42/0.4, albedo 0.6. Glass re-judged
+   (riding, slot_up, top_landing, lane_exit): with light treads the clear sheet reads clear, the smoked look was the black treads behind it;
+   the glass finish is unchanged.
+4. Glass edge. `glass_edge` finish (albedo 0.45, 0.55, 0.50, roughness 0.1): the floor guards' glass is now 12 mm thick with edge faces
+   in that finish; the imported thin escalator sheet gets a 12 mm strip along its FREE boundary only (edges used by one face, matched by
+   position so slice joins stay clear), `connectors._glass_edges`. The thin sheet itself is unchanged.
+5. Toolkit: with `--repeats N` the compare gate tolerance is `max(configured 0.10, 2 x measured combined noise)`, printed as
+   "gate tolerance: 0.xxx = max(...)" and stored in `gate.tolerance`, `gate.toleranceNote`, `noise.effectiveTolerance`. Finish `grade`
+   and `specular`. Tests: 146 pass (144 before): one new in test_space (demarcation, glass edges, grade, specular), the wear test extended (scuff, lane, tide limits, hue fix), one new in test_compare (tolerance rule).
+
+Renders: `work/renders/round4b/` (1600 x 1000, 160 spp, Standard), 15 shots: the 12 of round 3 plus `lane_exit`, `wall_corner`, `tread_close`.
+(`round4/` is an earlier pass with a visible rectangular tide band, superseded.) `rk compare` vs the same references with
+`--advisory lab_mean --repeats 6` and the round 3 documents as `--previous` (the views changed from AgX to Standard, so the
+distances are not strictly comparable):
+   eye_hall      0.712 (round 3 0.971)  gate FAIL  tolerance 0.100 (noise std 0.022)  [lbp]
+   slot_up       0.673 (round 3 0.855)  gate PASS  tolerance 0.100 (noise std 0.016)
+   riding        1.087 (round 3 1.252)  gate FAIL  tolerance 0.150 (noise std 0.075)  [repetition]
+   crossing      0.579 (round 3 0.797)  gate PASS  tolerance 0.100 (noise std 0.018)
+   overlook      1.148 (round 3 1.714)  gate FAIL  tolerance 0.100 (noise std 0.030)  [orientation]
+   top_landing   0.797 (round 3 1.245)  gate PASS  tolerance 0.100 (noise std 0.048)
+   balcony_back  1.093 (round 3 1.448)  gate PASS  tolerance 0.100 (noise std 0.043)
+   pair          0.742 (round 3 1.209)  gate FAIL  tolerance 0.100 (noise std 0.048)  [orientation, repetition]
+   column        0.942 (round 3 1.235)  gate FAIL  tolerance 0.180 (noise std 0.090)  [repetition]
+   under_long    1.334 (round 3 1.439)  gate PASS  tolerance 0.176 (noise std 0.088)
+   under_mid     1.250 (round 3 1.361)  gate FAIL  tolerance 0.100 (noise std 0.025)  [repetition]
+   under_down    1.323 (round 3 1.534)  gate PASS  tolerance 0.279 (noise std 0.139)
+Gate fails are single-metric regressions (lbp, repetition, orientation) beyond the tolerance, not a rise of the combined distance.
+
+Known issues for critic 4: carpet and ceiling are dark and low-contrast (the ceiling more so than the photos' crop of a lit ceiling);
+the slot ceiling reads grey-green; the wallpaper chevron is still invisible beyond about 3 m; doors are black holes; fascias are bare
+boxes; hopper-shaped esc_down cut fascia; handrail join at slice seams; troffer lens flat; scuffs and the tide line are small at 10 m+
+(they are the critic's real sizes, so far shots show them as a few pixels); the lane has a soft 6 cm edge; wear is a Blender decal
+set, the lane and tide roughness changes are Blender-only (a Roblox Decal carries colour only); `top_landing` itself still does not
+show the lane. Placeholders: the escalator geometry is the connectors session's FBX stretched, steps, truss and glass edges are the kit's.

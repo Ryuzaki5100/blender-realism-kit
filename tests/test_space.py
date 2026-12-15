@@ -471,6 +471,42 @@ def test_cut_guard_is_built_and_steps_are_cleated():
     check(len(P.model_seams(p, c)) == 3, P.model_seams(p, c))
 
 
+def test_demarcation_glass_edges_grade_and_specular():
+    import bpy
+
+    from realism_kit.space import build as B
+    from realism_kit.space import connectors as CN
+
+    project(0.225)
+    p = _plan()
+    c = _esc("a", "S0", "S1", "up", 0)
+    p["connectors"] = [c]
+    p["finishes"]["escalator_steps"] = {"kind": "plain", "albedo": [0.19, 0.19, 0.2], "roughness": 0.5}
+    p["finishes"]["escalator_yellow"] = {"kind": "plain", "albedo": [0.6, 0.5, 0.1]}
+    p["finishes"]["glass_edge"] = {"kind": "plain", "albedo": [0.45, 0.55, 0.5], "roughness": 0.1}
+    p["finishes"]["paper"].update({"grade": [1.0, 1.1, 0.86], "specular": 0.1})
+    sc = B.build(p, tmpdir())
+    g = P.escalator_geometry(p, c)
+    n_steps = round(g["rise"] / CN.RISER)
+    ob = sc.objects["steps_a"]
+    iy = [i for i, sl in enumerate(ob.material_slots) if sl.material.name == "escalator_yellow"][0]
+    check(sum(1 for pl in ob.data.polygons if pl.material_index == iy) == 3 * n_steps, "40 mm yellow on both sides and the back edge of every tread")
+    check(CN.DEMARC == 0.04, CN.DEMARC)
+    # the cleat grooves share the tread finish (the tread reads light, not black)
+    it = [i for i, sl in enumerate(ob.material_slots) if sl.material.name == "escalator_steps"][0]
+    check(sum(1 for pl in ob.data.polygons if pl.material_index == it) > 60 * n_steps, "tread top profile is one finish")
+    par = sc.objects["parapet_S1"]
+    names = [sl.material.name for sl in par.material_slots]
+    check("glass_edge" in names, names)
+    ie = names.index("glass_edge")
+    edge_faces = [pl for pl in par.data.polygons if pl.material_index == ie]
+    check(len(edge_faces) >= 12, len(edge_faces))
+    m = bpy.data.materials["paper"]
+    check(abs(m["specular"] - 0.1) < 1e-9 and list(m["grade"]) == [1.0, 1.1, 0.86], (m.get("specular"), list(m.get("grade"))))
+    mix = [n for n in m.node_tree.nodes if n.type == "MIX" and tuple(round(c_, 3) for c_ in n.inputs[7].default_value[:3]) == (1.0, 1.1, 0.86)]
+    check(mix, "grade multiply node")
+
+
 def test_render_index_has_scale_and_compare_reads_it():
     import json
     import math as _m
@@ -504,6 +540,24 @@ def test_wear_marks_have_causes_and_allowed_colours():
     a2 = W.shape_alpha("lane", np.random.RandomState(3))
     check(np.array_equal(a1, a2) and 0.0 <= a1.min() and a1.max() <= 1.0, "textures are seeded")
     check(a1[:, 0].max() > a1[:, -1].max(), "a lane is strongest at the comb end")
+    # scuff clusters: crisp streaks inside the stated size limits, nothing at the texture border
+    check(W.SCUFF["thicknessM"][0] >= 0.005 and W.SCUFF["thicknessM"][1] <= 0.030, W.SCUFF)
+    check(W.SCUFF["lengthM"][0] >= 0.05 and W.SCUFF["lengthM"][1] <= 0.40 and W.SCUFF["blurM"] <= 0.003, W.SCUFF)
+    check(W.SCUFF["heightM"] == (0.05, 0.35) and 0.002 <= W.TIDE["widthM"][0] and W.TIDE["widthM"][1] <= 0.005, (W.SCUFF, W.TIDE))
+    sa = W.shape_alpha("scuff", np.random.RandomState(4))
+    check(sa.shape == (384, 2048) and sa[:8].max() == 0 and sa[-8:].max() == 0 and sa[:, :8].max() == 0 and sa[:, -8:].max() == 0, "scuff border empty")
+    check(0.01 < sa.mean() < 0.25 and sa.max() > 0.5, "crisp streaks, not a haze: mean %.3f" % sa.mean())
+    check(np.array_equal(sa, W.shape_alpha("scuff", np.random.RandomState(4))), "scuff texture is seeded")
+    lane = W.shape_alpha("lane", np.random.RandomState(3), 512)
+    plateau = lane[:, : int(512 * 1.5 / 3.5)]
+    centre = plateau[int(512 * 0.5 - 512 * 0.35 / 1.3) : int(512 * 0.5 + 512 * 0.35 / 1.3)]
+    check(centre.mean() > 0.7 and lane[:, -10:].max() < 0.05, "lane: strong for 1.5 m, gone at 3.5 m")
+    edge = lane[: int(512 * 0.5 - 512 * 0.62 / 1.3)]
+    check(edge.max() < 0.05, "lane is about 1.0 m wide")
+    td = W.shape_alpha("tide1", np.random.RandomState(5))
+    col = td[:, 2000]
+    check(td[:, :6].max() == 0 and (td > 0.45).any() and 0.0 < (td > 0.45).sum(axis=0).mean() < 7.0, "tide line is a thin crisp line")
+    check(W.fix_hue((0.07, 0.04, 0.01)) != (0.07, 0.04, 0.01) and W.tint_ok(W.fix_hue((0.07, 0.04, 0.01))), "a too-red tint is nudged to yellow-brown")
     project(0.225)
     p = _plan()
     c = _esc("a", "S0", "S2", "up", -6.0, x=-2.0)

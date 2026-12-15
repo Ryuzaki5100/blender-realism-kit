@@ -15,6 +15,10 @@ def A(key):
     return D_APP[key + "Albedo"]["value"]
 
 
+def G(key):
+    return D_APP[key + "Grade"]["value"]
+
+
 def v(key):
     return D[key]["value"]
 
@@ -146,6 +150,12 @@ for pt in ((22.0, 4.0), (22.0, 15.2), (39.2, 4.0), (39.2, 15.2)):
 for x in (30, 38, 46):
     col(x, 8.0, "S3", "S3")
 
+# floor stains are darker copies of the graded carpet (same hue), so a stain never lightens the pile
+_cm = json.load(open(os.path.join(HERE, "work/finishes/carpet/colour.json")))["meanLinear"]
+_floor = [_cm[i] * G("carpet")[i] for i in range(3)]
+wear_tints = {"soil": [round(c * 0.45, 5) for c in _floor], "lane": [round(c * 0.45, 5) for c in _floor],
+              "damp": [round(c * 0.5, 5) for c in _floor], "grime": [round(c * 0.3, 5) for c in _floor]}
+
 here = lambda p: p  # noqa: E731
 plan = {
     "schemaVersion": 1,
@@ -153,16 +163,16 @@ plan = {
     "level": "level-0",
     "storeys": storeys,
     "finishes": {
-        "wallpaper": {"kind": "maps", "dir": "work/finishes/wallpaper", "tileM": v("wallpaperTile"),
+        "wallpaper": {"kind": "maps", "dir": "work/finishes/wallpaper", "tileM": v("wallpaperTile"), "grade": G("wallpaper"),
                       "macro": {"dir": "work/finishes/macro-wall", "stem": "l0_space_macro_wall", "sizeM": 14.6304}},
-        "carpet": {"kind": "maps", "dir": "work/finishes/carpet", "tileM": v("carpetTile"), "sheen": 0.0,
+        "carpet": {"kind": "maps", "dir": "work/finishes/carpet", "tileM": v("carpetTile"), "sheen": 0.0, "grade": G("carpet"), "specular": 0.1,
                    "macro": {"dir": "work/finishes/macro", "stem": "l0_carpet_macro", "sizeM": 14.6304}},
-        "ceiling_tile": {"kind": "maps", "dir": "work/finishes/ceiling", "tileM": mod},
-        "soffit_paint": {"kind": "plain", "albedo": A("soffit"), "roughness": 0.92,
+        "ceiling_tile": {"kind": "maps", "dir": "work/finishes/ceiling", "tileM": mod, "grade": G("ceiling")},
+        "soffit_paint": {"kind": "plain", "albedo": A("soffit"), "grade": G("wallpaper"), "roughness": 0.92,
                          "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304}},
-        "fascia_paint": {"kind": "plain", "albedo": A("fascia"), "roughness": 0.78,
+        "fascia_paint": {"kind": "plain", "albedo": A("fascia"), "grade": G("wallpaper"), "roughness": 0.78,
                          "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304, "offsetM": [3.1, 1.7, 0.4]}},
-        "column_paint": {"kind": "plain", "albedo": A("column"), "roughness": 0.7,
+        "column_paint": {"kind": "plain", "albedo": A("column"), "grade": G("wallpaper"), "roughness": 0.7,
                          "macro": {"dir": "work/finishes/macro-paint", "stem": "l0_space_macro_paint", "sizeM": 14.6304, "offsetM": [7.3, 4.2, 2.0]}},
         "skirting": {"kind": "plain", "albedo": A("skirting"), "roughness": 0.55},
         "trim": {"kind": "plain", "albedo": A("trim"), "roughness": 0.45},
@@ -174,10 +184,11 @@ plan = {
         "escalator_guide": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.6, "metallic": 0.6},
         "escalator_truss": {"kind": "plain", "albedo": A("truss"), "roughness": 0.45, "metallic": 0.0},
         "steel": {"kind": "plain", "albedo": A("steel"), "roughness": 0.32, "metallic": 1.0},
-        "escalator_steel": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.34, "metallic": 1.0},
-        "escalator_steps": {"kind": "plain", "albedo": A("steps"), "roughness": 0.35, "metallic": 1.0},
+        "escalator_steel": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.42, "metallic": 0.6},
+        "escalator_steps": {"kind": "plain", "albedo": A("steps"), "roughness": 0.5, "metallic": 0.0},
         "escalator_riser": {"kind": "plain", "albedo": A("riser"), "roughness": 0.6},
-        "escalator_skirt": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.3, "metallic": 1.0},
+        "escalator_skirt": {"kind": "plain", "albedo": A("cladding"), "roughness": 0.4, "metallic": 0.6},
+        "glass_edge": {"kind": "plain", "albedo": A("glassEdge"), "roughness": 0.1, "metallic": 0.0},
         "escalator_yellow": {"kind": "plain", "albedo": A("comb"), "roughness": 0.55},
         "galvanised": {"kind": "plain", "albedo": [0.5, 0.51, 0.52], "roughness": 0.5, "metallic": 1.0},
         "rubber": {"kind": "plain", "albedo": [0.02, 0.02, 0.02], "roughness": 0.6},
@@ -192,7 +203,7 @@ plan = {
     "connectors": [esc_b, esc_a, esc_c],
     "lighting": {"spreadDeg": v("troffer.spreadDeg"), "uplightShare": v("troffer.uplightShare"),
                  "haze": {"densityPerM": v("hazeDensity"), "color": [0.9, 0.86, 0.7]}},
-    "wear": {"seed": 11},
+    "wear": {"seed": 11, "tints": wear_tints},
     "exposure": {"cardAt": [3.0, -7.0, 1.4], "azimuthDeg": 200.0, "tiltDeg": 45.0, "distanceM": 1.5, "target": 0.18},
 }
 json.dump(plan, open(os.path.join(HERE, "plan.json"), "w"), indent=1)

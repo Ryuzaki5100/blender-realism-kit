@@ -12,8 +12,8 @@
       -7.0,
       1.4
     ],
-    "cardLinearAtEv0": 0.011234,
-    "ev": 4.002,
+    "cardLinearAtEv0": 0.008825,
+    "ev": 4.35,
     "method": "grey card, 18 percent, probed in Standard",
     "target": 0.18,
     "tiltDeg": 45.0
