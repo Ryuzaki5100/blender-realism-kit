@@ -199,6 +199,59 @@ def connector_cut(plan, c, slab_sid, margin=0.15, headroom=2.1):
     return pts
 
 
+GUARD_HEIGHT_M = 1.1
+CUT_EDGE_DEFAULT = {"fasciaDepth": 0.36, "fasciaThickness": 0.2, "parapet": {"type": "glass", "height": GUARD_HEIGHT_M}}
+
+
+def cut_edge_config(plan, c):
+    """Edge treatment of a connector's floor cut: every free edge gets a glass guard (1.1 m), a fascia
+    and a soffit, unless the plan says otherwise (which ``validate`` then flags)."""
+    cfg = dict(CUT_EDGE_DEFAULT)
+    cfg["parapet"] = dict(CUT_EDGE_DEFAULT["parapet"])
+    over = c.get("cutEdge", plan.get("cutEdge")) or {}
+    for k, v in over.items():
+        if k == "parapet" and isinstance(v, dict):
+            cfg["parapet"].update(v)
+        else:
+            cfg[k] = v
+    return cfg
+
+
+def cut_edge_overrides(plan, c, slab_sid, loop):
+    """Per-edge overrides for a connector cut (edge index in the loop as the builder walks it): the
+    edge across the top landing, where passengers step off, carries no guard."""
+    k = storey_index(plan, slab_sid)
+    if k != storey_index(plan, c["to"]):
+        return None
+    g = escalator_geometry(plan, c)
+    lp = orient(loop, False)
+    o = c["origin"]
+    out = {}
+    for i in range(len(lp)):
+        a, b = lp[i], lp[(i + 1) % len(lp)]
+        mid = ((a[0] + b[0]) / 2 - o[0], (a[1] + b[1]) / 2 - o[1])
+        s_mid = mid[0] * g["t"][0] + mid[1] * g["t"][1]
+        d_mid = mid[0] * g["n"][0] + mid[1] * g["n"][1]
+        if abs(d_mid) < 0.5 and s_mid > g["length"] - g["landing"]:
+            out[str(i)] = {"parapet": {"type": "none"}}
+    return out or None
+
+
+def model_seams(plan, c, mod=None):
+    """Distances along the connector (metres from its origin) where the stretched model's slices join.
+    The model is one storey (``modelLengthM`` long, 12-step slice repeated ``periodSteps``); a unit
+    that spans more storeys repeats the slice twice per extra storey."""
+    mod = mod or c.get("model") or {}
+    g = escalator_geometry(plan, c)
+    n_extra = (g["storeysSpanned"] - 1) * 2
+    if n_extra <= 0:
+        return []
+    step_h = ESCALATOR_DEFAULTS.get("treadPitch", 0.375) * math.cos(math.radians(g["incline"]))
+    dx = int(mod.get("periodSteps", 12)) * step_h
+    xa = mod.get("modelLengthM", 10.8) / 2.0 - dx / 2.0
+    return [round(xa + k * dx, 4) for k in range(n_extra + 1)]
+
+
 def rail_gap(plan, a, b):
     """Smallest plan distance between the outer rails of two straight connectors (m); 0 when their
     footprints overlap. Uses footprint polygons (convex quads)."""
@@ -507,8 +560,22 @@ def validate(plan, base_dir=None, check_files=False):
             sid = plan["storeys"][k]["id"]
             cut = connector_cut(plan, c, sid)
             opens = [p for _i, p in slab_openings(plan, sid)]
-            if cut and not any(all(point_in_polygon(q, o) or _near_edge(q, o) for q in cut) for o in opens):
+            # on the storey the connector lands on, only the low end of the cut must be open (the high end is the landing)
+            probe = [cut[0], cut[3]] if (cut and k == storey_index(plan, c["to"])) else cut
+            if cut and not any(all(point_in_polygon(q, o) or _near_edge(q, o) for q in probe) for o in opens):
                 warn.append("connector %s crosses slab %s outside any opening (set autoCut or add a well)" % (c["id"], sid))
+    # every free edge of a floor cut is guarded: a connector's own cut (autoCut) gets a glass guard
+    # of at least GUARD_HEIGHT_M, a fascia and a soffit; a plan that switches it off is an error
+    for c in plan.get("connectors", []):
+        if c.get("kind") != "escalator" or not c.get("autoCut"):
+            continue
+        par = cut_edge_config(plan, c).get("parapet") or {}
+        if par.get("type", "none") == "none":
+            err.append("connector %s: its floor cut has a free edge with no guard (cutEdge.parapet)" % c["id"])
+        elif par.get("height", GUARD_HEIGHT_M) < GUARD_HEIGHT_M - 1e-9:
+            err.append("connector %s: cut guard %.2f m is lower than %.1f m" % (c["id"], par["height"], GUARD_HEIGHT_M))
+        if cut_edge_config(plan, c).get("fasciaDepth", 0.0) <= 0:
+            err.append("connector %s: cut edge has no fascia (fasciaDepth)" % c["id"])
     return err, warn
 
 

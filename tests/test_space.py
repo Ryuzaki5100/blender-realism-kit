@@ -423,3 +423,69 @@ def test_plan_schema_accepts_the_atrium_plan_and_stair_forms():
     with open(path, "w") as fh:
         json.dump(p, fh)
     check(not V.validate_file(path, "space-plan")["ok"], "schema accepted a storey with no elevation")
+
+
+def test_every_free_cut_edge_is_guarded():
+    p = _plan()
+    c = _esc("a", "S0", "S2", "up", 0)
+    c["autoCut"] = True
+    p["connectors"] = [c]
+    cfg = P.cut_edge_config(p, c)
+    check(cfg["parapet"]["type"] == "glass" and cfg["parapet"]["height"] >= 1.1, cfg)
+    check(cfg["fasciaDepth"] > 0, "a cut edge has a fascia")
+    check(P.validate(p)[0] == [], P.validate(p)[0])
+    c["cutEdge"] = {"parapet": {"type": "none"}}
+    check(any("no guard" in e for e in P.validate(p)[0]), "a plan that unguards a cut is an error")
+    c["cutEdge"] = {"parapet": {"height": 0.9}}
+    check(any("lower than" in e for e in P.validate(p)[0]), "a low guard is an error")
+    # the edge across the top landing is the one without a guard
+    c.pop("cutEdge")
+    ov = P.cut_edge_overrides(p, c, "S2", P.connector_cut(p, c, "S2"))
+    check(ov is not None and len(ov) == 1, ov)
+    check(P.cut_edge_overrides(p, c, "S1", P.connector_cut(p, c, "S1")) is None, "a crossed storey is guarded all round")
+
+
+def test_cut_guard_is_built_and_steps_are_cleated():
+    p = _plan()
+    c = _esc("a", "S0", "S2", "up", 0)
+    c["autoCut"] = True
+    p["connectors"] = [c]
+    p["finishes"]["escalator_steps"] = {"kind": "plain", "albedo": [0.4, 0.4, 0.4], "roughness": 0.35, "metallic": 1.0}
+    p["finishes"]["escalator_riser"] = {"kind": "plain", "albedo": [0.06, 0.06, 0.06], "roughness": 0.6}
+    from realism_kit.space import build as B
+    from realism_kit.space import connectors as CN
+
+    project(0.225)
+
+    sc = B.build(p, ".")
+    check("parapet_S1" in sc.objects and len(sc.objects["parapet_S1"].data.polygons) > 0, "the S1 cut has a guard")
+    ob = sc.objects["steps_a"]
+    g = P.escalator_geometry(p, c)
+    n_steps = round(g["rise"] / CN.RISER)
+    # cleats: far more faces than a plain sawtooth (4 per step), ridges 8 mm apart
+    check(len(ob.data.polygons) > 100 * n_steps, len(ob.data.polygons))
+    zs = sorted({round(v.co.z * 0.225, 4) for v in ob.data.vertices})
+    check(min(b - a for a, b in zip(zs, zs[1:]) if b - a > 1e-6) <= CN.CLEAT_DEPTH + 1e-4, "grooves are 6 mm deep")
+    # the model seams: a one-storey unit has none, longer ones one more than the repeats
+    check(P.model_seams(p, _esc("m", "S0", "S1", "up", 5)) == [])
+    check(len(P.model_seams(p, c)) == 3, P.model_seams(p, c))
+
+
+def test_render_index_has_scale_and_compare_reads_it():
+    import json
+    import math as _m
+
+    from realism_kit import compare
+
+    d = tmpdir()
+    info = S.plan_shot(_plan(), {"id": "x", "kind": "eye", "storey": "S0", "at": [0, 0], "look": [10, 0, 1.6], "fovDeg": 60})
+    check(abs(info["focusDistanceM"] - 10.0) < 1e-6, info["focusDistanceM"])
+    mpp = 2 * info["focusDistanceM"] * _m.tan(_m.radians(60) / 2) / 1000
+    path = os.path.join(d, "render-index.json")
+    with open(path, "w") as fh:
+        json.dump({"images": [{"id": "x", "metresPerPixelAtFocus": mpp}]}, fh)
+    check(0.011 < mpp < 0.012, mpp)
+    # advisory metrics stay out of the combined distance
+    norm = {"lab_mean": 5.0, "edges": 1.0}
+    check(abs(compare.combine(norm, ["lab_mean"]) - 1.0) < 1e-9, "advisory metric counted")
+    check(compare.combine(norm) > 1.0)

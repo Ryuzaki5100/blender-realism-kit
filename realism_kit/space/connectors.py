@@ -44,6 +44,68 @@ def build_all(sc):
             box(sc, c)
 
 
+CLEAT_PITCH = 0.008  # m along the tread; ridge 3 mm wide, groove 5 mm wide
+CLEAT_DEPTH = 0.006
+
+
+def _steps(sc, c, g, name=None):
+    """Steps of an escalator: level treads with cleat ridges (8 mm pitch, 6 mm deep) and cleated dark
+    risers, each step one extruded profile across the step width. The steps are the same for the
+    parametric escalator and for an imported truss that has none."""
+    z0 = P.storey(sc.plan, c["from"])["elevation"]
+    o = c["origin"]
+    t, n = g["t"], g["n"]
+    tread_f = _fin(sc, "escalator_steps", "connector")
+    riser_f = _fin(sc, "escalator_riser", "handrail")
+    L0, run, rise, w = g["landing"], g["run"], g["rise"], g["stepWidth"]
+    nsteps = max(1, round(rise / RISER))
+    riser = rise / nsteps
+    tread = run / nsteps
+    sw = w / 2.0 - 0.012  # clearance to the skirts
+    m = sc.mesh("steps_" + c["id"])
+
+    def pt(sv, d, z):
+        return (o[0] + t[0] * sv + n[0] * d, o[1] + t[1] * sv + n[1] * d, z)
+
+    ridge_n = max(1, int(tread / CLEAT_PITCH))
+    rise_n = max(1, int(riser / CLEAT_PITCH))
+    for i in range(nsteps):
+        s0 = L0 + i * tread
+        zt = z0 + (i + 1) * riser
+        zb = zt - riser
+        prof = []  # (s, z, finish for the edge leaving this point)
+        prof.append((s0, zb, riser_f))
+        prof.append((s0 + tread, zb, riser_f))
+        prof.append((s0 + tread, zt, riser_f))
+        # top, running back toward s0: ridges at zt, grooves CLEAT_DEPTH lower
+        pitch = tread / ridge_n
+        for j in range(ridge_n):
+            a = s0 + tread - j * pitch
+            prof.append((a, zt, tread_f))
+            prof.append((a - 0.375 * pitch, zt, riser_f))
+            prof.append((a - 0.375 * pitch, zt - CLEAT_DEPTH, riser_f))
+            prof.append((a - pitch, zt - CLEAT_DEPTH, riser_f))
+        # front riser, running down from zt to zb with horizontal grooves
+        rp = riser / rise_n
+        for j in range(rise_n):
+            za = zt - j * rp
+            prof.append((s0, za, riser_f))
+            prof.append((s0, za - 0.375 * rp, riser_f))
+            prof.append((s0 + CLEAT_DEPTH, za - 0.375 * rp, riser_f))
+            prof.append((s0 + CLEAT_DEPTH, za - rp, riser_f))
+        k = len(prof)
+        # close the loop: the last point returns to (s0, zb) through (s0, zb)
+        for q in range(k):
+            sa, za, f = prof[q]
+            sb, zb_, _ = prof[(q + 1) % k]
+            if abs(sa - sb) < 1e-9 and abs(za - zb_) < 1e-9:
+                continue
+            m.face([pt(sa, -sw, za), pt(sa, sw, za), pt(sb, sw, zb_), pt(sb, -sw, zb_)], f)
+        m.face([pt(sv, sw, zv) for sv, zv, _ in prof], riser_f)
+        m.face([pt(sv, -sw, zv) for sv, zv, _ in reversed(prof)], riser_f)
+    sc.add(m)
+
+
 def escalator(sc, c):
     p = sc.plan
     g = P.escalator_geometry(p, c)
@@ -70,14 +132,7 @@ def escalator(sc, c):
             return z0 + rise
         return z0 + (s - L0) * tn
 
-    # steps: a true sawtooth; horizontal tread depth from the step pitch along the slope
-    nsteps = max(1, round(rise / RISER))
-    riser = rise / nsteps
-    tread = run / nsteps
-    for i in range(nsteps):
-        s0 = L0 + i * tread
-        zt = z0 + (i + 1) * riser
-        m.obox(o, t, n, (s0, s0 + tread), (-sw, sw), (zt - 0.06, zt), {"z1": alu, "any": alu})
+    _steps(sc, c, g)
     # truss: an inclined box under the steps, flat boxes under the landings
     ends = (L0 - 0.15, L0 + run + 0.15)
     za, zb = z0 - 0.08, z0 + rise - 0.08
@@ -231,6 +286,12 @@ def _model(sc, c):
         bpy.ops.import_scene.fbx(filepath=full)
     new = [o for o in bpy.data.objects if o not in before]
     meshes = [o for o in new if o.type == "MESH"]
+    own_steps = c["kind"] == "escalator" and mod.get("steps", True)
+    if own_steps:  # the model's deck is a smooth ramp; the kit builds cleated steps in its place
+        for o in [o for o in meshes if "deck" in o.name]:
+            meshes.remove(o)
+            new.remove(o)
+            bpy.data.objects.remove(o)
     if not meshes:
         return False
     root = bpy.data.objects.new("model_" + c["id"], None)
@@ -277,6 +338,9 @@ def _model(sc, c):
     ax = (math.cos(h), math.sin(h))
     shift = -lo.x * scale  # put the low end of the model at the origin
     root.location = (units.m(o_[0] + off[0]) + ax[0] * shift, units.m(o_[1] + off[1]) + ax[1] * shift, units.m(z0 + off[2]))
+    if own_steps:
+        _steps(sc, c, P.escalator_geometry(sc.plan, c))
+        span_info["seamsS"] = P.model_seams(sc.plan, c, mod)
     sc.objects["model_" + c["id"]] = root
     sc.info.setdefault("models", {})[c["id"]] = {"fbx": path, "bboxModel": [round(v, 4) for v in size], "scale": scale, **span_info}
     return True

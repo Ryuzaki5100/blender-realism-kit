@@ -12,8 +12,8 @@
       -7.0,
       1.4
     ],
-    "cardLinearAtEv0": 0.011174,
-    "ev": 4.01,
+    "cardLinearAtEv0": 0.011185,
+    "ev": 4.008,
     "method": "grey card, 18 percent, probed in Standard",
     "target": 0.18,
     "tiltDeg": 45.0
@@ -31,7 +31,7 @@
   "sources": [
     {
       "areaLightWatts": 5.1245,
-      "count": 150,
+      "count": 148,
       "kelvin": 6500.0,
       "lensRadiance": 2.5603,
       "lensSizeM": [
@@ -44,7 +44,7 @@
     },
     {
       "areaLightWatts": 5.1245,
-      "count": 85,
+      "count": 83,
       "kelvin": 6500.0,
       "lensRadiance": 2.5603,
       "lensSizeM": [
@@ -57,7 +57,7 @@
     },
     {
       "areaLightWatts": 5.1245,
-      "count": 58,
+      "count": 40,
       "kelvin": 6500.0,
       "lensRadiance": 2.5603,
       "lensSizeM": [
@@ -79,19 +79,6 @@
       ],
       "lumens": 3500.0,
       "room": "hall_S3",
-      "state": "on"
-    },
-    {
-      "areaLightWatts": 5.1245,
-      "count": 5,
-      "kelvin": 6500.0,
-      "lensRadiance": 2.5603,
-      "lensSizeM": [
-        0.5496,
-        1.1592
-      ],
-      "lumens": 3500.0,
-      "room": "slot_top",
       "state": "on"
     }
   ],

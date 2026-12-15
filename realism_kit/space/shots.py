@@ -14,6 +14,9 @@ Kinds (all heights in metres; ``eyeHeightM`` default 1.6):
                travel axis (``reverse`` faces back), looking up the slope
   look_up      at the low landing, ``back`` m behind the origin, aimed at the incline at ``targetT``
   overlook     eye height on ``storey`` at ``at`` aimed at ``look``
+  close        for inspection crops: stands ``distM`` to the side (``side`` +1/-1) of ``connector`` at
+               ``sM`` metres along it (or ``seam`` k, the k-th join of a stretched model) and
+               ``heightM`` above the steps, aimed at the step line
   top_landing  on the high landing of ``connector``, ``back`` m onto it, looking along the run
                (``reverse`` looks back down the slot) ; ``look`` overrides the aim point
 Every shot gives ``location``, ``yawDeg`` (heading of the optical axis), ``shiftX``, ``shiftY`` (as a
@@ -51,6 +54,18 @@ def plan_shot(plan, shot, aspect=1.6):
         z = P.storey(plan, shot["storey"])["elevation"] + eye
         loc = (shot["at"][0], shot["at"][1], z)
         aim = tuple(shot["look"])
+    elif kind == "close":
+        c = next(c for c in plan["connectors"] if c["id"] == shot["connector"])
+        g = P.escalator_geometry(plan, c)
+        seams = P.model_seams(plan, c)
+        sm = shot["sM"] if "sM" in shot else seams[shot["seam"]]
+        sm = sm + (shot.get("sShiftM", 0.0))
+        side = shot.get("side", 1.0)
+        dist = shot.get("distM", 2.2)
+        x, y, z = P.connector_point(plan, c, sm)
+        aim = (x, y, z + shot.get("aimHeightM", 0.3))
+        loc = (x + g["n"][0] * side * dist, y + g["n"][1] * side * dist, z + shot.get("heightM", 1.4))
+        yaw = math.atan2(aim[1] - loc[1], aim[0] - loc[0])
     elif kind in ("riding", "look_up", "top_landing"):
         c = next(c for c in plan["connectors"] if c["id"] == shot["connector"])
         g = P.escalator_geometry(plan, c)
@@ -98,7 +113,8 @@ def plan_shot(plan, shot, aspect=1.6):
         aim = tuple(shot["look"])
         yaw = None
     y, sx, sy = _aim(loc, aim, fov, yaw)
-    return {"id": shot["id"], "kind": kind, "location": [round(v, 4) for v in loc], "yawDeg": round(math.degrees(y), 4),
+    focus = math.dist(loc, aim)
+    return {"id": shot["id"], "focusDistanceM": round(focus, 4), "kind": kind, "location": [round(v, 4) for v in loc], "yawDeg": round(math.degrees(y), 4),
             "shiftX": round(sx, 5), "shiftY": round(sy, 5), "fovDeg": fov, "aim": [round(v, 4) for v in aim],
             "eyeHeightM": eye, "aspect": shot.get("aspect", aspect)}
 

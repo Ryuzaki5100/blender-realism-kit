@@ -1,266 +1,633 @@
 {
-  "element": "l0_escalator_atrium",
-  "kit": {
-    "version": "0.3.0",
-    "commit": "d94b82a0cd452af7690024dc34b07219db8b8a3e",
-    "dirty": true
-  },
-  "render": {
-    "engine": "CYCLES",
-    "device": "GPU:METAL",
-    "view_transform": "AgX",
-    "samples": 160,
-    "resolution": [
-      1600,
-      1000
+ "element": "l0_escalator_atrium",
+ "kit": {
+  "version": "0.3.0",
+  "commit": "c1853dc8812573e7b1f1703d4d32a8a3e2a8643e",
+  "dirty": true
+ },
+ "render": {
+  "engine": "CYCLES",
+  "device": "GPU:METAL",
+  "view_transform": "AgX",
+  "samples": 160,
+  "resolution": [
+   1600,
+   1000
+  ],
+  "denoise": true,
+  "seed": 7
+ },
+ "exposure": {
+  "ev": 4.008,
+  "cardLinearAtEv0": 0.011185,
+  "target": 0.18,
+  "cardAtM": [
+   3.0,
+   -7.0,
+   1.4
+  ],
+  "azimuthDeg": 200.0,
+  "tiltDeg": 45.0,
+  "method": "grey card, 18 percent, probed in Standard"
+ },
+ "images": [
+  {
+   "id": "eye_hall",
+   "kind": "eye",
+   "file": "eye_hall.png",
+   "camera": {
+    "location": [
+     -13.0,
+     -5.0,
+     1.6
     ],
-    "denoise": true,
-    "seed": 7
+    "yawDeg": 14.6764,
+    "shiftX": 0.0,
+    "shiftY": 0.02049,
+    "fovDeg": 68,
+    "aim": [
+     8.0,
+     0.5,
+     2.2
+    ]
+   },
+   "focusDistanceM": 21.7166,
+   "metresPerPixelAtFocus": 0.01831,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.556,
+    "clipped": 0.0083,
+    "dark": 0.0015
+   },
+   "sha256": "26480384942aa27a58473c35646b8a6dcd2d65c33152ae5068228cb97b71ff6e"
   },
-  "exposure": {
-    "ev": 4.01,
-    "cardLinearAtEv0": 0.011174,
-    "target": 0.18,
-    "cardAtM": [
-      3.0,
-      -7.0,
-      1.4
+  {
+   "id": "slot_up",
+   "kind": "look_up",
+   "file": "slot_up.png",
+   "camera": {
+    "location": [
+     -4.5,
+     0.0,
+     1.6
     ],
-    "azimuthDeg": 200.0,
-    "tiltDeg": 45.0,
-    "method": "grey card, 18 percent, probed in Standard"
+    "yawDeg": 0.0,
+    "shiftX": 0.0,
+    "shiftY": 0.36394,
+    "fovDeg": 60,
+    "aim": [
+     21.3783,
+     0.0,
+     12.475
+    ]
+   },
+   "focusDistanceM": 28.0705,
+   "metresPerPixelAtFocus": 0.020258,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.4169,
+    "clipped": 0.0052,
+    "dark": 0.0
+   },
+   "sha256": "110ff55f74be3ccceb55f420e4f477716c6825a8b4cece38071e7a31ac817e98"
   },
-  "images": [
-    {
-      "id": "eye_hall",
-      "kind": "eye",
-      "file": "eye_hall.png",
-      "camera": {
-        "location": [
-          -13.0,
-          -5.0,
-          1.6
-        ],
-        "yawDeg": 14.6764,
-        "shiftX": 0.0,
-        "shiftY": 0.02049,
-        "fovDeg": 68,
-        "aim": [
-          8.0,
-          0.5,
-          2.2
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.5493,
-        "clipped": 0.0083,
-        "dark": 0.0019
-      },
-      "sha256": "5567bb793b78cfa587768b886fb6b4ae382b7dc3c5a759b1adbe0b6b1946f12d"
-    },
-    {
-      "id": "slot_up",
-      "kind": "look_up",
-      "file": "slot_up.png",
-      "camera": {
-        "location": [
-          -4.5,
-          0.0,
-          1.6
-        ],
-        "yawDeg": 0.0,
-        "shiftX": 0.0,
-        "shiftY": 0.36394,
-        "fovDeg": 60,
-        "aim": [
-          21.3783,
-          0.0,
-          12.475
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.2911,
-        "clipped": 0.0023,
-        "dark": 0.0009
-      },
-      "sha256": "022588e5175ad19c39ed6a0aa876bad65af63400d8bdb4c51960cfd6a7c6c580"
-    },
-    {
-      "id": "riding",
-      "kind": "riding",
-      "file": "riding.png",
-      "camera": {
-        "location": [
-          8.5178,
-          0.0,
-          5.65
-        ],
-        "yawDeg": 0.0,
-        "shiftX": 0.0,
-        "shiftY": 0.53007,
-        "fovDeg": 66,
-        "aim": [
-          17.5178,
-          0.0,
-          11.8462
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.3584,
-        "clipped": 0.0083,
-        "dark": 0.0012
-      },
-      "sha256": "5fb612b09b014b6e6db941b5f9e8f8d67698906d7933d705d93a5066749c6a06"
-    },
-    {
-      "id": "crossing",
-      "kind": "eye",
-      "file": "crossing.png",
-      "camera": {
-        "location": [
-          0.0,
-          12.0,
-          6.1
-        ],
-        "yawDeg": -21.4477,
-        "shiftX": 0.0,
-        "shiftY": 0.04273,
-        "fovDeg": 70,
-        "aim": [
-          14.0,
-          6.5,
-          7.0
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.5327,
-        "clipped": 0.0131,
-        "dark": 0.0001
-      },
-      "sha256": "fa16f980aa67a17a48d13b7f0d314f869da894470eb1432e37b4146059265483"
-    },
-    {
-      "id": "overlook",
-      "kind": "overlook",
-      "file": "overlook.png",
-      "camera": {
-        "location": [
-          20.4,
-          10.0,
-          6.1
-        ],
-        "yawDeg": -4.2054,
-        "shiftX": -0.0,
-        "shiftY": -0.20828,
-        "fovDeg": 78,
-        "aim": [
-          34.0,
-          9.0,
-          1.5
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.5577,
-        "clipped": 0.0002,
-        "dark": 0.0012
-      },
-      "sha256": "d66a872256db7a93abdbfe4b23d2575aec75c072f60015aba80d8b82d5b9dfa1"
-    },
-    {
-      "id": "top_landing",
-      "kind": "top_landing",
-      "file": "top_landing.png",
-      "camera": {
-        "location": [
-          25.5887,
-          0.0,
-          15.1
-        ],
-        "yawDeg": 0.0,
-        "shiftX": 0.0,
-        "shiftY": 0.0,
-        "fovDeg": 72,
-        "aim": [
-          37.5887,
-          0.0,
-          15.1
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.5937,
-        "clipped": 0.0089,
-        "dark": 0.0
-      },
-      "sha256": "f46ec6232b3f284534521dba2ab3094d1ee66aa35abe8b203dd4055c915fe712"
-    },
-    {
-      "id": "balcony_back",
-      "kind": "top_landing",
-      "file": "balcony_back.png",
-      "camera": {
-        "location": [
-          25.1887,
-          0.0,
-          15.1
-        ],
-        "yawDeg": 180.0,
-        "shiftX": -0.0,
-        "shiftY": -0.20655,
-        "fovDeg": 72,
-        "aim": [
-          13.1943,
-          0.0,
-          11.5
-        ]
-      },
-      "seed": 7,
-      "resolution": [
-        1600,
-        1000
-      ],
-      "samples": 160,
-      "stats": {
-        "meanLuma": 0.5684,
-        "clipped": 0.0017,
-        "dark": 0.0002
-      },
-      "sha256": "c4d5bb894afbd2795814bb2fdca84236415214da1d29b75bda75fba84ab1d725"
-    }
-  ]
+  {
+   "id": "riding",
+   "kind": "riding",
+   "file": "riding.png",
+   "camera": {
+    "location": [
+     8.5178,
+     0.0,
+     5.65
+    ],
+    "yawDeg": 0.0,
+    "shiftX": 0.0,
+    "shiftY": 0.53007,
+    "fovDeg": 66,
+    "aim": [
+     17.5178,
+     0.0,
+     11.8462
+    ]
+   },
+   "focusDistanceM": 10.9267,
+   "metresPerPixelAtFocus": 0.00887,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.5176,
+    "clipped": 0.022,
+    "dark": 0.0002
+   },
+   "sha256": "90282532d2a65494001350e1f65c4bd6efee14f604ad508df5f92dc43c643f9b"
+  },
+  {
+   "id": "crossing",
+   "kind": "eye",
+   "file": "crossing.png",
+   "camera": {
+    "location": [
+     0.0,
+     12.0,
+     6.1
+    ],
+    "yawDeg": -21.4477,
+    "shiftX": 0.0,
+    "shiftY": 0.04273,
+    "fovDeg": 70,
+    "aim": [
+     14.0,
+     6.5,
+     7.0
+    ]
+   },
+   "focusDistanceM": 15.0685,
+   "metresPerPixelAtFocus": 0.013189,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.5187,
+    "clipped": 0.0131,
+    "dark": 0.0
+   },
+   "sha256": "5a9c16c4d739950c3b1fa9f716f0d88e331a49ea3ee7259bce3580f050f234f0"
+  },
+  {
+   "id": "overlook",
+   "kind": "overlook",
+   "file": "overlook.png",
+   "camera": {
+    "location": [
+     20.4,
+     10.0,
+     6.1
+    ],
+    "yawDeg": -4.2054,
+    "shiftX": -0.0,
+    "shiftY": -0.20828,
+    "fovDeg": 78,
+    "aim": [
+     34.0,
+     9.0,
+     1.5
+    ]
+   },
+   "focusDistanceM": 14.3917,
+   "metresPerPixelAtFocus": 0.014568,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.5437,
+    "clipped": 0.0002,
+    "dark": 0.0012
+   },
+   "sha256": "4f59f44e81c0d6db6dbdd1e7df9eb589b5dad2df6b3237dbd1598db4a4323d7b"
+  },
+  {
+   "id": "top_landing",
+   "kind": "eye",
+   "file": "top_landing.png",
+   "camera": {
+    "location": [
+     28.4,
+     2.8,
+     15.1
+    ],
+    "yawDeg": -163.426,
+    "shiftX": 0.0,
+    "shiftY": -0.19022,
+    "fovDeg": 78,
+    "aim": [
+     20.0,
+     0.3,
+     12.4
+    ]
+   },
+   "focusDistanceM": 9.1706,
+   "metresPerPixelAtFocus": 0.009283,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.5772,
+    "clipped": 0.0026,
+    "dark": 0.0004
+   },
+   "sha256": "8ecb064fad383891eb9e1fd8802f4515f0107ec6ebd86bfb8f2b6aebfd6d627f"
+  },
+  {
+   "id": "balcony_back",
+   "kind": "top_landing",
+   "file": "balcony_back.png",
+   "camera": {
+    "location": [
+     25.1887,
+     0.0,
+     15.1
+    ],
+    "yawDeg": 180.0,
+    "shiftX": -0.0,
+    "shiftY": -0.20655,
+    "fovDeg": 72,
+    "aim": [
+     13.1943,
+     0.0,
+     11.5
+    ]
+   },
+   "focusDistanceM": 12.5229,
+   "metresPerPixelAtFocus": 0.011373,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.557,
+    "clipped": 0.0021,
+    "dark": 0.0007
+   },
+   "sha256": "8675f2474a60e6fad5c66f7af883233a06729c4dcbe6aed03b3f586e93f40a6a"
+  },
+  {
+   "id": "pair",
+   "kind": "eye",
+   "file": "pair.png",
+   "camera": {
+    "location": [
+     27.5,
+     9.5,
+     15.1
+    ],
+    "yawDeg": -156.7176,
+    "shiftX": 0.0,
+    "shiftY": -0.23553,
+    "fovDeg": 80,
+    "aim": [
+     11.0,
+     2.4,
+     8.0
+    ]
+   },
+   "focusDistanceM": 19.315,
+   "metresPerPixelAtFocus": 0.020259,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.5701,
+    "clipped": 0.0008,
+    "dark": 0.0
+   },
+   "sha256": "075b47e527a4995f4ca5c5d60afd3b903646bc15848f15bb841668d474ec37c2"
+  },
+  {
+   "id": "column",
+   "kind": "eye",
+   "file": "column.png",
+   "camera": {
+    "location": [
+     28.0,
+     -5.0,
+     10.6
+    ],
+    "yawDeg": -164.0546,
+    "shiftX": 0.0,
+    "shiftY": 0.14222,
+    "fovDeg": 70,
+    "aim": [
+     14.0,
+     -9.0,
+     13.5
+    ]
+   },
+   "focusDistanceM": 14.8462,
+   "metresPerPixelAtFocus": 0.012994,
+   "seed": 7,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "samples": 160,
+   "stats": {
+    "meanLuma": 0.6057,
+    "clipped": 0.0572,
+    "dark": 0.0
+   },
+   "sha256": "dca1c01e52b7329c1d93787d72e90fa14ec9f6188a8d7eebafda807ab3dd67f4"
+  }
+ ],
+ "seamCrops": [
+  {
+   "id": "seam_esc_long_0",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_long_0.png",
+   "camera": {
+    "location": [
+     3.4514,
+     1.7,
+     3.2249
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     3.4514,
+     0.0,
+     1.2249
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.1872,
+    "clipped": 0.0,
+    "dark": 0.0306
+   },
+   "sha256": "c6dbd60acec7e97eec2f60db245d25d0f9baeaa545a13f128fefee9eea75e170"
+  },
+  {
+   "id": "seam_esc_long_1",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_long_1.png",
+   "camera": {
+    "location": [
+     7.3486,
+     1.7,
+     5.475
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     7.3486,
+     0.0,
+     3.475
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.2026,
+    "clipped": 0.0,
+    "dark": 0.0189
+   },
+   "sha256": "b838b6b630211e63143d12ce88beaf4a687e81538e3efe1c25325590809411a9"
+  },
+  {
+   "id": "seam_esc_long_2",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_long_2.png",
+   "camera": {
+    "location": [
+     11.2457,
+     1.7,
+     7.725
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     11.2457,
+     0.0,
+     5.725
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.2426,
+    "clipped": 0.0,
+    "dark": 0.0072
+   },
+   "sha256": "450831160c22c76ef4c789860b04767c1c03ffe6aef7fa1fb8f5e2080662193a"
+  },
+  {
+   "id": "seam_esc_long_3",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_long_3.png",
+   "camera": {
+    "location": [
+     15.1428,
+     1.7,
+     9.9749
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     15.1428,
+     0.0,
+     7.9749
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.3458,
+    "clipped": 0.0,
+    "dark": 0.0079
+   },
+   "sha256": "bf8b1c6e8c164cdcf084ed5875fb7e3559eb5193fce17ac05bf6ce3f77cac8c1"
+  },
+  {
+   "id": "seam_esc_long_4",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_long_4.png",
+   "camera": {
+    "location": [
+     19.0399,
+     1.7,
+     12.2249
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     19.0399,
+     0.0,
+     10.2249
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.4669,
+    "clipped": 0.0,
+    "dark": 0.0005
+   },
+   "sha256": "3233e7205858c4ecb59b91398ebda154cafd0b74350de2aa2b7e3843973afe97"
+  },
+  {
+   "id": "seam_esc_down_0",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_down_0.png",
+   "camera": {
+    "location": [
+     5.4514,
+     8.892,
+     3.2249
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     5.4514,
+     7.192,
+     1.2249
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.4346,
+    "clipped": 0.0,
+    "dark": 0.0
+   },
+   "sha256": "12a977ba3a14347c306d8b68bbbda7e61f79ebeef86d3c47d8080997ee73c60b"
+  },
+  {
+   "id": "seam_esc_down_1",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_down_1.png",
+   "camera": {
+    "location": [
+     9.3486,
+     8.892,
+     5.475
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     9.3486,
+     7.192,
+     3.475
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.4364,
+    "clipped": 0.0,
+    "dark": 0.0
+   },
+   "sha256": "d1bd5dd821a79c6f0e31aab1bf7de9a6403cd29dc324cc69a99e4140e28f2a12"
+  },
+  {
+   "id": "seam_esc_down_2",
+   "kind": "close",
+   "file": "../round2_seams/seam_esc_down_2.png",
+   "camera": {
+    "location": [
+     13.2457,
+     8.892,
+     7.725
+    ],
+    "yawDeg": -90.0,
+    "shiftX": 0.0,
+    "shiftY": -1.10631,
+    "fovDeg": 56,
+    "aim": [
+     13.2457,
+     7.192,
+     5.725
+    ]
+   },
+   "focusDistanceM": 2.6249,
+   "metresPerPixelAtFocus": 0.002791,
+   "seed": 7,
+   "resolution": [
+    1000,
+    625
+   ],
+   "samples": 64,
+   "stats": {
+    "meanLuma": 0.4607,
+    "clipped": 0.0,
+    "dark": 0.0
+   },
+   "sha256": "b4643e6dd7f32953a45f94ac171b6e964ac44787056e16ebf26818e0a85606fb"
+  }
+ ],
+ "round": 2
 }

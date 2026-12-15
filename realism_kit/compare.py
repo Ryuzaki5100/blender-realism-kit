@@ -371,8 +371,8 @@ def normalise(d):
     return {k: (None if v is None else v / METRICS[k][0]) for k, v in d.items()}
 
 
-def combine(norm):
-    ws = [(METRICS[k][1], v) for k, v in norm.items() if v is not None]
+def combine(norm, advisory=()):
+    ws = [(METRICS[k][1], v) for k, v in norm.items() if v is not None and k not in advisory]
     return sum(w * v for w, v in ws) / sum(w for w, _ in ws)
 
 
@@ -390,7 +390,7 @@ def learned_slots(cand, ref_list):
 # ---------------------------------------------------------------- the round
 
 
-def compare(cand_img, refs, cand_box=None, cand_mpp=None, size=MAX_SIZE, previous=None, meta=None):
+def compare(cand_img, refs, cand_box=None, cand_mpp=None, size=MAX_SIZE, previous=None, meta=None, advisory=()):
     """``refs``: list of dicts ``{"img", "box", "mpp", "name"}``. Returns the result document."""
     cand_crop = crop(cand_img, cand_box)
     per_ref, matched_pairs = [], []
@@ -408,7 +408,8 @@ def compare(cand_img, refs, cand_box=None, cand_mpp=None, size=MAX_SIZE, previou
     for p in per_ref:
         del p["_raw"]
     norm = normalise(raw_mean)
-    combined = combine(norm)
+    advisory = [k for k in advisory if k in METRICS]
+    combined = combine(norm, advisory)
     doc = {
         "schemaVersion": SCHEMA_VERSION,
         "tool": "rk compare",
@@ -420,11 +421,12 @@ def compare(cand_img, refs, cand_box=None, cand_mpp=None, size=MAX_SIZE, previou
         },
         "perReference": per_ref,
         "metrics": {
-            k: {"distance": None if raw_mean[k] is None else round(raw_mean[k], 4), "scale": METRICS[k][0], "weight": METRICS[k][1], "norm": None if norm[k] is None else round(norm[k], 4), "catches": METRICS[k][2]}
+            k: {"distance": None if raw_mean[k] is None else round(raw_mean[k], 4), "scale": METRICS[k][0], "weight": METRICS[k][1], "norm": None if norm[k] is None else round(norm[k], 4), "catches": METRICS[k][2], **({"advisory": True} if k in advisory else {})}
             for k in METRICS
         },
         "learned": learned_slots(matched_pairs[0][0] if matched_pairs else None, [r for _, r in matched_pairs]),
         "combined": round(combined, 4),
+        "advisory": advisory,
         "gate": {"tolerance": GATE_TOLERANCE, "minGain": GATE_MIN_GAIN, "status": "baseline", "reason": "no --previous: nothing to compare against"},
         "previous": None,
     }
@@ -451,7 +453,7 @@ def compare_rounds(prev, cur):
         ch = b - a
         moved = "closer" if ch < -UNCHANGED_BAND else ("farther" if ch > UNCHANGED_BAND else "same")
         rows[k] = {"before": a, "after": b, "change": round(ch, 4), "moved": moved}
-        if ch > GATE_TOLERANCE:
+        if ch > GATE_TOLERANCE and not cur["metrics"][k].get("advisory"):
             regressed.append(k)
     gain = prev["combined"] - cur["combined"]
     ok = gain >= GATE_MIN_GAIN and not regressed
@@ -490,7 +492,7 @@ def _sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
-def run(candidate, refs, cand_crop=None, cand_mpp=None, ref_crops=(), ref_mpps=(), previous=None, out=None, size=MAX_SIZE):
+def run(candidate, refs, cand_crop=None, cand_mpp=None, ref_crops=(), ref_mpps=(), previous=None, out=None, size=MAX_SIZE, advisory=()):
     if not refs:
         raise ValueError("give at least one --ref")
     boxes = _align([_box(b) for b in ref_crops], len(refs), "--ref-crop")
@@ -503,7 +505,7 @@ def run(candidate, refs, cand_crop=None, cand_mpp=None, ref_crops=(), ref_mpps=(
         "size": size,
         "previous": previous,
     }
-    doc = compare(load_image(candidate), ref_items, _box(cand_crop), cand_mpp, size, prev_doc, meta)
+    doc = compare(load_image(candidate), ref_items, _box(cand_crop), cand_mpp, size, prev_doc, meta, advisory)
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w") as fh:
@@ -522,7 +524,7 @@ def summary(doc):
     lines.append("")
     lines.append("%-12s %9s %7s   %s" % ("metric", "distance", "norm", "catches" + ("          vs previous" if doc["previous"] else "")))
     for k, v in doc["metrics"].items():
-        row = "%-12s %9s %7s   %-44s" % (k, "n/a" if v["distance"] is None else "%.4f" % v["distance"], "n/a" if v["norm"] is None else "%.3f" % v["norm"], v["catches"])
+        row = "%-12s %9s %7s   %-44s" % (k + ("*" if v.get("advisory") else ""), "n/a" if v["distance"] is None else "%.4f" % v["distance"], "n/a" if v["norm"] is None else "%.3f" % v["norm"], v["catches"])
         if doc["previous"]:
             pm = doc["previous"]["metrics"][k]
             row += " %s%s" % (pm["moved"], "" if pm["change"] is None else " (%+.3f)" % pm["change"])
@@ -530,6 +532,8 @@ def summary(doc):
     for k, v in doc["learned"].items():
         lines.append("%-12s %s" % (k, "%.4f" % v["distance"] if v["available"] else v["reason"]))
     lines.append("")
+    if doc.get("advisory"):
+        lines.append("* advisory (%s): shown, left out of the combined distance and the gate" % ", ".join(doc["advisory"]))
     lines.append("combined distance %.4f (0 = same; weighted mean of the norm column)" % doc["combined"])
     g = doc["gate"]
     lines.append("gate: %s. %s" % (g["status"].upper(), g["reason"]))

@@ -343,14 +343,25 @@
   },
   "stepsAlbedo": {
    "value": [
-    0.55,
-    0.56,
-    0.58
+    0.4,
+    0.4,
+    0.42
    ],
    "unit": "linear_rgb",
    "readLevel": "assumed",
-   "source": "observations.md rows 2, 5 (painted plaster / satin steel in refs 07, 21); kept near the l0 wall and ceiling albedo bands so Level 0's yellow comes from the light",
-   "note": "Painted off-white pushed warm by age; steel kept neutral."
+   "source": "round 1 critique (atrium-review-1.json fix 1): tread albedo 0.35-0.45, roughness 0.35, cleats 8 mm pitch and 6 mm deep; refs 36, 46, 19, 23",
+   "note": "Metal F0 of a cleated aluminium tread, set from the critique band, not measured."
+  },
+  "riserAlbedo": {
+   "value": [
+    0.065,
+    0.065,
+    0.065
+   ],
+   "unit": "linear_rgb",
+   "readLevel": "assumed",
+   "source": "round 1 critique (atrium-review-1.json fix 1): riser dark, albedo 0.05-0.08",
+   "note": "Cleated dark riser."
   },
   "combAlbedo": {
    "value": [

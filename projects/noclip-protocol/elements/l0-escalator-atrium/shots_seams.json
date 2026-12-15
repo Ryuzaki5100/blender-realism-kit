@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "aspect": 1.6,
+ "shots": [
+  {
+   "id": "seam_esc_long_0",
+   "kind": "close",
+   "connector": "esc_long",
+   "seam": 0,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_long_1",
+   "kind": "close",
+   "connector": "esc_long",
+   "seam": 1,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_long_2",
+   "kind": "close",
+   "connector": "esc_long",
+   "seam": 2,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_long_3",
+   "kind": "close",
+   "connector": "esc_long",
+   "seam": 3,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_long_4",
+   "kind": "close",
+   "connector": "esc_long",
+   "seam": 4,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_down_0",
+   "kind": "close",
+   "connector": "esc_down",
+   "seam": 0,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_down_1",
+   "kind": "close",
+   "connector": "esc_down",
+   "seam": 1,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  },
+  {
+   "id": "seam_esc_down_2",
+   "kind": "close",
+   "connector": "esc_down",
+   "seam": 2,
+   "distM": 1.7,
+   "heightM": 2.1,
+   "aimHeightM": 0.1,
+   "fovDeg": 56
+  }
+ ]
+}

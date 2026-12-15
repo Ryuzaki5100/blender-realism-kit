@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `space` round 2: cleated escalator steps (`connectors._steps`, also over an imported truss that has none); auto-guard on every
+  free floor-cut edge (`plan.cut_edge_config`, validate error when off); `close` shot kind and `plan.model_seams` for seam
+  crops; `render-index.json` carries `focusDistanceM` and `metresPerPixelAtFocus` per shot.
+- `compare`: `--cand-index render-index.json [--shot ID]` takes the candidate's metres per pixel from the render index;
+  `--advisory METRIC` tags a metric advisory (shown, left out of the combined distance and the gate).
+
 - `space` (new): whole architectural spaces. `rk space describe | validate | shots | build | render`. `realism_kit/space/`:
   `plan` (JSON plan, validation incl. the owner's escalator group rules: different ranges, same-direction units differ at
   both ends, outer rails at least 2.8 m apart, no span cap; stair forms straight / spiral / helical), `build` (slabs with soffit

@@ -179,8 +179,8 @@ def _slabs(sc):
                 overs.append(w.get("edges"))
             else:
                 c = next(c for c in p["connectors"] if "cut_" + c["id"] == oid)
-                defaults.append(c.get("cutEdge", p.get("cutEdge")))
-                overs.append(None)
+                defaults.append(P.cut_edge_config(p, c))
+                overs.append(P.cut_edge_overrides(p, c, s["id"], _pl))
         _slab_edges(sc, mf, mp, outline, openings, defaults, overs, z1, z0, None)
         sc.add(mf)
         sc.add(mp)

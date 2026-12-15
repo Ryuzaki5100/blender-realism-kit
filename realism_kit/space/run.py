@@ -81,6 +81,8 @@ def render_shots(plan_path, shots_path, out_dir, only=None, samples=128, width=1
         render.render_still(cams[i["id"]], fn)
         st = _stats(fn)
         index["images"].append({"id": i["id"], "kind": i["kind"], "file": os.path.relpath(fn, out_dir), "camera": {k: i[k] for k in ("location", "yawDeg", "shiftX", "shiftY", "fovDeg", "aim")},
+                                "focusDistanceM": i["focusDistanceM"],
+                                "metresPerPixelAtFocus": round(2.0 * i["focusDistanceM"] * math.tan(math.radians(i["fovDeg"]) / 2.0) / width, 6),
                                 "seed": seed, "resolution": [width, height], "samples": samples, "stats": st,
                                 "sha256": hashlib.sha256(open(fn, "rb").read()).hexdigest()})
     probe_png = os.path.join(out_dir, "_probe.png")

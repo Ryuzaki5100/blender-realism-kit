@@ -289,12 +289,21 @@
   "escalator_steps": {
    "kind": "plain",
    "albedo": [
-    0.55,
-    0.56,
-    0.58
+    0.4,
+    0.4,
+    0.42
    ],
-   "roughness": 0.4,
+   "roughness": 0.35,
    "metallic": 1.0
+  },
+  "escalator_riser": {
+   "kind": "plain",
+   "albedo": [
+    0.065,
+    0.065,
+    0.065
+   ],
+   "roughness": 0.6
   },
   "escalator_skirt": {
    "kind": "plain",
@@ -523,51 +532,6 @@
       1.2192
      ],
      "clearance": 0.3
-    }
-   }
-  },
-  {
-   "id": "slot_top",
-   "storey": "S0",
-   "polygon": [
-    [
-     -3.0,
-     -2.05
-    ],
-    [
-     14.0,
-     -2.05
-    ],
-    [
-     14.0,
-     2.05
-    ],
-    [
-     -3.0,
-     2.05
-    ]
-   ],
-   "ceiling": {
-    "type": "grid",
-    "module": 0.6096,
-    "height": 17.1,
-    "troffers": {
-     "pitch": [
-      3.6576000000000004,
-      12.192
-     ],
-     "offset": [
-      1.8288000000000002,
-      0.0
-     ],
-     "deadShare": 0.1,
-     "kelvin": 6500.0,
-     "lumens": 3500.0,
-     "size": [
-      0.6096,
-      1.2192
-     ],
-     "clearance": 0.2
     }
    }
   }
@@ -853,21 +817,6 @@
    "extend": 0.0
   },
   {
-   "id": "slot_s_b",
-   "storey": "S0",
-   "a": [
-    14.0,
-    -2.21875
-   ],
-   "b": [
-    20.3,
-    -2.21875
-   ],
-   "thickness": 0.3375,
-   "spanStoreys": 3,
-   "extend": 0.0
-  },
-  {
    "id": "slot_n_a",
    "storey": "S0",
    "a": [
@@ -880,21 +829,6 @@
    ],
    "thickness": 0.3375,
    "height": 17.55,
-   "extend": 0.0
-  },
-  {
-   "id": "slot_n_b",
-   "storey": "S0",
-   "a": [
-    14.0,
-    2.21875
-   ],
-   "b": [
-    20.3,
-    2.21875
-   ],
-   "thickness": 0.3375,
-   "spanStoreys": 3,
    "extend": 0.0
   }
  ],
@@ -910,11 +844,19 @@
      -15.7
     ],
     [
-     14.0,
+     25.19,
      -15.7
     ],
     [
-     14.0,
+     25.19,
+     -1.55
+    ],
+    [
+     25.19,
+     1.55
+    ],
+    [
+     25.19,
      15.7
     ],
     [
@@ -928,6 +870,12 @@
    },
    "edges": {
     "1": {
+     "parapet": {
+      "type": "glass",
+      "height": 1.1
+     }
+    },
+    "3": {
      "parapet": {
       "type": "glass",
       "height": 1.1
@@ -947,11 +895,19 @@
      -2.05
     ],
     [
-     20.3,
+     14.0,
      -2.05
     ],
     [
-     20.3,
+     23.0,
+     -2.05
+    ],
+    [
+     23.0,
+     2.05
+    ],
+    [
+     14.0,
      2.05
     ],
     [
@@ -962,6 +918,32 @@
    "edge": {
     "fasciaDepth": 0.36,
     "fasciaThickness": 0.25
+   },
+   "edges": {
+    "1": {
+     "parapet": {
+      "type": "glass",
+      "height": 1.1
+     }
+    },
+    "2": {
+     "parapet": {
+      "type": "glass",
+      "height": 1.1
+     }
+    },
+    "3": {
+     "parapet": {
+      "type": "glass",
+      "height": 1.1
+     }
+    },
+    "5": {
+     "parapet": {
+      "type": "glass",
+      "height": 1.1
+     }
+    }
    }
   },
   {
@@ -1013,7 +995,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c1",
@@ -1029,7 +1011,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c2",
@@ -1045,7 +1027,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c3",
@@ -1093,7 +1075,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c6",
@@ -1109,7 +1091,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c7",
@@ -1125,7 +1107,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c8",
@@ -1141,7 +1123,7 @@
    "from": "S0",
    "to": "S2",
    "chamfer": 0.03,
-   "top": 13.05
+   "top": 17.55
   },
   {
    "id": "c9",
@@ -1233,9 +1215,7 @@
     0.0
    ],
    "heading": 0.0,
-   "autoCut": [
-    "S3"
-   ],
+   "autoCut": [],
    "cutEdge": {
     "fasciaDepth": 0.36,
     "fasciaThickness": 0.25

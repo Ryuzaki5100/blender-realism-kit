@@ -67,10 +67,18 @@
   },
   {
    "id": "top_landing",
-   "kind": "top_landing",
-   "connector": "esc_long",
-   "back": 0.8,
-   "fovDeg": 72
+   "kind": "eye",
+   "storey": "S3",
+   "at": [
+    28.4,
+    2.8
+   ],
+   "look": [
+    20.0,
+    0.3,
+    12.4
+   ],
+   "fovDeg": 78
   },
   {
    "id": "balcony_back",
@@ -79,6 +87,36 @@
    "back": 1.2,
    "reverse": true,
    "fovDeg": 72
+  },
+  {
+   "id": "pair",
+   "kind": "eye",
+   "storey": "S3",
+   "at": [
+    27.5,
+    9.5
+   ],
+   "look": [
+    11.0,
+    2.4,
+    8.0
+   ],
+   "fovDeg": 80
+  },
+  {
+   "id": "column",
+   "kind": "eye",
+   "storey": "S2",
+   "at": [
+    28.0,
+    -5.0
+   ],
+   "look": [
+    14.0,
+    -9.0,
+    13.5
+   ],
+   "fovDeg": 70
   }
  ]
 }
